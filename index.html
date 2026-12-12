@@ -3388,21 +3388,6 @@
               </button>
             `}
 
-            ${!isDigital ? `
-              <!-- Ixcham bo‘lib to‘lash taklifi (faqat jismoniy mahsulotlar uchun) -->
-              <button onclick="setBuyMode('installment')" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] hover:bg-[#FFF0E3] border border-[#FED7B3]/80 flex items-center justify-between gap-2 text-xs transition-colors group">
-                <span class="text-[#475569] inline-flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#F26500] shrink-0"></span>
-                  <span>
-                    ${state.lang === 'ru'
-                      ? `${isInvestor ? 'Рассрочка инвестору:' : 'Рассрочка:'} от <b class="text-[#0F172A]">${formatPrice(offer.asaxiy12.monthly)}/мес</b>`
-                      : `${isInvestor ? 'Investorga nasiya:' : 'Bo‘lib to‘lash:'} <b class="text-[#0F172A]">${formatPrice(offer.asaxiy12.monthly)}/oy</b> dan`}
-                  </span>
-                </span>
-                ${ico('arrowRight', 'w-3.5 h-3.5 text-[#C2410C] group-hover:translate-x-0.5 transition-transform')}
-              </button>
-            ` : ''}
-
             <!-- Asosiy harakat tugmalari -->
             ${isDigital ? `
               <div class="space-y-2.5 pt-1">
@@ -5215,7 +5200,11 @@
           ` : `
             <div class="min-w-0">
               <div class="text-base font-extrabold text-[#0F172A] leading-tight">${formatPrice(pricing.price)}</div>
-              <div class="text-[11px] font-semibold text-[#007C7C] truncate">${formatPrice(offer.asaxiy12.monthly)}/oy</div>
+              ${pricing.oldPrice
+                ? `<div class="text-[11px] text-[#64748B] line-through truncate">${formatPrice(pricing.oldPrice)}</div>`
+                : state.userMode === 'investor'
+                  ? `<div class="text-[11px] font-semibold text-[#007C7C] truncate">+${formatPrice(pricing.cashback)} keshbek</div>`
+                  : `<div class="text-[11px] font-medium text-[#64748B] truncate">To‘liq to‘lov</div>`}
             </div>
             <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="flex-1 h-11 rounded-xl bg-[#006BFF] text-white font-bold text-xs flex items-center justify-center gap-1.5 px-3">
               ${ico('cart', 'w-4 h-4')}

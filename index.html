@@ -1863,7 +1863,6 @@
       const asaxiyActive = calcAsaxiyInstallment(pricing.price, months, isInvestor);
       const asaxiyActiveStd = calcAsaxiyInstallment(pricing.price, months, false);
       const asaxiyActiveInv = calcAsaxiyInstallment(pricing.price, months, true);
-      const asaxiy12 = calcAsaxiyInstallment(pricing.price, 12, isInvestor);
       const uzumOffer = calcUzumInstallment(pricing.price, months);
       const providerId = (state.installmentProvider === 'uzum' && uzumOffer) ? 'uzum' : 'asaxiy';
       const active = providerId === 'uzum' ? uzumOffer : asaxiyActive;
@@ -1879,7 +1878,6 @@
         asaxiyActive,
         asaxiyActiveStd,
         asaxiyActiveInv,
-        asaxiy12,
         uzumOffer,
       };
     }
@@ -4126,7 +4124,6 @@
                 <div class="divide-y divide-[#F1F5F9]">
                   ${state.cart.map((item, idx) => {
                     const checked = item.selected !== false;
-                    const itemInst = calcAsaxiyInstallment(item.price * item.qty, state.cartMonths, isInvestor);
                     const wished = state.wishlist.has(item.productKey || item.key);
                     return `
                       <div class="p-4 sm:p-5 flex ${isMobile ? 'flex-col gap-3' : 'items-center gap-4'}">
@@ -4160,9 +4157,11 @@
                           <div class="text-left sm:text-right">
                             ${item.oldPrice ? `<div class="text-xs text-[#94A3B8] line-through">${formatPrice(item.oldPrice * item.qty)}</div>` : ''}
                             <div class="text-base font-extrabold text-[#0F172A]">${formatPrice(item.price * item.qty)}</div>
-                            <div class="mt-1 inline-block px-2 py-0.5 rounded-md border ${isInvestor ? 'border-[#C7E8E5] bg-[#F0FAF9] text-[#007C7C]' : 'border-amber-200 bg-amber-50 text-amber-700'} text-[11px] font-semibold">
-                              ${formatPrice(itemInst.monthly)} × ${state.cartMonths} oy
-                            </div>
+                            ${state.cartTab === 'installment' ? `
+                              <div class="mt-1 inline-block px-2 py-0.5 rounded-md border ${isInvestor ? 'border-[#C7E8E5] bg-[#F0FAF9] text-[#007C7C]' : 'border-amber-200 bg-amber-50 text-amber-700'} text-[11px] font-semibold">
+                                ${formatPrice(calcAsaxiyInstallment(item.price * item.qty, state.cartMonths, isInvestor).monthly)} × ${state.cartMonths} oy
+                              </div>
+                            ` : ''}
                           </div>
 
                           <div class="flex items-center gap-2">

@@ -267,14 +267,14 @@
   <!-- ===================================================================== -->
   <!-- ASAXIY INVEST IMTIYOZLARI MODALI                                      -->
   <!-- ===================================================================== -->
-  <div id="invest-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-[2px]">
-    <div class="bg-white rounded-2xl border border-[#C7E8E5] w-full max-w-lg p-6 relative shadow-2xl">
-      <button onclick="closeModal('invest-modal')" aria-label="Yopish" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+  <dialog id="invest-modal" aria-labelledby="invest-modal-title" class="m-auto w-[calc(100%_-_2rem)] max-w-[28rem] max-h-[calc(100dvh_-_2rem)] overflow-y-auto rounded-3xl border border-[#E4E8EF] bg-white p-5 text-[#0F172A] shadow-2xl backdrop:bg-slate-900/60 backdrop:backdrop-blur-[3px] sm:p-7">
+    <form method="dialog">
+      <button type="submit" autofocus aria-label="Yopish" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-[#475569] transition-colors hover:bg-[#F1F5F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007C7C]">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <div id="invest-modal-content"></div>
-    </div>
-  </div>
+    </form>
+    <div id="invest-modal-content"></div>
+  </dialog>
 
   <!-- ===================================================================== -->
   <!-- SAVOL BERISH MODALI                                                   -->
@@ -871,13 +871,14 @@
       'Fikringiz': 'Ваш отзыв',
       'Mahsulotning afzalliklari va taassurotlaringizni yozing...': 'Расскажите о плюсах товара и ваших впечатлениях...',
       'Sharhni yuborish': 'Отправить отзыв',
-      'Asaxiy Invest ekotizimi': 'Экосистема Asaxiy Invest',
-      'Sarmoyadorlar uchun maxsus imtiyozlar': 'Специальные привилегии для инвесторов',
-      'Asaxiy Investga sarmoya kiritganingizda, Asaxiy.uz saytidagi barcha xaridlaringizda avtomatik tarzda quyidagi imtiyozlar faollashadi:': 'Инвестируя в Asaxiy Invest, вы автоматически получаете следующие привилегии на все покупки в Asaxiy.uz:',
-      '2% Keshbek': 'Кэшбэк 2%',
-      'Chegirmali muddatli to‘lov': 'Льготная рассрочка',
-      'Oddiy xaridor rejimida ko‘rish': 'Смотреть как обычный покупатель',
-      'Investor (Havaskor) rejimini yoqish': 'Включить режим инвестора (Любитель)',
+      'Sarmoyadorlar uchun imtiyozlar': 'Привилегии для инвесторов',
+      '2% keshbek': 'Кэшбэк 2%',
+      'Ushbu xarid uchun': 'За эту покупку',
+      'To‘liq to‘lov bilan xarid qilganda': 'При полной оплате покупки',
+      'Jismoniy mahsulotlar uchun': 'Для физических товаров',
+      'Imtiyozli bo‘lib to‘lash': 'Льготная рассрочка',
+      '3, 6 yoki 12 oyga pasaytirilgan ustama': 'Сниженная наценка на 3, 6 или 12 месяцев',
+      'Sarmoya kiritishni boshlang': 'Начать инвестировать',
       'Asaxiy Books · Namuna parcha': 'Asaxiy Books · Ознакомительный отрывок',
       'Nikolas Sparks — Hayot qadri (1-bob)': 'Николас Спаркс — Спеши любить (Глава 1)',
       '1-BOB · OKEAN BO‘YIDAGI TONG': 'ГЛАВА 1 · УТРО У ОКЕАНА',
@@ -6219,35 +6220,44 @@
     }
 
     function openInvestModal() {
+      const dialog = document.getElementById('invest-modal');
       const pricing = getPricing();
-      const isInvestor = state.userMode === 'investor';
+      const language = state.lang === 'ru' ? 'ru' : 'uz';
       document.getElementById('invest-modal-content').innerHTML = `
-        <div class="flex items-center gap-2 text-[#007C7C] font-bold text-xs uppercase tracking-wider">
-          ${HAVASKOR_MEDALLION(20)} <span>Asaxiy Invest ekotizimi</span>
-        </div>
-        <h3 class="font-extrabold text-xl text-[#0F172A] mt-2">Sarmoyadorlar uchun maxsus imtiyozlar</h3>
-        <p class="text-xs text-[#475569] mt-1.5 leading-relaxed">Asaxiy Investga sarmoya kiritganingizda, Asaxiy.uz saytidagi barcha xaridlaringizda avtomatik tarzda quyidagi imtiyozlar faollashadi:</p>
-        <div class="mt-4 space-y-2.5">
-          <div class="p-3 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-white text-[#007C7C] flex items-center justify-center shrink-0">${ico('coins', 'w-4 h-4')}</span>
-            <div class="text-xs"><b class="text-[#007C7C]">2% Keshbek</b> — ushbu mahsulotdan <b>${formatPrice(pricing.cashback)}</b> qaytadi.</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-white text-[#007C7C] flex items-center justify-center shrink-0">${ico('truck', 'w-4 h-4')}</span>
-            <div class="text-xs"><b class="text-[#007C7C]">Bepul kuryer yetkazib berish</b> — barcha jismoniy tovarlarda (oddiy xaridorlarda 30 000–45 000 so‘m) bepul.</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-white text-[#007C7C] flex items-center justify-center shrink-0">${ico('percent', 'w-4 h-4')}</span>
-            <div class="text-xs"><b class="text-[#007C7C]">Chegirmali muddatli to‘lov</b> — 3 oy (8%), 6 oy (15%), 12 oy (25%) maxsus ustamalar.</div>
-          </div>
-        </div>
-        <div class="mt-5 flex items-center gap-2.5">
-          <button onclick="switchUserMode('${isInvestor ? 'regular' : 'investor'}'); closeModal('invest-modal');" class="flex-1 h-11 rounded-xl bg-[#007C7C] hover:bg-[#006363] text-white font-bold text-xs transition-colors">
-            ${isInvestor ? 'Oddiy xaridor rejimida ko‘rish' : 'Investor (Havaskor) rejimini yoqish'}
-          </button>
-          <button onclick="closeModal('invest-modal')" class="px-4 h-11 rounded-xl border border-[#E4E8EF] text-xs font-bold text-[#0F172A]">Yopish</button>
-        </div>`;
-      openModal('invest-modal');
+        <header class="pr-10">
+          <p class="text-sm font-bold text-[#007C7C]">Asaxiy Invest</p>
+          <h2 id="invest-modal-title" class="mt-1.5 text-[25px] font-extrabold leading-tight tracking-tight sm:text-[28px]">Sarmoyadorlar uchun imtiyozlar</h2>
+        </header>
+        <ul class="mt-4 divide-y divide-[#EDF1F2] border-y border-[#EDF1F2]">
+          <li class="flex items-center gap-3 py-3.5">
+            <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF8F7] text-[#007C7C]">${ico('coins', 'h-5 w-5')}</span>
+            <div>
+              <p class="text-[15px] font-bold leading-snug">2% keshbek</p>
+              <p class="mt-0.5 text-sm leading-snug text-[#475569]">
+                ${PRODUCTS[state.productKey].outOfStock
+                  ? 'To‘liq to‘lov bilan xarid qilganda'
+                  : `<span>Ushbu xarid uchun</span> <strong class="font-semibold text-[#007C7C]">${formatPrice(pricing.cashback)}</strong>`}
+              </p>
+            </div>
+          </li>
+          <li class="flex items-center gap-3 py-3.5">
+            <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF8F7] text-[#007C7C]">${ico('truck', 'h-5 w-5')}</span>
+            <div>
+              <p class="text-[15px] font-bold leading-snug">Bepul yetkazib berish</p>
+              <p class="mt-0.5 text-sm leading-snug text-[#475569]">Jismoniy mahsulotlar uchun</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-3 py-3.5">
+            <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF8F7] text-[#007C7C]">${ico('percent', 'h-5 w-5')}</span>
+            <div>
+              <p class="text-[15px] font-bold leading-snug">Imtiyozli bo‘lib to‘lash</p>
+              <p class="mt-0.5 text-sm leading-snug text-[#475569]">3, 6 yoki 12 oyga pasaytirilgan ustama</p>
+            </div>
+          </li>
+        </ul>
+        <a href="https://asaxiyinvest.com/${language}/investment" target="_blank" rel="noopener" class="mt-5 flex min-h-12 w-full items-center justify-center rounded-xl bg-[#007C7C] px-4 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-[#006363] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007C7C]">Sarmoya kiritishni boshlang</a>`;
+      applyLanguageToElement(dialog);
+      dialog.showModal();
     }
 
     // -------------------------------------------------------------------------
@@ -6496,7 +6506,7 @@
           return;
         }
         closeSearchDropdown();
-        ['quickbuy-modal', 'pricewatch-modal', 'invest-modal', 'question-modal', 'review-modal', 'excerpt-modal'].forEach(closeModal);
+        ['quickbuy-modal', 'pricewatch-modal', 'question-modal', 'review-modal', 'excerpt-modal'].forEach(closeModal);
         if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen) {
           state.rewardPopoverOpen = false;
           state.investRatePopoverOpen = false;

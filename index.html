@@ -4496,7 +4496,7 @@
           <div class="flex items-start sm:items-center justify-between flex-wrap gap-3 mb-5">
             <div class="flex items-center gap-3 flex-wrap">
               <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-[-0.02em]">Mahsulotlarni taqqoslash</h1>
-              <span class="px-2.5 py-1 rounded-full bg-[#EDF4FF] text-[#006BFF] text-xs font-bold">${comparedAll.length} ta mahsulot</span>
+              ${comparedAll.length > 0 ? `<span class="px-2.5 py-1 rounded-full bg-[#EDF4FF] text-[#006BFF] text-xs font-bold">${comparedAll.length} ta mahsulot</span>` : ''}
             </div>
             ${comparedAll.length > 0 ? `
               <div class="flex items-center gap-2">
@@ -4513,32 +4513,16 @@
           </div>
 
           ${comparedAll.length === 0 ? `
-            <!-- Bo‘sh holat + 1-bosishda demo qo‘shish -->
-            <div class="bg-white rounded-2xl border border-[#E4E8EF] py-12 px-5 sm:px-8 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-[#EDF4FF] border border-[#006BFF]/15 text-[#006BFF] flex items-center justify-center mx-auto mb-4">
+            <!-- Bo‘sh holat (Savatcha bilan bir xil toza tuzilma) -->
+            <div class="bg-white rounded-2xl border border-[#E4E8EF] py-16 px-6 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-[#F5F7FA] border border-[#E4E8EF] text-[#64748B] flex items-center justify-center mx-auto mb-4">
                 ${ico('scale', 'w-8 h-8')}
               </div>
               <h2 class="text-lg font-extrabold text-[#0F172A]">Taqqoslash ro‘yxati hozircha bo‘sh</h2>
               <p class="text-xs sm:text-sm text-[#64748B] mt-1.5 max-w-md mx-auto">Eng yaxshi tanlovni topish uchun kamida 2 ta mahsulotni qo‘shing — narx, keshbek, nasiya va xususiyatlar bir jadvalda solishtiriladi.</p>
-              <div class="mt-6 grid ${isMobile ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'} gap-3 max-w-3xl mx-auto text-left">
-                ${allKeys.map(k => {
-                  const p = getPricingFor(k);
-                  return `
-                    <div class="p-3.5 rounded-2xl border border-[#E4E8EF] bg-[#F8FAFC] flex items-center gap-3">
-                      <div class="w-16 h-16 rounded-xl bg-white border border-[#EEF2F6] p-1.5 flex items-center justify-center shrink-0">
-                        ${renderProductSVG(k, 0, true)}
-                      </div>
-                      <div class="min-w-0 flex-1">
-                        <div class="text-xs font-bold text-[#0F172A] line-clamp-2">${getTitleFor(k)}</div>
-                        <div class="mt-1 text-xs font-extrabold text-[#0F172A]">${formatPrice(p.price)}</div>
-                        <button onclick="toggleCompare('${k}')" class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#006BFF] hover:underline">
-                          ${ico('plus', 'w-3 h-3')}
-                          <span>Taqqoslashga qo‘shish</span>
-                        </button>
-                      </div>
-                    </div>`;
-                }).join('')}
-              </div>
+              <button onclick="openProductPage()" class="mt-5 px-6 h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm transition-colors">
+                Xaridni davom ettirish
+              </button>
             </div>
           ` : `
             <!-- Boshqaruv paneli: Kategoriya filtri + Faqat farqlar kaliti -->
@@ -4999,7 +4983,7 @@
           <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
             <div class="flex items-center gap-3 flex-wrap">
               <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-[-0.02em]">Sevimlilar</h1>
-              <span class="px-2.5 py-1 rounded-full bg-[#FEF2F2] text-[#E53935] text-xs font-bold">${wishedAll.length} ta mahsulot</span>
+              ${wishedAll.length > 0 ? `<span class="px-2.5 py-1 rounded-full bg-[#FEF2F2] text-[#E53935] text-xs font-bold">${wishedAll.length} ta mahsulot</span>` : ''}
             </div>
             ${wishedAll.length > 0 ? `
               <button onclick="clearWishlist()" class="h-9 px-3.5 rounded-xl bg-white border border-[#E4E8EF] hover:border-[#E53935]/40 text-[#64748B] hover:text-[#E53935] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
@@ -5010,32 +4994,16 @@
           </div>
 
           ${wishedAll.length === 0 ? `
-            <!-- Bo‘sh holat -->
-            <div class="bg-white rounded-2xl border border-[#E4E8EF] py-12 px-5 sm:px-8 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-[#FEF2F2] border border-[#FECACA]/70 text-[#E53935] flex items-center justify-center mx-auto mb-4">
+            <!-- Bo‘sh holat (Savatcha bilan bir xil toza tuzilma) -->
+            <div class="bg-white rounded-2xl border border-[#E4E8EF] py-16 px-6 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-[#F5F7FA] border border-[#E4E8EF] text-[#64748B] flex items-center justify-center mx-auto mb-4">
                 ${ico('heart', 'w-8 h-8')}
               </div>
               <h2 class="text-lg font-extrabold text-[#0F172A]">Sevimlilar ro‘yxati bo‘sh</h2>
               <p class="text-xs sm:text-sm text-[#64748B] mt-1.5 max-w-md mx-auto">Yoqqan mahsulotlarni yurakcha orqali saqlab qo‘ying — ularning narxi tushganda birinchilardan bo‘lib xabar olasiz.</p>
-              <div class="mt-6 grid ${isMobile ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'} gap-3 max-w-3xl mx-auto text-left">
-                ${allKeys.map(k => {
-                  const p = getPricingFor(k);
-                  return `
-                    <div class="p-3.5 rounded-2xl border border-[#E4E8EF] bg-[#F8FAFC] flex items-center gap-3">
-                      <div class="w-16 h-16 rounded-xl bg-white border border-[#EEF2F6] p-1.5 flex items-center justify-center shrink-0">
-                        ${renderProductSVG(k, 0, true)}
-                      </div>
-                      <div class="min-w-0 flex-1">
-                        <div class="text-xs font-bold text-[#0F172A] line-clamp-2">${getTitleFor(k)}</div>
-                        <div class="mt-1 text-xs font-extrabold text-[#0F172A]">${formatPrice(p.price)}</div>
-                        <button onclick="toggleWishlist('${k}')" class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#E53935] hover:underline">
-                          ${ico('heart', 'w-3 h-3')}
-                          <span>Sevimlilarga qo‘shish</span>
-                        </button>
-                      </div>
-                    </div>`;
-                }).join('')}
-              </div>
+              <button onclick="openProductPage()" class="mt-5 px-6 h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm transition-colors">
+                Xaridni davom ettirish
+              </button>
             </div>
           ` : `
             <!-- Yuqori qiymat va Asaxiy Invest xulosasi + Ommaviy harakat -->

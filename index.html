@@ -434,7 +434,7 @@
     const PRODUCT_IMAGES = {
       iphone: {
         burgundy: ['images/iphone-burgundy-0.webp', 'images/iphone-burgundy-1.webp', 'images/iphone-burgundy-2.webp'],
-        desert:   ['images/iphone-desert-0.webp',   'images/iphone-desert-1.webp',   'images/iphone-desert-2.webp'],
+        glacier:  ['images/iphone-glacier-0.webp',  'images/iphone-glacier-1.webp',  'images/iphone-glacier-2.webp'],
         silver:   ['images/iphone-silver-0.webp',   'images/iphone-silver-1.webp',   'images/iphone-silver-2.webp'],
       },
       pad7: {
@@ -1321,7 +1321,7 @@
         badge: { type: 'discount' },
         colors: [
           { id: 'burgundy', name: 'Burgundy', hex: '#5A2431' },
-          { id: 'desert',   name: 'Desert Titanium', hex: '#C9AE8B' },
+          { id: 'glacier',  name: 'Glacier Blue',    hex: '#A6BBD1' },
           { id: 'silver',   name: 'Natural Silver', hex: '#D1D5DB' },
         ],
         storages: [
@@ -1590,10 +1590,10 @@
       iphone: {
         'burgundy-256':  { artikul: 'T100406', stock: 'Sotuvda bor' },
         'burgundy-512':  { artikul: 'T100407', stock: 'Sotuvda bor' },
-        'burgundy-1024': { artikul: 'T100408', stock: 'Kam qoldi: 3 ta' },
-        'desert-256':    { artikul: 'T100416', stock: 'Sotuvda bor' },
-        'desert-512':    { artikul: 'T100417', stock: 'Sotuvda bor' },
-        'desert-1024':   { artikul: 'T100418', stock: 'Kam qoldi: 2 ta' },
+        'burgundy-1024': { artikul: 'T100418', stock: 'Kam qoldi: 3 ta' },
+        'glacier-256':   { artikul: 'T100408', stock: 'Sotuvda bor' },
+        'glacier-512':   { artikul: 'T100409', stock: 'Sotuvda bor' },
+        'glacier-1024':  { artikul: 'T100410', stock: 'Kam qoldi: 2 ta' },
         'silver-256':    { artikul: 'T100426', stock: 'Sotuvda bor' },
         'silver-512':    { artikul: 'T100427', stock: 'Sotuvda bor' },
         'silver-1024':   { artikul: 'T100428', stock: 'Kam qoldi: 4 ta' },
@@ -2094,7 +2094,7 @@
       if (productKey === 'iphone') {
         const col = PRODUCTS.iphone.colors.find(c => c.id === state.selectedColor.iphone) || PRODUCTS.iphone.colors[0];
         const bodyColor = col.hex;
-        const rimColor = col.id === 'silver' ? '#9CA3AF' : col.id === 'desert' ? '#A68A64' : '#3E1621';
+        const rimColor = col.id === 'silver' ? '#9CA3AF' : col.id === 'glacier' ? '#7E9BB8' : '#3E1621';
 
         if (thumbIdx === 1) {
           // Kamera moduli yaqindan

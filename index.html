@@ -3921,18 +3921,7 @@
                       </span>
                       <span class="font-extrabold text-[#007C7C] whitespace-nowrap">+${formatPrice(bundleCashback)}</span>
                     </div>
-                  ` : `
-                    <button type="button" onclick="openInvestModal()" class="group mt-2.5 w-full px-3 py-2 rounded-xl bg-white hover:bg-[#F3FBF9] border border-[#D7ECEA] hover:border-[#08C4B6] flex items-center justify-between gap-2 text-[11px] transition-all">
-                      <span class="inline-flex items-center gap-1.5 text-[#475569] font-medium whitespace-nowrap">
-                        ${HAVASKOR_MEDALLION(14)}
-                        <span>Investorlarga</span>
-                      </span>
-                      <span class="inline-flex items-center gap-1 font-bold text-[#007C7C] whitespace-nowrap">
-                        <span>+${formatPrice(bundleCashback)}</span>
-                        ${ico('chevronRight', 'w-3 h-3 shrink-0 transition-transform group-hover:translate-x-0.5')}
-                      </span>
-                    </button>
-                  `}
+                  ` : ''}
                 </div>
               </div>
 

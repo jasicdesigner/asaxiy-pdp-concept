@@ -3272,27 +3272,6 @@
               <span>Sotuvda bor o‘xshash mahsulotlar</span>
               ${ico('arrowRight', 'w-3.5 h-3.5')}
             </button>
-
-            <!-- 5. Asaxiy Invest uzviyligi (ixcham va shovqinsiz) -->
-            <div class="pt-3 border-t border-[#F1F5F9]">
-              ${isInvestor ? `
-                <div class="rounded-xl bg-[#F3FBF9] border border-[#C7E8E5] px-3 py-2.5 flex items-start gap-2 text-[11px] text-[#334155] leading-snug">
-                  <span class="mt-0.5 shrink-0">${HAVASKOR_MEDALLION(15)}</span>
-                  <span><b class="text-[#007C7C]">Havaskor:</b> sotuvga qaytganda <b class="text-[#007C7C]">+${formatPrice(pricing.cashback)}</b> (2%) keshbek va bepul yetkazish amal qiladi</span>
-                </div>
-              ` : `
-                <button type="button" onclick="openInvestModal()" class="group w-full rounded-xl bg-[#F3FBF9] hover:bg-[#EAF8F5] border border-[#C7E8E5] px-3 py-2.5 flex items-center justify-between gap-2 text-left text-[11px] transition-colors">
-                  <span class="inline-flex items-center gap-1.5 text-[#334155] min-w-0">
-                    ${HAVASKOR_MEDALLION(15)}
-                    <span class="truncate"><b class="text-[#007C7C]">Asaxiy Invest</b> · 2% keshbek va maxsus nasiya</span>
-                  </span>
-                  <span class="inline-flex items-center gap-0.5 font-bold text-[#007C7C] shrink-0">
-                    <span>Batafsil</span>
-                    ${ico('chevronRight', 'w-3 h-3 transition-transform group-hover:translate-x-0.5')}
-                  </span>
-                </button>
-              `}
-            </div>
           </aside>`;
       }
 

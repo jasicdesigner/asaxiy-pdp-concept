@@ -3965,10 +3965,7 @@
 
           <!-- Barcha xususiyatlar (Bosib kengaytiriladigan) -->
           <div id="section-full-specs" class="pt-5 border-t border-[#F1F5F9]">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Barcha xususiyatlar</h2>
-              <span class="text-xs font-semibold text-[#64748B]">${visibleFullSpecs.length} / ${prod.fullSpecs.length}</span>
-            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] mb-3">Barcha xususiyatlar</h2>
 
             <div onclick="toggleFullSpecs()" role="button" tabindex="0" class="specs-fade-mask cursor-pointer ${state.fullSpecsExpanded || hiddenFullCount === 0 ? '' : 'is-collapsed'}">
               <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2 gap-x-10'}">

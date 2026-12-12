@@ -970,6 +970,68 @@
       'Video sharh ijro etilmoqda — demo': 'Воспроизводится видеообзор — демо',
       'Asaxiy mutaxassisi:': 'Специалист Asaxiy:',
       'Qo‘shimcha mahsulot': 'Дополнительный товар',
+      'Interfeys tili': 'Язык интерфейса',
+      'Profil': 'Профиль',
+      'Mahsulot yoki artikul qidirish': 'Поиск товара или артикула',
+      'Rasm orqali qidirish': 'Поиск по фото',
+      'Hali sharhlar yo‘q': 'Пока нет отзывов',
+      'Sharhlar yo‘q': 'Нет отзывов',
+      'Birinchi bo‘lib sharh qoldiring': 'Оставьте первый отзыв',
+      'Yetkazib berish:': 'Доставка:',
+      'To‘lov usuli': 'Способ оплаты',
+      'To‘lov muddati': 'Срок рассрочки',
+      'Nasiya hamkori': 'Партнёр рассрочки',
+      'Kitob turi': 'Формат книги',
+      'To‘lovdan so‘ng darhol ochiladi': 'Откроется сразу после оплаты',
+      'Asaxiy Books ilovasidagi «Kutubxonam» bo‘limida · yetkazib berish shart emas': 'В приложении Asaxiy Books в разделе «Моя библиотека» · доставка не требуется',
+      'Darhol ilovada ochiladi': 'Мгновенный доступ в приложении',
+      'Ilovada darhol ochiladi': 'Откроется в приложении',
+      'Asaxiy Books ilovasida': 'В приложении Asaxiy Books',
+      'Asaxiy Books ilovasida darhol ochiladi': 'Откроется в приложении Asaxiy Books сразу',
+      'Yetkazib berish talab etilmaydi · Bepul': 'Доставка не требуется · Бесплатно',
+      'Elektron kitobni sotib olish': 'Купить электронную книгу',
+      'Audiokitobni sotib olish': 'Купить аудиокнигу',
+      '1 klikda buyurtma berish': 'Заказать в 1 клик',
+      '1 klikda buyurtma arizasi': 'Заявка на заказ в 1 клик',
+      'Bo‘lib to‘lashga ariza': 'Заявка на рассрочку',
+      'Raqamli xarid': 'Цифровая покупка',
+      'Hamkor va muddat': 'Партнёр и срок',
+      'Oylik to‘lov': 'Ежемесячный платёж',
+      'Mahsulot narxi': 'Стоимость товара',
+      'Qabul qilish usuli': 'Способ получения',
+      'Jami (yetkazib berish bilan)': 'Итого (с доставкой)',
+      'Buyurtma so‘rovini yuborish': 'Отправить заявку на заказ',
+      'Xaridni rasmiylashtirish': 'Оформить покупку',
+      'To‘lov tasdiqlangach, kitob Asaxiy Books kutubxonangizda ochiladi': 'После оплаты книга сразу откроется в вашей библиотеке Asaxiy Books',
+      'Operator 10 daqiqa ichida qo‘ng‘iroq qilib buyurtma va yetkazib berishni tasdiqlaydi': 'Оператор перезвонит в течение 10 минут для подтверждения заказа и доставки',
+      'Hudud:': 'Регион:',
+      'O‘zgartirish': 'Изменить',
+      'Toshkent (Chilonzor)': 'Ташкент (Чиланзар)',
+      'Toshkent (Yunusobod)': 'Ташкент (Юнусабад)',
+      'Toshkent (Mirzo Ulug‘bek)': 'Ташкент (Мирзо-Улугбек)',
+      'Samarqand': 'Самарканд',
+      'Buxoro': 'Бухара',
+      'Andijon': 'Андижан',
+      'Ertaga': 'Завтра',
+      '2 kun ichida': 'За 2 дня',
+      '2–3 kun ichida': 'За 2–3 дня',
+      'Bepul (Asaxiy Invest)': 'Бесплатно (Asaxiy Invest)',
+      'Bepul (Invest)': 'Бесплатно (Invest)',
+      'Investorlarga bepul': 'Бесплатно для инвесторов',
+      'Bepul kuryer yetkazib berish': 'Бесплатная курьерская доставка',
+      'Sotuvda bor o‘xshash noutbuklar': 'Похожие ноутбуки в наличии',
+      'Kutishni xohlamasangiz, yaqin byudjetdagi hozir mavjud Apple MacBook modellarini ko‘ring': 'Если не хотите ждать, посмотрите доступные модели Apple MacBook в близком бюджете',
+      'Ommabop muqobil': 'Популярная замена',
+      'M4 chipi': 'Чип M4',
+      'Pro ekran': 'Экран Pro',
+      '1 klikda': 'В 1 клик',
+      'Raqamli kitob ilovada darhol ochiladi, qo‘shimcha bosma mahsulotlar esa kuryer orqali yetkaziladi': 'Цифровая книга откроется в приложении сразу, а печатные товары доставит курьер',
+      'Kuryer yetkazib beradi': 'Доставит курьер',
+      'Sharhlar va savollar': 'Отзывы и вопросы',
+      'Asaxiy bosh sahifasi': 'Главная страница Asaxiy',
+      'Rangi': 'Цвет',
+      'Doimiy xotira': 'Встроенная память',
+      'bepul': 'бесплатно',
     };
 
     const RU_PATTERNS = [
@@ -977,6 +1039,21 @@
       [/^(\d+) ta mahsulot savatchaga qo‘shildi$/g, '$1 товара добавлены в корзину'],
       [/^Buyurtmangiz \((\d+) ta mahsulot\) qabul qilindi!$/g, 'Ваш заказ ($1 шт.) принят!'],
       [/^Rasm (\d+)$/g, 'Фото $1'],
+      [/^Kam qoldi:\s*(\d+)\s*ta$/g, 'Осталось мало: $1 шт.'],
+      [/^Bepul kuryer \(−(.+)\)$/g, 'Бесплатный курьер (−$1)'],
+      [/^Kuryer · (.+)$/g, 'Курьер · $1'],
+      [/^Punkt · (.+)$/g, 'Пункт · $1'],
+      [/^Olib ketish punkti \((.+)\) · (.+)$/g, 'Пункт выдачи ($1) · $2'],
+      [/^Qabul qilish usuli \((.+)\)$/g, 'Способ получения ($1)'],
+      [/^Rang:\s*/g, 'Цвет: '],
+      [/Apple · MagSafe g‘ilof · /g, 'Apple · Чехол MagSafe · '],
+      [/Apple MagSafe silikon g‘ilof \((.+)\)/g, 'Силиконовый чехол Apple MagSafe ($1)'],
+      [/barcha jismoniy tovarlarda \(oddiy xaridorlarda (.+)\) bepul\./g, 'бесплатно для всех физических товаров (обычно $1).'],
+      [/Jismoniy tovarlarda kuryer yetkazib berish \(oddiy xaridorlarda (.+)\) summadan qat’i nazar/g, 'Курьерская доставка физических товаров (обычно $1) независимо от суммы'],
+      [/To‘liq to‘lov xaridlaridan/g, 'При полной оплате'],
+      [/hisobingizga tushadi\./g, 'начисляется на счёт.'],
+      [/Ertaga \((.+)\)/g, 'Завтра ($1)'],
+      [/2–3 kun ichida/g, 'За 2–3 дня'],
       [/— Rasmiy video sharh$/g, '— Официальный видеообзор'],
       [/^Artikul:\s*/g, 'Артикул: '],
       [/Yetkazib berish hududi:\s*/g, 'Регион доставки: '],
@@ -990,6 +1067,14 @@
       [/Sotuvga chiqqach aniqlanadi/g, 'Уточняется при поступлении'],
       [/Sotuvda bor:\s*(\d+)\s*ta\b/g, 'В наличии: $1 шт.'],
       [/Sotuvda bor/g, 'В наличии'],
+      [/\bSamarqand\b/g, 'Самарканд'],
+      [/\bBuxoro\b/g, 'Бухара'],
+      [/\bAndijon\b/g, 'Андижан'],
+      [/\bErtaga\b/g, 'Завтра'],
+      [/\bsoat\b/g, 'ч.'],
+      [/\bToshkent \(Chilonzor\)/g, 'Ташкент (Чиланзар)'],
+      [/\bToshkent \(Yunusobod\)/g, 'Ташкент (Юнусабад)'],
+      [/\bToshkent \(Mirzo Ulug‘bek\)/g, 'Ташкент (Мирзо-Улугбек)'],
       [/CHEGIRMA · /g, 'СКИДКА · '],
       [/Foyda: /g, 'Выгода: '],
       [/Investorlarga:\s*/g, 'Инвесторам: '],
@@ -1451,9 +1536,90 @@
     };
 
     // -------------------------------------------------------------------------
-    // 2.1. HEADER MENYULARI, SHAHARLAR VA MEGA-KATALOG MA’LUMOTLARI
+    // 2.1. HEADER MENYULARI, YETKAZIB BERISH HUDUDLARI VA MEGA-KATALOG
     // -------------------------------------------------------------------------
-    const CITIES = ['Toshkent', 'Samarqand', 'Buxoro', 'Farg‘ona', 'Andijon', 'Namangan'];
+    const DELIVERY_ZONES = [
+      { id: 'toshkent-chilonzor', label: 'Toshkent (Chilonzor)', city: 'Toshkent', courierEta: 'Ertaga', pickupEta: 'Bugun 18:00', courierCost: 30000 },
+      { id: 'toshkent-yunusobod', label: 'Toshkent (Yunusobod)', city: 'Toshkent', courierEta: 'Ertaga', pickupEta: 'Bugun 18:00', courierCost: 30000 },
+      { id: 'toshkent-mirzo',     label: 'Toshkent (Mirzo Ulug‘bek)', city: 'Toshkent', courierEta: 'Ertaga', pickupEta: 'Bugun 18:00', courierCost: 30000 },
+      { id: 'samarqand',          label: 'Samarqand', city: 'Samarqand', courierEta: '2 kun ichida', pickupEta: '2 kun ichida', courierCost: 45000 },
+      { id: 'buxoro',             label: 'Buxoro', city: 'Buxoro', courierEta: '2–3 kun ichida', pickupEta: '2–3 kun ichida', courierCost: 45000 },
+      { id: 'andijon',            label: 'Andijon', city: 'Andijon', courierEta: '2 kun ichida', pickupEta: '2 kun ichida', courierCost: 45000 },
+    ];
+    const CITIES = DELIVERY_ZONES.map(z => z.label);
+
+    // Sotuvda yo‘q MacBook Air M4 uchun aynan noutbuklar toifasidagi sotuvda bor muqobillar
+    const OOS_LAPTOP_ALTERNATIVES = [
+      {
+        id: 'alt-mba-m3',
+        brand: 'Apple',
+        title: 'Apple MacBook Air 13″ M3 16/256 GB Starlight',
+        specLine: 'M3 · 13.6″ Liquid Retina · 1.24 kg',
+        artikul: 'T104712',
+        price: 14890000,
+        oldPrice: 15990000,
+        img: 'images/macbook-starlight-0.webp',
+        badge: 'Ommabop muqobil',
+      },
+      {
+        id: 'alt-mba15-m4',
+        brand: 'Apple',
+        title: 'Apple MacBook Air 15″ M4 16/512 GB Silver',
+        specLine: 'M4 · 15.3″ Liquid Retina · 18 soat',
+        artikul: 'T104855',
+        price: 19290000,
+        oldPrice: null,
+        img: 'images/macbook-silver-0.webp',
+        badge: 'M4 chipi',
+      },
+      {
+        id: 'alt-mbp14-m4',
+        brand: 'Apple',
+        title: 'Apple MacBook Pro 14″ M4 16/512 GB Space Black',
+        specLine: 'M4 · 14.2″ 120 Gts ProMotion · 24 soat',
+        artikul: 'T104901',
+        price: 21490000,
+        oldPrice: 22990000,
+        img: 'images/macbook-midnight-0.webp',
+        badge: 'Pro ekran',
+      },
+    ];
+
+    // Har bir SKU (rang + xotira / format) uchun aniq artikul va qoldiq holati
+    const SKU_MATRIX = {
+      iphone: {
+        'burgundy-256':  { artikul: 'T100406', stock: 'Sotuvda bor' },
+        'burgundy-512':  { artikul: 'T100407', stock: 'Sotuvda bor' },
+        'burgundy-1024': { artikul: 'T100408', stock: 'Kam qoldi: 3 ta' },
+        'desert-256':    { artikul: 'T100416', stock: 'Sotuvda bor' },
+        'desert-512':    { artikul: 'T100417', stock: 'Sotuvda bor' },
+        'desert-1024':   { artikul: 'T100418', stock: 'Kam qoldi: 2 ta' },
+        'silver-256':    { artikul: 'T100426', stock: 'Sotuvda bor' },
+        'silver-512':    { artikul: 'T100427', stock: 'Sotuvda bor' },
+        'silver-1024':   { artikul: 'T100428', stock: 'Kam qoldi: 4 ta' },
+      },
+      pad7: {
+        'gray-128':  { artikul: 'T80818', stock: 'Sotuvda bor' },
+        'gray-256':  { artikul: 'T80819', stock: 'Sotuvda bor' },
+        'blue-128':  { artikul: 'T80828', stock: 'Sotuvda bor' },
+        'blue-256':  { artikul: 'T80829', stock: 'Sotuvda bor' },
+        'green-128': { artikul: 'T80838', stock: 'Kam qoldi: 5 ta' },
+        'green-256': { artikul: 'T80839', stock: 'Sotuvda bor' },
+      },
+      book: {
+        hardcover: { artikul: 'T91512',   stock: 'Sotuvda bor: 200 ta' },
+        ebook:     { artikul: 'T91512-E', stock: 'Mavjud (Onlayn)' },
+        audio:     { artikul: 'T91512-A', stock: 'Mavjud (Onlayn)' },
+      },
+      macbook: {
+        'midnight-256':  { artikul: 'T104820', stock: 'Vaqtincha sotuvda yo‘q' },
+        'midnight-512':  { artikul: 'T104821', stock: 'Vaqtincha sotuvda yo‘q' },
+        'starlight-256': { artikul: 'T104830', stock: 'Vaqtincha sotuvda yo‘q' },
+        'starlight-512': { artikul: 'T104831', stock: 'Vaqtincha sotuvda yo‘q' },
+        'silver-256':    { artikul: 'T104840', stock: 'Vaqtincha sotuvda yo‘q' },
+        'silver-512':    { artikul: 'T104841', stock: 'Vaqtincha sotuvda yo‘q' },
+      },
+    };
 
     const HEADER_CATEGORIES = [
       { id: 'super',     label: 'Super narx',            iconUrl: 'images/super_icon.svg', action: () => switchProduct('iphone') },
@@ -1532,6 +1698,9 @@
       viewport: 'desktop',
       page: 'product',
       selectedCity: 'Toshkent',
+      deliveryZoneId: 'toshkent-chilonzor',
+      deliveryPickerOpen: false,
+      quickBuyDelivery: 'courier',
       lang: 'uz',
       catalogOpen: false,
       activeCatalogId: 'smartphones',
@@ -1584,8 +1753,131 @@
     let lbSwipeStart = null;
 
     // -------------------------------------------------------------------------
-    // 4. NARX, NOM VA MUDDATLI TO‘LOV YORDAMCHI FUNKSIYALARI
+    // 4. NARX, SKU, YETKAZIB BERISH VA MUDDATLI TO‘LOV YAGONA MANBASI
     // -------------------------------------------------------------------------
+    function isRealSmallScreen() {
+      return typeof window !== 'undefined' && window.innerWidth < 768;
+    }
+
+    function isCompactMobile() {
+      return state.viewport === 'mobile' || isRealSmallScreen();
+    }
+
+    function isSimulatedMobile() {
+      return state.viewport === 'mobile' && !isRealSmallScreen();
+    }
+
+    function getDeliveryZone() {
+      return DELIVERY_ZONES.find(z => z.id === state.deliveryZoneId) || DELIVERY_ZONES[0];
+    }
+
+    function getDeliveryInfo(productKey = state.productKey) {
+      const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
+      const pricing = getPricingFor(productKey);
+      const isInvestor = state.userMode === 'investor';
+      const zone = getDeliveryZone();
+      if (prod.outOfStock) {
+        return {
+          zone,
+          isDigital: false,
+          courierEta: 'Sotuvga chiqqach aniqlanadi',
+          pickupEta: 'Sotuvga chiqqach aniqlanadi',
+          courierCost: zone.courierCost,
+          regularCourierCost: zone.courierCost,
+          isCourierFree: false,
+        };
+      }
+      if (pricing.isDigital) {
+        return {
+          zone,
+          isDigital: true,
+          courierEta: 'Darhol ilovada',
+          pickupEta: 'Darhol ilovada',
+          courierCost: 0,
+          regularCourierCost: 0,
+          isCourierFree: true,
+        };
+      }
+      const isCourierFree = isInvestor;
+      return {
+        zone,
+        isDigital: false,
+        courierEta: zone.courierEta,
+        pickupEta: zone.pickupEta,
+        courierCost: isCourierFree ? 0 : zone.courierCost,
+        regularCourierCost: zone.courierCost,
+        isCourierFree,
+      };
+    }
+
+    function getSkuInfo(productKey = state.productKey) {
+      const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
+      const map = SKU_MATRIX[prod.id] || {};
+      if (prod.category === 'electronics') {
+        const colId = state.selectedColor[prod.id] || prod.colors[0].id;
+        const stId = state.selectedStorage[prod.id] || prod.storages[0].id;
+        const entry = map[`${colId}-${stId}`];
+        return {
+          artikul: entry ? entry.artikul : prod.artikul,
+          stockText: entry ? entry.stock : prod.stockText,
+          isLowStock: !!(entry && entry.stock.startsWith('Kam qoldi')),
+        };
+      }
+      const fmtId = state.selectedFormat || prod.formats[0].id;
+      const entry = map[fmtId];
+      return {
+        artikul: entry ? entry.artikul : prod.artikul,
+        stockText: entry ? entry.stock : prod.stockText,
+        isLowStock: false,
+      };
+    }
+
+    function getProductBundles(productKey = state.productKey) {
+      const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
+      if (!prod.bundle || !prod.bundle.length) return [];
+      return prod.bundle.map(b => {
+        if (prod.id === 'iphone' && b.id === 'b-ip-1') {
+          const col = prod.colors.find(c => c.id === state.selectedColor.iphone) || prod.colors[0];
+          return {
+            ...b,
+            meta: `Apple · MagSafe g‘ilof · ${col.name}`,
+            name: `Apple MagSafe silikon g‘ilof (${col.name})`,
+            matchedColorHex: col.hex,
+            matchedColorName: col.name,
+            isPhysical: true,
+          };
+        }
+        return { ...b, isPhysical: true };
+      });
+    }
+
+    function getSelectedInstallmentOffer(productKey = state.productKey) {
+      const pricing = getPricingFor(productKey);
+      const isInvestor = state.userMode === 'investor';
+      const months = state.installmentMonths;
+      const asaxiyActive = calcAsaxiyInstallment(pricing.price, months, isInvestor);
+      const asaxiyActiveStd = calcAsaxiyInstallment(pricing.price, months, false);
+      const asaxiyActiveInv = calcAsaxiyInstallment(pricing.price, months, true);
+      const asaxiy12 = calcAsaxiyInstallment(pricing.price, 12, isInvestor);
+      const uzumOffer = calcUzumInstallment(pricing.price, months);
+      const providerId = (state.installmentProvider === 'uzum' && uzumOffer) ? 'uzum' : 'asaxiy';
+      const active = providerId === 'uzum' ? uzumOffer : asaxiyActive;
+      return {
+        providerId,
+        providerName: providerId === 'uzum' ? 'Uzum Nasiya' : 'Asaxiy Nasiya',
+        months,
+        monthly: active.monthly,
+        total: active.total,
+        rate: active.rate,
+        isInvestorDiscounted: providerId === 'asaxiy' && isInvestor,
+        activeInstallmentSaving: Math.max(0, asaxiyActiveStd.total - asaxiyActiveInv.total),
+        asaxiyActive,
+        asaxiyActiveStd,
+        asaxiyActiveInv,
+        asaxiy12,
+        uzumOffer,
+      };
+    }
     function getProductUrl() {
       const prod = PRODUCTS[state.productKey];
       if (prod.id === 'iphone') {
@@ -1673,7 +1965,7 @@
 
     function getRatingFor(productKey) {
       const prod = PRODUCTS[productKey];
-      if (!prod || !prod.reviews.length) return { avg: '5.0', count: 0 };
+      if (!prod || !prod.reviews.length) return { avg: null, count: 0 };
       const sum = prod.reviews.reduce((s, r) => s + r.rating, 0);
       return { avg: (sum / prod.reviews.length).toFixed(1), count: prod.reviews.length };
     }
@@ -2308,7 +2600,7 @@
     }
 
     function renderHeader() {
-      const isMobile = state.viewport === 'mobile';
+      const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
       const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
       const wishCount = state.wishlist.size;
@@ -2317,7 +2609,7 @@
 
       return `
         <header class="bg-white border-b border-[#E4E8EF] relative z-30">
-          <!-- 1-QATLAM: IXCHAM UTILITY STRIP (O‘ngga tekislangan yagona yordamchi guruh) -->
+          <!-- 1-QATLAM: IXCHAM UTILITY STRIP (Desktop + Mobil uchun til tanlagich bilan) -->
           ${!isMobile ? `
             <div class="bg-[#F8FAFC] border-b border-[#EEF2F6]">
               <div class="max-w-[1370px] mx-auto px-4 lg:px-6 h-9 flex items-center justify-end gap-4 text-[12px] text-[#475569]">
@@ -2348,13 +2640,26 @@
                 <span class="w-px h-3.5 bg-[#E2E8F0]"></span>
 
                 <!-- Til tanlagich (O‘zb / Рус) -->
-                <div class="inline-flex items-center p-0.5 rounded-lg bg-white border border-[#E4E8EF] shrink-0">
-                  <button onclick="setLang('uz')" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">O‘zb</button>
-                  <button onclick="setLang('ru')" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">Рус</button>
+                <div class="inline-flex items-center p-0.5 rounded-lg bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
+                  <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">O‘zb</button>
+                  <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">Рус</button>
                 </div>
               </div>
             </div>
-          ` : ''}
+          ` : `
+            <div class="bg-[#F8FAFC] border-b border-[#EEF2F6]">
+              <div class="px-3.5 h-8 flex items-center justify-between gap-2 text-[11px]">
+                <button onclick="openInvestModal()" class="inline-flex items-center gap-1 font-semibold text-[#007C7C] truncate min-w-0">
+                  ${isInvestor ? HAVASKOR_MEDALLION(13) : ico('gem', 'w-3 h-3')}
+                  <span class="truncate">${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest — 2% keshbek'}</span>
+                </button>
+                <div class="inline-flex items-center p-0.5 rounded-md bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
+                  <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="px-2 py-0.5 rounded text-[10px] font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">O‘zb</button>
+                  <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="px-2 py-0.5 rounded text-[10px] font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">Рус</button>
+                </div>
+              </div>
+            </div>
+          `}
 
           <!-- 2-QATLAM: ASOSIY HARAKAT PANELI (Logo + Bo‘limlar + Keng Smart Qidiruv + 4 ta asosiy tugma) -->
           <div class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[72px]'} flex items-center justify-between gap-3 lg:gap-5">
@@ -2425,15 +2730,17 @@
 
               <!-- Profil tugmasi + Dropdown menyu -->
               <div class="relative">
-                <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-expanded="${state.profileMenuOpen}" class="h-11 pl-2 pr-3 rounded-xl border ${isInvestor ? 'border-[#C7E8E5] bg-[#F0FAF9]/80 hover:border-[#08C4B6]' : 'border-[#E4E8EF] bg-[#F8FAFC] hover:border-[#006BFF]/40'} flex items-center gap-2 transition-all">
+                <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="Profil" aria-expanded="${state.profileMenuOpen}" class="${isMobile ? 'h-9 px-1.5' : 'h-11 pl-2 pr-3'} rounded-xl border ${isInvestor ? 'border-[#C7E8E5] bg-[#F0FAF9]/80 hover:border-[#08C4B6]' : 'border-[#E4E8EF] bg-[#F8FAFC] hover:border-[#006BFF]/40'} flex items-center gap-1.5 sm:gap-2 transition-all">
                   <span class="w-7 h-7 rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white text-xs font-bold flex items-center justify-center shrink-0">J</span>
-                  <div class="text-left leading-tight">
-                    <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1">
-                      <span>Jasur</span>
-                      ${isInvestor ? HAVASKOR_MEDALLION(13) : ''}
+                  ${!isMobile ? `
+                    <div class="text-left leading-tight">
+                      <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1">
+                        <span>Jasur</span>
+                        ${isInvestor ? HAVASKOR_MEDALLION(13) : ''}
+                      </div>
+                      <div class="text-[10px] font-semibold ${isInvestor ? 'text-[#007C7C]' : 'text-[#64748B]'}">${isInvestor ? 'Havaskor' : 'Kabinet'}</div>
                     </div>
-                    <div class="text-[10px] font-semibold ${isInvestor ? 'text-[#007C7C]' : 'text-[#64748B]'}">${isInvestor ? 'Havaskor' : 'Kabinet'}</div>
-                  </div>
+                  ` : (isInvestor ? HAVASKOR_MEDALLION(13) : '')}
                 </button>
 
                 ${state.profileMenuOpen ? `
@@ -2468,8 +2775,8 @@
             <div class="px-3.5 pb-2.5 space-y-2">
               <form onsubmit="event.preventDefault(); showToast('Qidiruv natijalari — demo');" class="flex items-center h-10 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden">
                 <span class="pl-3 text-[#94A3B8]">${ico('search', 'w-4 h-4')}</span>
-                <input type="text" placeholder="Mahsulot yoki artikul qidirish..." class="flex-1 h-full px-2 bg-transparent text-xs focus:outline-none min-w-0" />
-                <button type="button" onclick="showToast('Rasm orqali qidiruv — kamera')" class="w-9 h-full text-[#64748B] flex items-center justify-center">${ico('camera', 'w-4 h-4')}</button>
+                <input type="text" placeholder="Mahsulot yoki artikul qidirish..." aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-2 bg-transparent text-xs focus:outline-none min-w-0" />
+                <button type="button" onclick="showToast('Rasm orqali qidiruv — kamera')" title="Rasm orqali qidirish" aria-label="Rasm orqali qidirish" class="w-9 h-full text-[#64748B] hover:text-[#006BFF] flex items-center justify-center shrink-0">${ico('camera', 'w-4 h-4')}</button>
               </form>
               <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 ${HEADER_CATEGORIES.map(c => `
@@ -2527,7 +2834,7 @@
     function renderGallery() {
       const prod = PRODUCTS[state.productKey];
       const pricing = getPricing();
-      const isMobile = state.viewport === 'mobile';
+      const isMobile = isCompactMobile();
       const count = getThumbCount();
 
       const badgeHtml = prod.outOfStock
@@ -2543,7 +2850,7 @@
         : '';
 
       const thumbsHtml = Array.from({ length: count }, (_, idx) => `
-        <button onclick="setActiveThumb(${idx})" aria-label="Rasm ${idx + 1}" class="${isMobile ? 'w-14 h-14' : 'w-16 h-16'} aspect-square rounded-xl border p-1.5 bg-[#F8FAFC] flex items-center justify-center shrink-0 transition-all ${state.activeThumb === idx ? 'border-[#006BFF] ring-2 ring-[#006BFF]/20 bg-white' : 'border-[#E4E8EF] hover:border-slate-300'}">
+        <button onclick="setActiveThumb(${idx})" aria-label="Rasm ${idx + 1}" aria-pressed="${state.activeThumb === idx}" class="${isMobile ? 'w-12 h-12' : 'w-16 h-16'} aspect-square rounded-xl border p-1.5 bg-[#F8FAFC] flex items-center justify-center shrink-0 transition-all ${state.activeThumb === idx ? 'border-[#006BFF] ring-2 ring-[#006BFF]/20 bg-white' : 'border-[#E4E8EF] hover:border-slate-300'}">
           ${renderProductSVG(state.productKey, idx, true)}
         </button>
       `).join('');
@@ -2552,16 +2859,16 @@
       const audioSecs = String(state.audioSeconds % 60).padStart(2, '0');
 
       return `
-        <section class="min-w-0 ${!isMobile ? 'lg:sticky lg:top-[64px]' : ''} bg-white rounded-2xl border border-[#E4E8EF] p-4 sm:p-5">
-          <div class="flex ${isMobile ? 'flex-col-reverse gap-3' : 'flex-row gap-3.5 items-start'}">
+        <section class="min-w-0 ${!isMobile ? 'lg:sticky lg:top-[64px]' : ''} bg-white rounded-2xl border border-[#E4E8EF] ${isMobile ? 'p-3' : 'p-4 sm:p-5'}">
+          <div class="flex ${isMobile ? 'flex-col-reverse gap-2.5' : 'flex-row gap-3.5 items-start'}">
             <!-- Kichik kvadrat rasmlar -->
-            <div class="flex ${isMobile ? 'flex-row justify-center gap-2.5 overflow-x-auto no-scrollbar' : 'flex-col gap-2.5 shrink-0'}">
+            <div class="flex ${isMobile ? 'flex-row justify-center gap-2 overflow-x-auto no-scrollbar' : 'flex-col gap-2.5 shrink-0'}">
               ${thumbsHtml}
             </div>
 
             <!-- 1:1 KVADRAT ASOSIY RASM SAHNASI (+ LUPA KURSORI) -->
             <div class="flex-1 min-w-0">
-              <div onclick="openLightbox('photo')" role="button" tabindex="0" title="To‘liq ko‘rish" class="group relative w-full aspect-square rounded-2xl bg-[#F8FAFC] border border-[#EEF2F6] flex items-center justify-center p-5 sm:p-7 overflow-hidden cursor-zoom-plus">
+              <div onclick="openLightbox('photo')" role="button" tabindex="0" title="To‘liq ko‘rish" class="group relative w-full ${isMobile ? 'h-[235px]' : 'aspect-square'} rounded-2xl bg-[#F8FAFC] border border-[#EEF2F6] flex items-center justify-center ${isMobile ? 'p-4 pb-11' : 'p-5 sm:p-7'} overflow-hidden cursor-zoom-plus">
                 ${badgeHtml}
                 ${newBadgeHtml}
 
@@ -2617,235 +2924,279 @@
     }
 
     // -------------------------------------------------------------------------
-    // 7. MARKAZIY USTUN (NOM + SHARH + ARTIKUL/IKONLAR + VARIANT + MA’LUMOTLAR)
+    // 7. MARKAZIY USTUN VA MOBIL KONVERSIYA BLOKLARI (HALOL REYTING, SKU, VARIANT)
     // -------------------------------------------------------------------------
-    function renderCenterColumn() {
-      const prod = PRODUCTS[state.productKey];
-      const pricing = getPricing();
+    function renderRatingRow(prod) {
       const reviewCount = prod.reviews.length;
       const avgRating = reviewCount > 0
         ? (prod.reviews.reduce((s, r) => s + r.rating, 0) / reviewCount).toFixed(1)
-        : '5.0';
+        : null;
+      return reviewCount > 0 ? `
+        <button onclick="jumpToFeedback('reviews')" class="inline-flex items-center gap-1.5 font-semibold text-[#0F172A] hover:text-[#006BFF] transition-colors">
+          ${ico('star', 'w-3.5 h-3.5 text-amber-400', '#FBBF24')}
+          <span>${avgRating}</span>
+          <span class="text-[#64748B] font-normal">(${reviewCount} ta sharh)</span>
+        </button>
+      ` : `
+        <div class="inline-flex items-center flex-wrap gap-x-2 gap-y-1">
+          <span class="inline-flex items-center gap-1 text-[#64748B]">
+            ${ico('star', 'w-3.5 h-3.5 text-[#CBD5E1]', 'none')}
+            <span>Hali sharhlar yo‘q</span>
+          </span>
+          <span class="text-slate-300">·</span>
+          <button onclick="openReviewModal()" class="text-[#006BFF] font-semibold hover:underline">
+            Birinchi bo‘lib sharh qoldiring
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSkuAndActionsRow(prod, skuInfo, shareUrl) {
       const isWished = state.wishlist.has(prod.id);
       const isCompared = state.compared.has(prod.id);
-      const stockLabel = pricing.isDigital ? 'Mavjud (Onlayn)' : prod.stockText;
-      const deliveryLabel = pricing.isDigital ? 'Darhol ilovada' : prod.deliveryTime;
+      return `
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="copyArtikul('${skuInfo.artikul}')" title="Artikulni nusxalash" class="h-8 px-2.5 rounded-lg bg-[#F5F7FA] hover:bg-[#EDF4FF] border border-[#E4E8EF] hover:border-[#006BFF]/40 text-xs text-[#64748B] inline-flex items-center gap-1.5 transition-colors group">
+            <span>Artikul:</span>
+            <span class="font-bold text-[#0F172A] group-hover:text-[#006BFF]">${skuInfo.artikul}</span>
+            ${ico(state.artikulCopied ? 'check' : 'copy', `w-3.5 h-3.5 ${state.artikulCopied ? 'text-[#007C7C]' : 'text-[#006BFF] group-hover:scale-105 transition-transform'}`)}
+          </button>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="toggleCompare('${prod.id}')" title="Taqqoslash" aria-label="Taqqoslash" aria-pressed="${isCompared}" class="w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${isCompared ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#006BFF] hover:text-[#006BFF]'}">
+              ${ico('scale', 'w-4 h-4')}
+            </button>
+            <button onclick="toggleWishlist('${prod.id}')" title="${isWished ? 'Sevimlilardan olish' : 'Sevimlilarga qo‘shish'}" aria-label="Sevimlilar" aria-pressed="${isWished}" class="w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${isWished ? 'border-[#E53935]/40 bg-red-50 text-[#E53935]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#E53935] hover:text-[#E53935]'}">
+              ${ico('heart', 'w-4 h-4', isWished ? 'currentColor' : 'none')}
+            </button>
+            <div class="relative">
+              <button onclick="event.stopPropagation(); toggleSharePopover()" title="Ulashish" aria-label="Ulashish" aria-expanded="${state.sharePopoverOpen}" class="w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${state.sharePopoverOpen ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#006BFF] hover:text-[#006BFF]'}">
+                ${ico('share', 'w-4 h-4')}
+              </button>
+
+              ${state.sharePopoverOpen ? `
+                <div onclick="event.stopPropagation()" role="dialog" aria-label="Mahsulotni ulashish" class="lb-enter absolute right-0 top-[calc(100%+10px)] z-40 w-[268px] sm:w-[300px] bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-4">
+                  <span class="absolute -top-[6px] right-[10px] w-3 h-3 rotate-45 bg-white border-l border-t border-[#E4E8EF]" aria-hidden="true"></span>
+                  <div class="grid grid-cols-4 gap-2 pt-0.5">
+                    <button onclick="shareToSocial('Facebook')" title="Facebook orqali ulashish" class="group flex flex-col items-center gap-1.5">
+                      <span class="w-11 h-11 rounded-full bg-[#1877F2] text-white flex items-center justify-center shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3Z"/></svg>
+                      </span>
+                      <span class="text-[10px] font-medium text-[#64748B] group-hover:text-[#0F172A]">Facebook</span>
+                    </button>
+                    <button onclick="shareToSocial('Telegram')" title="Telegram orqali ulashish" class="group flex flex-col items-center gap-1.5">
+                      <span class="w-11 h-11 rounded-full bg-[#229ED9] text-white flex items-center justify-center shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 4.4 3.4 11c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 10.2-6.4c.5-.3.9-.1.6.2L10.1 15l-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.5-1.5Z" transform="translate(-1 0) scale(0.96)"/></svg>
+                      </span>
+                      <span class="text-[10px] font-medium text-[#64748B] group-hover:text-[#0F172A]">Telegram</span>
+                    </button>
+                    <button onclick="shareToSocial('X')" title="X orqali ulashish" class="group flex flex-col items-center gap-1.5">
+                      <span class="w-11 h-11 rounded-full bg-[#0F172A] text-white flex items-center justify-center shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">
+                        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+                      </span>
+                      <span class="text-[10px] font-medium text-[#64748B] group-hover:text-[#0F172A]">X</span>
+                    </button>
+                    <button onclick="shareToSocial('WhatsApp')" title="WhatsApp orqali ulashish" class="group flex flex-col items-center gap-1.5">
+                      <span class="w-11 h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"/></svg>
+                      </span>
+                      <span class="text-[10px] font-medium text-[#64748B] group-hover:text-[#0F172A]">WhatsApp</span>
+                    </button>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-[#F1F5F9]">
+                    <div class="text-[11px] font-medium text-[#64748B] text-center mb-2">Havolani ulashish</div>
+                    <div class="flex items-center gap-1.5 h-10 pl-3 pr-1.5 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF]">
+                      <span class="text-xs font-medium text-[#334155] truncate flex-1 select-all">${shareUrl}</span>
+                      <button onclick="copyShareLink()" title="Havolani nusxalash" aria-label="Havolani nusxalash" class="w-7 h-7 rounded-lg hover:bg-white flex items-center justify-center transition-colors shrink-0 ${state.shareLinkCopied ? 'text-[#007C7C]' : 'text-[#006BFF]'}">
+                        ${ico(state.shareLinkCopied ? 'check' : 'copy', 'w-4 h-4')}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderVariantSelectorBlock(prod) {
+      return prod.category === 'electronics' ? `
+        <div class="space-y-3.5">
+          <div>
+            <div class="text-xs text-[#64748B] mb-2">Rangi: <span class="font-bold text-[#0F172A]">${(prod.colors.find(c => c.id === state.selectedColor[prod.id]) || prod.colors[0]).name}</span></div>
+            <div class="flex items-center gap-2.5" role="group" aria-label="Rangi">
+              ${prod.colors.map(c => {
+                const active = state.selectedColor[prod.id] === c.id;
+                return `
+                  <button onclick="selectColor('${c.id}')" aria-label="${c.name}" aria-pressed="${active}" title="${c.name}" class="w-9 h-9 rounded-full p-0.5 border-2 transition-all ${active ? 'border-[#006BFF] scale-105' : 'border-transparent hover:border-slate-300'}">
+                    <span class="block w-full h-full rounded-full border border-black/15" style="background:${c.hex}"></span>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs text-[#64748B] mb-2">Doimiy xotira:</div>
+            <div class="flex items-center flex-wrap gap-2" role="group" aria-label="Doimiy xotira">
+              ${prod.storages.map(s => {
+                const active = state.selectedStorage[prod.id] === s.id;
+                return `
+                  <button onclick="selectStorage('${s.id}')" aria-pressed="${active}" class="px-3.5 h-9 rounded-xl text-xs font-bold border transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
+                    ${s.label}
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div>
+          <div class="text-xs text-[#64748B] mb-2">Kitob turini tanlang:</div>
+          <div class="space-y-2" role="group" aria-label="Kitob turi">
+            ${prod.formats.map(f => {
+              const active = state.selectedFormat === f.id;
+              return `
+                <button onclick="selectFormat('${f.id}')" aria-pressed="${active}" class="w-full p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/60 ring-1 ring-[#006BFF]/20' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
+                  <div>
+                    <div class="text-xs font-bold text-[#0F172A]">${f.label}</div>
+                    <div class="text-[11px] text-[#64748B]">${f.sub}</div>
+                  </div>
+                  <span class="text-xs font-extrabold text-[#0F172A]">${formatPrice(f.price)}</span>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuickMetaBlock(prod, skuInfo, deliv) {
+      const deliveryLabel = deliv.isDigital
+        ? 'Darhol ilovada'
+        : prod.outOfStock
+          ? 'Sotuvga chiqqach aniqlanadi'
+          : `${deliv.courierEta} (${deliv.zone.city})`;
+      return `
+        <div class="space-y-2.5 text-[13px]">
+          ${prod.category === 'electronics' ? `
+            <div class="flex items-baseline">
+              <span class="text-[#64748B] shrink-0">Brend:</span>
+              <span class="dot-leader"></span>
+              <button onclick="showToast('${prod.brand.name} brendi mahsulotlari')" class="font-bold text-[#006BFF] hover:underline">${prod.brand.name}</button>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-[#64748B] shrink-0">Model:</span>
+              <span class="dot-leader"></span>
+              <span class="font-bold text-[#0F172A]">${prod.modelName}</span>
+            </div>
+          ` : `
+            <div class="flex items-baseline">
+              <span class="text-[#64748B] shrink-0">Muallif:</span>
+              <span class="dot-leader"></span>
+              <button onclick="showToast('${prod.authorName} kitoblari')" class="font-bold text-[#006BFF] hover:underline">${prod.authorName}</button>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-[#64748B] shrink-0">Nashriyot:</span>
+              <span class="dot-leader"></span>
+              <span class="font-bold text-[#0F172A]">${prod.publisherName}</span>
+            </div>
+          `}
+
+          <div class="flex items-baseline">
+            <span class="text-[#64748B] shrink-0">Holati:</span>
+            <span class="dot-leader"></span>
+            <span class="inline-flex items-center gap-1.5 font-bold ${prod.outOfStock ? 'text-[#64748B]' : skuInfo.isLowStock ? 'text-[#C2410C]' : 'text-[#008F7A]'}">
+              <span class="w-1.5 h-1.5 rounded-full ${prod.outOfStock ? 'bg-[#94A3B8]' : skuInfo.isLowStock ? 'bg-[#F26500]' : 'bg-[#008F7A]'}"></span>
+              <span>${skuInfo.stockText}</span>
+            </span>
+          </div>
+
+          <div class="flex items-baseline">
+            <span class="text-[#64748B] shrink-0">Yetkazib berish:</span>
+            <span class="dot-leader"></span>
+            <span class="font-bold ${prod.outOfStock ? 'text-[#64748B] font-semibold' : 'text-[#0F172A]'}">${deliveryLabel}</span>
+          </div>
+        </div>
+        <div class="mt-3.5 pt-3 border-t border-[#F1F5F9] flex items-center">
+          <button onclick="jumpToFullSpecs()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#006BFF] hover:text-[#0052CC] transition-colors group">
+            <span>Barcha xususiyatlarni ko‘rish</span>
+            ${ico('chevronDown', 'w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform')}
+          </button>
+        </div>`;
+    }
+
+    function renderBrandCard(prod, compact = false) {
+      return `
+        <button onclick="showToast('${prod.brand.name} brendi mahsulotlari sahifasi')" class="w-full bg-white rounded-2xl border border-[#E4E8EF] hover:border-[#006BFF]/50 ${compact ? 'px-3.5 py-2.5' : 'p-4'} flex items-center gap-3 text-left transition-colors group">
+          <div class="${compact ? 'w-9 h-9 text-sm' : 'w-11 h-11 text-base'} rounded-xl bg-[#F5F7FA] border border-[#E4E8EF] flex items-center justify-center font-extrabold text-[#0F172A] shrink-0">${prod.brand.emblem}</div>
+          <div class="flex-1 min-w-0">
+            <div class="${compact ? 'text-xs' : 'text-sm'} font-bold text-[#0F172A] group-hover:text-[#006BFF] transition-colors">${prod.brand.name}</div>
+            <div class="${compact ? 'text-[11px]' : 'text-xs'} text-[#64748B] truncate">${prod.brand.subtitle}</div>
+          </div>
+          ${ico('arrowRight', 'w-4 h-4 text-[#64748B] group-hover:text-[#006BFF] group-hover:translate-x-0.5 transition-all')}
+        </button>`;
+    }
+
+    function renderMobileProductHeader() {
+      const prod = PRODUCTS[state.productKey];
+      const skuInfo = getSkuInfo();
+      const shareUrl = getProductUrl();
+      return `
+        <div class="bg-white rounded-2xl border border-[#E4E8EF] p-3.5 space-y-2.5">
+          <h1 class="text-lg font-extrabold text-[#0F172A] leading-snug tracking-tight">${getTitle()}</h1>
+          <div class="text-xs">${renderRatingRow(prod)}</div>
+          <div class="pt-2 border-t border-[#F1F5F9]">${renderSkuAndActionsRow(prod, skuInfo, shareUrl)}</div>
+        </div>`;
+    }
+
+    function renderMobileVariantCard() {
+      const prod = PRODUCTS[state.productKey];
+      return `
+        <div class="bg-white rounded-2xl border border-[#E4E8EF] p-3.5">
+          ${renderVariantSelectorBlock(prod)}
+        </div>`;
+    }
+
+    function renderMobileSpecsAndBrand() {
+      const prod = PRODUCTS[state.productKey];
+      const skuInfo = getSkuInfo();
+      const deliv = getDeliveryInfo();
+      return `
+        <div class="space-y-3">
+          <div class="bg-white rounded-2xl border border-[#E4E8EF] p-4">
+            ${renderQuickMetaBlock(prod, skuInfo, deliv)}
+          </div>
+          ${renderBrandCard(prod, true)}
+        </div>`;
+    }
+
+    function renderCenterColumn() {
+      const prod = PRODUCTS[state.productKey];
+      const skuInfo = getSkuInfo();
+      const deliv = getDeliveryInfo();
       const shareUrl = getProductUrl();
 
       return `
         <div class="min-w-0 space-y-4">
           <div class="bg-white rounded-2xl border border-[#E4E8EF] p-5 space-y-4">
-            <!-- 1. Sarlavha, Sharhlar va Artikul / Amallar -->
             <div>
               <h1 class="text-xl sm:text-[22px] font-extrabold text-[#0F172A] leading-snug tracking-tight">${getTitle()}</h1>
-              <!-- 2. Sharhlar qatori ("savol" olib tashlandi) -->
               <div class="mt-2 flex items-center flex-wrap gap-x-3 gap-y-1.5 text-xs">
-                ${reviewCount > 0 ? `
-                  <button onclick="jumpToFeedback('reviews')" class="inline-flex items-center gap-1.5 font-semibold text-[#0F172A] hover:text-[#006BFF] transition-colors">
-                    ${ico('star', 'w-3.5 h-3.5 text-amber-400', '#FBBF24')}
-                    <span>${avgRating}</span>
-                    <span class="text-[#64748B] font-normal">(${reviewCount} ta sharh)</span>
-                  </button>
-                ` : `
-                  <div class="inline-flex items-center flex-wrap gap-x-2.5 gap-y-1">
-                    <span class="inline-flex items-center gap-1 text-[#94A3B8] select-none cursor-default">
-                      ${ico('star', 'w-3.5 h-3.5 text-[#CBD5E1]', '#E2E8F0')}
-                      <span class="font-semibold">5.0</span>
-                      <span>(0 ta sharh)</span>
-                    </span>
-                    <button onclick="jumpToFeedback('reviews')" class="text-[#006BFF] font-medium hover:underline">
-                      Birinchi bo‘lib fikr qoldiring
-                    </button>
-                  </div>
-                `}
+                ${renderRatingRow(prod)}
               </div>
-
-              <!-- 3. Artikul (chapda) va Taqqoslash / Sevimlilar / Ulashish faqat ikonka (o‘ngda) -->
-              <div class="mt-3.5 pt-3 border-t border-[#F1F5F9] flex items-center justify-between gap-2">
-                <button onclick="copyArtikul('${prod.artikul}')" title="Artikulni nusxalash" class="h-8 px-2.5 rounded-lg bg-[#F5F7FA] hover:bg-[#EDF4FF] border border-[#E4E8EF] hover:border-[#006BFF]/40 text-xs text-[#64748B] inline-flex items-center gap-1.5 transition-colors group">
-                  <span>Artikul:</span>
-                  <span class="font-bold text-[#0F172A] group-hover:text-[#006BFF]">${prod.artikul}</span>
-                  ${ico(state.artikulCopied ? 'check' : 'copy', `w-3.5 h-3.5 ${state.artikulCopied ? 'text-[#007C7C]' : 'text-[#006BFF] group-hover:scale-105 transition-transform'}`)}
-                </button>
-
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button onclick="toggleCompare('${prod.id}')" title="Taqqoslash" aria-label="Taqqoslash" class="w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${isCompared ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#006BFF] hover:text-[#006BFF]'}">
-                    ${ico('scale', 'w-4 h-4')}
-                  </button>
-                  <button onclick="toggleWishlist('${prod.id}')" title="${isWished ? 'Sevimlilardan olish' : 'Sevimlilarga qo‘shish'}" aria-label="Sevimlilar" class="w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${isWished ? 'border-[#E53935]/40 bg-red-50 text-[#E53935]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#E53935] hover:text-[#E53935]'}">
-                    ${ico('heart', 'w-4 h-4', isWished ? 'currentColor' : 'none')}
-                  </button>
-                  <div class="relative">
-                    <button onclick="event.stopPropagation(); toggleSharePopover()" title="Ulashish" aria-label="Ulashish" aria-expanded="${state.sharePopoverOpen}" class="w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${state.sharePopoverOpen ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#006BFF] hover:text-[#006BFF]'}">
-                      ${ico('share', 'w-4 h-4')}
-                    </button>
-
-                    ${state.sharePopoverOpen ? `
-                      <div onclick="event.stopPropagation()" role="dialog" aria-label="Mahsulotni ulashish" class="lb-enter absolute right-0 top-[calc(100%+10px)] z-40 w-[280px] sm:w-[300px] bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-4">
-                        <!-- Yuqori yo‘naltiruvchi uchburchak -->
-                        <span class="absolute -top-[6px] right-[10px] w-3 h-3 rotate-45 bg-white border-l border-t border-[#E4E8EF]" aria-hidden="true"></span>
-
-                        <!-- Ijtimoiy tarmoqlar tugmalari -->
-                        <div class="grid grid-cols-4 gap-2 pt-0.5">
-                          <button onclick="shareToSocial('Facebook')" title="Facebook orqali ulashish" class="group flex flex-col items-center gap-1.5">
-                            <span class="w-11 h-11 rounded-full bg-[#1877F2] text-white flex items-center justify-center shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">
-                              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3Z"/></svg>
-                            </span>
-                            <span class="text-[10px] font-medium text-[#64748B] group-hover:text-[#0F172A]">Facebook</span>
-                          </button>
-
-                          <button onclick="shareToSocial('Telegram')" title="Telegram orqali ulashish" class="group flex flex-col items-center gap-1.5">
-                            <span class="w-11 h-11 rounded-full bg-[#229ED9] text-white flex items-center justify-center shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">
-                              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 4.4 3.4 11c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 10.2-6.4c.5-.3.9-.1.6.2L10.1 15l-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.5-1.5Z" transform="translate(-1 0) scale(0.96)"/></svg>
-                            </span>
-                            <span class="text-[10px] font-medium text-[#64748B] group-hover:text-[#0F172A]">Telegram</span>
-                          </button>
-
-                          <button onclick="shareToSocial('X')" title="X orqali ulashish" class="group flex flex-col items-center gap-1.5">
-                            <span class="w-11 h-11 rounded-full bg-[#0F172A] text-white flex items-center justify-center shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">
-                              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
-                            </span>
-                            <span class="text-[10px] font-medium text-[#64748B] group-hover:text-[#0F172A]">X</span>
-                          </button>
-
-                          <button onclick="shareToSocial('WhatsApp')" title="WhatsApp orqali ulashish" class="group flex flex-col items-center gap-1.5">
-                            <span class="w-11 h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-sm group-hover:scale-105 group-active:scale-95 transition-transform">
-                              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"/></svg>
-                            </span>
-                            <span class="text-[10px] font-medium text-[#64748B] group-hover:text-[#0F172A]">WhatsApp</span>
-                          </button>
-                        </div>
-
-                        <!-- Havolani ulashish bo‘limi -->
-                        <div class="mt-4 pt-3 border-t border-[#F1F5F9]">
-                          <div class="text-[11px] font-medium text-[#64748B] text-center mb-2">Havolani ulashish</div>
-                          <div class="flex items-center gap-1.5 h-10 pl-3 pr-1.5 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF]">
-                            <span class="text-xs font-medium text-[#334155] truncate flex-1 select-all">${shareUrl}</span>
-                            <button onclick="copyShareLink()" title="Havolani nusxalash" aria-label="Havolani nusxalash" class="w-7 h-7 rounded-lg hover:bg-white flex items-center justify-center transition-colors shrink-0 ${state.shareLinkCopied ? 'text-[#007C7C]' : 'text-[#006BFF]'}">
-                              ${ico(state.shareLinkCopied ? 'check' : 'copy', 'w-4 h-4')}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    ` : ''}
-                  </div>
-                </div>
+              <div class="mt-3.5 pt-3 border-t border-[#F1F5F9]">
+                ${renderSkuAndActionsRow(prod, skuInfo, shareUrl)}
               </div>
             </div>
 
-            <!-- 4. Adaptiv variant tanlagich -->
-            ${prod.category === 'electronics' ? `
-              <div class="space-y-3.5 pt-1">
-                <div>
-                  <div class="text-xs text-[#64748B] mb-2">Rangi: <span class="font-bold text-[#0F172A]">${(prod.colors.find(c => c.id === state.selectedColor[prod.id]) || prod.colors[0]).name}</span></div>
-                  <div class="flex items-center gap-2.5">
-                    ${prod.colors.map(c => {
-                      const active = state.selectedColor[prod.id] === c.id;
-                      return `
-                        <button onclick="selectColor('${c.id}')" aria-label="${c.name}" title="${c.name}" class="w-9 h-9 rounded-full p-0.5 border-2 transition-all ${active ? 'border-[#006BFF] scale-105' : 'border-transparent hover:border-slate-300'}">
-                          <span class="block w-full h-full rounded-full border border-black/15" style="background:${c.hex}"></span>
-                        </button>`;
-                    }).join('')}
-                  </div>
-                </div>
+            <div class="pt-1">
+              ${renderVariantSelectorBlock(prod)}
+            </div>
 
-                <div>
-                  <div class="text-xs text-[#64748B] mb-2">Doimiy xotira:</div>
-                  <div class="flex items-center flex-wrap gap-2">
-                    ${prod.storages.map(s => {
-                      const active = state.selectedStorage[prod.id] === s.id;
-                      return `
-                        <button onclick="selectStorage('${s.id}')" class="px-3.5 h-9 rounded-xl text-xs font-bold border transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
-                          ${s.label}
-                        </button>`;
-                    }).join('')}
-                  </div>
-                </div>
-              </div>
-            ` : `
-              <div class="pt-1">
-                <div class="text-xs text-[#64748B] mb-2">Kitob turini tanlang:</div>
-                <div class="space-y-2">
-                  ${prod.formats.map(f => {
-                    const active = state.selectedFormat === f.id;
-                    return `
-                      <button onclick="selectFormat('${f.id}')" class="w-full p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/60 ring-1 ring-[#006BFF]/20' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
-                        <div>
-                          <div class="text-xs font-bold text-[#0F172A]">${f.label}</div>
-                          <div class="text-[11px] text-[#64748B]">${f.sub}</div>
-                        </div>
-                        <span class="text-xs font-extrabold text-[#0F172A]">${formatPrice(f.price)}</span>
-                      </button>`;
-                  }).join('')}
-                </div>
-              </div>
-            `}
-
-            <!-- 5. Asaxiy referens ma’lumotlari (Brend/Muallif, Model/Nashriyot, Holati, Yetkazib berish vaqti) -->
             <div class="pt-4 border-t border-[#F1F5F9]">
-              <div class="space-y-2.5 text-[13px]">
-                <!-- Kategoriya bo‘yicha Brend/Model yoki Muallif/Nashriyot -->
-                ${prod.category === 'electronics' ? `
-                  <div class="flex items-baseline">
-                    <span class="text-[#64748B] shrink-0">Brend:</span>
-                    <span class="dot-leader"></span>
-                    <button onclick="showToast('${prod.brand.name} brendi mahsulotlari')" class="font-bold text-[#006BFF] hover:underline">${prod.brand.name}</button>
-                  </div>
-                  <div class="flex items-baseline">
-                    <span class="text-[#64748B] shrink-0">Model:</span>
-                    <span class="dot-leader"></span>
-                    <span class="font-bold text-[#0F172A]">${prod.modelName}</span>
-                  </div>
-                ` : `
-                  <div class="flex items-baseline">
-                    <span class="text-[#64748B] shrink-0">Muallif:</span>
-                    <span class="dot-leader"></span>
-                    <button onclick="showToast('${prod.authorName} kitoblari')" class="font-bold text-[#006BFF] hover:underline">${prod.authorName}</button>
-                  </div>
-                  <div class="flex items-baseline">
-                    <span class="text-[#64748B] shrink-0">Nashriyot:</span>
-                    <span class="dot-leader"></span>
-                    <span class="font-bold text-[#0F172A]">${prod.publisherName}</span>
-                  </div>
-                `}
-
-                <!-- Holati -->
-                <div class="flex items-baseline">
-                  <span class="text-[#64748B] shrink-0">Holati:</span>
-                  <span class="dot-leader"></span>
-                  <span class="inline-flex items-center gap-1.5 font-bold ${prod.outOfStock ? 'text-[#64748B]' : 'text-[#008F7A]'}">
-                    <span class="w-1.5 h-1.5 rounded-full ${prod.outOfStock ? 'bg-[#94A3B8]' : 'bg-[#008F7A]'}"></span>
-                    <span>${stockLabel}</span>
-                  </span>
-                </div>
-
-                <!-- Yetkazib berish vaqti -->
-                <div class="flex items-baseline">
-                  <span class="text-[#64748B] shrink-0">Yetkazib berish vaqti:</span>
-                  <span class="dot-leader"></span>
-                  <span class="font-bold ${prod.outOfStock ? 'text-[#64748B] font-semibold' : 'text-[#0F172A]'}">${deliveryLabel}</span>
-                </div>
-              </div>
-
-              <!-- Pastdagi to‘liq xususiyatlarga tezkor o‘tish -->
-              <div class="mt-4 pt-3 border-t border-[#F1F5F9] flex items-center">
-                <button onclick="jumpToFullSpecs()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#006BFF] hover:text-[#0052CC] transition-colors group">
-                  <span>Barcha xususiyatlarni ko‘rish</span>
-                  ${ico('chevronDown', 'w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform')}
-                </button>
-              </div>
+              ${renderQuickMetaBlock(prod, skuInfo, deliv)}
             </div>
           </div>
 
-          <!-- 6. Brend / Muallif kartasi -->
-          <button onclick="showToast('${prod.brand.name} brendi mahsulotlari sahifasi')" class="w-full bg-white rounded-2xl border border-[#E4E8EF] hover:border-[#006BFF]/50 p-4 flex items-center gap-3.5 text-left transition-colors group">
-            <div class="w-11 h-11 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF] flex items-center justify-center font-extrabold text-base text-[#0F172A] shrink-0">${prod.brand.emblem}</div>
-            <div class="flex-1 min-w-0">
-              <div class="text-sm font-bold text-[#0F172A] group-hover:text-[#006BFF] transition-colors">${prod.brand.name}</div>
-              <div class="text-xs text-[#64748B] truncate">${prod.brand.subtitle}</div>
-            </div>
-            ${ico('arrowRight', 'w-4 h-4 text-[#64748B] group-hover:text-[#006BFF] group-hover:translate-x-0.5 transition-all')}
-          </button>
+          ${renderBrandCard(prod, false)}
         </div>`;
     }
 
@@ -2945,41 +3296,35 @@
           </aside>`;
       }
 
-      const asaxiy12 = calcAsaxiyInstallment(pricing.price, 12, isInvestor);
-      const asaxiy12Std = calcAsaxiyInstallment(pricing.price, 12, false);
-      const asaxiy12Inv = calcAsaxiyInstallment(pricing.price, 12, true);
-      const asaxiyActive = calcAsaxiyInstallment(pricing.price, state.installmentMonths, isInvestor);
-      const asaxiyActiveStd = calcAsaxiyInstallment(pricing.price, state.installmentMonths, false);
-      const asaxiyActiveInv = calcAsaxiyInstallment(pricing.price, state.installmentMonths, true);
-      const uzumOffer = calcUzumInstallment(pricing.price, state.installmentMonths);
-      const maxInstallmentSaving = asaxiy12Std.total - asaxiy12Inv.total;
-      const activeInstallmentSaving = Math.max(0, asaxiyActiveStd.total - asaxiyActiveInv.total);
-
-      if (state.installmentProvider === 'uzum' && !uzumOffer) {
-        state.installmentProvider = 'asaxiy';
-      }
-      const selectedTotal = (state.installmentProvider === 'uzum' && uzumOffer) ? uzumOffer.total : asaxiyActive.total;
+      const skuInfo = getSkuInfo();
+      const deliv = getDeliveryInfo();
+      const offer = getSelectedInstallmentOffer();
+      const isDigital = pricing.isDigital;
+      const effectiveBuyMode = isDigital ? 'cash' : state.buyMode;
+      const digitalCtaLabel = state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
 
       return `
-        <aside class="min-w-0 bg-white rounded-2xl border border-[#E4E8EF] p-5 space-y-4">
-          <!-- Rejim tanlagich: To‘liq to‘lov / Bo‘lib to‘lash -->
-          <div class="grid grid-cols-2 p-1 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF]">
-            <button onclick="setBuyMode('cash')" class="h-9 rounded-lg text-xs font-bold transition-all ${state.buyMode === 'cash' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
-              To‘liq to‘lov
-            </button>
-            <button onclick="setBuyMode('installment')" class="h-9 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${state.buyMode === 'installment' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
-              <span>Bo‘lib to‘lash</span>
-              ${isInvestor ? '<span class="w-1.5 h-1.5 rounded-full bg-[#08C4B6]"></span>' : ''}
-            </button>
-          </div>
+        <aside class="min-w-0 bg-white rounded-2xl border border-[#E4E8EF] p-4 sm:p-5 space-y-4">
+          ${!isDigital ? `
+            <!-- Rejim tanlagich: To‘liq to‘lov / Bo‘lib to‘lash -->
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF]" role="tablist" aria-label="To‘lov usuli">
+              <button type="button" role="tab" aria-selected="${effectiveBuyMode === 'cash'}" onclick="setBuyMode('cash')" class="h-9 rounded-lg text-xs font-bold transition-all ${effectiveBuyMode === 'cash' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
+                To‘liq to‘lov
+              </button>
+              <button type="button" role="tab" aria-selected="${effectiveBuyMode === 'installment'}" onclick="setBuyMode('installment')" class="h-9 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${effectiveBuyMode === 'installment' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
+                <span>Bo‘lib to‘lash</span>
+                ${isInvestor ? '<span class="w-1.5 h-1.5 rounded-full bg-[#08C4B6]"></span>' : ''}
+              </button>
+            </div>
+          ` : ''}
 
-          ${state.buyMode === 'cash' ? `
+          ${effectiveBuyMode === 'cash' ? `
             <!-- TO‘LIQ TO‘LOV REJIMI -->
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007C7C]">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#007C7C]"></span>
-                  <span>Sotuvda bor</span>
+                <div class="inline-flex items-center gap-1.5 text-xs font-semibold ${skuInfo.isLowStock ? 'text-[#C2410C]' : 'text-[#007C7C]'}">
+                  <span class="w-1.5 h-1.5 rounded-full ${skuInfo.isLowStock ? 'bg-[#F26500]' : 'bg-[#007C7C]'}"></span>
+                  <span>${skuInfo.stockText}</span>
                 </div>
                 <div class="mt-1 text-[28px] leading-tight font-extrabold text-[#0F172A] tracking-tight">${formatPrice(pricing.price)}</div>
                 ${pricing.oldPrice ? `
@@ -2991,27 +3336,36 @@
                 ` : ''}
               </div>
 
-              <button onclick="openModal('pricewatch-modal')" title="Narxi tushganda xabar berish" aria-label="Narx kuzatuvi" class="w-10 h-10 rounded-full border flex items-center justify-center shrink-0 transition-colors ${isWatched ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#006BFF] hover:text-[#006BFF]'}">
+              <button onclick="openModal('pricewatch-modal')" title="Narxi tushganda xabar berish" aria-label="Narx kuzatuvi" aria-pressed="${isWatched}" class="w-10 h-10 rounded-full border flex items-center justify-center shrink-0 transition-colors ${isWatched ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#006BFF] hover:text-[#006BFF]'}">
                 ${ico('bell', 'w-[18px] h-[18px]')}
               </button>
             </div>
 
+            ${isDigital ? `
+              <!-- Raqamli kitob uchun narx yonida aniq kirish sharti -->
+              <div class="rounded-xl bg-[#EDF4FF]/80 border border-[#BFDBFE]/80 px-3 py-2.5 flex items-start gap-2.5 text-xs">
+                ${ico('zap', 'w-4 h-4 text-[#006BFF] mt-0.5')}
+                <div>
+                  <div class="font-bold text-[#0F172A]">To‘lovdan so‘ng darhol ochiladi</div>
+                  <div class="text-[11px] text-[#475569] mt-0.5">Asaxiy Books ilovasidagi «Kutubxonam» bo‘limida · yetkazib berish shart emas</div>
+                </div>
+              </div>
+            ` : ''}
+
             <!-- ASAXIY INVEST IMTIYOZLARI KARTASI -->
             ${isInvestor ? `
               <div class="relative rounded-2xl bg-gradient-to-br from-[#EDF9F7] via-[#F5FCFB] to-white border border-[#08C4B6]/75 p-3.5">
-                <!-- 1-qator: Faol sarmoyador maqomi + ma’lumot tugmasi -->
                 <div class="flex items-center justify-between gap-2">
                   <div class="inline-flex items-center gap-1.5 min-w-0">
                     ${HAVASKOR_MEDALLION(17)}
                     <span class="text-xs font-bold text-[#007C7C] truncate">Asaxiy Invest</span>
                     <span class="px-2 py-0.5 rounded-full bg-[#007C7C] text-white text-[10px] font-bold tracking-wide shrink-0">Havaskor</span>
                   </div>
-                  <button type="button" onclick="event.stopPropagation(); toggleRewardPopover()" aria-label="Sarmoyador imtiyozlari haqida" class="w-6 h-6 rounded-full hover:bg-[#DFF5F2] text-[#007C7C] flex items-center justify-center shrink-0 transition-colors">
+                  <button type="button" onclick="event.stopPropagation(); toggleRewardPopover()" aria-label="Sarmoyador imtiyozlari haqida" aria-expanded="${state.rewardPopoverOpen}" class="w-6 h-6 rounded-full hover:bg-[#DFF5F2] text-[#007C7C] flex items-center justify-center shrink-0 transition-colors">
                     ${ico('info', 'w-4 h-4')}
                   </button>
                 </div>
 
-                <!-- 2-qator: Faol keshbek summasi (1 soniyada o‘qiladi) -->
                 <div class="mt-2.5 flex items-center gap-2 flex-wrap">
                   <span class="text-[15px] leading-tight font-extrabold text-[#0F172A]">
                     <span class="text-[#007C7C]">+${formatPrice(pricing.cashback)}</span> keshbek
@@ -3019,11 +3373,10 @@
                   <span class="px-1.5 py-0.5 rounded-md bg-white border border-[#C7E8E5] text-[10px] font-extrabold text-[#007C7C]">2%</span>
                 </div>
 
-                <!-- 3-qator: Faol qo‘shimcha imtiyozlar -->
                 <div class="mt-2.5 pt-2.5 border-t border-[#D4EEEC] flex items-center flex-wrap gap-x-3 gap-y-1 text-[11px] font-medium text-[#334155]">
                   <span class="inline-flex items-center gap-1">
                     ${ico('check', 'w-3.5 h-3.5 text-[#007C7C]')}
-                    <span>${pricing.isDigital ? 'Darhol kirish' : 'Bepul yetkazish'}</span>
+                    <span>${isDigital ? 'Darhol ilovada ochiladi' : `Bepul kuryer (−${formatPrice(deliv.regularCourierCost)})`}</span>
                   </span>
                   <span class="inline-flex items-center gap-1">
                     ${ico('check', 'w-3.5 h-3.5 text-[#007C7C]')}
@@ -3037,7 +3390,7 @@
                       ${HAVASKOR_MEDALLION(15)}
                       <span>Havaskor maqomi faol</span>
                     </div>
-                    <p class="text-[11px] text-[#475569] leading-relaxed">To‘liq to‘lov xaridlaridan <b class="text-[#0F172A]">2% keshbek</b> avtomatik hisobingizga tushadi va <b class="text-[#0F172A]">bepul yetkazib berish</b> amal qiladi.</p>
+                    <p class="text-[11px] text-[#475569] leading-relaxed">To‘liq to‘lov xaridlaridan <b class="text-[#0F172A]">2% keshbek</b> hisobingizga tushadi. Jismoniy tovarlarda kuryer yetkazib berish (oddiy xaridorlarda ${formatPrice(deliv.regularCourierCost)}) summadan qat’i nazar <b class="text-[#0F172A]">bepul</b>.</p>
                   </div>
                 ` : ''}
               </div>
@@ -3051,34 +3404,49 @@
               </button>
             `}
 
-            <!-- Ixcham bo‘lib to‘lash taklifi -->
-            <button onclick="setBuyMode('installment')" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] hover:bg-[#FFF0E3] border border-[#FED7B3]/80 flex items-center justify-between gap-2 text-xs transition-colors group">
-              <span class="text-[#475569] inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#F26500] shrink-0"></span>
-                <span>
-                  ${state.lang === 'ru'
-                    ? `${isInvestor ? 'Рассрочка инвестору:' : 'Рассрочка:'} от <b class="text-[#0F172A]">${formatPrice(asaxiy12.monthly)}/мес</b>`
-                    : `${isInvestor ? 'Investorga nasiya:' : 'Bo‘lib to‘lash:'} <b class="text-[#0F172A]">${formatPrice(asaxiy12.monthly)}/oy</b> dan`}
+            ${!isDigital ? `
+              <!-- Ixcham bo‘lib to‘lash taklifi (faqat jismoniy mahsulotlar uchun) -->
+              <button onclick="setBuyMode('installment')" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] hover:bg-[#FFF0E3] border border-[#FED7B3]/80 flex items-center justify-between gap-2 text-xs transition-colors group">
+                <span class="text-[#475569] inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#F26500] shrink-0"></span>
+                  <span>
+                    ${state.lang === 'ru'
+                      ? `${isInvestor ? 'Рассрочка инвестору:' : 'Рассрочка:'} от <b class="text-[#0F172A]">${formatPrice(offer.asaxiy12.monthly)}/мес</b>`
+                      : `${isInvestor ? 'Investorga nasiya:' : 'Bo‘lib to‘lash:'} <b class="text-[#0F172A]">${formatPrice(offer.asaxiy12.monthly)}/oy</b> dan`}
+                  </span>
                 </span>
-              </span>
-              ${ico('arrowRight', 'w-3.5 h-3.5 text-[#C2410C] group-hover:translate-x-0.5 transition-transform')}
-            </button>
+                ${ico('arrowRight', 'w-3.5 h-3.5 text-[#C2410C] group-hover:translate-x-0.5 transition-transform')}
+              </button>
+            ` : ''}
 
             <!-- Asosiy harakat tugmalari -->
-            <div class="space-y-2.5 pt-1">
-              <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-12 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
-                ${ico('cart', 'w-[18px] h-[18px]')}
-                <span>${cartItem ? `Savatchada (${cartItem.qty} ta) · O‘tish` : 'Savatchaga qo‘shish'}</span>
-              </button>
-              <button onclick="openQuickBuy('cash')" class="w-full h-11 rounded-xl bg-[#EDF4FF] hover:bg-[#DCEBFF] text-[#006BFF] font-bold text-sm transition-colors">
-                Xoziroq xarid qilish
-              </button>
-            </div>
+            ${isDigital ? `
+              <div class="space-y-2.5 pt-1">
+                <button onclick="openQuickBuy('cash')" class="w-full h-12 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                  ${ico(state.selectedFormat === 'audio' ? 'headphones' : 'book', 'w-[18px] h-[18px]')}
+                  <span>${digitalCtaLabel}</span>
+                </button>
+                <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-11 rounded-xl bg-[#EDF4FF] hover:bg-[#DCEBFF] text-[#006BFF] font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                  ${ico('cart', 'w-[17px] h-[17px]')}
+                  <span>${cartItem ? `Savatchada (${cartItem.qty} ta) · O‘tish` : 'Savatchaga qo‘shish'}</span>
+                </button>
+              </div>
+            ` : `
+              <div class="space-y-2.5 pt-1">
+                <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-12 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                  ${ico('cart', 'w-[18px] h-[18px]')}
+                  <span>${cartItem ? `Savatchada (${cartItem.qty} ta) · O‘tish` : 'Savatchaga qo‘shish'}</span>
+                </button>
+                <button onclick="openQuickBuy('cash')" class="w-full h-11 rounded-xl bg-[#EDF4FF] hover:bg-[#DCEBFF] text-[#006BFF] font-bold text-sm transition-colors">
+                  1 klikda buyurtma berish
+                </button>
+              </div>
+            `}
           ` : `
             <!-- BO‘LIB TO‘LASH REJIMI -->
             <div class="relative flex items-center justify-between">
               <span class="text-xs font-semibold text-[#64748B]">To‘lov muddati</span>
-              <button onclick="event.stopPropagation(); toggleInstallHelp()" aria-label="Bo‘lib to‘lash haqida" class="w-7 h-7 rounded-full hover:bg-[#F5F7FA] text-[#64748B] hover:text-[#006BFF] flex items-center justify-center">
+              <button onclick="event.stopPropagation(); toggleInstallHelp()" aria-label="Bo‘lib to‘lash haqida" aria-expanded="${state.installHelpOpen}" class="w-7 h-7 rounded-full hover:bg-[#F5F7FA] text-[#64748B] hover:text-[#006BFF] flex items-center justify-center">
                 ${ico('info', 'w-4 h-4')}
               </button>
               ${state.installHelpOpen ? `
@@ -3089,41 +3457,41 @@
             </div>
 
             <!-- Muddat tugmalari (3 / 6 / 12 oy) -->
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-3 gap-2" role="group" aria-label="To‘lov muddati">
               ${[3, 6, 12].map(m => `
-                <button onclick="setInstallmentMonths(${m})" class="h-9 rounded-xl border text-xs font-bold transition-all ${state.installmentMonths === m ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#475569] hover:border-slate-300'}">
+                <button type="button" onclick="setInstallmentMonths(${m})" aria-pressed="${offer.months === m}" class="h-9 rounded-xl border text-xs font-bold transition-all ${offer.months === m ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#475569] hover:border-slate-300'}">
                   ${m} oy
                 </button>
               `).join('')}
             </div>
 
             <!-- Hamkor takliflari -->
-            <div class="space-y-2.5">
+            <div class="space-y-2.5" role="group" aria-label="Nasiya hamkori">
               <!-- Asaxiy Nasiya kartasi -->
-              <div class="relative rounded-xl border p-3.5 transition-all ${state.installmentProvider === 'asaxiy' ? 'border-[#006BFF] bg-[#FCFDFF] ring-1 ring-[#006BFF]/15' : 'border-[#E4E8EF] bg-white'}">
-                <button onclick="selectInstallmentProvider('asaxiy')" class="w-full text-left">
+              <div class="relative rounded-xl border p-3.5 transition-all ${offer.providerId === 'asaxiy' ? 'border-[#006BFF] bg-[#FCFDFF] ring-1 ring-[#006BFF]/15' : 'border-[#E4E8EF] bg-white'}">
+                <button type="button" onclick="selectInstallmentProvider('asaxiy')" aria-pressed="${offer.providerId === 'asaxiy'}" class="w-full text-left">
                   <div class="flex items-center justify-between mb-2.5">
                     <span class="inline-flex items-center">
                       ${BRAND_LOGOS.asaxiyNasiya()}
                     </span>
-                    <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${state.installmentProvider === 'asaxiy' ? 'border-[#006BFF]' : 'border-slate-300'}">
-                      ${state.installmentProvider === 'asaxiy' ? '<span class="w-2 h-2 rounded-full bg-[#006BFF]"></span>' : ''}
+                    <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${offer.providerId === 'asaxiy' ? 'border-[#006BFF]' : 'border-slate-300'}">
+                      ${offer.providerId === 'asaxiy' ? '<span class="w-2 h-2 rounded-full bg-[#006BFF]"></span>' : ''}
                     </span>
                   </div>
                   <div class="flex items-baseline justify-between gap-2 flex-wrap">
-                    <div class="text-xl font-extrabold ${isInvestor && state.installmentProvider === 'asaxiy' ? 'text-[#007C7C]' : 'text-[#0F172A]'}">
-                      ${formatPrice(asaxiyActive.monthly)} <span class="text-xs font-normal text-[#64748B]">/ oy</span>
+                    <div class="text-xl font-extrabold ${isInvestor && offer.providerId === 'asaxiy' ? 'text-[#007C7C]' : 'text-[#0F172A]'}">
+                      ${formatPrice(offer.asaxiyActive.monthly)} <span class="text-xs font-normal text-[#64748B]">/ oy</span>
                     </div>
-                    ${isInvestor ? `<span class="text-[11px] text-[#94A3B8] line-through">${formatPrice(asaxiyActiveStd.monthly)}</span>` : ''}
+                    ${isInvestor ? `<span class="text-[11px] text-[#94A3B8] line-through">${formatPrice(offer.asaxiyActiveStd.monthly)}</span>` : ''}
                   </div>
                 </button>
 
                 <!-- Investor chegirma qatori -->
                 ${isInvestor ? `
-                  <button type="button" onclick="event.stopPropagation(); toggleInvestRatePopover()" class="group mt-2.5 w-full px-2.5 py-2 rounded-xl bg-[#EDF9F7] hover:bg-[#E1F5F2] border border-[#08C4B6]/60 flex items-center justify-between gap-2 text-[11px] transition-all">
+                  <button type="button" onclick="event.stopPropagation(); toggleInvestRatePopover()" aria-expanded="${state.investRatePopoverOpen}" class="group mt-2.5 w-full px-2.5 py-2 rounded-xl bg-[#EDF9F7] hover:bg-[#E1F5F2] border border-[#08C4B6]/60 flex items-center justify-between gap-2 text-[11px] transition-all">
                     <span class="inline-flex items-center gap-1.5 text-[#0F172A] font-medium min-w-0">
                       ${HAVASKOR_MEDALLION(16)}
-                      <span class="truncate"><b class="font-bold text-[#007C7C]">Havaskor</b> · <b class="font-extrabold text-[#007C7C]">−${formatPrice(activeInstallmentSaving)}</b> foyda</span>
+                      <span class="truncate"><b class="font-bold text-[#007C7C]">Havaskor</b> · <b class="font-extrabold text-[#007C7C]">−${formatPrice(offer.activeInstallmentSaving)}</b> foyda</span>
                     </span>
                     <span class="w-5 h-5 rounded-full text-[#007C7C] flex items-center justify-center shrink-0" aria-label="Investor ustama jadvali">
                       ${ico('info', 'w-3.5 h-3.5')}
@@ -3159,7 +3527,7 @@
                   <button type="button" onclick="event.stopPropagation(); openInvestModal()" class="group mt-2.5 pt-2 border-t border-[#EEF2F6] w-full flex items-center justify-between gap-2 text-[11px] transition-colors">
                     <span class="inline-flex items-center gap-1.5 text-[#475569] font-medium min-w-0">
                       ${HAVASKOR_MEDALLION(14)}
-                      <span class="truncate">Investorlarga: <b class="font-bold text-[#007C7C]">${formatPrice(asaxiyActiveInv.monthly)}/oy</b></span>
+                      <span class="truncate">Investorlarga: <b class="font-bold text-[#007C7C]">${formatPrice(offer.asaxiyActiveInv.monthly)}/oy</b></span>
                     </span>
                     ${ico('chevronRight', 'w-3.5 h-3.5 text-[#007C7C] shrink-0 transition-transform group-hover:translate-x-0.5')}
                   </button>
@@ -3167,27 +3535,30 @@
               </div>
 
               <!-- Uzum Nasiya kartasi (6 va 12 oy uchun) -->
-              ${uzumOffer ? `
-                <button onclick="selectInstallmentProvider('uzum')" class="w-full rounded-xl border p-3.5 text-left transition-all ${state.installmentProvider === 'uzum' ? 'border-[#006BFF] bg-[#FCFDFF] ring-1 ring-[#006BFF]/15' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
+              ${offer.uzumOffer ? `
+                <button type="button" onclick="selectInstallmentProvider('uzum')" aria-pressed="${offer.providerId === 'uzum'}" class="w-full rounded-xl border p-3.5 text-left transition-all ${offer.providerId === 'uzum' ? 'border-[#006BFF] bg-[#FCFDFF] ring-1 ring-[#006BFF]/15' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
                   <div class="flex items-center justify-between mb-2.5">
                     <span class="inline-flex items-center">
                       ${BRAND_LOGOS.uzumNasiya()}
                     </span>
-                    <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${state.installmentProvider === 'uzum' ? 'border-[#006BFF]' : 'border-slate-300'}">
-                      ${state.installmentProvider === 'uzum' ? '<span class="w-2 h-2 rounded-full bg-[#006BFF]"></span>' : ''}
+                    <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${offer.providerId === 'uzum' ? 'border-[#006BFF]' : 'border-slate-300'}">
+                      ${offer.providerId === 'uzum' ? '<span class="w-2 h-2 rounded-full bg-[#006BFF]"></span>' : ''}
                     </span>
                   </div>
                   <div class="text-xl font-extrabold text-[#0F172A]">
-                    ${formatPrice(uzumOffer.monthly)} <span class="text-xs font-normal text-[#64748B]">/ oy</span>
+                    ${formatPrice(offer.uzumOffer.monthly)} <span class="text-xs font-normal text-[#64748B]">/ oy</span>
                   </div>
                 </button>
               ` : ''}
             </div>
 
             <!-- Umumiy qiymat -->
-            <div class="pt-3 border-t border-[#E4E8EF] flex items-baseline justify-between">
-              <span class="text-xs text-[#64748B] font-medium">Umumiy qiymat</span>
-              <span class="text-lg font-extrabold ${isInvestor && state.installmentProvider === 'asaxiy' ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${formatPrice(selectedTotal)}</span>
+            <div class="pt-3 border-t border-[#E4E8EF] space-y-1">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-xs text-[#64748B] font-medium">${offer.providerName} · ${offer.months} oy</span>
+                <span class="text-lg font-extrabold ${offer.isInvestorDiscounted ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${formatPrice(offer.total)}</span>
+              </div>
+              <div class="text-[11px] text-[#64748B] text-right">${formatPrice(offer.monthly)} × ${offer.months} oy</div>
             </div>
 
             <button onclick="openQuickBuy('installment')" class="w-full h-12 rounded-xl bg-[#F26500] hover:bg-[#DC5A00] active:scale-[0.99] text-white font-bold text-sm transition-all shadow-[0_8px_20px_-8px_rgba(242,101,0,0.52)]">
@@ -3200,33 +3571,62 @@
             </div>
           `}
 
-          <!-- Yetkazib berish ma’lumotlari -->
-          <div class="pt-3.5 border-t border-[#F1F5F9] space-y-2.5 text-xs">
-            ${pricing.isDigital ? `
-              <div class="flex items-start gap-2.5">
-                ${ico('zap', 'w-4 h-4 text-[#006BFF] mt-0.5')}
-                <div>
-                  <div class="font-semibold text-[#0F172A]">Onlayn tezkor kirish</div>
-                  <div class="text-[11px] text-[#007C7C] font-medium">To‘lovdan so‘ng Asaxiy Books ilovasida ochiladi</div>
+          <!-- Yetkazib berish ma’lumotlari + Shahar/Tuman tanlagichi -->
+          ${!isDigital ? `
+            <div class="pt-3.5 border-t border-[#F1F5F9] space-y-2.5 text-xs">
+              <!-- Hudud tanlagichi -->
+              <div class="relative">
+                <button type="button" onclick="event.stopPropagation(); toggleDeliveryPicker()" aria-expanded="${state.deliveryPickerOpen}" class="w-full px-2.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#EDF4FF]/70 border border-[#E4E8EF] flex items-center justify-between gap-2 text-left transition-colors">
+                  <span class="inline-flex items-center gap-1.5 min-w-0">
+                    ${ico('mapPin', 'w-3.5 h-3.5 text-[#006BFF]')}
+                    <span class="text-[#64748B] shrink-0">Hudud:</span>
+                    <b class="text-[#0F172A] truncate">${deliv.zone.label}</b>
+                  </span>
+                  <span class="text-[11px] font-semibold text-[#006BFF] shrink-0 inline-flex items-center gap-0.5">
+                    <span>O‘zgartirish</span>
+                    ${ico('chevronDown', `w-3 h-3 transition-transform ${state.deliveryPickerOpen ? 'rotate-180' : ''}`)}
+                  </span>
+                </button>
+
+                ${state.deliveryPickerOpen ? `
+                  <div onclick="event.stopPropagation()" class="lb-enter absolute left-0 right-0 top-[calc(100%+6px)] z-30 bg-white rounded-xl border border-[#E4E8EF] shadow-2xl p-1.5 space-y-0.5">
+                    ${DELIVERY_ZONES.map(z => {
+                      const active = z.id === deliv.zone.id;
+                      return `
+                        <button type="button" onclick="selectDeliveryZone('${z.id}')" aria-pressed="${active}" class="w-full px-2.5 py-2 rounded-lg text-left flex items-center justify-between gap-2 text-xs transition-colors ${active ? 'bg-[#EDF4FF] text-[#006BFF] font-bold' : 'text-[#334155] hover:bg-[#F5F7FA]'}">
+                          <span class="truncate">${z.label}</span>
+                          <span class="text-[10px] ${active ? 'text-[#006BFF]' : 'text-[#64748B]'} shrink-0">${z.courierEta}</span>
+                        </button>`;
+                    }).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Kuryer -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2 min-w-0">
+                  ${ico('truck', 'w-4 h-4 text-[#475569] mt-0.5')}
+                  <div class="min-w-0">
+                    <div class="font-semibold text-[#0F172A]">Kuryer · ${deliv.courierEta}</div>
+                    <div class="text-[11px] ${deliv.isCourierFree ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'}">
+                      ${deliv.isCourierFree
+                        ? `Bepul (Asaxiy Invest) <span class="text-[#94A3B8] line-through font-normal ml-1">${formatPrice(deliv.regularCourierCost)}</span>`
+                        : `${formatPrice(deliv.regularCourierCost)} · <button type="button" onclick="openInvestModal()" class="text-[#007C7C] font-semibold hover:underline">Investorlarga bepul</button>`}
+                    </div>
+                  </div>
                 </div>
               </div>
-            ` : `
-              <div class="flex items-start gap-2.5">
-                ${ico('truck', 'w-4 h-4 text-[#475569] mt-0.5')}
-                <div>
-                  <div class="font-semibold text-[#0F172A]">${state.selectedCity === 'Toshkent' ? 'Toshkent (Chilonzor) · Ertaga' : `${state.selectedCity} · 2 kun ichida`}</div>
-                  <div class="text-[11px] ${isInvestor || pricing.price >= 500000 ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'}">${isInvestor || pricing.price >= 500000 ? 'Bepul yetkazib berish' : 'Kuryer: 25 000 so‘m'}</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-2.5">
+
+              <!-- Olib ketish punkti -->
+              <div class="flex items-start gap-2">
                 ${ico('mapPin', 'w-4 h-4 text-[#475569] mt-0.5')}
                 <div>
-                  <div class="font-semibold text-[#0F172A]">Punktdan olib ketish (${state.selectedCity}) · Bugun 18:00</div>
-                  <div class="text-[11px] text-[#64748B]">Bepul</div>
+                  <div class="font-semibold text-[#0F172A]">Olib ketish punkti (${deliv.zone.city}) · ${deliv.pickupEta}</div>
+                  <div class="text-[11px] text-[#007C7C] font-medium">Bepul</div>
                 </div>
               </div>
-            `}
-          </div>
+            </div>
+          ` : ''}
         </aside>`;
     }
 
@@ -3236,18 +3636,18 @@
     function renderBundle() {
       const prod = PRODUCTS[state.productKey];
       const pricing = getPricing();
-      const isMobile = state.viewport === 'mobile';
+      const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
+      const deliv = getDeliveryInfo();
 
-      // Sotuvda yo‘q mahsulotda to‘plam o‘rniga «Sotuvda bor o‘xshash mahsulotlar» ko‘rsatiladi
+      // Sotuvda yo‘q mahsulotda (MacBook Air M4) aynan noutbuklar toifasidagi sotuvda bor muqobillar ko‘rsatiladi
       if (prod.outOfStock) {
-        const alternatives = ['iphone', 'pad7', 'book'].filter(k => k !== prod.id && !PRODUCTS[k].outOfStock);
         return `
           <section id="section-alternatives" class="mt-6 bg-white rounded-2xl border border-[#E4E8EF] ${isMobile ? 'p-4' : 'p-5 sm:p-6'}">
             <div class="flex items-start sm:items-center justify-between flex-wrap gap-3 mb-5">
               <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] tracking-[-0.015em]">Sotuvda bor o‘xshash mahsulotlar</h2>
-                <p class="mt-0.5 text-xs sm:text-[13px] text-[#64748B]">Kutishni xohlamasangiz, hozir mavjud va tezkor yetkazib beriladigan takliflarni ko‘ring</p>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] tracking-[-0.015em]">Sotuvda bor o‘xshash noutbuklar</h2>
+                <p class="mt-0.5 text-xs sm:text-[13px] text-[#64748B]">Kutishni xohlamasangiz, yaqin byudjetdagi hozir mavjud Apple MacBook modellarini ko‘ring</p>
               </div>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-xs font-bold">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#007C7C]"></span>
@@ -3256,52 +3656,48 @@
             </div>
 
             <div class="grid ${isMobile ? 'grid-cols-1 gap-3.5' : 'grid-cols-1 sm:grid-cols-3 gap-4'}">
-              ${alternatives.map(k => {
-                const alt = PRODUCTS[k];
-                const ap = getPricingFor(k);
-                const inst12 = calcAsaxiyInstallment(ap.price, 12, isInvestor);
-                const cartItem = state.cart.find(i => i.key === ap.variantKey);
-                const isCompared = state.compared.has(k);
+              ${OOS_LAPTOP_ALTERNATIVES.map(alt => {
+                const inst12 = calcAsaxiyInstallment(alt.price, 12, isInvestor);
+                const discountPct = alt.oldPrice ? Math.round((1 - alt.price / alt.oldPrice) * 100) : 0;
+                const cartItem = state.cart.find(i => i.key === alt.id);
                 return `
                   <article class="group rounded-2xl border border-[#E4E8EF] hover:border-[#CBD5E1] hover:shadow-[0_10px_24px_-16px_rgba(15,23,42,0.16)] bg-white overflow-hidden flex flex-col transition-all">
                     <div class="relative h-[176px] bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/75 border-b border-[#EEF2F6] p-4 flex items-center justify-center overflow-hidden">
-                      ${ap.discountPct > 0
-                        ? `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#F26500] text-white text-[10px] font-extrabold">CHEGIRMA · −${ap.discountPct}%</span>`
-                        : `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">TOP</span>`}
-                      <button type="button" onclick="toggleCompare('${k}')" title="${isCompared ? 'Taqqoslashda' : 'Taqqoslashga qo‘shish'}" class="absolute top-3 right-3 w-8 h-8 rounded-xl border flex items-center justify-center transition-colors ${isCompared ? 'bg-[#EDF4FF] border-[#006BFF] text-[#006BFF]' : 'bg-white/95 border-[#E4E8EF] text-[#64748B] hover:border-[#006BFF] hover:text-[#006BFF]'}">
-                        ${ico('scale', 'w-4 h-4')}
-                      </button>
-                      <button type="button" onclick="switchProduct('${k}')" class="w-[132px] h-[132px] flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.05]">
-                        ${renderProductSVG(k, 0, true)}
-                      </button>
+                      ${discountPct > 0
+                        ? `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#F26500] text-white text-[10px] font-extrabold">CHEGIRMA · −${discountPct}%</span>`
+                        : `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">${alt.badge}</span>`}
+                      <div class="w-[140px] h-[132px] flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.05]">
+                        <img src="${alt.img}" alt="${alt.title}" class="w-full h-full object-contain mix-blend-multiply" />
+                      </div>
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                       <div>
                         <div class="flex items-center justify-between gap-2 text-[11px]">
-                          <span class="text-[#64748B] truncate">${alt.brand.name} · ${ap.variantLabel}</span>
-                          <span class="text-[#007C7C] font-semibold shrink-0">${alt.deliveryTime}</span>
+                          <span class="text-[#64748B] truncate">${alt.specLine}</span>
+                          <span class="text-[#007C7C] font-semibold shrink-0">${deliv.zone.courierEta}</span>
                         </div>
-                        <button type="button" onclick="switchProduct('${k}')" class="mt-1 text-left text-sm font-bold text-[#0F172A] hover:text-[#006BFF] leading-snug line-clamp-2 min-h-[2.45rem] transition-colors">
-                          ${getTitleFor(k)}
-                        </button>
+                        <div class="mt-1 text-sm font-bold text-[#0F172A] leading-snug line-clamp-2 min-h-[2.45rem]">
+                          ${alt.title}
+                        </div>
+                        <div class="mt-1 text-[11px] text-[#94A3B8]">Artikul: ${alt.artikul}</div>
                       </div>
                       <div class="pt-3 border-t border-[#F1F5F9] space-y-2.5">
                         <div>
                           <div class="flex items-baseline gap-2 flex-wrap">
-                            <span class="text-base font-extrabold text-[#0F172A]">${formatPrice(ap.price)}</span>
-                            ${ap.oldPrice ? `<span class="text-[11px] text-[#94A3B8] line-through">${formatPrice(ap.oldPrice)}</span>` : ''}
+                            <span class="text-base font-extrabold text-[#0F172A]">${formatPrice(alt.price)}</span>
+                            ${alt.oldPrice ? `<span class="text-[11px] text-[#94A3B8] line-through">${formatPrice(alt.oldPrice)}</span>` : ''}
                           </div>
                           <div class="mt-1 text-[11px] font-semibold ${isInvestor ? 'text-[#007C7C]' : 'text-[#64748B]'}">
                             ${formatPrice(inst12.monthly)}/oy · 12 oy
                           </div>
                         </div>
                         <div class="flex items-center gap-2">
-                          <button type="button" onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="flex-1 h-9 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
+                          <button type="button" onclick="${cartItem ? 'openCartPage()' : `addAltLaptopToCart('${alt.id}')`}" class="flex-1 h-9 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
                             ${ico('cart', 'w-3.5 h-3.5')}
                             <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
                           </button>
-                          <button type="button" onclick="switchProduct('${k}')" class="h-9 px-3 rounded-xl bg-[#F5F7FA] hover:bg-[#EDF4FF] text-[#0F172A] hover:text-[#006BFF] font-bold text-xs transition-colors shrink-0">
-                            Ko‘rish
+                          <button type="button" onclick="openQuickBuyAltLaptop('${alt.id}')" class="h-9 px-3 rounded-xl bg-[#EDF4FF] hover:bg-[#DCEBFF] text-[#006BFF] font-bold text-xs transition-colors shrink-0">
+                            1 klikda
                           </button>
                         </div>
                       </div>
@@ -3312,7 +3708,8 @@
           </section>`;
       }
 
-      const selectedExtras = prod.bundle.filter(b => state.bundleChecked[b.id]);
+      const bundleList = getProductBundles();
+      const selectedExtras = bundleList.filter(b => state.bundleChecked[b.id]);
       const extraOriginal = selectedExtras.reduce((s, b) => s + b.price, 0);
       const extraDiscounted = selectedExtras.reduce((s, b) => s + Math.round(b.price * 0.9), 0);
       const extraSavings = extraOriginal - extraDiscounted;
@@ -3339,6 +3736,7 @@
                 </span>
               </div>
               <div class="mt-0.5 text-[13px] font-bold text-[#0F172A] leading-snug line-clamp-2">${getTitle()}</div>
+              ${pricing.isDigital ? `<span class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#EDF4FF] text-[#006BFF] text-[10px] font-semibold">Ilovada darhol ochiladi</span>` : ''}
             </div>
             <div class="pt-2 border-t border-[#F1F5F9] flex items-baseline justify-between gap-2 flex-wrap">
               <div class="flex items-baseline gap-1.5">
@@ -3366,6 +3764,7 @@
             <div>
               <div class="text-[11px] font-medium text-[#64748B] truncate">${pricing.variantLabel}</div>
               <div class="mt-1 text-[13.5px] font-bold text-[#0F172A] leading-[1.35] line-clamp-2 min-h-[2.35rem]">${getTitle()}</div>
+              ${pricing.isDigital ? `<span class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EDF4FF] text-[#006BFF] text-[10px] font-semibold">${ico('zap', 'w-3 h-3')}<span>Ilovada darhol ochiladi</span></span>` : ''}
             </div>
             <div class="pt-3 border-t border-[#F1F5F9]">
               <div class="flex items-baseline gap-2 flex-wrap">
@@ -3385,7 +3784,11 @@
           <div class="flex items-start sm:items-center justify-between flex-wrap gap-3 mb-5">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A] tracking-[-0.015em]">Birgalikda foydaliroq</h2>
-              <p class="mt-0.5 text-xs sm:text-[13px] text-[#64748B]">Qo‘shimcha mahsulotlarni qo‘shing va har biriga 10% chegirma oling</p>
+              <p class="mt-0.5 text-xs sm:text-[13px] text-[#64748B]">
+                ${pricing.isDigital
+                  ? 'Raqamli kitob ilovada darhol ochiladi, qo‘shimcha bosma mahsulotlar esa kuryer orqali yetkaziladi'
+                  : 'Qo‘shimcha mahsulotlarni qo‘shing va har biriga 10% chegirma oling'}
+              </p>
             </div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-xs font-bold">
               ${ico('tagPercent', 'w-3.5 h-3.5')}
@@ -3397,13 +3800,19 @@
             <!-- Asosiy mahsulot -->
             ${isMobile ? mainCardMobile : mainCardDesktop}
 
-            ${prod.bundle.map(b => {
+            ${bundleList.map(b => {
               const checked = !!state.bundleChecked[b.id];
               const discPrice = Math.round(b.price * 0.9);
               const itemSaving = b.price - discPrice;
               const connectorCls = checked
                 ? 'bg-[#EDF4FF] border-[#BFDBFE] text-[#006BFF]'
                 : 'bg-[#F8FAFC] border-[#E4E8EF] text-[#94A3B8]';
+              const colorPill = b.matchedColorHex
+                ? `<span class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#F8FAFC] border border-[#E4E8EF] text-[10px] font-semibold text-[#334155]"><span class="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0" style="background:${b.matchedColorHex}"></span><span>Rang: ${b.matchedColorName}</span></span>`
+                : '';
+              const physicalPill = pricing.isDigital
+                ? `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F8FAFC] border border-[#E4E8EF] text-[10px] font-semibold text-[#475569]">${ico('truck', 'w-3 h-3')}<span>Kuryer yetkazib beradi</span></span>`
+                : '';
 
               if (isMobile) {
                 return `
@@ -3423,6 +3832,7 @@
                           </span>
                         </div>
                         <div class="mt-0.5 text-[13px] font-bold text-[#0F172A] leading-snug line-clamp-2">${b.name}</div>
+                        ${colorPill}${physicalPill}
                       </div>
                       <div class="pt-2 border-t border-[#F1F5F9] flex items-baseline justify-between gap-2 flex-wrap">
                         <div class="flex items-baseline gap-1.5">
@@ -3458,6 +3868,7 @@
                     <div>
                       <div class="text-[11px] font-medium text-[#64748B] truncate">${b.meta || 'Qo‘shimcha mahsulot'}</div>
                       <div class="mt-1 text-[13.5px] font-bold text-[#0F172A] leading-[1.35] line-clamp-2 min-h-[2.35rem]">${b.name}</div>
+                      ${colorPill}${physicalPill}
                     </div>
                     <div class="pt-3 border-t border-[#F1F5F9]">
                       <div class="flex items-baseline gap-2 flex-wrap">
@@ -3552,7 +3963,7 @@
     // -------------------------------------------------------------------------
     function renderDetailsAndFeedback() {
       const prod = PRODUCTS[state.productKey];
-      const isMobile = state.viewport === 'mobile';
+      const isMobile = isCompactMobile();
       const isVoted = state.voted.has(prod.id);
       const visibleFullSpecs = state.fullSpecsExpanded ? prod.fullSpecs : prod.fullSpecs.slice(0, 6);
       const hiddenFullCount = Math.max(0, prod.fullSpecs.length - 6);
@@ -3595,11 +4006,11 @@
         <!-- Sharhlar va Savollar -->
         <section id="section-feedback" class="mt-6 bg-white rounded-2xl border border-[#E4E8EF] p-5 sm:p-6">
           <div class="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-[#E4E8EF]">
-            <div class="flex items-center gap-6">
-              <button onclick="setFeedbackTab('reviews')" class="pb-1 text-sm font-bold border-b-2 transition-colors ${state.activeTab === 'reviews' ? 'border-[#006BFF] text-[#006BFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}">
+            <div class="flex items-center gap-6" role="tablist" aria-label="Sharhlar va savollar">
+              <button type="button" role="tab" aria-selected="${state.activeTab === 'reviews'}" onclick="setFeedbackTab('reviews')" class="pb-1 text-sm font-bold border-b-2 transition-colors ${state.activeTab === 'reviews' ? 'border-[#006BFF] text-[#006BFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}">
                 Sharhlar <span class="ml-1 px-1.5 py-0.5 rounded-md bg-[#F5F7FA] text-[11px]">${prod.reviews.length}</span>
               </button>
-              <button onclick="setFeedbackTab('questions')" class="pb-1 text-sm font-bold border-b-2 transition-colors ${state.activeTab === 'questions' ? 'border-[#006BFF] text-[#006BFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}">
+              <button type="button" role="tab" aria-selected="${state.activeTab === 'questions'}" onclick="setFeedbackTab('questions')" class="pb-1 text-sm font-bold border-b-2 transition-colors ${state.activeTab === 'questions' ? 'border-[#006BFF] text-[#006BFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}">
                 Savollar <span class="ml-1 px-1.5 py-0.5 rounded-md bg-[#F5F7FA] text-[11px]">${prod.questions.length}</span>
               </button>
             </div>
@@ -3687,7 +4098,7 @@
     }
 
     function renderCartPage() {
-      const isMobile = state.viewport === 'mobile';
+      const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
       const totals = getCartTotals();
       const allSelected = state.cart.length > 0 && state.cart.every(i => i.selected !== false);
@@ -3880,7 +4291,7 @@
     // 11.1. TAQQOSLASH SAHIFASI (Apple + Yandex Market + Ozon ilg‘or yechimi)
     // -------------------------------------------------------------------------
     function renderComparePage() {
-      const isMobile = state.viewport === 'mobile';
+      const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
       const allKeys = ['iphone', 'pad7', 'macbook', 'book'];
       const comparedAll = allKeys.filter(k => state.compared.has(k));
@@ -3993,12 +4404,16 @@
           values: visibleKeys.map(k => {
             const r = getRatingFor(k);
             return {
-              raw: `${r.avg}-${r.count}`,
-              html: `
+              raw: `${r.avg || '0'}-${r.count}`,
+              html: r.count > 0 ? `
                 <div class="inline-flex items-center gap-1.5">
                   ${ico('star', 'w-3.5 h-3.5 text-amber-400', '#FBBF24')}
                   <span class="font-bold text-[#0F172A]">${r.avg}</span>
                   <span class="text-[11px] text-[#64748B]">(${r.count} sharh)</span>
+                </div>` : `
+                <div class="inline-flex items-center gap-1 text-[11px] text-[#64748B]">
+                  ${ico('star', 'w-3.5 h-3.5 text-[#CBD5E1]', 'none')}
+                  <span>Sharhlar yo‘q</span>
                 </div>`,
             };
           }),
@@ -4240,10 +4655,12 @@
 
                             <div class="flex items-center justify-between gap-2 text-[11px] text-[#64748B]">
                               <span class="truncate">${p.variantLabel}</span>
-                              <span class="inline-flex items-center gap-0.5 font-semibold text-[#0F172A] shrink-0">
-                                ${ico('star', 'w-3 h-3 text-amber-400', '#FBBF24')}
-                                ${r.avg}
-                              </span>
+                              ${r.count > 0 ? `
+                                <span class="inline-flex items-center gap-0.5 font-semibold text-[#0F172A] shrink-0">
+                                  ${ico('star', 'w-3 h-3 text-amber-400', '#FBBF24')}
+                                  ${r.avg}
+                                </span>
+                              ` : `<span class="text-[10px] text-[#94A3B8] shrink-0">Sharhlar yo‘q</span>`}
                             </div>
 
                             <button onclick="openProductFromCart('${k}')" class="mt-1 text-left text-[13.5px] font-bold text-[#0F172A] hover:text-[#006BFF] leading-snug line-clamp-2 min-h-[2.35rem] transition-colors">
@@ -4353,7 +4770,7 @@
     // 11.2. SEVIMLILAR SAHIFASI (Ozon + Uzum + Apple Saved Items yechimi)
     // -------------------------------------------------------------------------
     function renderWishlistPage() {
-      const isMobile = state.viewport === 'mobile';
+      const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
       const allKeys = ['iphone', 'pad7', 'macbook', 'book'];
       const wishedAll = allKeys.filter(k => state.wishlist.has(k));
@@ -4432,13 +4849,15 @@
                 </button>
 
                 <div class="flex items-center gap-3 text-xs text-[#64748B]">
-                  <span class="inline-flex items-center gap-1 font-bold text-[#0F172A]">
-                    ${ico('star', 'w-3.5 h-3.5 text-amber-400', '#FBBF24')}
-                    ${r.avg}
-                  </span>
-                  <span>${r.count > 0 ? `${r.count} ta sharh` : 'Yangi mahsulot'}</span>
+                  ${r.count > 0 ? `
+                    <span class="inline-flex items-center gap-1 font-bold text-[#0F172A]">
+                      ${ico('star', 'w-3.5 h-3.5 text-amber-400', '#FBBF24')}
+                      ${r.avg}
+                    </span>
+                    <span>${r.count} ta sharh</span>
+                  ` : `<span>Sharhlar yo‘q</span>`}
                   <span>·</span>
-                  <span>Artikul: ${prod.artikul}</span>
+                  <span>Artikul: ${getSkuInfo(k).artikul}</span>
                 </div>
 
                 <div class="flex items-center gap-2 pt-1">
@@ -4523,10 +4942,12 @@
               <div>
                 <div class="flex items-center justify-between gap-2 text-[11px]">
                   <span class="font-medium text-[#64748B] truncate">${prod.brand.name} · ${p.variantLabel}</span>
-                  <span class="inline-flex items-center gap-0.5 font-bold text-[#0F172A] shrink-0">
-                    ${ico('star', 'w-3 h-3 text-amber-400', '#FBBF24')}
-                    ${r.avg}
-                  </span>
+                  ${r.count > 0 ? `
+                    <span class="inline-flex items-center gap-0.5 font-bold text-[#0F172A] shrink-0">
+                      ${ico('star', 'w-3 h-3 text-amber-400', '#FBBF24')}
+                      ${r.avg}
+                    </span>
+                  ` : `<span class="text-[10px] text-[#94A3B8] shrink-0">Sharhlar yo‘q</span>`}
                 </div>
 
                 <button onclick="openProductFromCart('${k}')" class="mt-1.5 text-left text-[14.5px] font-bold text-[#0F172A] hover:text-[#006BFF] leading-snug line-clamp-2 min-h-[2.55rem] transition-colors">
@@ -4761,7 +5182,11 @@
     function renderStickyBar() {
       const prod = PRODUCTS[state.productKey];
       const pricing = getPricing();
+      const offer = getSelectedInstallmentOffer();
       const cartItem = state.cart.find(i => i.key === pricing.variantKey);
+      const isDigital = pricing.isDigital;
+      const effectiveBuyMode = isDigital ? 'cash' : state.buyMode;
+      const digitalCtaLabel = state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
 
       document.getElementById('sticky-bar-content').innerHTML = `
         <div class="flex items-center gap-3 min-w-0">
@@ -4780,21 +5205,81 @@
               ${ico(state.restockAlerts.has(prod.id) ? 'check' : 'bell', 'w-4 h-4')}
               <span>${state.restockAlerts.has(prod.id) ? 'Xabarnoma yoqildi' : 'Sotuvga chiqqanda xabar berish'}</span>
             </button>
+          ` : effectiveBuyMode === 'installment' ? `
+            <div class="text-right">
+              <div class="text-base font-extrabold ${offer.isInvestorDiscounted ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${formatPrice(offer.monthly)}/oy</div>
+              <div class="text-[11px] text-[#64748B] font-medium">${offer.providerName} · ${offer.months} oy</div>
+            </div>
+            <button onclick="openQuickBuy('installment')" class="px-5 h-10 rounded-xl bg-[#F26500] hover:bg-[#DC5A00] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors shadow-[0_6px_14px_-6px_rgba(242,101,0,0.48)]">
+              <span>Bo‘lib to‘lashga olish</span>
+            </button>
+          ` : isDigital ? `
+            <div class="text-right">
+              <div class="text-base font-extrabold text-[#0F172A]">${formatPrice(pricing.price)}</div>
+              <div class="text-[11px] text-[#007C7C] font-medium">Asaxiy Books ilovasida</div>
+            </div>
+            <button onclick="openQuickBuy('cash')" class="px-5 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors">
+              ${ico(state.selectedFormat === 'audio' ? 'headphones' : 'book', 'w-4 h-4')}
+              <span>${digitalCtaLabel}</span>
+            </button>
           ` : `
             <div class="text-right">
               <div class="text-base font-extrabold text-[#0F172A]">${formatPrice(pricing.price)}</div>
               ${pricing.oldPrice ? `<div class="text-[11px] text-[#64748B] line-through">${formatPrice(pricing.oldPrice)}</div>` : ''}
             </div>
-            ${state.buyMode === 'installment' ? `
-              <button onclick="openQuickBuy('installment')" class="px-5 h-10 rounded-xl bg-[#F26500] hover:bg-[#DC5A00] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors shadow-[0_6px_14px_-6px_rgba(242,101,0,0.48)]">
-                <span>Bo‘lib to‘lashga olish</span>
-              </button>
-            ` : `
-              <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="px-5 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors">
-                ${ico('cart', 'w-4 h-4')}
-                <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
-              </button>
-            `}
+            <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="px-5 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs inline-flex items-center gap-2 transition-colors">
+              ${ico('cart', 'w-4 h-4')}
+              <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
+            </button>
+          `}
+        </div>`;
+    }
+
+    function renderMobileBottomBar(prod, pricing) {
+      const cartItem = state.cart.find(i => i.key === pricing.variantKey);
+      const offer = getSelectedInstallmentOffer();
+      const isDigital = pricing.isDigital;
+      const effectiveBuyMode = isDigital ? 'cash' : state.buyMode;
+      const digitalCtaLabel = state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
+      const posCls = isSimulatedMobile() ? 'absolute bottom-0 left-0 right-0 z-20' : 'fixed bottom-0 left-0 right-0 z-40';
+
+      return `
+        <div class="${posCls} bg-white/95 backdrop-blur-md border-t border-[#E4E8EF] px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-[0_-8px_24px_-16px_rgba(15,23,42,0.18)]">
+          ${prod.outOfStock ? `
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-[#64748B] leading-tight">Sotuvda yo‘q</div>
+              <div class="text-sm font-extrabold text-[#64748B] truncate">${formatPrice(pricing.price)}</div>
+            </div>
+            <button onclick="toggleRestockAlert('${prod.id}')" class="flex-1 h-11 rounded-xl ${state.restockAlerts.has(prod.id) ? 'bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C]' : 'bg-[#006BFF] text-white'} font-bold text-xs flex items-center justify-center gap-1.5 px-3">
+              ${ico(state.restockAlerts.has(prod.id) ? 'check' : 'bell', 'w-4 h-4')}
+              <span class="truncate">${state.restockAlerts.has(prod.id) ? 'Xabarnoma yoqildi' : 'Kelganda xabar berish'}</span>
+            </button>
+          ` : effectiveBuyMode === 'installment' ? `
+            <div class="min-w-0">
+              <div class="text-[15px] font-extrabold ${offer.isInvestorDiscounted ? 'text-[#007C7C]' : 'text-[#0F172A]'} leading-tight truncate">${formatPrice(offer.monthly)}/oy</div>
+              <div class="text-[11px] font-semibold text-[#64748B] truncate">${offer.providerName} · ${offer.months} oy</div>
+            </div>
+            <button onclick="openQuickBuy('installment')" class="flex-1 h-11 rounded-xl bg-[#F26500] hover:bg-[#DC5A00] text-white font-bold text-xs flex items-center justify-center gap-1.5 px-3 shadow-[0_6px_14px_-6px_rgba(242,101,0,0.48)]">
+              <span class="truncate">Bo‘lib to‘lashga olish</span>
+            </button>
+          ` : isDigital ? `
+            <div class="min-w-0">
+              <div class="text-base font-extrabold text-[#0F172A] leading-tight">${formatPrice(pricing.price)}</div>
+              <div class="text-[11px] font-semibold text-[#007C7C] truncate">Asaxiy Books ilovasida</div>
+            </div>
+            <button onclick="openQuickBuy('cash')" class="flex-1 h-11 rounded-xl bg-[#006BFF] text-white font-bold text-xs flex items-center justify-center gap-1.5 px-3">
+              ${ico(state.selectedFormat === 'audio' ? 'headphones' : 'book', 'w-4 h-4')}
+              <span class="truncate">${digitalCtaLabel}</span>
+            </button>
+          ` : `
+            <div class="min-w-0">
+              <div class="text-base font-extrabold text-[#0F172A] leading-tight">${formatPrice(pricing.price)}</div>
+              <div class="text-[11px] font-semibold text-[#007C7C] truncate">${formatPrice(offer.asaxiy12.monthly)}/oy</div>
+            </div>
+            <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="flex-1 h-11 rounded-xl bg-[#006BFF] text-white font-bold text-xs flex items-center justify-center gap-1.5 px-3">
+              ${ico('cart', 'w-4 h-4')}
+              <span class="truncate">${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
+            </button>
           `}
         </div>`;
     }
@@ -4826,28 +5311,50 @@
       updateControlBarUI();
       const prod = PRODUCTS[state.productKey];
       const pricing = getPricing();
-      const isMobile = state.viewport === 'mobile';
+      const isMobile = isCompactMobile();
+      const simulatedMobile = isSimulatedMobile();
       const wrapper = document.getElementById('viewport-wrapper');
       const root = document.getElementById('app-root');
       const stickyBar = document.getElementById('desktop-sticky-bar');
 
-      const productMainInner = `
-        <main class="${isMobile ? 'px-3.5 py-3' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
-          <!-- Breadcrumbs -->
-          <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 text-[11px] text-[#64748B] mb-4">
-            ${prod.breadcrumbs.map((b, i) => `
-              ${i > 0 ? '<span class="text-slate-300">/</span>' : ''}
-              <span class="${i === prod.breadcrumbs.length - 1 ? 'text-[#0F172A] font-semibold' : 'hover:text-[#006BFF] cursor-pointer'}">${b}</span>
-            `).join('')}
-          </nav>
+      const breadcrumbsHtml = `
+        <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 text-[11px] text-[#64748B] ${isMobile ? 'mb-3' : 'mb-4'}">
+          ${prod.breadcrumbs.map((b, i) => `
+            ${i > 0 ? '<span class="text-slate-300" aria-hidden="true">/</span>' : ''}
+            ${i === prod.breadcrumbs.length - 1
+              ? `<span aria-current="page" class="text-[#0F172A] font-semibold">${b}</span>`
+              : `<button type="button" onclick="handleBreadcrumbClick(${i})" class="hover:text-[#006BFF] hover:underline transition-colors">${b}</button>`}
+          `).join('')}
+        </nav>`;
 
-          <!-- 3-USTUNLI UNIVERSAL PDP GRID (Asaxiy.uz 1370px kengligi) -->
-          <div class="grid ${isMobile ? 'grid-cols-1 gap-4' : 'grid-cols-1 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)_minmax(0,0.92fr)] gap-5 items-start'}">
+      const pdpGridHtml = isMobile ? `
+        <!-- MOBIL KONVERSIYA TARTIBI: Sarlavha/Reyting -> Ixcham Galereya -> Variantlar -> Narx/Yetkazish/Xarid -> Xususiyatlar/Brend -->
+        <div class="space-y-3">
+          ${renderMobileProductHeader()}
+          ${renderGallery()}
+          ${renderMobileVariantCard()}
+          ${renderBuyBox()}
+          ${renderMobileSpecsAndBrand()}
+        </div>
+      ` : `
+        <!-- PLANSHET (2 USTUN: 768–1023px) VA KENG DESKTOP (3 USTUN: 1024px+) -->
+        <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)_minmax(0,0.92fr)] gap-5 items-start">
+          <div class="min-w-0 md:col-start-1 md:row-start-1 lg:col-start-1 lg:row-start-1">
             ${renderGallery()}
+          </div>
+          <div class="min-w-0 md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1">
             ${renderCenterColumn()}
+          </div>
+          <div class="min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-[64px] lg:col-start-3 lg:row-start-1 lg:row-span-1 lg:static">
             ${renderBuyBox()}
           </div>
+        </div>
+      `;
 
+      const productMainInner = `
+        <main class="${isMobile ? 'px-3.5 py-3' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
+          ${breadcrumbsHtml}
+          ${pdpGridHtml}
           ${renderBundle()}
           ${renderDetailsAndFeedback()}
         </main>`;
@@ -4860,48 +5367,21 @@
             ? renderWishlistPage()
             : productMainInner;
 
-      if (isMobile) {
+      if (simulatedMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full py-2 flex justify-center bg-[#E2E8F0] min-h-[calc(100vh-48px)]';
-        const cartItem = state.cart.find(i => i.key === pricing.variantKey);
-        const asaxiy12 = calcAsaxiyInstallment(pricing.price, 12, state.userMode === 'investor');
-
         root.innerHTML = `
           <div class="mobile-viewport-shell">
             ${renderHeader()}
             <div class="mobile-scroll-area">${mainView}</div>
-            ${state.page === 'product' ? `
-              <div class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-[#E4E8EF] px-4 py-3 flex items-center justify-between gap-3 z-20">
-                ${prod.outOfStock ? `
-                  <div>
-                    <div class="text-[11px] font-bold text-[#64748B] leading-tight">Sotuvda yo‘q</div>
-                    <div class="text-sm font-extrabold text-[#64748B]">${formatPrice(pricing.price)}</div>
-                  </div>
-                  <button onclick="toggleRestockAlert('${prod.id}')" class="flex-1 h-11 rounded-xl ${state.restockAlerts.has(prod.id) ? 'bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C]' : 'bg-[#006BFF] text-white'} font-bold text-xs flex items-center justify-center gap-1.5">
-                    ${ico(state.restockAlerts.has(prod.id) ? 'check' : 'bell', 'w-4 h-4')}
-                    <span>${state.restockAlerts.has(prod.id) ? 'Xabarnoma yoqildi' : 'Kelganda xabar berish'}</span>
-                  </button>
-                ` : `
-                  <div>
-                    <div class="text-base font-extrabold text-[#0F172A] leading-tight">${formatPrice(pricing.price)}</div>
-                    <div class="text-[11px] font-semibold text-[#007C7C]">${formatPrice(asaxiy12.monthly)}/oy</div>
-                  </div>
-                  ${state.buyMode === 'installment' ? `
-                    <button onclick="openQuickBuy('installment')" class="flex-1 h-11 rounded-xl bg-[#F26500] hover:bg-[#DC5A00] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-[0_6px_14px_-6px_rgba(242,101,0,0.48)]">
-                      <span>Bo‘lib to‘lashga olish</span>
-                    </button>
-                  ` : `
-                    <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="flex-1 h-11 rounded-xl bg-[#006BFF] text-white font-bold text-xs flex items-center justify-center gap-1.5">
-                      ${ico('cart', 'w-4 h-4')}
-                      <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
-                    </button>
-                  `}
-                `}
-              </div>
-            ` : ''}
+            ${state.page === 'product' ? renderMobileBottomBar(prod, pricing) : ''}
           </div>`;
+      } else if (isMobile) {
+        stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        wrapper.className = 'w-full min-h-screen overflow-x-hidden pb-[82px]';
+        root.innerHTML = `${renderHeader()}${mainView}${state.page === 'product' ? renderMobileBottomBar(prod, pricing) : ''}`;
       } else {
-        wrapper.className = 'w-full min-h-screen';
+        wrapper.className = 'w-full min-h-screen overflow-x-clip';
         root.innerHTML = `${renderHeader()}${mainView}`;
         if (state.page === 'product') renderStickyBar();
         else stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
@@ -5031,7 +5511,84 @@
 
     function selectFormat(formatId) {
       state.selectedFormat = formatId;
+      const fmt = PRODUCTS.book.formats.find(f => f.id === formatId);
+      if (fmt && fmt.digital) {
+        state.buyMode = 'cash';
+      }
       renderApp();
+    }
+
+    function toggleDeliveryPicker() {
+      state.deliveryPickerOpen = !state.deliveryPickerOpen;
+      state.rewardPopoverOpen = false;
+      state.investRatePopoverOpen = false;
+      state.installHelpOpen = false;
+      state.sharePopoverOpen = false;
+      renderApp();
+    }
+
+    function selectDeliveryZone(zoneId) {
+      const z = DELIVERY_ZONES.find(item => item.id === zoneId);
+      if (!z) return;
+      state.deliveryZoneId = z.id;
+      state.selectedCity = z.city;
+      state.deliveryPickerOpen = false;
+      renderApp();
+      showToast(`Yetkazib berish hududi: ${z.label}`);
+    }
+
+    function handleBreadcrumbClick(idx) {
+      const prod = PRODUCTS[state.productKey];
+      if (idx === 0) {
+        openProductPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Asaxiy bosh sahifasi');
+        return;
+      }
+      if (idx === 1) {
+        const catMap = { iphone: 'smartphones', pad7: 'smartphones', macbook: 'laptops', book: 'books' };
+        state.activeCatalogId = catMap[prod.id] || 'smartphones';
+        if (!isCompactMobile()) {
+          state.catalogOpen = true;
+          renderApp();
+        } else {
+          showToast(`${prod.breadcrumbs[1]} bo‘limi — demo`);
+        }
+        return;
+      }
+      showToast(`${prod.breadcrumbs[idx]} brendi mahsulotlari`);
+    }
+
+    function addAltLaptopToCart(altId) {
+      const alt = OOS_LAPTOP_ALTERNATIVES.find(a => a.id === altId);
+      if (!alt) return;
+      const existing = state.cart.find(i => i.key === alt.id);
+      if (existing) existing.qty += 1;
+      else {
+        state.cart.push({
+          key: alt.id,
+          productKey: 'macbook',
+          title: alt.title,
+          brand: alt.brand,
+          variant: alt.specLine,
+          price: alt.price,
+          oldPrice: alt.oldPrice,
+          qty: 1,
+          selected: true,
+        });
+      }
+      renderApp();
+      showToast(`${alt.title} savatchaga qo‘shildi`);
+    }
+
+    let quickBuyContext = null;
+
+    function openQuickBuyAltLaptop(altId) {
+      const alt = OOS_LAPTOP_ALTERNATIVES.find(a => a.id === altId);
+      if (!alt) return;
+      quickBuyContext = { type: 'alt', altId, mode: 'cash' };
+      renderQuickBuyModal();
+      openModal('quickbuy-modal');
     }
 
     function setBuyMode(mode) {
@@ -5439,19 +5996,20 @@
     function addBundleToCart() {
       const prod = PRODUCTS[state.productKey];
       addCurrentToCart();
-      const selectedExtras = prod.bundle.filter(b => state.bundleChecked[b.id]);
+      const selectedExtras = getProductBundles().filter(b => state.bundleChecked[b.id]);
       selectedExtras.forEach(b => {
         const discPrice = Math.round(b.price * 0.9);
-        const existing = state.cart.find(i => i.key === b.id);
+        const itemKey = b.matchedColorName ? `${b.id}-${b.matchedColorName.toLowerCase().replace(/\s+/g, '-')}` : b.id;
+        const existing = state.cart.find(i => i.key === itemKey);
         if (existing) existing.qty += 1;
         else {
           state.cart.push({
-            key: b.id,
+            key: itemKey,
             bundleId: b.id,
             productKey: prod.id,
             title: b.name,
             brand: prod.brand.name,
-            variant: 'To‘plam (-10%)',
+            variant: b.matchedColorName ? `To‘plam (-10%) · ${b.matchedColorName}` : 'To‘plam (-10%)',
             price: discPrice,
             oldPrice: b.price,
             qty: 1,
@@ -5537,25 +6095,119 @@
       m.classList.remove('flex');
     }
 
-    function openQuickBuyFor(productKey, mode) {
-      const pricing = getPricingFor(productKey);
+    function setQuickBuyDelivery(method) {
+      state.quickBuyDelivery = method;
+      renderQuickBuyModal();
+      applyLanguageToElement(document.getElementById('quickbuy-modal'));
+    }
+
+    function renderQuickBuyModal() {
+      if (!quickBuyContext) return;
       const isInvestor = state.userMode === 'investor';
-      const inst = calcAsaxiyInstallment(pricing.price, state.installmentMonths, isInvestor);
-      const isInst = mode === 'installment';
+      const deliv = getDeliveryInfo();
+      let title, skuCode, isDigital, isInst, basePrice, offer;
+
+      if (quickBuyContext.type === 'alt') {
+        const alt = OOS_LAPTOP_ALTERNATIVES.find(a => a.id === quickBuyContext.altId);
+        if (!alt) return;
+        title = alt.title;
+        skuCode = alt.artikul;
+        isDigital = false;
+        isInst = false;
+        basePrice = alt.price;
+      } else {
+        const productKey = quickBuyContext.productKey;
+        const pricing = getPricingFor(productKey);
+        const skuInfo = getSkuInfo(productKey);
+        title = getTitleFor(productKey);
+        skuCode = skuInfo.artikul;
+        isDigital = pricing.isDigital;
+        isInst = !isDigital && quickBuyContext.mode === 'installment';
+        basePrice = pricing.price;
+        offer = getSelectedInstallmentOffer(productKey);
+      }
+
+      const deliveryCost = isDigital ? 0 : (state.quickBuyDelivery === 'pickup' ? 0 : (isInvestor ? 0 : deliv.regularCourierCost));
+      const grandTotal = (isInst ? offer.total : basePrice) + deliveryCost;
+
       document.getElementById('quickbuy-content').innerHTML = `
-        <span class="text-[11px] font-bold uppercase tracking-wider ${isInst ? 'text-[#C2410C]' : 'text-[#006BFF]'}">${isInst ? 'Bo‘lib to‘lash' : 'Xoziroq xarid qilish'}</span>
-        <h3 class="font-bold text-lg text-[#0F172A] mt-1">${getTitleFor(productKey)}</h3>
-        <div class="mt-3 p-3.5 rounded-xl ${isInst ? 'bg-[#FFF8F3] border border-[#FED7B3]' : 'bg-[#F5F7FA] border border-[#E4E8EF]'} flex items-center justify-between">
-          <span class="text-xs text-[#64748B]">${isInst ? `${state.installmentMonths} oyga oylik` : 'To‘lov summasi'}</span>
-          <span class="text-base font-extrabold text-[#0F172A]">${isInst ? formatPrice(inst.monthly) : formatPrice(pricing.price)}</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider ${isInst ? 'text-[#C2410C]' : 'text-[#006BFF]'}">
+          ${isInst ? 'Bo‘lib to‘lashga ariza' : isDigital ? 'Raqamli xarid' : '1 klikda buyurtma arizasi'}
+        </span>
+        <h3 class="font-bold text-base sm:text-lg text-[#0F172A] mt-1 leading-snug">${title}</h3>
+        <div class="text-[11px] text-[#64748B] mt-0.5">Artikul: <b class="text-[#0F172A]">${skuCode}</b></div>
+
+        <!-- Tanlangan to‘lov taklifi (kartochka bilan 100% mos) -->
+        <div class="mt-3 p-3.5 rounded-xl ${isInst ? 'bg-[#FFF8F3] border border-[#FED7B3]' : 'bg-[#F5F7FA] border border-[#E4E8EF]'} space-y-2 text-xs">
+          ${isInst ? `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[#64748B]">Hamkor va muddat</span>
+              <span class="font-bold text-[#0F172A]">${offer.providerName} · ${offer.months} oy</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[#64748B]">Oylik to‘lov</span>
+              <span class="text-base font-extrabold ${offer.isInvestorDiscounted ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${formatPrice(offer.monthly)}/oy</span>
+            </div>
+            <div class="pt-2 border-t border-[#FED7B3]/70 flex items-center justify-between gap-2">
+              <span class="text-[#64748B]">Umumiy qiymat</span>
+              <span class="font-extrabold text-[#0F172A]">${formatPrice(offer.total)}</span>
+            </div>
+          ` : `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[#64748B]">Mahsulot narxi</span>
+              <span class="text-base font-extrabold text-[#0F172A]">${formatPrice(basePrice)}</span>
+            </div>
+          `}
         </div>
-        <form onsubmit="submitQuickBuy(event)" class="mt-4 space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-[#0F172A] mb-1">Telefon raqamingiz</label>
-            <input type="tel" required placeholder="+998 90 123 45 67" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+
+        <!-- Olish / yetkazib berish sharti (tasdiqlashdan oldin aniq ko‘rsatiladi) -->
+        ${isDigital ? `
+          <div class="mt-3 p-3 rounded-xl bg-[#EDF4FF]/70 border border-[#BFDBFE] text-xs flex items-start gap-2">
+            ${ico('zap', 'w-4 h-4 text-[#006BFF] mt-0.5')}
+            <div>
+              <div class="font-bold text-[#0F172A]">Asaxiy Books ilovasida darhol ochiladi</div>
+              <div class="text-[11px] text-[#475569]">Yetkazib berish talab etilmaydi · Bepul</div>
+            </div>
           </div>
-          <button type="submit" class="w-full h-11 rounded-xl ${isInst ? 'bg-[#F26500] hover:bg-[#DC5A00]' : 'bg-[#006BFF] hover:bg-[#0052CC]'} text-white font-bold text-sm transition-colors">Buyurtmani tasdiqlash</button>
+        ` : `
+          <div class="mt-3 space-y-1.5">
+            <div class="text-xs font-semibold text-[#0F172A]">Qabul qilish usuli (${deliv.zone.label})</div>
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="Qabul qilish usuli">
+              <button type="button" onclick="setQuickBuyDelivery('courier')" aria-pressed="${state.quickBuyDelivery === 'courier'}" class="p-2.5 rounded-xl border text-left transition-all ${state.quickBuyDelivery === 'courier' ? 'border-[#006BFF] bg-[#EDF4FF]/60' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
+                <div class="text-xs font-bold text-[#0F172A]">Kuryer · ${deliv.courierEta}</div>
+                <div class="text-[11px] ${isInvestor ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'}">${isInvestor ? 'Bepul (Invest)' : formatPrice(deliv.regularCourierCost)}</div>
+              </button>
+              <button type="button" onclick="setQuickBuyDelivery('pickup')" aria-pressed="${state.quickBuyDelivery === 'pickup'}" class="p-2.5 rounded-xl border text-left transition-all ${state.quickBuyDelivery === 'pickup' ? 'border-[#006BFF] bg-[#EDF4FF]/60' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
+                <div class="text-xs font-bold text-[#0F172A]">Punkt · ${deliv.pickupEta}</div>
+                <div class="text-[11px] text-[#007C7C] font-semibold">Bepul</div>
+              </button>
+            </div>
+            ${!isInst && deliveryCost > 0 ? `
+              <div class="pt-1 flex items-center justify-between text-xs">
+                <span class="text-[#64748B]">Jami (yetkazib berish bilan)</span>
+                <span class="font-extrabold text-[#0F172A]">${formatPrice(grandTotal)}</span>
+              </div>
+            ` : ''}
+          </div>
+        `}
+
+        <form onsubmit="submitQuickBuy(event)" class="mt-3.5 space-y-3">
+          <div>
+            <label for="qb-phone" class="block text-xs font-semibold text-[#0F172A] mb-1">Telefon raqamingiz</label>
+            <input id="qb-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+          </div>
+          <button type="submit" class="w-full h-11 rounded-xl ${isInst ? 'bg-[#F26500] hover:bg-[#DC5A00]' : 'bg-[#006BFF] hover:bg-[#0052CC]'} text-white font-bold text-sm transition-colors">
+            ${isDigital ? 'Xaridni rasmiylashtirish' : 'Buyurtma so‘rovini yuborish'}
+          </button>
+          <p class="text-[11px] text-[#64748B] text-center leading-snug">
+            ${isDigital ? 'To‘lov tasdiqlangach, kitob Asaxiy Books kutubxonangizda ochiladi' : 'Operator 10 daqiqa ichida qo‘ng‘iroq qilib buyurtma va yetkazib berishni tasdiqlaydi'}
+          </p>
         </form>`;
+    }
+
+    function openQuickBuyFor(productKey, mode) {
+      quickBuyContext = { type: 'product', productKey, mode };
+      renderQuickBuyModal();
       openModal('quickbuy-modal');
     }
 
@@ -5653,7 +6305,7 @@
           </div>
           <div class="p-3 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-white text-[#007C7C] flex items-center justify-center shrink-0">${ico('truck', 'w-4 h-4')}</span>
-            <div class="text-xs"><b class="text-[#007C7C]">Bepul yetkazib berish</b> — barcha tovarlar uchun summadan qat’i nazar bepul.</div>
+            <div class="text-xs"><b class="text-[#007C7C]">Bepul kuryer yetkazib berish</b> — barcha jismoniy tovarlarda (oddiy xaridorlarda 30 000–45 000 so‘m) bepul.</div>
           </div>
           <div class="p-3 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-white text-[#007C7C] flex items-center justify-center shrink-0">${ico('percent', 'w-4 h-4')}</span>
@@ -5893,7 +6545,7 @@
     // Popoverlarni tashqarisiga bosganda yopish
     document.addEventListener('click', () => {
       closeSearchDropdown();
-      if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen) {
+      if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen) {
         state.rewardPopoverOpen = false;
         state.investRatePopoverOpen = false;
         state.installHelpOpen = false;
@@ -5901,6 +6553,7 @@
         state.catalogOpen = false;
         state.cityPopoverOpen = false;
         state.profileMenuOpen = false;
+        state.deliveryPickerOpen = false;
         renderApp();
       }
     });
@@ -5915,7 +6568,7 @@
         }
         closeSearchDropdown();
         ['quickbuy-modal', 'pricewatch-modal', 'invest-modal', 'question-modal', 'review-modal', 'excerpt-modal'].forEach(closeModal);
-        if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen) {
+        if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen) {
           state.rewardPopoverOpen = false;
           state.investRatePopoverOpen = false;
           state.installHelpOpen = false;
@@ -5923,6 +6576,7 @@
           state.catalogOpen = false;
           state.cityPopoverOpen = false;
           state.profileMenuOpen = false;
+          state.deliveryPickerOpen = false;
           renderApp();
         }
         return;
@@ -5943,14 +6597,24 @@
     }
 
     window.addEventListener('scroll', () => {
-      if (state.viewport === 'mobile' || state.page !== 'product') return;
+      if (isCompactMobile() || state.page !== 'product') return;
       const bar = document.getElementById('desktop-sticky-bar');
       if (window.scrollY > 520) bar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
       else bar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
     });
 
+    let lastCompactMobile = null;
+    window.addEventListener('resize', () => {
+      const nowCompact = isCompactMobile();
+      if (lastCompactMobile !== null && nowCompact !== lastCompactMobile) {
+        lastCompactMobile = nowCompact;
+        renderApp();
+      }
+    });
+
     // Dastlabki render
     window.onload = function () {
+      lastCompactMobile = isCompactMobile();
       renderApp();
     };
   </script>

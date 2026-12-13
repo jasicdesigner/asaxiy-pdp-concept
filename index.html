@@ -3399,7 +3399,9 @@
         : null;
 
       return `
-        <aside class="min-w-0 bg-white rounded-2xl border border-[#E6EAF0] shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-4 sm:p-5 space-y-4">
+        <aside class="min-w-0 rounded-[20px] ${!isDigital ? 'bg-[#F2F5F9]' : 'bg-white'} border border-[#E4E8EF] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <!-- YUQORI OQ NARX VA XARID KARTASI (Pastki yetkazish bloki ustida nafis yumaloq ajralib turadi) -->
+          <div class="relative z-10 bg-white rounded-[19px] p-4 sm:p-5 space-y-4 ${!isDigital ? 'shadow-[0_1px_0_0_rgba(226,232,240,0.95),0_10px_24px_-16px_rgba(15,23,42,0.18)]' : ''}">
           ${!isDigital ? `
             <!-- Rejim tanlagich: To‘liq to‘lov / Bo‘lib to‘lash -->
             <div class="grid grid-cols-2 p-1 rounded-[12px] bg-[#F1F5F9]" role="tablist" aria-label="To‘lov usuli">
@@ -3661,14 +3663,15 @@
               </div>
             </div>
           `}
+          </div>
 
-          <!-- Yetkazib berish ma’lumotlari + Shahar/Tuman tanlagichi -->
+          <!-- Yetkazib berish ma’lumotlari + Shahar/Tuman tanlagichi (Narx kartasiga yaxlit ulangan pastki blok) -->
           ${!isDigital ? `
-            <div class="pt-4 border-t border-[#EEF2F6] space-y-3">
+            <div class="relative px-4 sm:px-5 pt-4 pb-4 sm:pb-5 space-y-3 rounded-b-[19px]">
               <!-- Hudud tanlagich sarlavhasi (ramkasiz, toza tipografik qator) -->
               <div class="relative flex items-center justify-between gap-2">
                 <span class="text-[13.5px] font-medium text-[#64748B] shrink-0">Yetkazib berish</span>
-                <button type="button" onclick="event.stopPropagation(); toggleDeliveryPicker()" aria-expanded="${state.deliveryPickerOpen}" class="inline-flex items-center gap-1 px-2 py-0.5 -mr-2 rounded-lg hover:bg-[#EDF4FF] text-[13.5px] font-bold text-[#006BFF] transition-colors min-w-0 max-w-[70%]">
+                <button type="button" onclick="event.stopPropagation(); toggleDeliveryPicker()" aria-expanded="${state.deliveryPickerOpen}" class="inline-flex items-center gap-1 px-2 py-0.5 -mr-2 rounded-lg hover:bg-white/90 text-[13.5px] font-bold text-[#006BFF] transition-colors min-w-0 max-w-[70%]">
                   ${ico('mapPin', 'w-4 h-4 shrink-0')}
                   <span class="truncate">${deliv.zone.label}</span>
                   ${ico('chevronDown', `w-3.5 h-3.5 shrink-0 transition-transform ${state.deliveryPickerOpen ? 'rotate-180' : ''}`)}
@@ -3693,7 +3696,7 @@
                 <!-- Kuryer -->
                 <div class="flex items-center justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
-                    <span class="w-10 h-10 rounded-xl bg-[#F5F7FA] text-[#475569] flex items-center justify-center shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-white border border-[#E6EAF0] text-[#475569] shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex items-center justify-center shrink-0">
                       ${ico('truck', 'w-5 h-5')}
                     </span>
                     <div class="min-w-0">
@@ -3714,7 +3717,7 @@
                 <!-- Olib ketish punkti -->
                 <div class="flex items-center justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
-                    <span class="w-10 h-10 rounded-xl bg-[#F5F7FA] text-[#475569] flex items-center justify-center shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-white border border-[#E6EAF0] text-[#475569] shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex items-center justify-center shrink-0">
                       ${ico('mapPin', 'w-5 h-5')}
                     </span>
                     <div class="min-w-0">

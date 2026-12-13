@@ -153,6 +153,11 @@
       to { opacity: 1; transform: translateX(0); }
     }
     .mega-content-glide { animation: megaContentGlide 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Skroll paytida yuqorida qoladigan asosiy logo qatori soyasi */
+    #site-sticky-header.is-stuck {
+      box-shadow: 0 10px 28px -16px rgba(15, 23, 42, 0.22);
+    }
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -225,10 +230,10 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- DESKTOP STICKY SKROL PANELI                                           -->
+  <!-- DESKTOP STICKY SKROL PANELI (Asosiy logo qatori ostidan silliq chiqadi) -->
   <!-- ===================================================================== -->
-  <div id="desktop-sticky-bar" class="fixed top-12 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E4E8EF] transform -translate-y-full opacity-0 pointer-events-none transition-all duration-200">
-    <div id="sticky-bar-content" class="max-w-[1370px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4"></div>
+  <div id="desktop-sticky-bar" class="fixed top-[116px] left-0 right-0 z-[35] bg-white/95 backdrop-blur-md border-b border-[#E4E8EF] shadow-[0_10px_24px_-18px_rgba(15,23,42,0.18)] transform -translate-y-full opacity-0 pointer-events-none transition-all duration-200">
+    <div id="sticky-bar-content" class="max-w-[1370px] mx-auto px-4 lg:px-6 h-14 flex items-center justify-between gap-4"></div>
   </div>
 
   <!-- ===================================================================== -->
@@ -2605,68 +2610,70 @@
 
     function renderHeader() {
       const isMobile = isCompactMobile();
+      const simulatedMobile = isSimulatedMobile();
       const isInvestor = state.userMode === 'investor';
       const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
       const wishCount = state.wishlist.size;
       const compareCount = state.compared.size;
       const activeCat = MEGA_CATALOG.find(c => c.id === state.activeCatalogId) || MEGA_CATALOG[0];
+      const stickyTopCls = simulatedMobile ? 'top-0 z-30' : 'top-12 z-40';
 
       return `
-        <header class="bg-white border-b border-[#E4E8EF] relative z-30">
-          <!-- 1-QATLAM: IXCHAM UTILITY STRIP (Desktop + Mobil uchun til tanlagich bilan) -->
-          ${!isMobile ? `
-            <div class="bg-[#F8FAFC] border-b border-[#EEF2F6]">
-              <div class="max-w-[1370px] mx-auto px-4 lg:px-6 h-9 flex items-center justify-end gap-4 text-[12px] text-[#475569]">
-                <button onclick="openInvestModal()" class="inline-flex items-center gap-1.5 font-semibold text-[#007C7C] hover:underline whitespace-nowrap">
-                  ${isInvestor ? HAVASKOR_MEDALLION(14) : ico('gem', 'w-3.5 h-3.5')}
-                  <span>${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest — 2% keshbek'}</span>
-                </button>
-                <span class="w-px h-3.5 bg-[#E2E8F0]"></span>
-                <button onclick="showToast('Asaxiy olib ketish punktlari xaritasi')" class="inline-flex items-center gap-1.5 hover:text-[#006BFF] transition-colors whitespace-nowrap">
-                  ${ico('mapPin', 'w-3.5 h-3.5 text-[#64748B]')}
-                  <span>Olib ketish punktlari</span>
-                </button>
-                <span class="w-px h-3.5 bg-[#E2E8F0]"></span>
-                <div class="inline-flex items-center gap-2 whitespace-nowrap">
-                  <a href="tel:+998712000105" onclick="event.preventDefault(); showToast('Asaxiy aloqa markazi: +998 71 200 01 05')" class="inline-flex items-center gap-1.5 font-bold text-[#0F172A] hover:text-[#006BFF] transition-colors">
-                    ${ico('phone', 'w-3.5 h-3.5 text-[#006BFF]')}
-                    <span>+998 71 200 01 05</span>
+        <!-- 1-QATLAM: IXCHAM UTILITY STRIP (Skroll paytida yuqoriga ketib yashirinadi) -->
+        ${!isMobile ? `
+          <div class="bg-[#F8FAFC] border-b border-[#EEF2F6] relative z-30">
+            <div class="max-w-[1370px] mx-auto px-4 lg:px-6 h-9 flex items-center justify-end gap-4 text-[12px] text-[#475569]">
+              <button onclick="openInvestModal()" class="inline-flex items-center gap-1.5 font-semibold text-[#007C7C] hover:underline whitespace-nowrap">
+                ${isInvestor ? HAVASKOR_MEDALLION(14) : ico('gem', 'w-3.5 h-3.5')}
+                <span>${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest — 2% keshbek'}</span>
+              </button>
+              <span class="w-px h-3.5 bg-[#E2E8F0]"></span>
+              <button onclick="showToast('Asaxiy olib ketish punktlari xaritasi')" class="inline-flex items-center gap-1.5 hover:text-[#006BFF] transition-colors whitespace-nowrap">
+                ${ico('mapPin', 'w-3.5 h-3.5 text-[#64748B]')}
+                <span>Olib ketish punktlari</span>
+              </button>
+              <span class="w-px h-3.5 bg-[#E2E8F0]"></span>
+              <div class="inline-flex items-center gap-2 whitespace-nowrap">
+                <a href="tel:+998712000105" onclick="event.preventDefault(); showToast('Asaxiy aloqa markazi: +998 71 200 01 05')" class="inline-flex items-center gap-1.5 font-bold text-[#0F172A] hover:text-[#006BFF] transition-colors">
+                  ${ico('phone', 'w-3.5 h-3.5 text-[#006BFF]')}
+                  <span>+998 71 200 01 05</span>
+                </a>
+                <div class="inline-flex items-center gap-1">
+                  <a href="https://t.me/asaxiyuz" target="_blank" rel="noopener" onclick="event.preventDefault(); showToast('Asaxiy Telegram: @asaxiyuz')" title="Telegram (@asaxiyuz)" aria-label="Telegram" class="w-6 h-6 rounded-full text-[#64748B] hover:text-[#229ED9] hover:bg-[#229ED9]/12 inline-flex items-center justify-center transition-colors">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 4.4 3.4 11c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 10.2-6.4c.5-.3.9-.1.6.2L10.1 15l-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.5-1.5Z"/></svg>
                   </a>
-                  <div class="inline-flex items-center gap-1">
-                    <a href="https://t.me/asaxiyuz" target="_blank" rel="noopener" onclick="event.preventDefault(); showToast('Asaxiy Telegram: @asaxiyuz')" title="Telegram (@asaxiyuz)" aria-label="Telegram" class="w-6 h-6 rounded-full text-[#64748B] hover:text-[#229ED9] hover:bg-[#229ED9]/12 inline-flex items-center justify-center transition-colors">
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 4.4 3.4 11c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 10.2-6.4c.5-.3.9-.1.6.2L10.1 15l-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.5-1.5Z"/></svg>
-                    </a>
-                    <a href="https://instagram.com/asaxiyuz" target="_blank" rel="noopener" onclick="event.preventDefault(); showToast('Asaxiy Instagram: @asaxiyuz')" title="Instagram (@asaxiyuz)" aria-label="Instagram" class="w-6 h-6 rounded-full text-[#64748B] hover:text-[#E1306C] hover:bg-[#E1306C]/12 inline-flex items-center justify-center transition-colors">
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                    </a>
-                  </div>
-                </div>
-                <span class="w-px h-3.5 bg-[#E2E8F0]"></span>
-
-                <!-- Til tanlagich (O‘zb / Рус) -->
-                <div class="inline-flex items-center p-0.5 rounded-lg bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
-                  <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">O‘zb</button>
-                  <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">Рус</button>
+                  <a href="https://instagram.com/asaxiyuz" target="_blank" rel="noopener" onclick="event.preventDefault(); showToast('Asaxiy Instagram: @asaxiyuz')" title="Instagram (@asaxiyuz)" aria-label="Instagram" class="w-6 h-6 rounded-full text-[#64748B] hover:text-[#E1306C] hover:bg-[#E1306C]/12 inline-flex items-center justify-center transition-colors">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                  </a>
                 </div>
               </div>
-            </div>
-          ` : `
-            <div class="bg-[#F8FAFC] border-b border-[#EEF2F6]">
-              <div class="px-3.5 h-8 flex items-center justify-between gap-2 text-[11px]">
-                <button onclick="openInvestModal()" class="inline-flex items-center gap-1 font-semibold text-[#007C7C] truncate min-w-0">
-                  ${isInvestor ? HAVASKOR_MEDALLION(13) : ico('gem', 'w-3 h-3')}
-                  <span class="truncate">${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest — 2% keshbek'}</span>
-                </button>
-                <div class="inline-flex items-center p-0.5 rounded-md bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
-                  <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="px-2 py-0.5 rounded text-[10px] font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">O‘zb</button>
-                  <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="px-2 py-0.5 rounded text-[10px] font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">Рус</button>
-                </div>
+              <span class="w-px h-3.5 bg-[#E2E8F0]"></span>
+
+              <!-- Til tanlagich (O‘zb / Рус) -->
+              <div class="inline-flex items-center p-0.5 rounded-lg bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
+                <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">O‘zb</button>
+                <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">Рус</button>
               </div>
             </div>
-          `}
+          </div>
+        ` : `
+          <div class="bg-[#F8FAFC] border-b border-[#EEF2F6]">
+            <div class="px-3.5 h-8 flex items-center justify-between gap-2 text-[11px]">
+              <button onclick="openInvestModal()" class="inline-flex items-center gap-1 font-semibold text-[#007C7C] truncate min-w-0">
+                ${isInvestor ? HAVASKOR_MEDALLION(13) : ico('gem', 'w-3 h-3')}
+                <span class="truncate">${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest — 2% keshbek'}</span>
+              </button>
+              <div class="inline-flex items-center p-0.5 rounded-md bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
+                <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="px-2 py-0.5 rounded text-[10px] font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">O‘zb</button>
+                <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="px-2 py-0.5 rounded text-[10px] font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">Рус</button>
+              </div>
+            </div>
+          </div>
+        `}
 
-          <!-- 2-QATLAM: ASOSIY HARAKAT PANELI (Logo + Bo‘limlar + Keng Smart Qidiruv + 4 ta asosiy tugma) -->
-          <div class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[72px]'} flex items-center justify-between gap-3 lg:gap-5">
+        <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
+        <header id="site-sticky-header" class="sticky ${stickyTopCls} bg-white/95 backdrop-blur-md border-b border-[#E4E8EF] transition-shadow duration-200">
+          <div class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[68px]'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
             <div class="flex items-center gap-3.5 shrink-0">
               <button onclick="openProductPage()" aria-label="Asaxiy bosh sahifa" class="flex items-center">
@@ -2774,39 +2781,20 @@
             </div>
           </div>
 
-          <!-- MOBIL QIDIRUV VA KATEGORIYALAR -->
           ${isMobile ? `
-            <div class="px-3.5 pb-2.5 space-y-2">
-              <form onsubmit="event.preventDefault(); showToast('Qidiruv natijalari — demo');" class="flex items-center h-10 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden">
+            <!-- Mobil qidiruv qatori (Logo bilan birga tepada saqlanadi) -->
+            <div class="px-3.5 pb-2.5">
+              <form onsubmit="event.preventDefault(); showToast('Qidiruv natijalari — demo');" class="flex items-center h-9 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden">
                 <span class="pl-3 text-[#94A3B8]">${ico('search', 'w-4 h-4')}</span>
                 <input type="text" placeholder="Mahsulot yoki artikul qidirish..." aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-2 bg-transparent text-xs focus:outline-none min-w-0" />
                 <button type="button" onclick="showToast('Rasm orqali qidiruv — kamera')" title="Rasm orqali qidirish" aria-label="Rasm orqali qidirish" class="w-9 h-full text-[#64748B] hover:text-[#006BFF] flex items-center justify-center shrink-0">${ico('camera', 'w-4 h-4')}</button>
               </form>
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                ${HEADER_CATEGORIES.map(c => `
-                  <button onclick="handleHeaderCategory('${c.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 transition-colors bg-[#F5F7FA] text-[#0F172A] hover:text-[#006BFF]">
-                    ${c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'" />` : ''}
-                    <span>${c.label}</span>
-                  </button>`).join('')}
-              </div>
             </div>
           ` : `
-            <!-- 3-QATLAM: KATEGORIYA MENYUSI (Bir xil toza qora matn + rasmiy Super narx ikoni) -->
-            <nav aria-label="Asosiy kategoriyalar" class="border-t border-[#F1F5F9] bg-white">
-              <div class="max-w-[1370px] mx-auto px-4 lg:px-6 h-12 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-                ${HEADER_CATEGORIES.map(c => `
-                  <button onclick="handleHeaderCategory('${c.id}')" class="px-2 h-9 rounded-lg text-[13.5px] font-medium text-[#0F172A] hover:text-[#006BFF] whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0">
-                    ${c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-[22px] h-[22px] object-contain shrink-0" onerror="this.style.display='none'" />` : ''}
-                    <span>${c.label}</span>
-                  </button>`).join('')}
-              </div>
-            </nav>
-
-            <!-- INTERAKTIV MEGA-MENYU ("Bo‘limlar" bosilganda ochiladi) -->
+            <!-- INTERAKTIV MEGA-MENYU ("Bo‘limlar" bosilganda sticky logo qatori ostidan ochiladi) -->
             ${state.catalogOpen ? `
               <div id="mega-catalog-panel" onclick="event.stopPropagation()" class="mega-panel-enter absolute left-0 right-0 top-full z-40 bg-white border-t border-b border-[#E4E8EF] shadow-[0_24px_48px_-16px_rgba(15,23,42,0.16)]">
                 <div class="max-w-[1370px] mx-auto px-4 lg:px-6 py-5 grid grid-cols-[270px_minmax(0,1fr)] gap-6 h-[336px] items-stretch">
-                  <!-- Chap: Asosiy bo‘limlar ro‘yxati + silliq sirpanuvchi faol indikator -->
                   <div id="mega-catalog-sidebar" onmouseleave="cancelCatalogHover()" class="relative border-r border-[#F1F5F9] pr-4 flex flex-col gap-1">
                     <div id="mega-cat-pill" aria-hidden="true" class="pointer-events-none absolute left-0 right-4 top-0 h-10 rounded-xl bg-[#EDF4FF] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]" style="transform: translateY(${Math.max(0, MEGA_CATALOG.findIndex(c => c.id === state.activeCatalogId)) * 44}px)"></div>
                     ${MEGA_CATALOG.map((cat, idx) => {
@@ -2824,7 +2812,6 @@
                     }).join('')}
                   </div>
 
-                  <!-- O‘ng qism: Ichki kategoriyalar va promo karta (faqat shu blok yangilanadi) -->
                   <div id="mega-catalog-content" class="min-w-0 h-full">
                     ${renderMegaCatalogContent(activeCat)}
                   </div>
@@ -2832,7 +2819,30 @@
               </div>
             ` : ''}
           `}
-        </header>`;
+        </header>
+
+        <!-- 3-QATLAM: GORIZONTAL KATEGORIYA MENYUSI (Skroll qilinganda logo qatori ostiga kirib vaqtincha yashirinadi) -->
+        ${isMobile ? `
+          <nav aria-label="Asosiy kategoriyalar" class="bg-white border-b border-[#E4E8EF] px-3.5 py-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              ${HEADER_CATEGORIES.map(c => `
+                <button onclick="handleHeaderCategory('${c.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 transition-colors bg-[#F5F7FA] text-[#0F172A] hover:text-[#006BFF]">
+                  ${c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'" />` : ''}
+                  <span>${c.label}</span>
+                </button>`).join('')}
+            </div>
+          </nav>
+        ` : `
+          <nav aria-label="Asosiy kategoriyalar" class="bg-white border-b border-[#E4E8EF] relative z-20">
+            <div class="max-w-[1370px] mx-auto px-4 lg:px-6 h-12 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+              ${HEADER_CATEGORIES.map(c => `
+                <button onclick="handleHeaderCategory('${c.id}')" class="px-2 h-9 rounded-lg text-[13.5px] font-medium text-[#0F172A] hover:text-[#006BFF] whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0">
+                  ${c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-[22px] h-[22px] object-contain shrink-0" onerror="this.style.display='none'" />` : ''}
+                  <span>${c.label}</span>
+                </button>`).join('')}
+            </div>
+          </nav>
+        `}`;
     }
 
     function renderGallery() {
@@ -2863,7 +2873,7 @@
       const audioSecs = String(state.audioSeconds % 60).padStart(2, '0');
 
       return `
-        <section class="min-w-0 ${!isMobile ? 'lg:sticky lg:top-[64px]' : ''} bg-white rounded-2xl border border-[#E4E8EF] ${isMobile ? 'p-3' : 'p-4 sm:p-5'}">
+        <section class="min-w-0 bg-white rounded-2xl border border-[#E4E8EF] ${isMobile ? 'p-3' : 'p-4 sm:p-5'}">
           <div class="flex ${isMobile ? 'flex-col-reverse gap-2.5' : 'flex-row gap-3.5 items-start'}">
             <!-- Kichik kvadrat rasmlar -->
             <div class="flex ${isMobile ? 'flex-row justify-center gap-2 overflow-x-auto no-scrollbar' : 'flex-col gap-2.5 shrink-0'}">
@@ -5269,13 +5279,13 @@
       ` : `
         <!-- PLANSHET (2 USTUN: 768–1023px) VA KENG DESKTOP (3 USTUN: 1024px+) -->
         <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)_minmax(0,0.92fr)] gap-5 items-start">
-          <div class="min-w-0 md:col-start-1 md:row-start-1 lg:col-start-1 lg:row-start-1 lg:sticky lg:top-[64px]">
+          <div class="min-w-0 md:col-start-1 md:row-start-1 lg:col-start-1 lg:row-start-1 lg:sticky lg:top-[132px]">
             ${renderGallery()}
           </div>
           <div class="min-w-0 md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1">
             ${renderCenterColumn()}
           </div>
-          <div class="min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-[64px] lg:col-start-3 lg:row-start-1 lg:row-span-1 lg:static">
+          <div class="min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-[132px] lg:col-start-3 lg:row-start-1 lg:row-span-1 lg:static">
             ${renderBuyBox()}
           </div>
         </div>
@@ -5302,13 +5312,15 @@
         wrapper.className = 'w-full py-2 flex justify-center bg-[#E2E8F0] min-h-[calc(100vh-48px)]';
         root.innerHTML = `
           <div class="mobile-viewport-shell">
-            ${renderHeader()}
-            <div class="mobile-scroll-area">${mainView}</div>
+            <div class="mobile-scroll-area" onscroll="updateMobileShellScrollUI(this)">
+              ${renderHeader()}
+              ${mainView}
+            </div>
             ${state.page === 'product' ? renderMobileBottomBar(prod, pricing) : ''}
           </div>`;
       } else if (isMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
-        wrapper.className = 'w-full min-h-screen overflow-x-hidden pb-[82px]';
+        wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
         root.innerHTML = `${renderHeader()}${mainView}${state.page === 'product' ? renderMobileBottomBar(prod, pricing) : ''}`;
       } else {
         wrapper.className = 'w-full min-h-screen overflow-x-clip';
@@ -5319,6 +5331,7 @@
 
       if (state.lightboxOpen) renderLightbox();
       applyGlobalLanguage();
+      updateStickyScrollUI();
     }
 
     // -------------------------------------------------------------------------
@@ -6535,12 +6548,28 @@
       document.getElementById('excerpt-body').style.fontSize = state.excerptFontSize + 'px';
     }
 
-    window.addEventListener('scroll', () => {
-      if (isCompactMobile() || state.page !== 'product') return;
+    function updateMobileShellScrollUI(scroller) {
+      const stickyHeader = document.getElementById('site-sticky-header');
+      if (!stickyHeader || !scroller) return;
+      stickyHeader.classList.toggle('is-stuck', scroller.scrollTop > 32);
+    }
+
+    function updateStickyScrollUI() {
+      const stickyHeader = document.getElementById('site-sticky-header');
+      if (stickyHeader && !isSimulatedMobile()) {
+        stickyHeader.classList.toggle('is-stuck', window.scrollY > 36);
+      }
       const bar = document.getElementById('desktop-sticky-bar');
-      if (window.scrollY > 520) bar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+      if (!bar) return;
+      if (isCompactMobile() || state.page !== 'product') {
+        bar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        return;
+      }
+      if (window.scrollY > 560) bar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
       else bar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
-    });
+    }
+
+    window.addEventListener('scroll', updateStickyScrollUI, { passive: true });
 
     let lastCompactMobile = null;
     window.addEventListener('resize', () => {

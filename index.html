@@ -614,6 +614,22 @@
       'Rangi:': 'Цвет:',
       'Doimiy xotira:': 'Встроенная память:',
       'Kitob turini tanlang:': 'Выберите формат книги:',
+      'Format:': 'Формат:',
+      'Qog‘oz': 'Бумажная',
+      'Audio': 'Аудио',
+      'Elektron': 'Электронная',
+      'Til va yozuv:': 'Язык и графика:',
+      'Tili:': 'Язык:',
+      'O‘zbek (lotin)': 'Узбекский (лат.)',
+      'O‘zbek (kirill)': 'Узбекский (кир.)',
+      'O‘zbekcha (lotin)': 'Узбекский (латиница)',
+      'O‘zbekcha (kirill)': 'Узбекский (кириллица)',
+      'O‘zbekcha': 'Узбекский',
+      'Ruscha': 'Русский',
+      'Inglizcha': 'Английский',
+      'Rus tilida': 'Русский',
+      'Ingliz tilida': 'Английский',
+      'Kitob tili va yozuvi': 'Язык и графика книги',
       'Qattiq muqova': 'Твёрдый переплёт',
       'Asaxiy Books nashri': 'Издание Asaxiy Books',
       'Elektron (App)': 'Электронная (App)',
@@ -1129,6 +1145,28 @@
       [/Qattiq muqova/g, 'Твёрдый переплёт'],
       [/\(Elektron \(App\)\)/g, '(Электронная App)'],
       [/\(Audio \(App\)\)/g, '(Аудиокнига App)'],
+      [/\bQog‘oz · Lotin\b/g, 'Бумажная · Лат.'],
+      [/\bQog‘oz · Kirill\b/g, 'Бумажная · Кир.'],
+      [/\bQog‘oz · Ruscha\b/g, 'Бумажная · Рус.'],
+      [/\bQog‘oz · Inglizcha\b/g, 'Бумажная · Англ.'],
+      [/\bElektron · Lotin\b/g, 'Электронная · Лат.'],
+      [/\bElektron · Kirill\b/g, 'Электронная · Кир.'],
+      [/\bElektron · Ruscha\b/g, 'Электронная · Рус.'],
+      [/\bElektron · Inglizcha\b/g, 'Электронная · Англ.'],
+      [/\bAudio · O‘zbekcha\b/g, 'Аудио · Узб.'],
+      [/\bAudio · Ruscha\b/g, 'Аудио · Рус.'],
+      [/\bAudio · Inglizcha\b/g, 'Аудио · Англ.'],
+      [/Qog‘oz, O‘zbekcha \(lotin\)/g, 'Бумажная, Узбекский (лат.)'],
+      [/Qog‘oz, O‘zbekcha \(kirill\)/g, 'Бумажная, Узбекский (кир.)'],
+      [/Qog‘oz, Rus tilida/g, 'Бумажная, Русский'],
+      [/Qog‘oz, Ingliz tilida/g, 'Бумажная, Английский'],
+      [/Elektron, O‘zbekcha \(lotin\)/g, 'Электронная, Узбекский (лат.)'],
+      [/Elektron, O‘zbekcha \(kirill\)/g, 'Электронная, Узбекский (кир.)'],
+      [/Elektron, Rus tilida/g, 'Электронная, Русский'],
+      [/Elektron, Ingliz tilida/g, 'Электронная, Английский'],
+      [/Audio, O‘zbekcha/g, 'Аудио, Узбекский'],
+      [/Audio, Rus tilida/g, 'Аудио, Русский'],
+      [/Audio, Ingliz tilida/g, 'Аудио, Английский'],
       [/\s+smartfoni$/g, ''],
       [/Nikolas Sparks: Hayot qadri/g, 'Николас Спаркс: Спеши любить'],
       [/Nikolas Sparks/g, 'Николас Спаркс'],
@@ -1455,9 +1493,15 @@
         deliveryTime: '24 soat ichida',
         badge: { type: 'discount' },
         formats: [
-          { id: 'hardcover', label: 'Qattiq muqova',  sub: 'Asaxiy Books nashri', price: 69000, oldPrice: 85000, digital: false },
-          { id: 'ebook',     label: 'Elektron (App)', sub: 'Darhol o‘qish',       price: 25000, oldPrice: null,  digital: true },
-          { id: 'audio',     label: 'Audio (App)',    sub: '8 soat 40 daqiqa',    price: 35000, oldPrice: null,  digital: true },
+          { id: 'hardcover', label: 'Qog‘oz',   icon: 'book',       sub: 'Qattiq muqova · Asaxiy Books', price: 69000, oldPrice: 85000, digital: false },
+          { id: 'audio',     label: 'Audio',    icon: 'headphones', sub: '8 soat 40 daqiqa · App',       price: 35000, oldPrice: null,  digital: true },
+          { id: 'ebook',     label: 'Elektron', icon: 'smartphone', sub: 'Darhol o‘qish · App',          price: 25000, oldPrice: null,  digital: true },
+        ],
+        editions: [
+          { id: 'uz-lat', label: 'O‘zbekcha (lotin)',  pill: 'O‘zbek (lotin)',  shortLabel: 'Lotin',     audioLabel: 'O‘zbekcha', deltaPaper: 0,     deltaDigital: 0 },
+          { id: 'uz-cyr', label: 'O‘zbekcha (kirill)', pill: 'O‘zbek (kirill)', shortLabel: 'Kirill',    audioLabel: null,        deltaPaper: 0,     deltaDigital: 0 },
+          { id: 'ru',     label: 'Rus tilida',         pill: 'Ruscha',          shortLabel: 'Ruscha',    audioLabel: 'Ruscha',    deltaPaper: 10000, deltaDigital: 5000 },
+          { id: 'en',     label: 'Ingliz tilida',      pill: 'Inglizcha',       shortLabel: 'Inglizcha', audioLabel: 'Inglizcha', deltaPaper: 26000, deltaDigital: 10000 },
         ],
         keySpecs: [
           { label: 'Muallif', value: 'Nikolas Sparks' },
@@ -1624,9 +1668,17 @@
         'green-256': { artikul: 'T80839', stock: 'Sotuvda bor' },
       },
       book: {
-        hardcover: { artikul: 'T91512',   stock: 'Sotuvda bor: 200 ta' },
-        ebook:     { artikul: 'T91512-E', stock: 'Mavjud (Onlayn)' },
-        audio:     { artikul: 'T91512-A', stock: 'Mavjud (Onlayn)' },
+        'hardcover-uz-lat': { artikul: 'T91512',    stock: 'Sotuvda bor: 200 ta' },
+        'hardcover-uz-cyr': { artikul: 'T91513',    stock: 'Sotuvda bor: 140 ta' },
+        'hardcover-ru':     { artikul: 'T91514',    stock: 'Sotuvda bor: 48 ta' },
+        'hardcover-en':     { artikul: 'T91515',    stock: 'Kam qoldi: 5 ta' },
+        'audio-uz-lat':     { artikul: 'T91512-A',  stock: 'Mavjud (Onlayn)' },
+        'audio-ru':         { artikul: 'T91514-A',  stock: 'Mavjud (Onlayn)' },
+        'audio-en':         { artikul: 'T91515-A',  stock: 'Mavjud (Onlayn)' },
+        'ebook-uz-lat':     { artikul: 'T91512-E',  stock: 'Mavjud (Onlayn)' },
+        'ebook-uz-cyr':     { artikul: 'T91513-E',  stock: 'Mavjud (Onlayn)' },
+        'ebook-ru':         { artikul: 'T91514-E',  stock: 'Mavjud (Onlayn)' },
+        'ebook-en':         { artikul: 'T91515-E',  stock: 'Mavjud (Onlayn)' },
       },
       macbook: {
         'midnight-256':  { artikul: 'T104820', stock: 'Vaqtincha sotuvda yo‘q' },
@@ -1727,6 +1779,7 @@
       selectedColor: { iphone: 'burgundy', pad7: 'gray', macbook: 'midnight' },
       selectedStorage: { iphone: '256', pad7: '256', macbook: '256' },
       selectedFormat: 'hardcover',
+      selectedBookEdition: 'uz-lat',
       buyMode: 'cash',
       installmentMonths: 12,
       installmentProvider: 'asaxiy',
@@ -1827,6 +1880,16 @@
       };
     }
 
+    function getBookEdition(prod = PRODUCTS.book) {
+      const editions = (prod && prod.editions) || PRODUCTS.book.editions;
+      const isAudio = state.selectedFormat === 'audio';
+      let ed = editions.find(e => e.id === state.selectedBookEdition) || editions[0];
+      if (isAudio && !ed.audioLabel) {
+        ed = editions[0];
+      }
+      return ed;
+    }
+
     function getSkuInfo(productKey = state.productKey) {
       const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
       const map = SKU_MATRIX[prod.id] || {};
@@ -1841,11 +1904,12 @@
         };
       }
       const fmtId = state.selectedFormat || prod.formats[0].id;
-      const entry = map[fmtId];
+      const ed = getBookEdition(prod);
+      const entry = map[`${fmtId}-${ed.id}`] || map[fmtId];
       return {
         artikul: entry ? entry.artikul : prod.artikul,
         stockText: entry ? entry.stock : prod.stockText,
-        isLowStock: false,
+        isLowStock: !!(entry && entry.stock.startsWith('Kam qoldi')),
       };
     }
 
@@ -1933,18 +1997,21 @@
         };
       } else {
         const fmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
-        const price = fmt.price;
-        const oldPrice = fmt.oldPrice;
+        const ed = getBookEdition(prod);
+        const delta = fmt.digital ? (ed.deltaDigital || 0) : (ed.deltaPaper || 0);
+        const price = fmt.price + delta;
+        const oldPrice = fmt.oldPrice ? fmt.oldPrice + delta : null;
         const discountPct = oldPrice ? Math.round((1 - price / oldPrice) * 100) : 0;
         const cashback = Math.round(price * 0.02);
+        const edDisplay = fmt.id === 'audio' ? (ed.audioLabel || ed.label) : ed.label;
         return {
           price,
           oldPrice,
           discountPct,
           cashback,
           isDigital: !!fmt.digital,
-          variantKey: `${prod.id}-${fmt.id}`,
-          variantLabel: fmt.label,
+          variantKey: `${prod.id}-${fmt.id}-${ed.id}`,
+          variantLabel: `${fmt.label}, ${edDisplay}`,
         };
       }
     }
@@ -1971,7 +2038,9 @@
         return `${prod.baseTitle} ${st.label} ${col.name}`;
       }
       const fmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
-      return `${prod.baseTitle} (${fmt.label})`;
+      const ed = getBookEdition(prod);
+      const edShort = fmt.id === 'audio' ? (ed.audioLabel || ed.shortLabel) : ed.shortLabel;
+      return `${prod.baseTitle} (${fmt.label} · ${edShort})`;
     }
 
     function getTitle() {
@@ -3068,24 +3137,46 @@
             </div>
           </div>
         </div>
-      ` : `
-        <div>
-          <div class="text-[13.5px] text-[#64748B] mb-2.5">Kitob turini tanlang:</div>
-          <div class="space-y-2.5" role="group" aria-label="Kitob turi">
-            ${prod.formats.map(f => {
-              const active = state.selectedFormat === f.id;
-              return `
-                <button onclick="selectFormat('${f.id}')" aria-pressed="${active}" class="w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/60 ring-1 ring-[#006BFF]/20' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
-                  <div>
-                    <div class="text-sm font-bold text-[#0F172A]">${f.label}</div>
-                    <div class="text-xs text-[#64748B] mt-0.5">${f.sub}</div>
-                  </div>
-                  <span class="text-[15px] font-extrabold text-[#0F172A] shrink-0">${formatPrice(f.price)}</span>
-                </button>`;
-            }).join('')}
-          </div>
-        </div>
-      `;
+      ` : (() => {
+        const activeFmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
+        const isAudio = activeFmt.id === 'audio';
+        const activeEd = getBookEdition(prod);
+        const visibleEditions = isAudio ? prod.editions.filter(e => e.audioLabel) : prod.editions;
+        const activeEdLabel = isAudio ? (activeEd.audioLabel || activeEd.label) : activeEd.label;
+
+        return `
+          <div class="space-y-4">
+            <!-- 1. Format tanlagichi (Narxsiz: Qog‘oz / Audio / Elektron) -->
+            <div>
+              <div class="text-[13.5px] text-[#64748B] mb-2.5">Format: <span class="font-bold text-[#0F172A]">${activeFmt.label}</span></div>
+              <div class="grid grid-cols-3 gap-2" role="group" aria-label="Kitob turi">
+                ${prod.formats.map(f => {
+                  const active = activeFmt.id === f.id;
+                  return `
+                    <button type="button" onclick="selectFormat('${f.id}')" aria-pressed="${active}" class="h-11 px-2.5 rounded-xl border text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
+                      ${ico(f.icon || 'book', `w-[18px] h-[18px] shrink-0 ${active ? 'text-[#006BFF]' : 'text-[#64748B]'}`)}
+                      <span class="truncate">${f.label}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 2. Til va yozuv tanlagichi (Narxsiz: Lotin / Kirill / Ruscha / Inglizcha) -->
+            <div>
+              <div class="text-[13.5px] text-[#64748B] mb-2.5">${isAudio ? 'Tili:' : 'Til va yozuv:'} <span class="font-bold text-[#0F172A]">${activeEdLabel}</span></div>
+              <div class="grid ${isAudio ? 'grid-cols-3' : 'grid-cols-2'} gap-2" role="group" aria-label="Kitob tili va yozuvi">
+                ${visibleEditions.map(ed => {
+                  const active = activeEd.id === ed.id;
+                  const btnLabel = isAudio ? ed.audioLabel : ed.pill;
+                  return `
+                    <button type="button" onclick="selectBookEdition('${ed.id}')" aria-pressed="${active}" class="h-10 px-3 rounded-xl border text-[13.5px] font-bold flex items-center justify-center transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
+                      <span class="truncate">${btnLabel}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
+      })();
     }
 
     function renderQuickMetaBlock(prod, skuInfo, deliv) {
@@ -3968,8 +4059,17 @@
       const prod = PRODUCTS[state.productKey];
       const isMobile = isCompactMobile();
       const isVoted = state.voted.has(prod.id);
-      const visibleFullSpecs = state.fullSpecsExpanded ? prod.fullSpecs : prod.fullSpecs.slice(0, 6);
-      const hiddenFullCount = Math.max(0, prod.fullSpecs.length - 6);
+      const dynamicFullSpecs = prod.category === 'book'
+        ? prod.fullSpecs.map(([k, v]) => {
+            if (k === 'Yozuv') {
+              const ed = getBookEdition(prod);
+              return [k, state.selectedFormat === 'audio' ? (ed.audioLabel || ed.label) : ed.label];
+            }
+            return [k, v];
+          })
+        : prod.fullSpecs;
+      const visibleFullSpecs = state.fullSpecsExpanded ? dynamicFullSpecs : dynamicFullSpecs.slice(0, 6);
+      const hiddenFullCount = Math.max(0, dynamicFullSpecs.length - 6);
 
       return `
         <section id="section-details" class="mt-6 bg-white rounded-2xl border border-[#E4E8EF] p-5 sm:p-7 space-y-6">
@@ -5491,6 +5591,14 @@
       if (fmt && fmt.digital) {
         state.buyMode = 'cash';
       }
+      if (formatId === 'audio' && state.selectedBookEdition === 'uz-cyr') {
+        state.selectedBookEdition = 'uz-lat';
+      }
+      renderApp();
+    }
+
+    function selectBookEdition(editionId) {
+      state.selectedBookEdition = editionId;
       renderApp();
     }
 

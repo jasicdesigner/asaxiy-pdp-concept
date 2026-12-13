@@ -82,16 +82,16 @@
     .wave-bar { transform-origin: center; animation: wavePulse 0.9s ease-in-out infinite; }
     .wave-paused .wave-bar { animation-play-state: paused; transform: scaleY(0.35); }
 
-    /* Mobil ramka rejimi */
+    /* iPhone 18 Pro (6.3″ · 402×874 CSS px) real smartfon ramkasi */
     .mobile-viewport-shell {
-      width: 412px;
-      max-width: 100%;
-      height: calc(100vh - 76px);
-      margin: 14px auto;
-      border-radius: 40px;
-      border: 10px solid #0F172A;
+      width: 402px;
+      max-width: calc(100vw - 24px);
+      height: min(874px, calc(100vh - 68px));
+      margin: 10px auto;
+      border-radius: 52px;
+      border: 11px solid #111827;
       background: #F5F7FA;
-      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 0 0 1.5px #334155, 0 30px 70px -15px rgba(15, 23, 42, 0.45);
       overflow: hidden;
       position: relative;
       display: flex;
@@ -101,8 +101,10 @@
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding-bottom: 92px;
+      padding-bottom: 84px;
+      -webkit-overflow-scrolling: touch;
     }
+    .mobile-scroll-area::-webkit-scrollbar { width: 0; height: 0; }
 
     /* Yig‘iladigan xususiyatlar uchun silliq gradient parda */
     .specs-fade-mask {
@@ -1274,6 +1276,11 @@
       'Matcha va o‘tli choylar': 'Матча и травяные чаи',
       'Frenç-press va kofe maydalagichlar': 'Френч-прессы и кофемолки',
       'Barcha bo‘limlar': 'Все категории',
+      'Asosiy': 'Главная',
+      'Katalog': 'Каталог',
+      'Kabinet': 'Кабинет',
+      'Orqaga': 'Назад',
+      'Xarid': 'Купить',
     };
 
     const RU_PATTERNS = [
@@ -2388,6 +2395,8 @@
       lang: 'uz',
       catalogOpen: false,
       activeCatalogId: 'smartphones',
+      mobileCatalogOpen: false,
+      mobileCatalogCatId: null,
       cityPopoverOpen: false,
       profileMenuOpen: false,
       activeThumb: 0,
@@ -3370,11 +3379,11 @@
 
         <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
         <header id="site-sticky-header" class="sticky ${stickyTopCls} bg-white/95 backdrop-blur-md border-b border-[#E4E8EF] transition-shadow duration-200">
-          <div class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[74px]'} flex items-center justify-between gap-3 lg:gap-5">
+          <div class="${isMobile ? 'px-3.5 pt-2 pb-2' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[74px]'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
-            <div class="flex items-center gap-4 shrink-0">
+            <div class="flex items-center gap-3.5 shrink-0">
               <button onclick="openHomePage()" aria-label="Asaxiy bosh sahifa" class="flex items-center">
-                ${BRAND_LOGOS.asaxiy(isMobile ? 'h-8' : 'h-[38px]')}
+                ${BRAND_LOGOS.asaxiy(isMobile ? 'h-[26px]' : 'h-[38px]')}
               </button>
               ${!isMobile ? `
                 <button onclick="event.stopPropagation(); toggleCatalog()" aria-expanded="${state.catalogOpen}" class="h-12 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-[15px] inline-flex items-center gap-2 transition-all shadow-sm">
@@ -3406,8 +3415,8 @@
               </div>
             ` : ''}
 
-            <!-- O‘ng: 4 ta asosiy xarid tugmasi (Taqqoslash, Sevimlilar, Savatcha, Jasur/Profil) -->
-            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <!-- O‘ng: Desktop’da 4 tugma, Mobil’da toza Taqqoslash + Profil (qolganlari pastki Tab Bar’da) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
               ${!isMobile ? `
                 <button onclick="openComparePage()" class="relative px-3 py-1.5 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF] font-semibold' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF] font-medium'} flex flex-col items-center gap-1 text-xs transition-colors">
                   ${ico('scale', 'w-[22px] h-[22px]')}
@@ -3419,27 +3428,22 @@
                   <span>Sevimlilar</span>
                   ${wishCount > 0 ? `<span class="absolute top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E53935] text-white text-[10px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
                 </button>
-              ` : `
-                <button onclick="openComparePage()" aria-label="Taqqoslash" class="relative w-10 h-10 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'bg-[#F5F7FA] text-[#475569]'} flex items-center justify-center transition-colors">
-                  ${ico('scale', 'w-5 h-5')}
-                  ${compareCount > 0 ? `<span class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#006BFF] text-white text-[10px] font-bold flex items-center justify-center">${compareCount}</span>` : ''}
+                <button onclick="openCartPage()" aria-label="Savatcha" class="relative px-3 py-1.5 rounded-xl ${state.page === 'cart' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF]'} flex flex-col items-center gap-1 text-xs font-semibold transition-colors">
+                  ${ico('cart', 'w-[22px] h-[22px]')}
+                  <span>Savatcha</span>
+                  ${cartCount > 0 ? `<span class="absolute top-0.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#006BFF] text-white text-[10px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
                 </button>
-                <button onclick="openWishlistPage()" aria-label="Sevimlilar" class="relative w-10 h-10 rounded-xl ${state.page === 'wishlist' ? 'bg-[#FEF2F2] text-[#E53935]' : 'bg-[#F5F7FA] text-[#475569]'} flex items-center justify-center transition-colors">
-                  ${ico('heart', 'w-5 h-5', state.page === 'wishlist' ? 'currentColor' : 'none')}
-                  ${wishCount > 0 ? `<span class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#E53935] text-white text-[10px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
+              ` : `
+                <button onclick="openComparePage()" aria-label="Taqqoslash" class="relative w-9 h-9 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'bg-[#F2F5F9] text-[#475569]'} flex items-center justify-center transition-colors">
+                  ${ico('scale', 'w-[18px] h-[18px]')}
+                  ${compareCount > 0 ? `<span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center">${compareCount}</span>` : ''}
                 </button>
               `}
 
-              <button onclick="openCartPage()" aria-label="Savatcha" class="relative ${isMobile ? 'w-10 h-10 justify-center' : 'px-3 py-1.5 flex-col gap-1'} rounded-xl ${state.page === 'cart' ? 'bg-[#EDF4FF] text-[#006BFF]' : isMobile ? 'bg-[#F5F7FA] text-[#475569]' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF]'} flex items-center text-xs font-semibold transition-colors">
-                ${ico('cart', isMobile ? 'w-5 h-5' : 'w-[22px] h-[22px]')}
-                ${!isMobile ? '<span>Savatcha</span>' : ''}
-                ${cartCount > 0 ? `<span class="absolute ${isMobile ? '-top-1 -right-1' : 'top-0.5 right-1.5'} min-w-[18px] h-[18px] px-1 rounded-full bg-[#006BFF] text-white text-[10px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
-              </button>
-
               <!-- Profil tugmasi + Dropdown menyu -->
               <div class="relative">
-                <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="Profil" aria-expanded="${state.profileMenuOpen}" class="${isMobile ? 'h-10 px-2' : 'h-12 pl-2.5 pr-3.5'} rounded-xl border ${isInvestor ? 'border-[#C7E8E5] bg-[#F0FAF9]/80 hover:border-[#08C4B6]' : 'border-[#E4E8EF] bg-[#F8FAFC] hover:border-[#006BFF]/40'} flex items-center gap-2 transition-all">
-                  <span class="w-8 h-8 rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white text-sm font-bold flex items-center justify-center shrink-0">J</span>
+                <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="Profil" aria-expanded="${state.profileMenuOpen}" class="${isMobile ? 'h-9 px-1.5' : 'h-12 pl-2.5 pr-3.5'} rounded-xl border ${isInvestor ? 'border-[#C7E8E5] bg-[#F0FAF9]/80 hover:border-[#08C4B6]' : 'border-[#E4E8EF] bg-[#F8FAFC] hover:border-[#006BFF]/40'} flex items-center gap-1.5 transition-all">
+                  <span class="${isMobile ? 'w-6 h-6 text-xs' : 'w-8 h-8 text-sm'} rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white font-bold flex items-center justify-center shrink-0">J</span>
                   ${!isMobile ? `
                     <div class="text-left leading-tight">
                       <div class="text-[13px] font-bold text-[#0F172A] flex items-center gap-1">
@@ -3481,10 +3485,10 @@
           ${isMobile ? `
             <!-- Mobil qidiruv qatori (Logo bilan birga tepada saqlanadi) -->
             <div class="px-3.5 pb-2.5">
-              <form onsubmit="event.preventDefault(); showToast('Qidiruv natijalari — demo');" class="flex items-center h-9 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden">
-                <span class="pl-3 text-[#94A3B8]">${ico('search', 'w-4 h-4')}</span>
-                <input type="text" placeholder="Mahsulot yoki artikul qidirish..." aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-2 bg-transparent text-xs focus:outline-none min-w-0" />
-                <button type="button" onclick="showToast('Rasm orqali qidiruv — kamera')" title="Rasm orqali qidirish" aria-label="Rasm orqali qidirish" class="w-9 h-full text-[#64748B] hover:text-[#006BFF] flex items-center justify-center shrink-0">${ico('camera', 'w-4 h-4')}</button>
+              <form onsubmit="event.preventDefault(); showToast('Qidiruv natijalari — demo');" class="flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
+                <span class="pl-3 text-[#94A3B8]">${ico('search', 'w-[18px] h-[18px]')}</span>
+                <input type="text" placeholder="Mahsulot yoki artikul qidirish..." aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-2.5 bg-transparent text-[13.5px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none min-w-0" />
+                <button type="button" onclick="showToast('Rasm orqali qidiruv — kamera')" title="Rasm orqali qidirish" aria-label="Rasm orqali qidirish" class="w-10 h-full text-[#64748B] hover:text-[#006BFF] flex items-center justify-center shrink-0">${ico('camera', 'w-[18px] h-[18px]')}</button>
               </form>
             </div>
           ` : `
@@ -6014,21 +6018,23 @@
       return `
         <article data-home-card="${item.id}" class="group bg-white rounded-2xl border border-[#E6EAF0] hover:border-[#CBD5E1] hover:shadow-[0_14px_32px_-18px_rgba(15,23,42,0.18)] transition-all duration-200 flex flex-col overflow-hidden">
           <!-- 1. Studiya rasm sahnasi + Hover-galereya (Ozon / Yandex Market standarti) -->
-          <div class="relative aspect-square bg-[#F7F9FC] p-3.5 sm:p-4 flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage('${item.id}', 0)">
-            ${topBadgeHtml ? `<div class="absolute top-2.5 left-2.5 z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
+          <div class="relative aspect-square bg-[#F7F9FC] ${isMobile ? 'p-2.5' : 'p-4'} flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage('${item.id}', 0)">
+            ${topBadgeHtml ? `<div class="absolute ${isMobile ? 'top-2 left-2' : 'top-2.5 left-2.5'} z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
 
-            <!-- Yuqori o‘ng: Sevimlilar + Hover’da chiqadigan Taqqoslash -->
-            <div class="absolute top-2.5 right-2.5 z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
-              <button type="button" onclick="toggleWishlist('${item.pdpKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isWished ? 'text-[#E53935]' : 'text-[#64748B] hover:text-[#E53935]'}">
-                ${ico('heart', 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
+            <!-- Yuqori o‘ng: Sevimlilar (+ desktop’da hover Taqqoslash) -->
+            <div class="absolute ${isMobile ? 'top-2 right-2' : 'top-2.5 right-2.5'} z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
+              <button type="button" onclick="toggleWishlist('${item.pdpKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isWished ? 'text-[#E53935]' : 'text-[#64748B] hover:text-[#E53935]'}">
+                ${ico('heart', isMobile ? 'w-[15px] h-[15px]' : 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
               </button>
-              <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF] opacity-0 group-hover:opacity-100 focus-visible:opacity-100'}">
-                ${ico('scale', 'w-[16px] h-[16px]')}
-              </button>
+              ${!isMobile ? `
+                <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF] opacity-0 group-hover:opacity-100 focus-visible:opacity-100'}">
+                  ${ico('scale', 'w-[16px] h-[16px]')}
+                </button>
+              ` : ''}
             </div>
 
             <!-- Asosiy rasm -->
-            <img id="home-img-${item.id}" src="${item.images[0]}" alt="${item.title}" loading="lazy" class="w-[84%] h-[84%] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.04] ${item.outOfStock ? 'opacity-70 saturate-[0.7]' : ''}" />
+            <img id="home-img-${item.id}" src="${item.images[0]}" alt="${item.title}" loading="lazy" class="${isMobile ? 'w-[86%] h-[86%]' : 'w-[84%] h-[84%]'} object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.04] ${item.outOfStock ? 'opacity-70 saturate-[0.7]' : ''}" />
 
             <!-- Ko‘p rasmli mahsulotlarda sichqoncha bilan silliq ko‘rib chiqish zonalari -->
             ${hasMultiImgs && !isMobile ? `
@@ -6042,42 +6048,42 @@
           </div>
 
           <!-- 2. Narx-birinchi (Price-First) toza ma’lumot bloki -->
-          <div class="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2.5">
-            <div class="space-y-1.5">
+          <div class="${isMobile ? 'p-2.5 gap-2' : 'p-3.5 gap-2.5'} flex-1 flex flex-col justify-between">
+            <div class="${isMobile ? 'space-y-1' : 'space-y-1.5'}">
               <!-- Narx (Barcha asosiy narxlar qora rangda) -->
               <div>
                 <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="${isMobile ? 'text-[15.5px]' : 'text-[18px]'} leading-tight font-extrabold tracking-[-0.02em] ${item.outOfStock ? 'text-[#64748B]' : 'text-[#0F172A]'}">${formatPrice(item.price)}</span>
+                  <span class="${isMobile ? 'text-[15px]' : 'text-[18px]'} leading-tight font-extrabold tracking-[-0.02em] ${item.outOfStock ? 'text-[#64748B]' : 'text-[#0F172A]'}">${formatPrice(item.price)}</span>
                 </div>
-                ${item.oldPrice ? `<div class="text-xs text-[#94A3B8] line-through leading-snug mt-0.5">${formatPrice(item.oldPrice)}</div>` : '<div class="h-[18px]"></div>'}
+                ${item.oldPrice ? `<div class="${isMobile ? 'text-[11px]' : 'text-xs'} text-[#94A3B8] line-through leading-snug mt-0.5">${formatPrice(item.oldPrice)}</div>` : `<div class="${isMobile ? 'h-[15px]' : 'h-[18px]'}"></div>`}
               </div>
 
               <!-- Tinch nasiya yoki Asaxiy Invest keshbek signali (og‘ir ramkasiz!) -->
               ${!item.outOfStock ? (isInvestor ? `
-                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EDF9F7] text-[#007C7C] text-[11.5px] font-bold max-w-full">
-                  ${HAVASKOR_MEDALLION(13)}
-                  <span class="truncate">+${formatPrice(cashback)} keshbek</span>
+                <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#EDF9F7] text-[#007C7C] ${isMobile ? 'text-[10.5px]' : 'text-[11.5px]'} font-bold max-w-full">
+                  ${HAVASKOR_MEDALLION(isMobile ? 12 : 13)}
+                  <span class="truncate">+${formatPrice(cashback)}</span>
                 </div>
               ` : `
-                <div class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#F3F6FA] text-[#475569] text-[11.5px] font-semibold max-w-full">
+                <div class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#F3F6FA] text-[#475569] ${isMobile ? 'text-[10.5px]' : 'text-[11.5px]'} font-semibold max-w-full">
                   <span class="truncate">${item.bookFormats ? 'Qog‘oz · Audio · Elektron' : `${formatPrice(inst12.monthly)} × 12 oy`}</span>
                 </div>
               `) : `
-                <div class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#64748B] text-[11.5px] font-semibold">
-                  <span>Vaqtincha sotuvda yo‘q</span>
+                <div class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#64748B] ${isMobile ? 'text-[10.5px]' : 'text-[11.5px]'} font-semibold">
+                  <span>Sotuvda yo‘q</span>
                 </div>
               `}
 
               <!-- Mahsulot nomi -->
-              <button type="button" onclick="openHomeItem('${item.id}')" class="block w-full text-left text-[13.5px] sm:text-sm font-semibold text-[#0F172A] group-hover:text-[#006BFF] leading-[1.35] line-clamp-2 min-h-[2.4rem] transition-colors">
+              <button type="button" onclick="openHomeItem('${item.id}')" class="block w-full text-left ${isMobile ? 'text-[12.5px] min-h-[2.1rem]' : 'text-sm min-h-[2.4rem]'} font-semibold text-[#0F172A] group-hover:text-[#006BFF] leading-[1.32] line-clamp-2 transition-colors">
                 ${item.title}
               </button>
 
               <!-- Halol ixcham reyting (1 yulduzcha) + yetkazish muddati -->
-              <div class="flex items-center justify-between gap-2 text-xs text-[#64748B] pt-0.5">
+              <div class="flex items-center justify-between gap-1.5 ${isMobile ? 'text-[11px]' : 'text-xs'} text-[#64748B] pt-0.5">
                 ${item.reviews > 0 ? `
                   <span class="inline-flex items-center gap-1 min-w-0">
-                    ${ico('star', 'w-3.5 h-3.5 text-amber-400 shrink-0', '#FBBF24')}
+                    ${ico('star', isMobile ? 'w-3 h-3 text-amber-400 shrink-0' : 'w-3.5 h-3.5 text-amber-400 shrink-0', '#FBBF24')}
                     <b class="font-bold text-[#0F172A]">${item.rating.toFixed(1)}</b>
                     <span class="truncate">(${item.reviews})</span>
                   </span>
@@ -6089,25 +6095,25 @@
             </div>
 
             <!-- 3. Yagona aniq harakat tugmasi (Savatchaga <-> jonli − 1 + stepper) -->
-            <div class="pt-1">
+            <div class="pt-0.5">
               ${item.outOfStock ? `
-                <button type="button" onclick="toggleRestockAlert('${item.pdpKey}')" class="w-full h-10 rounded-xl border text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all ${isAlertActive ? 'bg-[#F0FAF9] border-[#C7E8E5] text-[#007C7C]' : 'bg-[#F8FAFC] hover:bg-[#EDF4FF] border-[#E4E8EF] hover:border-[#006BFF]/40 text-[#334155] hover:text-[#006BFF]'}">
-                  ${ico(isAlertActive ? 'check' : 'bell', 'w-4 h-4')}
-                  <span>${isAlertActive ? 'Xabarnoma yoqildi' : 'Xabar berish'}</span>
+                <button type="button" onclick="toggleRestockAlert('${item.pdpKey}')" class="w-full ${isMobile ? 'h-9 text-xs' : 'h-10 text-[13px]'} rounded-xl border font-bold flex items-center justify-center gap-1.5 transition-all ${isAlertActive ? 'bg-[#F0FAF9] border-[#C7E8E5] text-[#007C7C]' : 'bg-[#F8FAFC] hover:bg-[#EDF4FF] border-[#E4E8EF] hover:border-[#006BFF]/40 text-[#334155] hover:text-[#006BFF]'}">
+                  ${ico(isAlertActive ? 'check' : 'bell', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
+                  <span class="truncate">${isAlertActive ? 'Yoqildi' : 'Xabar berish'}</span>
                 </button>
               ` : cartItem ? `
-                <div class="h-10 rounded-xl bg-[#EDF4FF] border border-[#BFDBFE] flex items-center justify-between px-1.5">
-                  <button type="button" onclick="stepHomeItemQty('${item.id}', -1)" aria-label="Kamaytirish" class="w-8 h-8 rounded-lg hover:bg-white text-[#006BFF] font-bold flex items-center justify-center transition-colors">
-                    ${ico('minus', 'w-4 h-4')}
+                <div class="${isMobile ? 'h-9' : 'h-10'} rounded-xl bg-[#EDF4FF] border border-[#BFDBFE] flex items-center justify-between px-1">
+                  <button type="button" onclick="stepHomeItemQty('${item.id}', -1)" aria-label="Kamaytirish" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-lg hover:bg-white text-[#006BFF] font-bold flex items-center justify-center transition-colors">
+                    ${ico('minus', 'w-3.5 h-3.5')}
                   </button>
-                  <button type="button" onclick="openCartPage()" class="text-[13px] font-extrabold text-[#006BFF] px-2">${cartItem.qty} ta</button>
-                  <button type="button" onclick="stepHomeItemQty('${item.id}', 1)" aria-label="Ko‘paytirish" class="w-8 h-8 rounded-lg hover:bg-white text-[#006BFF] font-bold flex items-center justify-center transition-colors">
-                    ${ico('plus', 'w-4 h-4')}
+                  <button type="button" onclick="openCartPage()" class="${isMobile ? 'text-xs' : 'text-[13px]'} font-extrabold text-[#006BFF] px-1.5">${cartItem.qty} ta</button>
+                  <button type="button" onclick="stepHomeItemQty('${item.id}', 1)" aria-label="Ko‘paytirish" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-lg hover:bg-white text-[#006BFF] font-bold flex items-center justify-center transition-colors">
+                    ${ico('plus', 'w-3.5 h-3.5')}
                   </button>
                 </div>
               ` : `
-                <button type="button" onclick="addHomeItemToCart('${item.id}')" class="w-full h-10 rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.98] text-white font-bold text-[13.5px] flex items-center justify-center gap-1.5 transition-all shadow-[0_6px_14px_-8px_rgba(0,107,255,0.55)]">
-                  ${ico('cart', 'w-[17px] h-[17px]')}
+                <button type="button" onclick="addHomeItemToCart('${item.id}')" class="w-full ${isMobile ? 'h-9 text-xs' : 'h-10 text-[13.5px]'} rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.98] text-white font-bold flex items-center justify-center gap-1.5 transition-all shadow-[0_6px_14px_-8px_rgba(0,107,255,0.55)]">
+                  ${ico('cart', isMobile ? 'w-3.5 h-3.5' : 'w-[17px] h-[17px]')}
                   <span>Savatchaga</span>
                 </button>
               `}
@@ -6132,14 +6138,15 @@
           sub: '2% keshbek va 12 oygacha qulay muddatli to‘lov',
           cta: 'Mahsulotni ko‘rish',
           action: "openHomeItem('home-iphone-burgundy')",
+          mobileImg: 'images/iphone-burgundy-0.webp',
           visual: `
             <div class="relative w-full h-full flex items-center justify-center">
               <div class="absolute w-60 h-60 rounded-full bg-white/15 blur-2xl"></div>
               <div class="relative z-10 bg-white rounded-[22px] p-3 shadow-[0_24px_48px_-14px_rgba(0,25,80,0.45)] ring-1 ring-white/50 -rotate-6 translate-x-5">
-                <img src="images/iphone-glacier-0.webp" alt="iPhone 18 Pro Glacier Blue" class="h-[178px] sm:h-[200px] w-[150px] sm:w-[168px] object-contain" />
+                <img src="images/iphone-glacier-0.webp" alt="iPhone 18 Pro Glacier Blue" class="h-[200px] w-[168px] object-contain" />
               </div>
               <div class="relative z-20 bg-white rounded-[22px] p-3 shadow-[0_28px_54px_-14px_rgba(0,25,80,0.52)] ring-1 ring-white/60 rotate-3 -translate-x-4">
-                <img src="images/iphone-burgundy-0.webp" alt="iPhone 18 Pro Burgundy" class="h-[196px] sm:h-[220px] w-[162px] sm:w-[182px] object-contain" />
+                <img src="images/iphone-burgundy-0.webp" alt="iPhone 18 Pro Burgundy" class="h-[220px] w-[182px] object-contain" />
               </div>
             </div>`,
         },
@@ -6151,6 +6158,7 @@
           sub: 'Barcha jismoniy tovarlarda bepul kuryer hamda pasaytirilgan nasiya ustamasi',
           cta: 'Imtiyozlarni ko‘rish',
           action: 'openInvestModal()',
+          mobileImg: null,
           visual: `
             <div class="w-full max-w-[260px] rounded-2xl bg-white/12 backdrop-blur-md border border-white/20 p-5 text-white space-y-3.5 shadow-2xl">
               <div class="flex items-center gap-2.5">
@@ -6180,11 +6188,12 @@
           sub: 'Lotin, kirill, rus va ingliz tillarida rasmiy bestseller nashrlar',
           cta: 'Kitoblarni ko‘rish',
           action: "openHomeItem('home-book-hayot')",
+          mobileImg: 'images/book-hayot-0.webp',
           visual: `
             <div class="relative w-full h-full flex items-center justify-center">
               <div class="absolute w-52 h-52 rounded-full bg-[#F26500]/20 blur-2xl"></div>
-              <img src="images/bundle-bk-1.webp" alt="Xotira kundaligi" class="relative z-10 h-[196px] sm:h-[228px] object-contain -rotate-6 translate-x-6 rounded-lg shadow-2xl" />
-              <img src="images/book-hayot-0.webp" alt="Hayot qadri" class="relative z-20 h-[218px] sm:h-[252px] object-contain rotate-3 -translate-x-4 rounded-lg shadow-2xl" />
+              <img src="images/bundle-bk-1.webp" alt="Xotira kundaligi" class="relative z-10 h-[228px] object-contain -rotate-6 translate-x-6 rounded-lg shadow-2xl" />
+              <img src="images/book-hayot-0.webp" alt="Hayot qadri" class="relative z-20 h-[252px] object-contain rotate-3 -translate-x-4 rounded-lg shadow-2xl" />
             </div>`,
         },
       ];
@@ -6198,110 +6207,195 @@
       const booksShelf = HOME_CATALOG.filter(it => it.category === 'books');
 
       return `
-        <main class="${isMobile ? 'px-3.5 py-3.5 space-y-6 pb-12' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-6 space-y-8 pb-16'}">
+        <main class="${isMobile ? 'px-3.5 py-3 space-y-5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-6 space-y-8 pb-16'}">
           <!-- 1. HERO QATORI: INTERAKTIV BANNER KARUSEL + KUN MAHSULOTI -->
-          <section class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_328px] gap-5 items-stretch">
+          <section class="${isMobile ? 'space-y-3.5' : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_328px] gap-5 items-stretch'}">
             <!-- Chap: 3-slaydli editorial karusel -->
-            <div class="relative rounded-[24px] bg-gradient-to-br ${activeSlide.bg} overflow-hidden ${isMobile ? 'min-h-[250px] p-5 pb-12' : 'h-[352px] px-10 py-8'} flex items-center justify-between gap-6 shadow-[0_18px_40px_-24px_rgba(0,68,179,0.55)]">
-              <div class="relative z-20 max-w-[460px] space-y-3.5">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold tracking-wide ${activeSlide.tagCls}">
+            <div class="relative ${isMobile ? 'rounded-2xl p-4 pb-10 min-h-[196px]' : 'rounded-[24px] h-[352px] px-10 py-8'} bg-gradient-to-br ${activeSlide.bg} overflow-hidden flex items-center justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(0,68,179,0.55)]">
+              <div class="relative z-20 ${isMobile ? 'flex-1 min-w-0 space-y-2' : 'max-w-[460px] space-y-3.5'}">
+                <span class="inline-flex items-center ${isMobile ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'} rounded-full font-extrabold tracking-wide ${activeSlide.tagCls}">
                   ${activeSlide.tag}
                 </span>
-                <h1 class="${isMobile ? 'text-2xl' : 'text-[34px]'} font-extrabold text-white leading-[1.15] tracking-[-0.02em]">
+                <h1 class="${isMobile ? 'text-[19px] leading-[1.18]' : 'text-[34px] leading-[1.15]'} font-extrabold text-white tracking-[-0.02em]">
                   ${activeSlide.title}
                 </h1>
-                <p class="${isMobile ? 'text-[13.5px]' : 'text-[15.5px]'} text-white/85 leading-relaxed max-w-[420px]">
+                <p class="${isMobile ? 'text-xs leading-snug line-clamp-2' : 'text-[15.5px] leading-relaxed max-w-[420px]'} text-white/85">
                   ${activeSlide.sub}
                 </p>
                 <div class="pt-1">
-                  <button type="button" onclick="${activeSlide.action}" class="h-11 sm:h-12 px-6 rounded-xl bg-white hover:bg-[#F8FAFC] active:scale-[0.99] text-[#0F172A] font-bold text-sm sm:text-[15px] inline-flex items-center gap-2 shadow-lg transition-all">
+                  <button type="button" onclick="${activeSlide.action}" class="${isMobile ? 'h-9 px-4 text-xs' : 'h-12 px-6 text-[15px]'} rounded-xl bg-white hover:bg-[#F8FAFC] active:scale-[0.99] text-[#0F172A] font-bold inline-flex items-center gap-1.5 shadow-lg transition-all">
                     <span>${activeSlide.cta}</span>
-                    ${ico('arrowRight', 'w-4 h-4 text-[#006BFF]')}
+                    ${ico('arrowRight', isMobile ? 'w-3.5 h-3.5 text-[#006BFF]' : 'w-4 h-4 text-[#006BFF]')}
                   </button>
                 </div>
               </div>
 
-              ${!isMobile ? `
-                <div class="hidden sm:flex flex-1 h-full items-center justify-center pointer-events-none select-none pr-4">
+              ${isMobile ? (activeSlide.mobileImg ? `
+                <div class="relative z-10 w-[92px] h-[112px] rounded-2xl bg-white p-2 shadow-xl flex items-center justify-center shrink-0 rotate-2">
+                  <img src="${activeSlide.mobileImg}" alt="" class="w-full h-full object-contain" />
+                </div>
+              ` : `
+                <div class="relative z-10 w-[86px] rounded-2xl bg-white/14 backdrop-blur-md border border-white/20 p-2.5 text-center text-white shrink-0">
+                  <div class="flex justify-center">${HAVASKOR_MEDALLION(24)}</div>
+                  <div class="text-base font-extrabold mt-1">2%</div>
+                  <div class="text-[10px] text-[#A7F3EE]">Keshbek</div>
+                </div>
+              `) : `
+                <div class="flex flex-1 h-full items-center justify-center pointer-events-none select-none pr-4">
                   ${activeSlide.visual}
                 </div>
-              ` : ''}
+              `}
 
-              <!-- Pastki boshqaruv: chapda slayd nuqtalari, o‘ngda nafis strelkalar (matn ustiga tushmaydi) -->
-              <div class="absolute bottom-4 left-5 sm:left-10 z-30 flex items-center gap-1.5">
+              <!-- Pastki boshqaruv: chapda slayd nuqtalari, o‘ngda nafis strelkalar -->
+              <div class="absolute ${isMobile ? 'bottom-3 left-4' : 'bottom-4 left-10'} z-30 flex items-center gap-1.5">
                 ${slides.map((_, idx) => `
-                  <button type="button" onclick="setHomeSlide(${idx})" aria-label="Slayd ${idx + 1}" class="h-1.5 rounded-full transition-all ${state.homeSlide === idx ? 'w-7 bg-white' : 'w-2 bg-white/45 hover:bg-white/75'}"></button>
+                  <button type="button" onclick="setHomeSlide(${idx})" aria-label="Slayd ${idx + 1}" class="h-1.5 rounded-full transition-all ${state.homeSlide === idx ? 'w-6 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'}"></button>
                 `).join('')}
               </div>
-              <div class="hidden sm:flex absolute bottom-3.5 right-5 z-30 items-center gap-1.5">
-                <button type="button" onclick="stepHomeSlide(-1)" aria-label="Avvalgi slayd" class="w-9 h-9 rounded-full bg-white/18 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition-colors">
-                  ${ico('chevronLeft', 'w-4 h-4')}
+              <div class="flex absolute ${isMobile ? 'bottom-2.5 right-3' : 'bottom-3.5 right-5'} z-30 items-center gap-1.5">
+                <button type="button" onclick="stepHomeSlide(-1)" aria-label="Avvalgi slayd" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} rounded-full bg-white/18 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition-colors">
+                  ${ico('chevronLeft', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
                 </button>
-                <button type="button" onclick="stepHomeSlide(1)" aria-label="Keyingi slayd" class="w-9 h-9 rounded-full bg-white/18 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition-colors">
-                  ${ico('chevronRight', 'w-4 h-4')}
+                <button type="button" onclick="stepHomeSlide(1)" aria-label="Keyingi slayd" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} rounded-full bg-white/18 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition-colors">
+                  ${ico('chevronRight', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
                 </button>
               </div>
             </div>
 
-            <!-- O‘ng: Kun mahsuloti (Deal of the Day) -->
-            <div class="bg-white rounded-[24px] border border-[#E4E8EF] p-5 flex flex-col justify-between gap-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[15px] font-extrabold text-[#0F172A]">Kun mahsuloti</span>
-                <span id="home-deal-timer" class="px-2.5 py-1 rounded-lg bg-[#FFF4EB] text-[#C2410C] text-xs font-extrabold tracking-wide">${formatDealCountdown(state.homeDealSeconds)}</span>
-              </div>
-
-              <div onclick="openHomeItem('${deal.id}')" class="relative h-[148px] rounded-2xl bg-[#F7F9FC] p-3 flex items-center justify-center cursor-pointer group overflow-hidden">
-                ${dealDisc > 0 ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#F26500] text-white text-[11px] font-extrabold">−${dealDisc}%</span>` : ''}
-                <img src="${deal.images[0]}" alt="${deal.title}" class="h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
-                <div class="absolute bottom-2 right-2.5 flex items-center gap-1" onclick="event.stopPropagation()">
-                  ${HOME_DEALS.map((_, idx) => `
-                    <button type="button" onclick="setHomeDeal(${idx})" aria-label="Taklif ${idx + 1}" class="h-1.5 rounded-full transition-all ${state.homeDealIndex === idx ? 'w-4 bg-[#006BFF]' : 'w-1.5 bg-[#CBD5E1]'}"></button>
-                  `).join('')}
-                </div>
-              </div>
-
-              <div class="space-y-1.5">
-                <button type="button" onclick="openHomeItem('${deal.id}')" class="block w-full text-left text-sm font-bold text-[#0F172A] hover:text-[#006BFF] line-clamp-1 transition-colors">
-                  ${deal.title}
-                </button>
-                <div class="flex items-baseline justify-between gap-2">
-                  <div>
-                    <div class="text-xl font-extrabold text-[#0F172A] leading-tight">${formatPrice(deal.price)}</div>
-                    ${deal.oldPrice ? `<div class="text-xs text-[#94A3B8] line-through">${formatPrice(deal.oldPrice)}</div>` : ''}
+            <!-- O‘ng / Mobil ixcham gorizontal: Kun mahsuloti (Deal of the Day) -->
+            ${isMobile ? `
+              <div class="bg-white rounded-2xl border border-[#E4E8EF] p-3.5 space-y-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-extrabold text-[#0F172A]">Kun mahsuloti</span>
+                    <div class="flex items-center gap-1">
+                      ${HOME_DEALS.map((_, idx) => `
+                        <button type="button" onclick="setHomeDeal(${idx})" aria-label="Taklif ${idx + 1}" class="h-1.5 rounded-full transition-all ${state.homeDealIndex === idx ? 'w-4 bg-[#006BFF]' : 'w-1.5 bg-[#CBD5E1]'}"></button>
+                      `).join('')}
+                    </div>
                   </div>
-                  <span class="px-2 py-0.5 rounded-md bg-[#F3F6FA] text-[#475569] text-[11px] font-semibold shrink-0">${formatPrice(dealInst.monthly)}/oy</span>
+                  <span id="home-deal-timer" class="px-2 py-0.5 rounded-md bg-[#FFF4EB] text-[#C2410C] text-[11px] font-extrabold tracking-wide">${formatDealCountdown(state.homeDealSeconds)}</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div onclick="openHomeItem('${deal.id}')" class="relative w-[92px] h-[92px] rounded-xl bg-[#F7F9FC] p-2 flex items-center justify-center shrink-0 cursor-pointer">
+                    ${dealDisc > 0 ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#F26500] text-white text-[10px] font-extrabold">−${dealDisc}%</span>` : ''}
+                    <img src="${deal.images[0]}" alt="${deal.title}" class="w-full h-full object-contain mix-blend-multiply" />
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1">
+                    <button type="button" onclick="openHomeItem('${deal.id}')" class="block w-full text-left text-[13px] font-bold text-[#0F172A] line-clamp-1">${deal.title}</button>
+                    <div class="flex items-baseline gap-1.5 flex-wrap">
+                      <span class="text-[17px] font-extrabold text-[#0F172A] leading-tight">${formatPrice(deal.price)}</span>
+                      ${deal.oldPrice ? `<span class="text-[11px] text-[#94A3B8] line-through">${formatPrice(deal.oldPrice)}</span>` : ''}
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                      <span class="px-1.5 py-0.5 rounded bg-[#F3F6FA] text-[#475569] text-[10.5px] font-semibold truncate">${formatPrice(dealInst.monthly)}/oy</span>
+                      <button type="button" onclick="openHomeItem('${deal.id}')" class="h-8 px-3.5 rounded-lg bg-[#006BFF] text-white font-bold text-xs shrink-0">Xarid</button>
+                    </div>
+                  </div>
                 </div>
               </div>
+            ` : `
+              <div class="bg-white rounded-[24px] border border-[#E4E8EF] p-5 flex flex-col justify-between gap-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[15px] font-extrabold text-[#0F172A]">Kun mahsuloti</span>
+                  <span id="home-deal-timer" class="px-2.5 py-1 rounded-lg bg-[#FFF4EB] text-[#C2410C] text-xs font-extrabold tracking-wide">${formatDealCountdown(state.homeDealSeconds)}</span>
+                </div>
 
-              <button type="button" onclick="openHomeItem('${deal.id}')" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.99] text-white font-bold text-sm transition-all shadow-[0_6px_14px_-6px_rgba(0,107,255,0.5)]">
-                Hoziroq xarid qilish
-              </button>
-            </div>
+                <div onclick="openHomeItem('${deal.id}')" class="relative h-[148px] rounded-2xl bg-[#F7F9FC] p-3 flex items-center justify-center cursor-pointer group overflow-hidden">
+                  ${dealDisc > 0 ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#F26500] text-white text-[11px] font-extrabold">−${dealDisc}%</span>` : ''}
+                  <img src="${deal.images[0]}" alt="${deal.title}" class="h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
+                  <div class="absolute bottom-2 right-2.5 flex items-center gap-1" onclick="event.stopPropagation()">
+                    ${HOME_DEALS.map((_, idx) => `
+                      <button type="button" onclick="setHomeDeal(${idx})" aria-label="Taklif ${idx + 1}" class="h-1.5 rounded-full transition-all ${state.homeDealIndex === idx ? 'w-4 bg-[#006BFF]' : 'w-1.5 bg-[#CBD5E1]'}"></button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <button type="button" onclick="openHomeItem('${deal.id}')" class="block w-full text-left text-sm font-bold text-[#0F172A] hover:text-[#006BFF] line-clamp-1 transition-colors">
+                    ${deal.title}
+                  </button>
+                  <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                      <div class="text-xl font-extrabold text-[#0F172A] leading-tight">${formatPrice(deal.price)}</div>
+                      ${deal.oldPrice ? `<div class="text-xs text-[#94A3B8] line-through">${formatPrice(deal.oldPrice)}</div>` : ''}
+                    </div>
+                    <span class="px-2 py-0.5 rounded-md bg-[#F3F6FA] text-[#475569] text-[11px] font-semibold shrink-0">${formatPrice(dealInst.monthly)}/oy</span>
+                  </div>
+                </div>
+
+                <button type="button" onclick="openHomeItem('${deal.id}')" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.99] text-white font-bold text-sm transition-all shadow-[0_6px_14px_-6px_rgba(0,107,255,0.5)]">
+                  Hoziroq xarid qilish
+                </button>
+              </div>
+            `}
           </section>
 
-          <!-- 2. TEZKOR KATEGORIYALAR BENTO QATORI -->
-          <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            ${HOME_QUICK_CATS.map(cat => {
-              const active = state.homeCategory === cat.id;
-              return `
-                <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="group rounded-2xl border p-3 flex items-center gap-3 text-left transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/80 shadow-sm' : cat.accent ? 'border-[#FED7B3] bg-[#FFF8F2] hover:border-[#F26500]' : 'border-[#E6EAF0] bg-white hover:border-[#CBD5E1] hover:shadow-sm'}">
-                  <span class="w-12 h-12 rounded-xl ${cat.accent ? 'bg-white' : 'bg-[#F7F9FC]'} p-1.5 flex items-center justify-center shrink-0">
-                    <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105" />
-                  </span>
-                  <span class="min-w-0">
-                    <span class="block text-[13.5px] font-bold ${active ? 'text-[#006BFF]' : cat.accent ? 'text-[#C2410C]' : 'text-[#0F172A]'} truncate">${cat.label}</span>
-                    <span class="block text-xs ${cat.accent ? 'text-[#F26500] font-bold' : 'text-[#64748B]'}">${cat.count}</span>
-                  </span>
-                </button>`;
-            }).join('')}
-          </section>
+          <!-- 2. TEZKOR KATEGORIYALAR (Mobil: silliq gorizontal svayp | Desktop: 6 ustunli bento) -->
+          ${isMobile ? `
+            <section class="-mx-3.5 px-3.5 flex items-stretch gap-2.5 overflow-x-auto no-scrollbar">
+              ${HOME_QUICK_CATS.map(cat => {
+                const active = state.homeCategory === cat.id;
+                return `
+                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="w-[82px] shrink-0 rounded-2xl border p-2 flex flex-col items-center text-center gap-1.5 transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/80' : cat.accent ? 'border-[#FED7B3] bg-[#FFF8F2]' : 'border-[#E6EAF0] bg-white'}">
+                    <span class="w-12 h-12 rounded-xl ${cat.accent ? 'bg-white' : 'bg-[#F7F9FC]'} p-1.5 flex items-center justify-center">
+                      <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply" />
+                    </span>
+                    <span class="text-[11px] font-bold leading-tight line-clamp-1 w-full ${active ? 'text-[#006BFF]' : cat.accent ? 'text-[#C2410C]' : 'text-[#0F172A]'}">${cat.label}</span>
+                  </button>`;
+              }).join('')}
+            </section>
+          ` : `
+            <section class="grid grid-cols-3 lg:grid-cols-6 gap-3">
+              ${HOME_QUICK_CATS.map(cat => {
+                const active = state.homeCategory === cat.id;
+                return `
+                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="group rounded-2xl border p-3 flex items-center gap-3 text-left transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/80 shadow-sm' : cat.accent ? 'border-[#FED7B3] bg-[#FFF8F2] hover:border-[#F26500]' : 'border-[#E6EAF0] bg-white hover:border-[#CBD5E1] hover:shadow-sm'}">
+                    <span class="w-12 h-12 rounded-xl ${cat.accent ? 'bg-white' : 'bg-[#F7F9FC]'} p-1.5 flex items-center justify-center shrink-0">
+                      <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105" />
+                    </span>
+                    <span class="min-w-0">
+                      <span class="block text-[13.5px] font-bold ${active ? 'text-[#006BFF]' : cat.accent ? 'text-[#C2410C]' : 'text-[#0F172A]'} truncate">${cat.label}</span>
+                      <span class="block text-xs ${cat.accent ? 'text-[#F26500] font-bold' : 'text-[#64748B]'}">${cat.count}</span>
+                    </span>
+                  </button>`;
+              }).join('')}
+            </section>
+          `}
 
-          <!-- 3. OMMABOP TOVARLAR (PREMIUM KARTOCHKALAR + JONLI FILTR) -->
-          <section id="home-popular-section" class="space-y-4">
-            <div class="flex items-center justify-between flex-wrap gap-3">
-              <div class="flex items-center gap-3 flex-wrap">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-[-0.02em]">Ommabop tovarlar</h2>
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Kategoriya filtri">
+          <!-- 3. OMMABOP TOVARLAR (Mobil: 2 ustun | Desktop: 5 ustun) -->
+          <section id="home-popular-section" class="space-y-3.5">
+            <div class="${isMobile ? 'space-y-2.5' : 'flex items-center justify-between flex-wrap gap-3'}">
+              <div class="${isMobile ? 'flex items-center justify-between gap-2' : 'flex items-center gap-3 flex-wrap'}">
+                <h2 class="${isMobile ? 'text-lg' : 'text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">Ommabop tovarlar</h2>
+                ${isMobile ? `
+                  <button type="button" onclick="setHomeCategory('all')" class="text-xs font-bold text-[#006BFF] inline-flex items-center gap-0.5 shrink-0">
+                    <span>Barchasi</span>
+                    ${ico('chevronRight', 'w-3.5 h-3.5')}
+                  </button>
+                ` : `
+                  <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Kategoriya filtri">
+                    ${[
+                      { id: 'all',         label: 'Barchasi' },
+                      { id: 'smartphones', label: 'Smartfonlar' },
+                      { id: 'tablets',     label: 'Planshetlar' },
+                      { id: 'laptops',     label: 'Noutbuklar' },
+                      { id: 'books',       label: 'Kitoblar' },
+                      { id: 'accessories', label: 'Aksessuarlar' },
+                      { id: 'discount',    label: 'Chegirmalar' },
+                    ].map(tab => {
+                      const active = state.homeCategory === tab.id;
+                      return `
+                        <button type="button" onclick="setHomeCategory('${tab.id}')" aria-pressed="${active}" class="h-9 px-3.5 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all ${active ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A]'}">
+                          ${tab.label}
+                        </button>`;
+                    }).join('')}
+                  </div>
+                `}
+              </div>
+              ${isMobile ? `
+                <div class="-mx-3.5 px-3.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Kategoriya filtri">
                   ${[
                     { id: 'all',         label: 'Barchasi' },
                     { id: 'smartphones', label: 'Smartfonlar' },
@@ -6313,126 +6407,139 @@
                   ].map(tab => {
                     const active = state.homeCategory === tab.id;
                     return `
-                      <button type="button" onclick="setHomeCategory('${tab.id}')" aria-pressed="${active}" class="h-9 px-3.5 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all ${active ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A]'}">
+                      <button type="button" onclick="setHomeCategory('${tab.id}')" aria-pressed="${active}" class="h-8 px-3 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${active ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569]'}">
                         ${tab.label}
                       </button>`;
                   }).join('')}
                 </div>
-              </div>
-              <button type="button" onclick="setHomeCategory('all')" class="text-sm font-bold text-[#006BFF] hover:underline inline-flex items-center gap-1">
-                <span>Barcha mahsulotlar</span>
-                ${ico('chevronRight', 'w-4 h-4')}
-              </button>
+              ` : `
+                <button type="button" onclick="setHomeCategory('all')" class="text-sm font-bold text-[#006BFF] hover:underline inline-flex items-center gap-1">
+                  <span>Barcha mahsulotlar</span>
+                  ${ico('chevronRight', 'w-4 h-4')}
+                </button>
+              `}
             </div>
 
             ${filteredCatalog.length > 0 ? `
-              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+              <div class="${isMobile ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4'}">
                 ${filteredCatalog.slice(0, 10).map(renderHomeProductCard).join('')}
               </div>
             ` : `
-              <div class="bg-white rounded-2xl border border-[#E4E8EF] p-10 text-center">
-                <div class="text-base font-bold text-[#0F172A]">Mahsulot topilmadi</div>
-                <button type="button" onclick="setHomeCategory('all')" class="mt-3 h-10 px-5 rounded-xl bg-[#006BFF] text-white text-sm font-bold">Barcha tovarlarni ko‘rsatish</button>
+              <div class="bg-white rounded-2xl border border-[#E4E8EF] p-8 text-center">
+                <div class="text-sm font-bold text-[#0F172A]">Mahsulot topilmadi</div>
+                <button type="button" onclick="setHomeCategory('all')" class="mt-3 h-10 px-5 rounded-xl bg-[#006BFF] text-white text-xs font-bold">Barcha tovarlarni ko‘rsatish</button>
               </div>
             `}
           </section>
 
           <!-- 4. ASAXIY INVEST BANNERI (Oddiy / Investor rejimiga moslashadi) -->
-          <section class="rounded-[24px] border ${isInvestor ? 'bg-[#F0FAF8] border-[#B8E5DF]' : 'bg-white border-[#E4E8EF]'} p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-            <div class="flex items-start sm:items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-[#E4F7F4] border border-[#B8E5DF] flex items-center justify-center shrink-0">
-                ${HAVASKOR_MEDALLION(28)}
+          <section class="rounded-2xl border ${isInvestor ? 'bg-[#F0FAF8] border-[#B8E5DF]' : 'bg-white border-[#E4E8EF]'} ${isMobile ? 'p-4 space-y-3' : 'rounded-[24px] p-7 flex items-center justify-between gap-5'}">
+            <div class="flex items-start ${isMobile ? 'gap-3' : 'items-center gap-4'}">
+              <div class="${isMobile ? 'w-10 h-10 rounded-xl' : 'w-12 h-12 rounded-2xl'} bg-[#E4F7F4] border border-[#B8E5DF] flex items-center justify-center shrink-0">
+                ${HAVASKOR_MEDALLION(isMobile ? 22 : 28)}
               </div>
-              <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] tracking-[-0.015em]">
+              <div class="min-w-0">
+                <h2 class="${isMobile ? 'text-[15px] leading-snug' : 'text-xl'} font-extrabold text-[#0F172A] tracking-[-0.015em]">
                   ${isInvestor ? 'Havaskor maqomingiz faol — 2% keshbek va bepul kuryer' : 'Asaxiy Invest bilan har xariddan 2% keshbek'}
                 </h2>
-                <p class="mt-1 text-sm text-[#475569]">
+                <p class="mt-1 ${isMobile ? 'text-xs' : 'text-sm'} text-[#475569] leading-relaxed">
                   Investorlarga barcha jismoniy tovarlarda bepul kuryer va pasaytirilgan nasiya ustamasi amal qiladi.
                 </p>
               </div>
             </div>
-            <button type="button" onclick="openInvestModal()" class="h-12 px-6 rounded-xl bg-[#007C7C] hover:bg-[#006666] text-white font-bold text-sm inline-flex items-center gap-2 shrink-0 transition-colors">
+            <button type="button" onclick="openInvestModal()" class="${isMobile ? 'w-full h-10 text-xs' : 'h-12 px-6 text-sm shrink-0'} rounded-xl bg-[#007C7C] hover:bg-[#006666] text-white font-bold inline-flex items-center justify-center gap-2 transition-colors">
               <span>${isInvestor ? 'Kabinetni ko‘rish' : 'Qanday ulanish'}</span>
               ${ico('arrowRight', 'w-4 h-4')}
             </button>
           </section>
 
           <!-- 5. ASAXIY BOOKS — BESTSELLER KITOBLAR -->
-          <section class="space-y-4">
-            <div class="flex items-center justify-between gap-3">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-[-0.02em]">Asaxiy Books — Bestseller kitoblar</h2>
-              <button type="button" onclick="openHomeItem('home-book-hayot')" class="text-sm font-bold text-[#006BFF] hover:underline inline-flex items-center gap-1">
+          <section class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="${isMobile ? 'text-lg' : 'text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">Asaxiy Books — Bestseller kitoblar</h2>
+              <button type="button" onclick="openHomeItem('home-book-hayot')" class="${isMobile ? 'text-xs' : 'text-sm'} font-bold text-[#006BFF] hover:underline inline-flex items-center gap-0.5 shrink-0">
                 <span>Barcha kitoblar</span>
-                ${ico('chevronRight', 'w-4 h-4')}
+                ${ico('chevronRight', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
               </button>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+            <div class="${isMobile ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4'}">
               ${booksShelf.map(renderHomeProductCard).join('')}
-              ${HOME_CATALOG.filter(it => it.category === 'accessories').slice(0, 2).map(renderHomeProductCard).join('')}
+              ${HOME_CATALOG.filter(it => it.category === 'accessories').slice(0, isMobile ? 1 : 2).map(renderHomeProductCard).join('')}
             </div>
           </section>
 
           <!-- 6. IKКI MOBIL ILOVA BANNERI (Asaxiy Market + Asaxiy Books) -->
-          <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="rounded-[24px] bg-gradient-to-br from-[#0052CC] to-[#0078FF] p-6 sm:p-7 text-white flex items-center justify-between gap-5 overflow-hidden">
-              <div class="space-y-2.5 max-w-[340px]">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold tracking-wide">ASAXIY MARKET</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold leading-snug">Asaxiy Market ilovasi</h3>
-                <p class="text-sm text-white/85 leading-relaxed">Ilovada tezroq xarid qiling, buyurtmalarni kuzating va shaxsiy chegirmalarga ega bo‘ling</p>
-                <button type="button" onclick="showToast('Asaxiy Market ilovasi — App Store & Google Play')" class="mt-2 h-11 px-5 rounded-xl bg-white text-[#006BFF] hover:bg-[#F8FAFC] font-bold text-sm inline-flex items-center gap-2 transition-colors">
+          <section class="${isMobile ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-2 gap-5'}">
+            <div class="${isMobile ? 'rounded-2xl p-4' : 'rounded-[24px] p-7'} bg-gradient-to-br from-[#0052CC] to-[#0078FF] text-white flex items-center justify-between gap-4 overflow-hidden">
+              <div class="space-y-2 ${isMobile ? '' : 'max-w-[340px]'}">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10.5px] font-bold tracking-wide">ASAXIY MARKET</span>
+                <h3 class="${isMobile ? 'text-lg' : 'text-2xl'} font-extrabold leading-snug">Asaxiy Market ilovasi</h3>
+                <p class="${isMobile ? 'text-xs' : 'text-sm'} text-white/85 leading-relaxed">Ilovada tezroq xarid qiling, buyurtmalarni kuzating va shaxsiy chegirmalarga ega bo‘ling</p>
+                <button type="button" onclick="showToast('Asaxiy Market ilovasi — App Store & Google Play')" class="mt-1.5 ${isMobile ? 'h-9 px-4 text-xs' : 'h-11 px-5 text-sm'} rounded-xl bg-white text-[#006BFF] hover:bg-[#F8FAFC] font-bold inline-flex items-center gap-1.5 transition-colors">
                   <span>Ilovani yuklab olish</span>
-                  ${ico('arrowRight', 'w-4 h-4')}
+                  ${ico('arrowRight', 'w-3.5 h-3.5')}
                 </button>
               </div>
-              <div class="hidden sm:flex w-28 h-28 rounded-2xl bg-white/12 border border-white/20 items-center justify-center shrink-0">
-                ${ico('smartphone', 'w-12 h-12 text-white/90')}
-              </div>
+              ${!isMobile ? `
+                <div class="flex w-28 h-28 rounded-2xl bg-white/12 border border-white/20 items-center justify-center shrink-0">
+                  ${ico('smartphone', 'w-12 h-12 text-white/90')}
+                </div>
+              ` : ''}
             </div>
 
-            <div class="rounded-[24px] bg-gradient-to-br from-[#E55B00] to-[#FF8A2B] p-6 sm:p-7 text-white flex items-center justify-between gap-5 overflow-hidden">
-              <div class="space-y-2.5 max-w-[340px]">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold tracking-wide">ASAXIY BOOKS</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold leading-snug">Asaxiy Books ilovasi</h3>
-                <p class="text-sm text-white/90 leading-relaxed">Minglab audio va elektron kitoblarni oflayn tarzda istalgan joyda tinglang va o‘qing</p>
-                <button type="button" onclick="openHomeItem('home-book-hayot')" class="mt-2 h-11 px-5 rounded-xl bg-white text-[#C2410C] hover:bg-[#FFF8F2] font-bold text-sm inline-flex items-center gap-2 transition-colors">
+            <div class="${isMobile ? 'rounded-2xl p-4' : 'rounded-[24px] p-7'} bg-gradient-to-br from-[#E55B00] to-[#FF8A2B] text-white flex items-center justify-between gap-4 overflow-hidden">
+              <div class="space-y-2 ${isMobile ? '' : 'max-w-[340px]'}">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[10.5px] font-bold tracking-wide">ASAXIY BOOKS</span>
+                <h3 class="${isMobile ? 'text-lg' : 'text-2xl'} font-extrabold leading-snug">Asaxiy Books ilovasi</h3>
+                <p class="${isMobile ? 'text-xs' : 'text-sm'} text-white/90 leading-relaxed">Minglab audio va elektron kitoblarni oflayn tarzda istalgan joyda tinglang va o‘qing</p>
+                <button type="button" onclick="openHomeItem('home-book-hayot')" class="mt-1.5 ${isMobile ? 'h-9 px-4 text-xs' : 'h-11 px-5 text-sm'} rounded-xl bg-white text-[#C2410C] hover:bg-[#FFF8F2] font-bold inline-flex items-center gap-1.5 transition-colors">
                   <span>Kitoblarni ko‘rish</span>
-                  ${ico('arrowRight', 'w-4 h-4')}
+                  ${ico('arrowRight', 'w-3.5 h-3.5')}
                 </button>
               </div>
-              <div class="hidden sm:flex w-28 h-28 rounded-2xl bg-white/15 border border-white/25 items-center justify-center shrink-0">
-                ${ico('headphones', 'w-12 h-12 text-white/95')}
-              </div>
+              ${!isMobile ? `
+                <div class="flex w-28 h-28 rounded-2xl bg-white/15 border border-white/25 items-center justify-center shrink-0">
+                  ${ico('headphones', 'w-12 h-12 text-white/95')}
+                </div>
+              ` : ''}
             </div>
           </section>
 
           <!-- 7. MASHHUR BRENDLAR + 4 TA ISHONCH USTUNI -->
-          <section class="space-y-5">
-            <div class="flex items-center justify-between gap-3">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-[-0.02em]">Mashhur brendlar</h2>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-              ${['Apple', 'Xiaomi', 'Samsung', 'Asaxiy Books', 'Dyson', 'Sony', 'HP'].map(brand => `
-                <button type="button" onclick="showToast('${brand} brendi mahsulotlari')" class="h-14 rounded-2xl bg-white border border-[#E6EAF0] hover:border-[#006BFF]/50 text-[15px] font-extrabold text-[#0F172A] hover:text-[#006BFF] transition-all flex items-center justify-center">
-                  ${brand}
-                </button>
-              `).join('')}
-            </div>
+          <section class="space-y-4">
+            <h2 class="${isMobile ? 'text-lg' : 'text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">Mashhur brendlar</h2>
+            ${isMobile ? `
+              <div class="-mx-3.5 px-3.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                ${['Apple', 'Xiaomi', 'Samsung', 'Asaxiy Books', 'Dyson', 'Sony', 'HP'].map(brand => `
+                  <button type="button" onclick="showToast('${brand} brendi mahsulotlari')" class="h-11 px-4 rounded-xl bg-white border border-[#E6EAF0] text-[13px] font-extrabold text-[#0F172A] whitespace-nowrap shrink-0">
+                    ${brand}
+                  </button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="grid grid-cols-4 lg:grid-cols-7 gap-3">
+                ${['Apple', 'Xiaomi', 'Samsung', 'Asaxiy Books', 'Dyson', 'Sony', 'HP'].map(brand => `
+                  <button type="button" onclick="showToast('${brand} brendi mahsulotlari')" class="h-14 rounded-2xl bg-white border border-[#E6EAF0] hover:border-[#006BFF]/50 text-[15px] font-extrabold text-[#0F172A] hover:text-[#006BFF] transition-all flex items-center justify-center">
+                    ${brand}
+                  </button>
+                `).join('')}
+              </div>
+            `}
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
+            <div class="${isMobile ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2'}">
               ${[
                 { icon: 'truck',      title: 'Tezkor yetkazib berish',     sub: 'Toshkentda 24 soat, viloyatlarga 2–3 kun', tint: 'text-[#006BFF] bg-[#EDF4FF]' },
                 { icon: 'gem',        title: 'Asaxiy Invest — 2% keshbek', sub: 'Har xariddan keshbek va bepul kuryer',     tint: 'text-[#007C7C] bg-[#EDF9F7]' },
                 { icon: 'creditCard', title: 'Qulay muddatli to‘lov',      sub: '3, 6 va 12 oyga shaffof grafik',           tint: 'text-[#F26500] bg-[#FFF4EB]' },
                 { icon: 'shieldCheck',title: '1 yil rasmiy kafolat',       sub: 'Barcha texnika rasmiy servis kafolatida',  tint: 'text-[#007C7C] bg-[#EDF9F7]' },
               ].map(p => `
-                <div class="rounded-2xl bg-white border border-[#E6EAF0] p-4 flex items-center gap-3.5">
-                  <span class="w-11 h-11 rounded-xl ${p.tint} flex items-center justify-center shrink-0">
-                    ${ico(p.icon, 'w-5 h-5')}
+                <div class="rounded-2xl bg-white border border-[#E6EAF0] ${isMobile ? 'p-3 space-y-2' : 'p-4 flex items-center gap-3.5'}">
+                  <span class="${isMobile ? 'w-9 h-9 rounded-lg' : 'w-11 h-11 rounded-xl'} ${p.tint} flex items-center justify-center shrink-0">
+                    ${ico(p.icon, isMobile ? 'w-[18px] h-[18px]' : 'w-5 h-5')}
                   </span>
                   <div class="min-w-0">
-                    <div class="text-sm font-bold text-[#0F172A]">${p.title}</div>
-                    <div class="text-xs text-[#64748B] mt-0.5">${p.sub}</div>
+                    <div class="${isMobile ? 'text-xs leading-snug' : 'text-sm'} font-bold text-[#0F172A]">${p.title}</div>
+                    <div class="${isMobile ? 'text-[11px] leading-snug' : 'text-xs'} text-[#64748B] mt-0.5">${p.sub}</div>
                   </div>
                 </div>
               `).join('')}
@@ -6440,36 +6547,170 @@
           </section>
 
           <!-- 8. FOOTER -->
-          <footer class="rounded-[24px] bg-white border border-[#E4E8EF] p-6 sm:p-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-6 border-b border-[#EEF2F6]">
-              <div class="space-y-3">
-                ${BRAND_LOGOS.asaxiy('h-8')}
+          <footer class="${isMobile ? 'rounded-2xl p-4' : 'rounded-[24px] p-8'} bg-white border border-[#E4E8EF]">
+            <div class="${isMobile ? 'grid grid-cols-1 gap-4 pb-4' : 'grid grid-cols-2 lg:grid-cols-4 gap-6 pb-6'} border-b border-[#EEF2F6]">
+              <div class="space-y-2.5">
+                ${BRAND_LOGOS.asaxiy(isMobile ? 'h-7' : 'h-8')}
                 <p class="text-xs text-[#64748B] leading-relaxed">O‘zbekiston bo‘ylab texnika, kitoblar va elektronika onlayn do‘koni.</p>
               </div>
-              <div class="space-y-2 text-sm">
-                <div class="font-bold text-[#0F172A]">Ma’lumotlar</div>
-                <button type="button" onclick="showToast('Biz haqimizda')" class="block text-[#64748B] hover:text-[#006BFF]">Biz haqimizda</button>
-                <button type="button" onclick="showToast('Muddatli to‘lov shartlari')" class="block text-[#64748B] hover:text-[#006BFF]">Muddatli to‘lov shartlari</button>
-                <button type="button" onclick="showToast('Yetkazib berish va to‘lov')" class="block text-[#64748B] hover:text-[#006BFF]">Yetkazib berish va to‘lov</button>
+              <div class="${isMobile ? 'grid grid-cols-2 gap-4' : 'contents'}">
+                <div class="space-y-2 ${isMobile ? 'text-xs' : 'text-sm'}">
+                  <div class="font-bold text-[#0F172A]">Ma’lumotlar</div>
+                  <button type="button" onclick="showToast('Biz haqimizda')" class="block text-[#64748B] hover:text-[#006BFF]">Biz haqimizda</button>
+                  <button type="button" onclick="showToast('Muddatli to‘lov shartlari')" class="block text-[#64748B] hover:text-[#006BFF]">Muddatli to‘lov shartlari</button>
+                  <button type="button" onclick="showToast('Yetkazib berish va to‘lov')" class="block text-[#64748B] hover:text-[#006BFF]">Yetkazib berish va to‘lov</button>
+                </div>
+                <div class="space-y-2 ${isMobile ? 'text-xs' : 'text-sm'}">
+                  <div class="font-bold text-[#0F172A]">Asaxiy Invest</div>
+                  <button type="button" onclick="openInvestModal()" class="block text-[#007C7C] font-semibold hover:underline">Asaxiy Invest — 2% keshbek</button>
+                  <button type="button" onclick="openHomeItem('home-book-hayot')" class="block text-[#64748B] hover:text-[#006BFF]">Asaxiy Books</button>
+                  <button type="button" onclick="showToast('Olib ketish punktlari')" class="block text-[#64748B] hover:text-[#006BFF]">Olib ketish punktlari</button>
+                </div>
               </div>
-              <div class="space-y-2 text-sm">
-                <div class="font-bold text-[#0F172A]">Asaxiy Invest</div>
-                <button type="button" onclick="openInvestModal()" class="block text-[#007C7C] font-semibold hover:underline">Asaxiy Invest — 2% keshbek</button>
-                <button type="button" onclick="openHomeItem('home-book-hayot')" class="block text-[#64748B] hover:text-[#006BFF]">Asaxiy Books</button>
-                <button type="button" onclick="showToast('Olib ketish punktlari')" class="block text-[#64748B] hover:text-[#006BFF]">Olib ketish punktlari</button>
-              </div>
-              <div class="space-y-2 text-sm">
+              <div class="space-y-1.5 ${isMobile ? 'text-xs' : 'text-sm'}">
                 <div class="font-bold text-[#0F172A]">Aloqa markazi</div>
                 <a href="tel:+998712000105" onclick="event.preventDefault(); showToast('+998 71 200 01 05')" class="block text-base font-extrabold text-[#0F172A] hover:text-[#006BFF]">+998 71 200 01 05</a>
                 <div class="text-xs text-[#64748B]">Har kuni 09:00 dan 21:00 gacha</div>
               </div>
             </div>
-            <div class="pt-4 flex items-center justify-between flex-wrap gap-2 text-xs text-[#94A3B8]">
+            <div class="pt-3.5 flex items-center justify-between flex-wrap gap-2 text-[11px] text-[#94A3B8]">
               <span>© 2026 Asaxiy.uz · Barcha huquqlar himoyalangan</span>
               <span>Asaxiy Sans · Asaxiy Invest</span>
             </div>
           </footer>
         </main>`;
+    }
+
+    function renderIphoneStatusBar() {
+      return `
+        <div class="bg-[#F8FAFC] px-5 pt-2.5 pb-1.5 flex items-center justify-between text-[12px] font-bold text-[#0F172A] select-none shrink-0 relative">
+          <span class="w-12 tracking-tight">9:41</span>
+          <!-- iPhone 18 Pro Dynamic Island -->
+          <span class="w-[104px] h-[26px] rounded-full bg-[#090D16] flex items-center justify-end pr-2.5" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#1E293B] ring-1 ring-slate-700/70"></span>
+          </span>
+          <span class="w-12 flex items-center justify-end gap-1.5 text-[#0F172A]" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3" height="6" rx="1"/><rect x="7" y="11" width="3" height="10" rx="1"/><rect x="12" y="7" width="3" height="14" rx="1"/><rect x="17" y="3" width="3" height="18" rx="1"/></svg>
+            <svg class="w-4 h-3.5" viewBox="0 0 26 14" fill="none"><rect x="1" y="1.5" width="20" height="11" rx="3" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="3.5" width="16" height="7" rx="1.5" fill="currentColor"/><path d="M23 5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+        </div>`;
+    }
+
+    function renderMobileTabBar() {
+      const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
+      const wishCount = state.wishlist.size;
+      const isInvestor = state.userMode === 'investor';
+      const posCls = isSimulatedMobile() ? 'absolute bottom-0 left-0 right-0 z-30' : 'fixed bottom-0 left-0 right-0 z-40';
+      const isHome = state.page === 'home' && !state.mobileCatalogOpen;
+      const isCat = state.mobileCatalogOpen;
+      const isCart = state.page === 'cart' && !state.mobileCatalogOpen;
+      const isWish = state.page === 'wishlist' && !state.mobileCatalogOpen;
+
+      return `
+        <nav aria-label="Mobil navigatsiya" class="${posCls} bg-white/96 backdrop-blur-md border-t border-[#E6EAF0] px-1 pt-1.5 pb-2 shadow-[0_-6px_20px_-14px_rgba(15,23,42,0.16)]">
+          <div class="grid grid-cols-5">
+            <button type="button" onclick="openHomePage()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isHome ? 'text-[#006BFF]' : 'text-[#64748B]'}">
+              ${ico('home', 'w-[21px] h-[21px]')}
+              <span>Asosiy</span>
+            </button>
+            <button type="button" onclick="openMobileCatalog()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCat ? 'text-[#006BFF]' : 'text-[#64748B]'}">
+              ${ico('grid', 'w-[21px] h-[21px]')}
+              <span>Katalog</span>
+            </button>
+            <button type="button" onclick="openCartPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCart ? 'text-[#006BFF]' : 'text-[#64748B]'}">
+              <span class="relative">
+                ${ico('cart', 'w-[21px] h-[21px]')}
+                ${cartCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
+              </span>
+              <span>Savatcha</span>
+            </button>
+            <button type="button" onclick="openWishlistPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isWish ? 'text-[#E53935]' : 'text-[#64748B]'}">
+              <span class="relative">
+                ${ico('heart', 'w-[21px] h-[21px]', isWish ? 'currentColor' : 'none')}
+                ${wishCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#E53935] text-white text-[9.5px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
+              </span>
+              <span>Sevimlilar</span>
+            </button>
+            <button type="button" onclick="openInvestModal()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors text-[#64748B]">
+              <span class="relative">
+                ${ico('user', 'w-[21px] h-[21px]')}
+                ${isInvestor ? '<span class="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-[#08C4B6] ring-2 ring-white"></span>' : ''}
+              </span>
+              <span>Kabinet</span>
+            </button>
+          </div>
+          ${isSimulatedMobile() ? '<div class="mt-1.5 mx-auto w-28 h-1 rounded-full bg-[#0F172A]/20" aria-hidden="true"></div>' : ''}
+        </nav>`;
+    }
+
+    function renderMobileCatalogDrawer() {
+      if (!state.mobileCatalogOpen) return '';
+      const activeCat = state.mobileCatalogCatId ? MEGA_CATALOG.find(c => c.id === state.mobileCatalogCatId) : null;
+      const posCls = isSimulatedMobile() ? 'absolute inset-0 z-40' : 'fixed inset-0 z-50';
+
+      return `
+        <div class="${posCls} bg-white flex flex-col">
+          ${isSimulatedMobile() ? renderIphoneStatusBar() : ''}
+          <div class="px-4 h-12 border-b border-[#EEF2F6] flex items-center justify-between gap-3 shrink-0">
+            ${activeCat ? `
+              <button type="button" onclick="backMobileCatalog()" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F172A] min-w-0">
+                ${ico('chevronLeft', 'w-5 h-5 text-[#006BFF] shrink-0')}
+                <span class="truncate">${activeCat.label}</span>
+              </button>
+            ` : `
+              <span class="text-base font-extrabold text-[#0F172A]">Katalog</span>
+            `}
+            <button type="button" onclick="closeMobileCatalog()" aria-label="Yopish" class="w-8 h-8 rounded-lg bg-[#F5F7FA] text-[#475569] flex items-center justify-center shrink-0">
+              ${ico('x', 'w-4 h-4')}
+            </button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto px-3.5 py-3 pb-24">
+            ${activeCat ? `
+              <div class="space-y-5">
+                ${activeCat.columns.map(col => `
+                  <div>
+                    <div class="text-sm font-extrabold text-[#0F172A] mb-2">${col.title}</div>
+                    <div class="space-y-1">
+                      ${col.items.map(it => `
+                        <button type="button" onclick="${it.prod ? `selectMobileCatalogProduct('${it.prod}')` : `closeMobileCatalog(); showToast('${it.label} bo‘limi — demo')`}" class="w-full py-2 px-3 rounded-xl hover:bg-[#F5F7FA] text-[13.5px] text-[#334155] flex items-center justify-between gap-2 text-left">
+                          <span>${it.label}</span>
+                          ${it.hot ? '<span class="px-1.5 py-0.5 rounded bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold">TOP</span>' : ico('chevronRight', 'w-3.5 h-3.5 text-[#CBD5E1]')}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+
+                <div class="rounded-2xl bg-[#F4F8FF] border border-[#DCEAFE] p-3.5 flex items-center gap-3">
+                  <div class="w-16 h-16 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+                    ${renderProductSVG(activeCat.promo.prod, 0, true)}
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-xs font-extrabold text-[#0F172A] truncate">${activeCat.promo.title}</div>
+                    <p class="text-[11px] text-[#64748B] line-clamp-2 mt-0.5">${activeCat.promo.desc}</p>
+                    <button type="button" onclick="selectMobileCatalogProduct('${activeCat.promo.prod}')" class="mt-1.5 text-xs font-bold text-[#006BFF]">Ko‘rish →</button>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="divide-y divide-[#F1F5F9]">
+                ${MEGA_CATALOG.map(cat => `
+                  <button type="button" onclick="openMobileCatalogCat('${cat.id}')" class="w-full py-3 px-2 flex items-center justify-between gap-3 text-left active:bg-[#F5F7FA] rounded-lg">
+                    <span class="inline-flex items-center gap-3 min-w-0">
+                      <span class="w-9 h-9 rounded-xl bg-[#F5F7FA] text-[#475569] flex items-center justify-center shrink-0">
+                        ${ico(cat.icon, 'w-[19px] h-[19px]')}
+                      </span>
+                      <span class="text-[14px] font-semibold text-[#0F172A] leading-snug">${cat.label}</span>
+                    </span>
+                    ${ico('chevronRight', 'w-4 h-4 text-[#94A3B8] shrink-0')}
+                  </button>
+                `).join('')}
+              </div>
+            `}
+          </div>
+          ${renderMobileTabBar()}
+        </div>`;
     }
 
     function updateControlBarUI() {
@@ -6567,16 +6808,18 @@
         wrapper.className = 'w-full py-2 flex justify-center bg-[#E2E8F0] min-h-[calc(100vh-48px)]';
         root.innerHTML = `
           <div class="mobile-viewport-shell">
+            ${renderIphoneStatusBar()}
             <div class="mobile-scroll-area" onscroll="updateMobileShellScrollUI(this)">
               ${renderHeader()}
               ${mainView}
             </div>
-            ${state.page === 'product' ? renderMobileBottomBar(prod, pricing) : ''}
+            ${state.page === 'product' && !state.mobileCatalogOpen ? renderMobileBottomBar(prod, pricing) : renderMobileTabBar()}
+            ${renderMobileCatalogDrawer()}
           </div>`;
       } else if (isMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
-        root.innerHTML = `${renderHeader()}${mainView}${state.page === 'product' ? renderMobileBottomBar(prod, pricing) : ''}`;
+        root.innerHTML = `${renderHeader()}${mainView}${state.page === 'product' && !state.mobileCatalogOpen ? renderMobileBottomBar(prod, pricing) : renderMobileTabBar()}${renderMobileCatalogDrawer()}`;
       } else {
         wrapper.className = 'w-full min-h-screen overflow-x-clip';
         root.innerHTML = `${renderHeader()}${mainView}`;
@@ -6596,6 +6839,8 @@
     function switchProduct(key) {
       state.productKey = key;
       state.page = 'product';
+      state.mobileCatalogOpen = false;
+      state.mobileCatalogCatId = null;
       state.activeThumb = 0;
       state.buyMode = 'cash';
       state.keySpecsExpanded = false;
@@ -6620,6 +6865,9 @@
 
     function switchViewport(vp) {
       state.viewport = vp;
+      state.catalogOpen = false;
+      state.mobileCatalogOpen = false;
+      state.mobileCatalogCatId = null;
       renderApp();
     }
 
@@ -6627,6 +6875,8 @@
       state.page = pageName;
       state.lightboxOpen = false;
       state.catalogOpen = false;
+      state.mobileCatalogOpen = false;
+      state.mobileCatalogCatId = null;
       state.profileMenuOpen = false;
       state.cityPopoverOpen = false;
       state.sharePopoverOpen = false;
@@ -6682,9 +6932,40 @@
       renderApp();
     }
 
+    function openMobileCatalog() {
+      state.mobileCatalogOpen = true;
+      state.mobileCatalogCatId = null;
+      state.profileMenuOpen = false;
+      renderApp();
+    }
+
+    function closeMobileCatalog() {
+      state.mobileCatalogOpen = false;
+      state.mobileCatalogCatId = null;
+      renderApp();
+    }
+
+    function openMobileCatalogCat(catId) {
+      state.mobileCatalogCatId = catId;
+      renderApp();
+    }
+
+    function backMobileCatalog() {
+      state.mobileCatalogCatId = null;
+      renderApp();
+    }
+
+    function selectMobileCatalogProduct(prodKey) {
+      state.mobileCatalogOpen = false;
+      state.mobileCatalogCatId = null;
+      switchProduct(prodKey);
+    }
+
     function openHomePage() {
       state.page = 'home';
       state.catalogOpen = false;
+      state.mobileCatalogOpen = false;
+      state.mobileCatalogCatId = null;
       state.profileMenuOpen = false;
       state.sharePopoverOpen = false;
       renderApp();

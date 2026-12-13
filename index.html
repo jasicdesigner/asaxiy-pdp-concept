@@ -3481,18 +3481,18 @@
               </form>
             </div>
           ` : `
-            <!-- INTERAKTIV MEGA-MENYU ("Bo‘limlar" bosilganda sticky logo qatori ostidan ochiladi) -->
+            <!-- INTERAKTIV MEGA-MENYU ("Bo‘limlar" bosilganda to‘liq ochiladi, skrollsiz) -->
             ${state.catalogOpen ? `
-              <div id="mega-catalog-panel" onclick="event.stopPropagation()" class="mega-panel-enter absolute left-0 right-0 top-full z-40 bg-white border-t border-b border-[#E4E8EF] shadow-[0_24px_48px_-16px_rgba(15,23,42,0.16)]">
-                <div class="max-w-[1370px] mx-auto px-4 lg:px-6 py-4 grid grid-cols-[296px_minmax(0,1fr)] gap-7 h-[560px] max-h-[calc(100vh-140px)] items-stretch">
-                  <div id="mega-catalog-sidebar" onmouseleave="cancelCatalogHover()" class="relative overflow-y-auto border-r border-[#EEF2F6] pr-3 flex flex-col gap-0.5">
-                    <div id="mega-cat-pill" aria-hidden="true" class="pointer-events-none absolute left-0 right-3 top-0 h-10 rounded-xl bg-[#EDF4FF] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"></div>
+              <div id="mega-catalog-panel" onclick="event.stopPropagation()" class="mega-panel-enter absolute left-0 right-0 top-full z-40 bg-white border-t border-b border-[#E4E8EF] shadow-[0_24px_48px_-16px_rgba(15,23,42,0.16)] max-h-[calc(100vh-122px)] overflow-y-auto no-scrollbar">
+                <div class="max-w-[1370px] mx-auto px-4 lg:px-6 py-4 grid grid-cols-[292px_minmax(0,1fr)] gap-7 items-start">
+                  <div id="mega-catalog-sidebar" onmouseleave="cancelCatalogHover()" class="relative border-r border-[#EEF2F6] pr-3.5 flex flex-col gap-0.5">
+                    <div id="mega-cat-pill" aria-hidden="true" class="pointer-events-none absolute left-0 right-3.5 top-0 h-[34px] rounded-xl bg-[#EDF4FF] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"></div>
                     ${MEGA_CATALOG.map((cat, idx) => {
                       const isActive = state.activeCatalogId === cat.id;
                       return `
-                        <button type="button" data-cat-id="${cat.id}" data-cat-idx="${idx}" onmouseenter="scheduleCatalogCategory('${cat.id}')" onclick="setCatalogCategory('${cat.id}')" class="relative z-10 w-full min-h-[38px] py-2 px-3 rounded-xl text-left text-[13px] font-semibold flex items-center justify-between gap-2.5 transition-colors duration-150 ${isActive ? 'text-[#006BFF]' : 'text-[#334155] hover:text-[#0F172A]'}">
+                        <button type="button" data-cat-id="${cat.id}" data-cat-idx="${idx}" onmouseenter="scheduleCatalogCategory('${cat.id}')" onclick="setCatalogCategory('${cat.id}')" class="relative z-10 w-full min-h-[34px] py-1.5 px-3 rounded-xl text-left text-[13px] font-semibold flex items-center justify-between gap-2.5 transition-colors duration-150 ${isActive ? 'text-[#006BFF]' : 'text-[#334155] hover:text-[#0F172A]'}">
                           <span class="inline-flex items-center gap-2.5 min-w-0">
-                            <span class="shrink-0 ${isActive ? 'text-[#006BFF]' : 'text-[#64748B]'}">${ico(cat.icon, 'w-[18px] h-[18px]')}</span>
+                            <span class="shrink-0 ${isActive ? 'text-[#006BFF]' : 'text-[#64748B]'}">${ico(cat.icon, 'w-[17px] h-[17px]')}</span>
                             <span class="leading-snug">${cat.label}</span>
                           </span>
                           <span class="mega-cat-arrow shrink-0 transition-transform duration-150 ${isActive ? 'translate-x-0.5 text-[#006BFF]' : 'opacity-40'}">
@@ -3502,7 +3502,7 @@
                     }).join('')}
                   </div>
 
-                  <div id="mega-catalog-content" class="min-w-0 h-full overflow-hidden">
+                  <div id="mega-catalog-content" class="min-w-0">
                     ${renderMegaCatalogContent(activeCat)}
                   </div>
                 </div>
@@ -7004,7 +7004,7 @@
 
       sidebar.querySelectorAll('[data-cat-id]').forEach(btn => {
         const active = btn.getAttribute('data-cat-id') === id;
-        btn.className = `relative z-10 w-full min-h-[38px] py-2 px-3 rounded-xl text-left text-[13px] font-semibold flex items-center justify-between gap-2.5 transition-colors duration-150 ${active ? 'text-[#006BFF]' : 'text-[#334155] hover:text-[#0F172A]'}`;
+        btn.className = `relative z-10 w-full min-h-[34px] py-1.5 px-3 rounded-xl text-left text-[13px] font-semibold flex items-center justify-between gap-2.5 transition-colors duration-150 ${active ? 'text-[#006BFF]' : 'text-[#334155] hover:text-[#0F172A]'}`;
         const iconWrap = btn.querySelector('span > span:first-child');
         if (iconWrap) iconWrap.className = `shrink-0 ${active ? 'text-[#006BFF]' : 'text-[#64748B]'}`;
         const arrow = btn.querySelector('.mega-cat-arrow');

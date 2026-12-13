@@ -3530,13 +3530,16 @@
               ` : ''}
             </div>
 
-            <!-- Umumiy qiymat -->
-            <div class="pt-3 border-t border-[#E4E8EF] space-y-1">
+            <!-- Umumiy qiymat va oylik to‘lov -->
+            <div class="pt-3 border-t border-[#E4E8EF] space-y-1.5">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="text-xs text-[#64748B] font-medium">${offer.providerName} · ${offer.months} oy</span>
+                <span class="text-xs text-[#64748B] font-medium">Umumiy qiymat</span>
                 <span class="text-lg font-extrabold ${offer.isInvestorDiscounted ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${formatPrice(offer.total)}</span>
               </div>
-              <div class="text-[11px] text-[#64748B] text-right">${formatPrice(offer.monthly)} × ${offer.months} oy</div>
+              <div class="flex items-baseline justify-between gap-2 text-[11px] text-[#64748B]">
+                <span>Oylik to‘lov</span>
+                <span class="font-medium">${formatPrice(offer.monthly)} × ${offer.months} oy</span>
+              </div>
             </div>
 
             <button onclick="openQuickBuy('installment')" class="w-full h-12 rounded-xl bg-[#F26500] hover:bg-[#DC5A00] active:scale-[0.99] text-white font-bold text-sm transition-all shadow-[0_8px_20px_-8px_rgba(242,101,0,0.52)]">

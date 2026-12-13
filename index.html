@@ -6584,7 +6584,7 @@
 
       if (state.lightboxOpen) renderLightbox();
       applyGlobalLanguage();
-      if (state.catalogOpen) syncMegaCatPill(state.activeCatalogId);
+      if (state.catalogOpen) syncMegaCatPill(state.activeCatalogId, true);
       updateStickyScrollUI();
     }
 
@@ -6977,14 +6977,19 @@
       catalogHoverTimer = setTimeout(() => setCatalogCategory(id), 40);
     }
 
-    function syncMegaCatPill(id) {
+    function syncMegaCatPill(id, instant = false) {
       const sidebar = document.getElementById('mega-catalog-sidebar');
       const pill = document.getElementById('mega-cat-pill');
       if (!sidebar || !pill) return;
       const activeBtn = sidebar.querySelector(`[data-cat-id="${id}"]`);
       if (!activeBtn) return;
+      if (instant) pill.style.transition = 'none';
       pill.style.transform = `translateY(${activeBtn.offsetTop}px)`;
       pill.style.height = `${activeBtn.offsetHeight}px`;
+      if (instant) {
+        void pill.offsetHeight;
+        pill.style.transition = '';
+      }
     }
 
     function setCatalogCategory(id) {

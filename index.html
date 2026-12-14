@@ -4164,22 +4164,22 @@
             <!-- Asosiy harakat tugmalari -->
             ${isDigital ? `
               <div class="space-y-2.5">
-                <button type="button" onclick="openQuickBuy('cash')" class="w-full h-[52px] rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.99] text-white font-bold text-[15px] flex items-center justify-center gap-2 transition-all shadow-[0_6px_16px_-6px_rgba(0,107,255,0.48)]">
+                <button type="button" onclick="openQuickBuy('cash')" class="w-full h-[52px] rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.99] text-white font-bold text-[15px] flex items-center justify-center gap-2 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
                   ${ico(state.selectedFormat === 'audio' ? 'headphones' : 'book', 'w-5 h-5')}
                   <span>${digitalCtaLabel}</span>
                 </button>
-                <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-12 rounded-xl bg-[#F0F6FF] hover:bg-[#E2EEFF] active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] flex items-center justify-center gap-2 transition-all">
+                <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-12 rounded-xl bg-[#EFF6FF] hover:bg-[#E2EEFF] border border-[#DCEBFF] hover:border-[#BFD9FF] active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] flex items-center justify-center gap-2 transition-all">
                   ${ico('cart', 'w-[19px] h-[19px]')}
                   <span>${cartItem ? `Savatchada (${cartItem.qty} ta) · O‘tish` : 'Savatchaga qo‘shish'}</span>
                 </button>
               </div>
             ` : `
               <div class="space-y-2.5">
-                <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-[52px] rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.99] text-white font-bold text-[15px] flex items-center justify-center gap-2 transition-all shadow-[0_6px_16px_-6px_rgba(0,107,255,0.48)]">
+                <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-[52px] rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.99] text-white font-bold text-[15px] flex items-center justify-center gap-2 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
                   ${ico('cart', 'w-5 h-5')}
                   <span>${cartItem ? `Savatchada (${cartItem.qty} ta) · O‘tish` : 'Savatchaga qo‘shish'}</span>
                 </button>
-                <button type="button" onclick="openQuickBuy('cash')" class="w-full h-12 rounded-xl bg-[#F0F6FF] hover:bg-[#E2EEFF] active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] transition-all">
+                <button type="button" onclick="openQuickBuy('cash')" class="w-full h-12 rounded-xl bg-[#EFF6FF] hover:bg-[#E2EEFF] border border-[#DCEBFF] hover:border-[#BFD9FF] active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] transition-all">
                   Hoziroq xarid qilish
                 </button>
               </div>
@@ -4315,7 +4315,7 @@
             </div>
 
             <div class="space-y-2.5">
-              <button type="button" onclick="openQuickBuy('installment')" class="w-full h-[52px] rounded-xl bg-[#F26500] hover:bg-[#DC5A00] active:scale-[0.99] text-white font-bold text-[15px] transition-all shadow-[0_8px_18px_-8px_rgba(242,101,0,0.52)]">
+              <button type="button" onclick="openQuickBuy('installment')" class="w-full h-[52px] rounded-xl bg-[#F26500] hover:bg-[#DC5A00] active:scale-[0.99] text-white font-bold text-[15px] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]">
                 Bo‘lib to‘lashga olish
               </button>
               <div class="flex items-center justify-center gap-1.5 text-[12.5px] text-[#64748B]">

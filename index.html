@@ -615,6 +615,8 @@
       'Parcha o‘qish': 'Читать отрывок',
       'Audio parcha': 'Аудиоотрывок',
       '1 yil rasmiy kafolat': '1 год официальной гарантии',
+      '1 yil': '1 год',
+      'Asaxiy Books nashri': 'Издание Asaxiy Books',
       'Asaxiy Books rasmiy nashri': 'Официальное издание Asaxiy Books',
       'To‘liq ko‘rish': 'Открыть полностью',
       'Old va orqa ko‘rinish': 'Вид спереди и сзади',
@@ -3603,19 +3605,21 @@
       const count = getThumbCount();
 
       const badgeHtml = prod.outOfStock
-        ? `<span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-lg bg-[#475569] text-white text-xs font-bold tracking-wide">Sotuvda yo‘q</span>`
+        ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg bg-[#475569] text-white text-xs font-bold tracking-wide">Sotuvda yo‘q</span>`
         : prod.badge?.type === 'top'
-          ? `<span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-extrabold tracking-wide">TOP</span>`
+          ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-extrabold tracking-wide">TOP</span>`
           : pricing.discountPct > 0
-            ? `<span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-lg bg-[#F26500] text-white text-xs font-extrabold tracking-wide shadow-[0_6px_14px_-6px_rgba(242,101,0,0.55)]">CHEGIRMA · −${pricing.discountPct}%</span>`
+            ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg bg-[#F26500] text-white text-xs font-extrabold tracking-wide">CHEGIRMA · −${pricing.discountPct}%</span>`
             : '';
 
       const newBadgeHtml = prod.isNew
-        ? `<span class="absolute top-3 right-3 z-10 px-3 py-1 rounded-lg bg-[#EDF4FF] border border-[#006BFF]/20 text-[#006BFF] text-xs font-bold inline-flex items-center gap-1.5">${ico('sparkles', 'w-3.5 h-3.5 text-[#006BFF]')}<span>Yangi mahsulot</span></span>`
-        : '';
+        ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-lg bg-[#EDF4FF] border border-[#006BFF]/20 text-[#006BFF] text-xs font-bold inline-flex items-center gap-1.5">${ico('sparkles', 'w-3.5 h-3.5 text-[#006BFF]')}<span>Yangi mahsulot</span></span>`
+        : prod.category === 'book'
+          ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>Asaxiy Books nashri</span></span>`
+          : '';
 
       const thumbsHtml = Array.from({ length: count }, (_, idx) => `
-        <button onclick="setActiveThumb(${idx})" aria-label="Rasm ${idx + 1}" aria-pressed="${state.activeThumb === idx}" class="${isMobile ? 'w-14 h-14' : 'w-[72px] h-[72px]'} aspect-square rounded-xl border p-1.5 bg-[#F8FAFC] flex items-center justify-center shrink-0 transition-all ${state.activeThumb === idx ? 'border-[#006BFF] ring-2 ring-[#006BFF]/20 bg-white' : 'border-[#E4E8EF] hover:border-slate-300'}">
+        <button onclick="setActiveThumb(${idx})" aria-label="Rasm ${idx + 1}" aria-pressed="${state.activeThumb === idx}" class="${isMobile ? 'w-14 h-14 rounded-xl p-1' : 'w-[76px] h-[76px] rounded-2xl p-1.5'} aspect-square bg-white flex items-center justify-center shrink-0 transition-all ${state.activeThumb === idx ? 'border-2 border-[#006BFF] shadow-[0_6px_16px_-8px_rgba(0,107,255,0.45)]' : 'border border-[#E4E8EF] hover:border-[#CBD5E1] shadow-[0_1px_4px_rgba(15,23,42,0.04)]'}">
           ${renderProductSVG(state.productKey, idx, true)}
         </button>
       `).join('');
@@ -3624,47 +3628,56 @@
       const audioSecs = String(state.audioSeconds % 60).padStart(2, '0');
 
       return `
-        <section class="min-w-0 bg-white rounded-2xl border border-[#E4E8EF] ${isMobile ? 'p-3' : 'p-4 sm:p-5'}">
-          <div class="flex ${isMobile ? 'flex-col-reverse gap-3' : 'flex-row gap-3.5 items-start'}">
-            <!-- Kichik kvadrat rasmlar -->
-            <div class="flex ${isMobile ? 'flex-row justify-center gap-2 overflow-x-auto no-scrollbar' : 'flex-col gap-2.5 shrink-0'}">
+        <section class="min-w-0">
+          <div class="flex ${isMobile ? 'flex-col-reverse gap-2.5' : 'flex-row gap-3.5 items-start'}">
+            <!-- Kichik kvadrat rasmlar (Alohida sof oq kartochkalar) -->
+            <div class="flex ${isMobile ? 'flex-row justify-center gap-2 overflow-x-auto no-scrollbar py-0.5' : 'flex-col gap-3 shrink-0'}">
               ${thumbsHtml}
             </div>
 
-            <!-- 1:1 KVADRAT ASOSIY RASM SAHNASI (+ LUPA KURSORI) -->
+            <!-- 1:1 KVADRAT SOF OQ ASOSIY RASM SAHNASI (Asaxiy.uz standarti) -->
             <div class="flex-1 min-w-0">
-              <div onclick="openLightbox('photo')" role="button" tabindex="0" title="To‘liq ko‘rish" class="group relative w-full ${isMobile ? 'h-[260px]' : 'aspect-square'} rounded-2xl bg-[#F8FAFC] border border-[#EEF2F6] flex items-center justify-center ${isMobile ? 'p-4 pb-12' : 'p-4 sm:p-5'} overflow-hidden cursor-zoom-plus">
+              <div onclick="openLightbox('photo')" role="button" tabindex="0" title="To‘liq ko‘rish" class="group relative w-full ${isMobile ? 'h-[280px] rounded-2xl p-4 pb-14' : 'aspect-square rounded-[22px] p-6 pb-16'} bg-white border border-[#E4E8EF] shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] flex items-center justify-center overflow-hidden cursor-zoom-plus">
                 ${badgeHtml}
                 ${newBadgeHtml}
 
-                <!-- Tovar SVG rasmi -->
+                <!-- Tovar rasmi (Sof oq fonda tabiiy ko‘rinish) -->
                 <div class="w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03] ${prod.outOfStock ? 'opacity-80 saturate-[0.72]' : ''}">
                   ${renderProductSVG(state.productKey, state.activeThumb, false)}
                 </div>
 
-                <!-- Pastki adaptiv harakat tugmalari (Kattalashtirish va 360° yo‘q) -->
-                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
-                  ${prod.category === 'electronics' ? `
-                    <button onclick="event.stopPropagation(); openLightbox('video');" class="h-9 px-4 rounded-full bg-white/95 hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-sm text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
-                      ${ico('play', 'w-4 h-4')}
-                      <span>Video sharh</span>
-                    </button>
-                  ` : `
-                    <button onclick="event.stopPropagation(); openModal('excerpt-modal');" class="h-9 px-3.5 rounded-full bg-white/95 hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-sm text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
+                ${prod.category === 'electronics' ? `
+                  <!-- Pastki chap: Rasmiy kafolat pill (Asaxiy.uz uslubi) -->
+                  <div onclick="event.stopPropagation()" class="absolute ${isMobile ? 'bottom-3 left-3 h-8 pl-1 pr-3 text-xs' : 'bottom-4 left-4 h-9 pl-1.5 pr-3.5 text-[13px]'} z-10 rounded-full bg-white border border-[#D4EFEA] shadow-[0_6px_18px_-6px_rgba(0,143,122,0.22)] inline-flex items-center gap-2 pointer-events-auto">
+                    <span class="${isMobile ? 'w-6 h-6' : 'w-[26px] h-[26px]'} rounded-full bg-[#00A878] text-white flex items-center justify-center shrink-0">
+                      ${ico('shieldCheck', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
+                    </span>
+                    <span class="text-[#334155] font-medium whitespace-nowrap">Kafolat <b class="font-extrabold text-[#0F172A]">1 yil</b></span>
+                  </div>
+
+                  <!-- Pastki o‘ng: Video sharh -->
+                  <button onclick="event.stopPropagation(); openLightbox('video');" class="absolute ${isMobile ? 'bottom-3 right-3 h-8 px-3 text-xs' : 'bottom-4 right-4 h-9 px-3.5 text-[13px]'} z-10 rounded-full bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
+                    ${ico('play', 'w-3.5 h-3.5')}
+                    <span>Video sharh</span>
+                  </button>
+                ` : `
+                  <!-- Kitob uchun pastki o‘rta: Parcha o‘qish va Audio parcha -->
+                  <div class="absolute ${isMobile ? 'bottom-3' : 'bottom-4'} left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
+                    <button onclick="event.stopPropagation(); openModal('excerpt-modal');" class="h-9 px-3.5 rounded-full bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
                       ${ico('book', 'w-4 h-4')}
                       <span>Parcha o‘qish</span>
                     </button>
-                    <button onclick="event.stopPropagation(); toggleAudioPreview();" class="h-9 px-3.5 rounded-full border shadow-sm text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${state.audioOpen ? 'bg-[#006BFF] text-white border-[#006BFF]' : 'bg-white/95 hover:bg-[#006BFF] text-[#0F172A] hover:text-white border-[#E4E8EF] hover:border-[#006BFF]'}">
+                    <button onclick="event.stopPropagation(); toggleAudioPreview();" class="h-9 px-3.5 rounded-full border shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${state.audioOpen ? 'bg-[#006BFF] text-white border-[#006BFF]' : 'bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border-[#E4E8EF] hover:border-[#006BFF]'}">
                       ${ico('headphones', 'w-4 h-4')}
                       <span>Audio parcha</span>
                     </button>
-                  `}
-                </div>
+                  </div>
+                `}
               </div>
 
               <!-- Kitob audio parcha pleyeri -->
               ${prod.category === 'book' && state.audioOpen ? `
-                <div class="mt-3 p-3 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] flex items-center gap-3">
+                <div class="mt-3 p-3 rounded-xl bg-white border border-[#C7E8E5] shadow-sm flex items-center gap-3">
                   <button onclick="toggleAudioPlay()" aria-label="Ijro etish" class="w-10 h-10 rounded-full bg-[#007C7C] text-white flex items-center justify-center shrink-0">
                     ${ico(state.audioPlaying ? 'pause' : 'play', 'w-4 h-4')}
                   </button>
@@ -3678,12 +3691,6 @@
                 </div>
               ` : ''}
             </div>
-          </div>
-
-          <!-- Pastki kafolat / nashr qatori -->
-          <div class="mt-4 pt-3.5 border-t border-[#F1F5F9] flex items-center gap-2 text-[13.5px] font-semibold text-[#007C7C]">
-            ${ico('shieldCheck', 'w-[18px] h-[18px]')}
-            <span>${prod.category === 'electronics' ? '1 yil rasmiy kafolat' : 'Asaxiy Books rasmiy nashri'}</span>
           </div>
         </section>`;
     }
@@ -4430,7 +4437,7 @@
                 const cartItem = state.cart.find(i => i.key === alt.id);
                 return `
                   <article class="group rounded-2xl border border-[#E4E8EF] hover:border-[#CBD5E1] hover:shadow-[0_10px_24px_-16px_rgba(15,23,42,0.16)] bg-white overflow-hidden flex flex-col transition-all">
-                    <div class="relative h-[192px] bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/75 border-b border-[#EEF2F6] p-4 flex items-center justify-center overflow-hidden">
+                    <div class="relative h-[192px] bg-white border-b border-[#F1F5F9] p-4 flex items-center justify-center overflow-hidden">
                       ${discountPct > 0
                         ? `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#F26500] text-white text-[11px] font-extrabold">CHEGIRMA · −${discountPct}%</span>`
                         : `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[11px] font-extrabold">${alt.badge}</span>`}
@@ -4519,7 +4526,7 @@
       // Desktop ko‘rinish uchun yirik studiya rasmli premium vertikal kartochka
       const mainCardDesktop = `
         <div class="group rounded-2xl border border-[#006BFF]/30 bg-white overflow-hidden flex flex-col">
-          <div class="relative h-[188px] bg-gradient-to-b from-[#F8FAFC] to-[#EDF4FF]/65 px-4 pt-10 pb-4 flex items-center justify-center border-b border-[#EEF2F6]">
+          <div class="relative h-[188px] bg-white px-4 pt-10 pb-4 flex items-center justify-center border-b border-[#F1F5F9]">
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#006BFF] text-white text-[11px] font-bold tracking-wide">Asosiy mahsulot</span>
             <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#EDF4FF] border border-[#006BFF]/25 text-[#006BFF] flex items-center justify-center" title="Asosiy mahsulot to‘plamga kiritilgan">
               ${ico('check', 'w-4 h-4')}
@@ -4578,7 +4585,7 @@
               if (isMobile) {
                 return `
                   <button type="button" onclick="toggleBundleItem('${b.id}')" aria-pressed="${checked}" class="group w-full text-left rounded-2xl border overflow-hidden flex items-stretch transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006BFF] ${checked ? 'border-[#006BFF] bg-white shadow-[0_8px_20px_-10px_rgba(0,107,255,0.28)]' : 'border-[#E4E8EF] bg-white hover:border-[#CBD5E1]'}">
-                    <div class="relative w-[112px] p-2.5 flex items-center justify-center shrink-0 border-r border-[#EEF2F6] transition-colors ${checked ? 'bg-gradient-to-b from-[#F8FAFC] to-[#EDF4FF]/60' : 'bg-[#F8FAFC]'}">
+                    <div class="relative w-[112px] p-2.5 flex items-center justify-center shrink-0 border-r border-[#F1F5F9] bg-white">
                       <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-[#FFF4EB] border border-[#FED7B3] text-[#C2410C] text-[11px] font-extrabold">−10%</span>
                       <div class="w-[86px] h-[86px] flex items-center justify-center mt-3 transition-opacity ${checked ? 'opacity-100' : 'opacity-90 group-hover:opacity-100'}">
                         ${renderBundleSVG(b.id)}
@@ -4616,7 +4623,7 @@
                   </span>
                 </div>
                 <button type="button" onclick="toggleBundleItem('${b.id}')" aria-pressed="${checked}" class="group rounded-2xl border text-left overflow-hidden flex flex-col transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006BFF] focus-visible:ring-offset-2 ${checked ? 'border-[#006BFF] bg-white shadow-[0_10px_24px_-14px_rgba(0,107,255,0.34)]' : 'border-[#E4E8EF] bg-white hover:border-[#CBD5E1] hover:shadow-[0_10px_24px_-16px_rgba(15,23,42,0.16)]'}">
-                  <div class="relative h-[188px] w-full px-4 pt-10 pb-4 flex items-center justify-center border-b border-[#EEF2F6] transition-colors ${checked ? 'bg-gradient-to-b from-[#F8FAFC] to-[#EDF4FF]/55' : 'bg-[#F8FAFC] group-hover:bg-[#F3F6FA]'}">
+                  <div class="relative h-[188px] w-full px-4 pt-10 pb-4 flex items-center justify-center border-b border-[#F1F5F9] bg-white">
                     <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FFF4EB] border border-[#FED7B3] text-[#C2410C] text-xs font-extrabold">−10%</span>
                     <span class="absolute top-3 right-3 w-7 h-7 rounded-lg border flex items-center justify-center transition-all ${checked ? 'bg-[#006BFF] border-[#006BFF] text-white shadow-[0_2px_6px_rgba(0,107,255,0.35)]' : 'bg-white border-[#CBD5E1] group-hover:border-[#006BFF]'}">
                       ${checked ? ico('check', 'w-4 h-4') : ''}
@@ -4942,7 +4949,7 @@
                             ${checked ? ico('check', 'w-3.5 h-3.5') : ''}
                           </button>
 
-                          <button onclick="openProductFromCart('${item.productKey || state.productKey}')" class="w-20 h-20 aspect-square rounded-xl bg-[#F8FAFC] border border-[#E4E8EF] p-2 flex items-center justify-center shrink-0">
+                          <button onclick="openProductFromCart('${item.productKey || state.productKey}')" class="w-20 h-20 aspect-square rounded-xl bg-white border border-[#E4E8EF] p-2 flex items-center justify-center shrink-0">
                             ${item.img ? `<img src="${item.img}" alt="${item.title}" class="w-full h-full object-contain mix-blend-multiply" />` : (item.bundleId ? renderBundleSVG(item.bundleId) : renderProductSVG(item.productKey || state.productKey, 0, true))}
                           </button>
 
@@ -6059,8 +6066,8 @@
 
       return `
         <article data-home-card="${item.id}" class="group bg-white rounded-2xl border border-[#E6EAF0] hover:border-[#CBD5E1] hover:shadow-[0_14px_32px_-18px_rgba(15,23,42,0.18)] transition-all duration-200 flex flex-col overflow-hidden">
-          <!-- 1. Studiya rasm sahnasi + Hover-galereya (Ozon / Yandex Market standarti) -->
-          <div class="relative aspect-square bg-[#F7F9FC] ${isMobile ? 'p-2.5' : 'p-4'} flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage('${item.id}', 0)">
+          <!-- 1. Sof oq rasm sahnasi + Hover-galereya -->
+          <div class="relative aspect-square bg-white border-b border-[#F1F5F9] ${isMobile ? 'p-2.5' : 'p-4'} flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage('${item.id}', 0)">
             ${topBadgeHtml ? `<div class="absolute ${isMobile ? 'top-2 left-2' : 'top-2.5 left-2.5'} z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
 
             <!-- Yuqori o‘ng: Sevimlilar (+ desktop’da hover Taqqoslash) -->
@@ -8294,7 +8301,7 @@
       const rail = document.getElementById('lightbox-rail');
       rail.innerHTML = `
         ${Array.from({ length: count }, (_, idx) => `
-          <button onclick="lightboxSelectThumb(${idx})" class="w-full aspect-square rounded-xl border p-1.5 bg-[#F8FAFC] flex items-center justify-center transition-all ${isPhoto && state.activeThumb === idx ? 'border-[#006BFF] ring-2 ring-[#006BFF]/20 bg-white' : 'border-[#E4E8EF] hover:border-slate-300'}">
+          <button onclick="lightboxSelectThumb(${idx})" class="w-full aspect-square rounded-xl border p-1.5 bg-white flex items-center justify-center transition-all ${isPhoto && state.activeThumb === idx ? 'border-2 border-[#006BFF]' : 'border-[#E4E8EF] hover:border-slate-300'}">
             ${renderProductSVG(state.productKey, idx, true)}
           </button>
         `).join('')}
@@ -8353,7 +8360,7 @@
         <div class="max-w-[1370px] mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
           <div class="flex md:hidden items-center gap-2 overflow-x-auto no-scrollbar w-full justify-center pb-1">
             ${Array.from({ length: count }, (_, idx) => `
-              <button onclick="lightboxSelectThumb(${idx})" class="w-12 h-12 aspect-square rounded-lg border p-1 bg-[#F8FAFC] flex items-center justify-center shrink-0 ${isPhoto && state.activeThumb === idx ? 'border-[#006BFF] ring-2 ring-[#006BFF]/20 bg-white' : 'border-[#E4E8EF]'}">
+              <button onclick="lightboxSelectThumb(${idx})" class="w-12 h-12 aspect-square rounded-lg border p-1 bg-white flex items-center justify-center shrink-0 ${isPhoto && state.activeThumb === idx ? 'border-2 border-[#006BFF]' : 'border-[#E4E8EF]'}">
                 ${renderProductSVG(state.productKey, idx, true)}
               </button>
             `).join('')}

@@ -4019,9 +4019,9 @@
         : null;
 
       return `
-        <aside class="min-w-0 rounded-[20px] ${!isDigital ? 'bg-[#F2F5F9]' : 'bg-white'} border border-[#E4E8EF] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <!-- YUQORI OQ NARX VA XARID KARTASI (Pastki yetkazish bloki ustida nafis yumaloq ajralib turadi) -->
-          <div class="relative z-10 bg-white rounded-[19px] p-4 sm:p-5 space-y-4 ${!isDigital ? 'shadow-[0_1px_0_0_rgba(226,232,240,0.95),0_10px_24px_-16px_rgba(15,23,42,0.18)]' : ''}">
+        <aside class="min-w-0 rounded-[20px] bg-white border border-[#E4E8EF] shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)]">
+          <!-- YUQORI NARX VA XARID QISMI -->
+          <div class="relative z-10 p-4 sm:p-5 ${!isDigital ? 'pb-3.5 sm:pb-4' : ''} space-y-4">
           ${!isDigital ? `
             <!-- Rejim tanlagich: To‘liq to‘lov / Bo‘lib to‘lash -->
             <div class="grid grid-cols-2 p-1 rounded-[12px] bg-[#F1F5F9]" role="tablist" aria-label="To‘lov usuli">
@@ -4291,68 +4291,70 @@
           `}
           </div>
 
-          <!-- Yetkazib berish ma’lumotlari + Shahar/Tuman tanlagichi (Narx kartasiga yaxlit ulangan pastki blok) -->
+          <!-- Yetkazib berish ma’lumotlari + Shahar/Tuman tanlagichi (Yaxlit oq karta ichidagi ixcham ajratilgan blok) -->
           ${!isDigital ? `
-            <div class="relative px-4 sm:px-5 pt-4 pb-4 sm:pb-5 space-y-3 rounded-b-[19px]">
-              <!-- Hudud tanlagich sarlavhasi (ramkasiz, toza tipografik qator) -->
-              <div class="relative flex items-center justify-between gap-2">
-                <span class="text-[13.5px] font-medium text-[#64748B] shrink-0">Yetkazib berish</span>
-                <button type="button" onclick="event.stopPropagation(); toggleDeliveryPicker()" aria-expanded="${state.deliveryPickerOpen}" class="inline-flex items-center gap-1 px-2 py-0.5 -mr-2 rounded-lg hover:bg-white/90 text-[13.5px] font-bold text-[#006BFF] transition-colors min-w-0 max-w-[70%]">
-                  ${ico('mapPin', 'w-4 h-4 shrink-0')}
-                  <span class="truncate">${deliv.zone.label}</span>
-                  ${ico('chevronDown', `w-3.5 h-3.5 shrink-0 transition-transform ${state.deliveryPickerOpen ? 'rotate-180' : ''}`)}
-                </button>
+            <div class="px-2.5 pb-2.5 sm:px-3 sm:pb-3">
+              <div class="relative rounded-[14px] bg-[#F3F6FB] border border-[#E2E9F2] px-3.5 py-3 space-y-2.5">
+                <!-- Hudud tanlagich sarlavhasi -->
+                <div class="relative flex items-center justify-between gap-2 pb-2 border-b border-[#E3EAF3]">
+                  <span class="text-[12.5px] font-medium text-[#64748B] shrink-0">Yetkazib berish</span>
+                  <button type="button" onclick="event.stopPropagation(); toggleDeliveryPicker()" aria-expanded="${state.deliveryPickerOpen}" class="inline-flex items-center gap-1 px-1.5 py-0.5 -mr-1.5 rounded-md hover:bg-white text-[12.5px] font-bold text-[#006BFF] transition-colors min-w-0 max-w-[70%]">
+                    ${ico('mapPin', 'w-3.5 h-3.5 shrink-0')}
+                    <span class="truncate">${deliv.zone.label}</span>
+                    ${ico('chevronDown', `w-3.5 h-3.5 shrink-0 transition-transform ${state.deliveryPickerOpen ? 'rotate-180' : ''}`)}
+                  </button>
 
-                ${state.deliveryPickerOpen ? `
-                  <div onclick="event.stopPropagation()" class="lb-enter absolute left-0 right-0 top-[calc(100%+8px)] z-30 bg-white rounded-xl border border-[#E4E8EF] shadow-2xl p-1.5 space-y-0.5">
-                    ${DELIVERY_ZONES.map(z => {
-                      const active = z.id === deliv.zone.id;
-                      return `
-                        <button type="button" onclick="selectDeliveryZone('${z.id}')" aria-pressed="${active}" class="w-full px-3 py-2.5 rounded-lg text-left flex items-center justify-between gap-2 text-[13px] transition-colors ${active ? 'bg-[#EDF4FF] text-[#006BFF] font-bold' : 'text-[#334155] hover:bg-[#F5F7FA]'}">
-                          <span class="truncate">${z.label}</span>
-                          <span class="text-xs ${active ? 'text-[#006BFF]' : 'text-[#64748B]'} shrink-0">${z.courierEta}</span>
-                        </button>`;
-                    }).join('')}
-                  </div>
-                ` : ''}
-              </div>
-
-              <!-- 2 qatorli aniq chap/o‘ng tekislangan yetkazish jadvali -->
-              <div class="space-y-3">
-                <!-- Kuryer -->
-                <div class="flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="w-10 h-10 rounded-xl bg-white border border-[#E6EAF0] text-[#475569] shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex items-center justify-center shrink-0">
-                      ${ico('truck', 'w-5 h-5')}
-                    </span>
-                    <div class="min-w-0">
-                      <div class="text-sm font-semibold text-[#0F172A] leading-snug">Kuryer</div>
-                      <div class="text-[13px] text-[#64748B] leading-snug">${deliv.courierEta}</div>
+                  ${state.deliveryPickerOpen ? `
+                    <div onclick="event.stopPropagation()" class="lb-enter absolute left-0 right-0 top-[calc(100%+8px)] z-30 bg-white rounded-xl border border-[#E4E8EF] shadow-2xl p-1.5 space-y-0.5">
+                      ${DELIVERY_ZONES.map(z => {
+                        const active = z.id === deliv.zone.id;
+                        return `
+                          <button type="button" onclick="selectDeliveryZone('${z.id}')" aria-pressed="${active}" class="w-full px-3 py-2 rounded-lg text-left flex items-center justify-between gap-2 text-[13px] transition-colors ${active ? 'bg-[#EDF4FF] text-[#006BFF] font-bold' : 'text-[#334155] hover:bg-[#F5F7FA]'}">
+                            <span class="truncate">${z.label}</span>
+                            <span class="text-xs ${active ? 'text-[#006BFF]' : 'text-[#64748B]'} shrink-0">${z.courierEta}</span>
+                          </button>`;
+                      }).join('')}
                     </div>
-                  </div>
-                  <div class="text-right shrink-0">
-                    ${deliv.isCourierFree ? `
-                      <div class="text-sm font-bold text-[#007C7C] leading-snug">Bepul</div>
-                      <div class="text-xs text-[#94A3B8] line-through leading-snug">${formatPrice(deliv.regularCourierCost)}</div>
-                    ` : `
-                      <div class="text-sm font-bold text-[#0F172A] leading-snug">${formatPrice(deliv.regularCourierCost)}</div>
-                    `}
-                  </div>
+                  ` : ''}
                 </div>
 
-                <!-- Olib ketish punkti -->
-                <div class="flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="w-10 h-10 rounded-xl bg-white border border-[#E6EAF0] text-[#475569] shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex items-center justify-center shrink-0">
-                      ${ico('mapPin', 'w-5 h-5')}
-                    </span>
-                    <div class="min-w-0">
-                      <div class="text-sm font-semibold text-[#0F172A] leading-snug">Olib ketish punkti</div>
-                      <div class="text-[13px] text-[#64748B] leading-snug">${deliv.pickupEta}</div>
+                <!-- 2 qatorli ixcham yetkazish jadvali -->
+                <div class="space-y-2">
+                  <!-- Kuryer -->
+                  <div class="flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-8 h-8 rounded-lg bg-white border border-[#E2E9F2] text-[#475569] flex items-center justify-center shrink-0">
+                        ${ico('truck', 'w-4 h-4')}
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-[13px] font-semibold text-[#0F172A] leading-tight">Kuryer</div>
+                        <div class="text-[12px] text-[#64748B] leading-tight mt-0.5">${deliv.courierEta}</div>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      ${deliv.isCourierFree ? `
+                        <div class="text-[13px] font-bold text-[#007C7C] leading-tight">Bepul</div>
+                        <div class="text-[11px] text-[#94A3B8] line-through leading-tight mt-0.5">${formatPrice(deliv.regularCourierCost)}</div>
+                      ` : `
+                        <div class="text-[13px] font-bold text-[#0F172A] leading-tight">${formatPrice(deliv.regularCourierCost)}</div>
+                      `}
                     </div>
                   </div>
-                  <div class="text-right shrink-0">
-                    <div class="text-sm font-bold text-[#007C7C] leading-snug">Bepul</div>
+
+                  <!-- Olib ketish punkti -->
+                  <div class="flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-8 h-8 rounded-lg bg-white border border-[#E2E9F2] text-[#475569] flex items-center justify-center shrink-0">
+                        ${ico('mapPin', 'w-4 h-4')}
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-[13px] font-semibold text-[#0F172A] leading-tight">Olib ketish punkti</div>
+                        <div class="text-[12px] text-[#64748B] leading-tight mt-0.5">${deliv.pickupEta}</div>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="text-[13px] font-bold text-[#007C7C] leading-tight">Bepul</div>
+                    </div>
                   </div>
                 </div>
               </div>

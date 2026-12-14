@@ -4020,8 +4020,8 @@
 
       return `
         <aside class="min-w-0 rounded-[20px] bg-white border border-[#E4E8EF] shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)]">
-          <!-- YUQORI NARX VA XARID QISMI -->
-          <div class="relative z-10 p-4 sm:p-5 ${!isDigital ? 'pb-3.5 sm:pb-4' : ''} space-y-4">
+          <!-- YUQORI NARX VA XARID BLOKI (Pastki yetkazish qismidan nafis soya bilan ajralib turadi) -->
+          <div class="relative z-10 bg-white rounded-[19px] p-4 sm:p-5 space-y-4 ${!isDigital ? 'shadow-[0_1px_0_rgba(226,232,240,0.95),0_12px_20px_-14px_rgba(15,23,42,0.18)]' : ''}">
           ${!isDigital ? `
             <!-- Rejim tanlagich: To‘liq to‘lov / Bo‘lib to‘lash -->
             <div class="grid grid-cols-2 p-1 rounded-[12px] bg-[#F1F5F9]" role="tablist" aria-label="To‘lov usuli">
@@ -4291,9 +4291,9 @@
           `}
           </div>
 
-          <!-- Yetkazib berish ma’lumotlari + Shahar/Tuman tanlagichi (Yaxlit oq karta ichidagi ixcham ajratilgan blok) -->
+          <!-- Yetkazib berish ma’lumotlari + Shahar/Tuman tanlagichi (Narx bloki soyasidan keyin nafas oluvchi oraliq bilan) -->
           ${!isDigital ? `
-            <div class="px-2.5 pb-2.5 sm:px-3 sm:pb-3">
+            <div class="px-2.5 pt-3.5 pb-2.5 sm:px-3 sm:pt-4 sm:pb-3">
               <div class="relative rounded-[14px] bg-[#F3F6FB] border border-[#E2E9F2] px-3.5 py-3 space-y-2.5">
                 <!-- Hudud tanlagich sarlavhasi -->
                 <div class="relative flex items-center justify-between gap-2 pb-2 border-b border-[#E3EAF3]">

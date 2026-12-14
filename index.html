@@ -3946,18 +3946,17 @@
       // (Apple, Amazon, Ozon, Uzum ilg‘or yechimlari asosida)
       if (prod.outOfStock) {
         const isAlertActive = state.restockAlerts.has(prod.id);
-        const isWished = state.wishlist.has(prod.id);
 
         return `
           <aside class="min-w-0 bg-white rounded-2xl border border-[#E6EAF0] shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 space-y-4">
-            <!-- 1. Holat beyji va Sevimlilar tugmasi -->
+            <!-- 1. Holat beyji va Narx/Kelish kuzatuvi qo‘ng‘iroqchasi -->
             <div class="flex items-center justify-between gap-2">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] text-[13px] font-bold">
                 <span class="w-2 h-2 rounded-full bg-[#64748B]"></span>
                 <span>Vaqtincha sotuvda yo‘q</span>
               </span>
-              <button type="button" onclick="toggleWishlist('${prod.id}')" title="${isWished ? 'Sevimlilardan olish' : 'Sevimlilarga saqlash'}" aria-label="Sevimlilar" class="w-10 h-10 rounded-full border flex items-center justify-center shrink-0 transition-colors ${isWished ? 'border-[#FECACA] bg-[#FEF2F2] text-[#E53935]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#E53935] hover:text-[#E53935]'}">
-                ${ico('heart', 'w-5 h-5', isWished ? 'currentColor' : 'none')}
+              <button type="button" onclick="openModal('pricewatch-modal')" title="Narxi tushganda xabar berish" aria-label="Narx kuzatuvi" aria-pressed="${isWatched}" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${isWatched ? 'bg-[#EDF4FF] text-[#006BFF] ring-1 ring-[#006BFF]/30' : 'bg-[#F8FAFC] hover:bg-[#EDF4FF] text-[#64748B] hover:text-[#006BFF]'}">
+                ${ico('bell', 'w-5 h-5')}
               </button>
             </div>
 

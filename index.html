@@ -6575,22 +6575,22 @@
       const isMobile = isCompactMobile();
       const pillars = [
         {
-          icon: 'package',
+          iconSrc: 'assets/footer-icons/market.svg',
           title: 'Endi bozorga borishga hojat yo‘q',
           sub: 'Bizda qulay narxlar va uyga yetkazib berish mavjud',
         },
         {
-          icon: 'truck',
+          iconSrc: 'assets/footer-icons/fast-delivery.svg',
           title: 'Tez yetkazib berish',
           sub: 'Bizning xizmatimiz sizni ajablantiradi',
         },
         {
-          icon: 'creditCard',
+          iconSrc: 'assets/footer-icons/card.svg',
           title: 'Bo‘lib to‘lash',
           sub: 'Shartlar va muddatlar mahsulot sahifasida',
         },
         {
-          icon: 'shieldCheck',
+          iconSrc: 'assets/footer-icons/return.svg',
           title: 'Asaxiy kafolati',
           sub: 'Ishonchli sifat va nosozlik yuzaga kelganda yordam.',
         },
@@ -6658,18 +6658,18 @@
 
       return `
         <footer class="${isMobile ? 'mt-4' : 'mt-8'}">
-          <!-- 1. ASAXIY AFZALLIKLARI (Ko‘k brend polosasi ichidagi keng va muvozanatli oq karta) -->
-          <div class="bg-gradient-to-r from-[#006BFF] via-[#0063EE] to-[#0057D6] ${isMobile ? 'px-3.5 py-4' : 'py-9 px-4 lg:px-6'}">
+          <!-- 1. ASAXIY AFZALLIKLARI (Asaxiy.uz rasmiy SVG ikonkalari bilan ko‘k brend polosasi) -->
+          <div class="bg-[#006BFF] ${isMobile ? 'px-3.5 py-4' : 'py-10 px-4 lg:px-6'}">
             <div class="${isMobile ? '' : 'max-w-[1370px] mx-auto'}">
-              <div class="bg-white ${isMobile ? 'rounded-2xl divide-y divide-[#EEF2F6]' : 'rounded-[24px] grid grid-cols-2 lg:grid-cols-4 lg:divide-x divide-[#EAEFF5] shadow-[0_20px_44px_-18px_rgba(6,28,74,0.36)]'}">
+              <div class="bg-white ${isMobile ? 'rounded-2xl divide-y divide-[#EEF2F6]' : 'rounded-[20px] px-9 py-8 grid grid-cols-2 lg:grid-cols-[1.18fr_0.94fr_0.92fr_0.96fr] gap-7 shadow-[0_12px_36px_-8px_rgba(255,255,255,0.22),0_20px_48px_-20px_rgba(3,30,85,0.24)]'}">
                 ${pillars.map(p => `
-                  <div class="${isMobile ? 'p-3.5 flex items-center gap-3' : 'px-7 py-6 flex items-center gap-4'}">
-                    <span class="${isMobile ? 'w-11 h-11 rounded-xl' : 'w-14 h-14 rounded-2xl'} bg-[#EAF2FF] text-[#006BFF] flex items-center justify-center shrink-0">
-                      ${ico(p.icon, isMobile ? 'w-5 h-5' : 'w-7 h-7')}
+                  <div class="${isMobile ? 'p-3.5 flex items-center gap-3.5' : 'flex items-center gap-4'}">
+                    <span class="${isMobile ? 'w-11 h-9' : 'w-[54px] h-[44px]'} flex items-center justify-center shrink-0">
+                      <img src="${p.iconSrc}" alt="" loading="lazy" class="max-w-full max-h-full object-contain select-none" />
                     </span>
                     <div class="min-w-0">
-                      <div class="${isMobile ? 'text-[13.5px]' : 'text-[15.5px]'} font-extrabold text-[#0F172A] leading-snug tracking-[-0.01em]">${p.title}</div>
-                      <p class="${isMobile ? 'text-[12px]' : 'text-[13.5px]'} text-[#475569] leading-[1.45] mt-1">${p.sub}</p>
+                      <div class="${isMobile ? 'text-[13.5px]' : 'text-[15.5px]'} font-bold text-[#0F172A] leading-snug tracking-[-0.01em]">${p.title}</div>
+                      <p class="${isMobile ? 'text-[12px]' : 'text-[13.5px]'} text-[#64748B] leading-[1.45] mt-1">${p.sub}</p>
                     </div>
                   </div>
                 `).join('')}

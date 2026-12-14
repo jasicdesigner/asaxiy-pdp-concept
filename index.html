@@ -160,6 +160,27 @@
     #site-sticky-header.is-stuck {
       border-bottom-color: #E2E8F0;
     }
+
+    /* Asaxiy Invest (i) ma'lumot oynasi: sichqoncha borganda avtomatik ko'rinadi */
+    .invest-info-popover {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    }
+    .invest-info-wrap:hover .invest-info-popover,
+    .invest-info-wrap:focus-within .invest-info-popover,
+    .invest-info-wrap.is-open .invest-info-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .invest-info-wrap:hover .invest-info-btn,
+    .invest-info-wrap.is-open .invest-info-btn {
+      background-color: #DFF5F2;
+    }
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -664,8 +685,10 @@
       'Bepul yetkazish': 'Бесплатная доставка',
       'Bepul yetkazib berish': 'Бесплатная доставка',
       'Darhol kirish': 'Мгновенный доступ',
+      'Darhol ilovada ochiladi': 'Открывается сразу в приложении',
       'Xariddan so‘ng tushadi': 'Начисляется после покупки',
       'Havaskor maqomi faol': 'Статус «Любитель» активен',
+      'To‘liq to‘lov xaridlaridan 2% keshbek hisobingizga tushadi.': 'При полной оплате на ваш счёт начисляется 2% кэшбэк.',
       'To‘liq to‘lov xaridlaridan': 'При полной оплате начисляется',
       '2% keshbek': '2% кэшбэк',
       'avtomatik hisobingizga tushadi va': 'автоматически на ваш счёт, а также действует',
@@ -4070,45 +4093,46 @@
 
             <!-- ASAXIY INVEST IMTIYOZLARI -->
             ${isInvestor ? `
-              <div class="relative rounded-xl bg-[#F2FBF9] border border-[#BDE7E1] p-4">
+              <div class="relative rounded-xl bg-[#F2FBF9] border border-[#BDE7E1] px-3.5 py-3">
                 <div class="flex items-center justify-between gap-2">
                   <div class="inline-flex items-center gap-2 min-w-0">
                     ${HAVASKOR_MEDALLION(19)}
                     <span class="text-[13px] font-bold text-[#007C7C] truncate">Asaxiy Invest</span>
                     <span class="px-2 py-0.5 rounded-md bg-[#007C7C] text-white text-[11px] font-bold tracking-wide shrink-0">Havaskor</span>
                   </div>
-                  <button type="button" onclick="event.stopPropagation(); toggleRewardPopover()" aria-label="Sarmoyador imtiyozlari haqida" aria-expanded="${state.rewardPopoverOpen}" class="w-7 h-7 rounded-full hover:bg-[#DFF5F2] text-[#007C7C] flex items-center justify-center shrink-0 transition-colors">
-                    ${ico('info', 'w-4 h-4')}
-                  </button>
+                  <div class="invest-info-wrap static ${state.rewardPopoverOpen ? 'is-open' : ''}">
+                    <button type="button" onclick="event.stopPropagation(); toggleRewardPopover()" aria-label="Sarmoyador imtiyozlari haqida" aria-expanded="${state.rewardPopoverOpen}" class="invest-info-btn w-7 h-7 rounded-full hover:bg-[#DFF5F2] text-[#007C7C] flex items-center justify-center shrink-0 transition-colors">
+                      ${ico('info', 'w-4 h-4')}
+                    </button>
+                    <div onclick="event.stopPropagation()" role="tooltip" class="invest-info-popover absolute left-0 right-0 top-[36px] pt-2.5 z-30">
+                      <div class="relative bg-white rounded-2xl border border-[#C7E8E5] shadow-[0_14px_34px_-10px_rgba(15,23,42,0.18)] p-4 text-left space-y-2.5">
+                        <span class="pointer-events-none absolute -top-[6px] right-[22px] w-3 h-3 rotate-45 bg-white border-l border-t border-[#C7E8E5]"></span>
+                        <div class="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#007C7C]">
+                          ${HAVASKOR_MEDALLION(16)}
+                          <span>Havaskor maqomi faol</span>
+                        </div>
+                        <div class="space-y-1.5 text-[12.5px] font-medium text-[#334155]">
+                          <div class="flex items-center gap-1.5">
+                            ${ico('check', 'w-4 h-4 text-[#007C7C] shrink-0')}
+                            <span>${isDigital ? 'Darhol ilovada ochiladi' : `Bepul kuryer (−${formatPrice(deliv.regularCourierCost)})`}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            ${ico('check', 'w-4 h-4 text-[#007C7C] shrink-0')}
+                            <span>Xariddan so‘ng tushadi</span>
+                          </div>
+                        </div>
+                        <p class="pt-2 border-t border-[#E6F4F2] text-xs text-[#64748B] leading-relaxed">To‘liq to‘lov xaridlaridan 2% keshbek hisobingizga tushadi.</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="mt-2.5 flex items-center gap-2 flex-wrap">
+                <div class="mt-2 flex items-center gap-2 flex-wrap">
                   <span class="text-base leading-tight font-extrabold text-[#0F172A]">
                     <span class="text-[#007C7C]">+${formatPrice(pricing.cashback)}</span> keshbek
                   </span>
                   <span class="px-2 py-0.5 rounded-md bg-white text-[11px] font-extrabold text-[#007C7C] ring-1 ring-[#C7E8E5]">2%</span>
                 </div>
-
-                <div class="mt-2.5 pt-2.5 border-t border-[#D6EFEA] flex items-center flex-wrap gap-x-3.5 gap-y-1.5 text-[12.5px] font-medium text-[#334155]">
-                  <span class="inline-flex items-center gap-1.5">
-                    ${ico('check', 'w-4 h-4 text-[#007C7C]')}
-                    <span>${isDigital ? 'Darhol ilovada ochiladi' : `Bepul kuryer (−${formatPrice(deliv.regularCourierCost)})`}</span>
-                  </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    ${ico('check', 'w-4 h-4 text-[#007C7C]')}
-                    <span>Xariddan so‘ng tushadi</span>
-                  </span>
-                </div>
-
-                ${state.rewardPopoverOpen ? `
-                  <div onclick="event.stopPropagation()" class="absolute left-0 right-0 top-[calc(100%+8px)] z-30 bg-white rounded-2xl border border-[#C7E8E5] shadow-xl p-4 text-left space-y-2">
-                    <div class="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#007C7C]">
-                      ${HAVASKOR_MEDALLION(16)}
-                      <span>Havaskor maqomi faol</span>
-                    </div>
-                    <p class="text-xs text-[#475569] leading-relaxed">To‘liq to‘lov xaridlaridan <b class="text-[#0F172A]">2% keshbek</b> hisobingizga tushadi. Jismoniy tovarlarda kuryer yetkazib berish (oddiy xaridorlarda ${formatPrice(deliv.regularCourierCost)}) summadan qat’i nazar <b class="text-[#0F172A]">bepul</b>.</p>
-                  </div>
-                ` : ''}
               </div>
             ` : `
               <button type="button" onclick="openInvestModal()" class="group w-full px-3.5 py-3 rounded-xl bg-[#F4FBF9] hover:bg-[#EAF8F5] border border-[#D3EFEA] hover:border-[#08C4B6] flex items-center justify-between gap-2 text-left text-[13.5px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007C7C]/50">

@@ -6617,7 +6617,7 @@
         { label: 'Bizning brendlarimiz' },
         { label: 'Yangiliklar' },
         { label: 'Blog' },
-        { label: 'Asaxiy Invest', action: 'openInvestModal()', highlight: true },
+        { label: 'Asaxiy Invest', action: 'openInvestModal()' },
         { label: 'Sayt xaritasi' },
       ];
 
@@ -6695,22 +6695,22 @@
                   `).join('')}
                 </div>
 
-                <div class="grid grid-cols-2 gap-x-4 gap-y-5">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-4">
                   <div>
-                    <div class="text-[14.5px] font-extrabold text-[#0F172A] mb-2.5">Asaxiy haqida</div>
-                    <ul class="space-y-2.5 text-[13px] font-medium text-[#475569]">
+                    <div class="text-[14.5px] font-extrabold text-[#0F172A] mb-2">Asaxiy haqida</div>
+                    <ul class="space-y-1.5 text-[13px] font-medium text-[#475569]">
                       ${colAbout.map(item => `<li><button type="button" onclick="showToast('${item.label}')" class="text-left hover:text-[#006BFF] transition-colors">${item.label}</button></li>`).join('')}
                     </ul>
                   </div>
                   <div>
-                    <div class="text-[14.5px] font-extrabold text-[#0F172A] mb-2.5">Ma’lumotlar</div>
-                    <ul class="space-y-2.5 text-[13px] font-medium text-[#475569]">
-                      ${colInfo.map(item => `<li><button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="text-left transition-colors ${item.highlight ? 'font-bold text-[#007C7C]' : 'hover:text-[#006BFF]'}">${item.label}</button></li>`).join('')}
+                    <div class="text-[14.5px] font-extrabold text-[#0F172A] mb-2">Ma’lumotlar</div>
+                    <ul class="space-y-1.5 text-[13px] font-medium text-[#475569]">
+                      ${colInfo.map(item => `<li><button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="text-left hover:text-[#006BFF] transition-colors">${item.label}</button></li>`).join('')}
                     </ul>
                   </div>
                   <div class="col-span-2 pt-2 border-t border-[#EEF2F6]">
-                    <div class="text-[14.5px] font-extrabold text-[#0F172A] mb-2.5">Mijozlar uchun</div>
-                    <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[12.5px] font-medium text-[#475569]">
+                    <div class="text-[14.5px] font-extrabold text-[#0F172A] mb-2">Mijozlar uchun</div>
+                    <ul class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12.5px] font-medium text-[#475569]">
                       ${colClients.map(item => `<li><button type="button" onclick="showToast('${item.label}')" class="text-left leading-snug hover:text-[#006BFF] transition-colors">${item.label}</button></li>`).join('')}
                     </ul>
                   </div>
@@ -6751,12 +6751,12 @@
                   </div>
                 </div>
               ` : `
-                <!-- Desktop 5 ustunli optik muvozanatli tuzilma -->
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.05fr_1.45fr_1.05fr_1.35fr_1.15fr] gap-x-8 gap-y-8">
+                <!-- Desktop 5 ustunli teng optik oraliqli tuzilma -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-8 lg:flex lg:items-start lg:justify-between lg:gap-8">
                   <!-- 1. Asaxiy haqida -->
-                  <div>
-                    <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-4">Asaxiy haqida</h3>
-                    <ul class="space-y-3 text-[14.5px] font-medium text-[#475569]">
+                  <div class="shrink-0">
+                    <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-3.5">Asaxiy haqida</h3>
+                    <ul class="space-y-2 text-[14.5px] leading-[1.4] font-medium text-[#475569]">
                       ${colAbout.map(item => `
                         <li>
                           <button type="button" onclick="showToast('${item.label}')" class="text-left hover:text-[#006BFF] transition-colors">${item.label}</button>
@@ -6766,35 +6766,35 @@
                   </div>
 
                   <!-- 2. Mijozlar uchun -->
-                  <div>
-                    <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-4">Mijozlar uchun</h3>
-                    <ul class="space-y-3 text-[14.5px] font-medium text-[#475569]">
+                  <div class="shrink-0">
+                    <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-3.5">Mijozlar uchun</h3>
+                    <ul class="space-y-2 text-[14.5px] leading-[1.4] font-medium text-[#475569]">
                       ${colClients.map(item => `
                         <li>
-                          <button type="button" onclick="showToast('${item.label}')" class="text-left leading-snug hover:text-[#006BFF] transition-colors">${item.label}</button>
+                          <button type="button" onclick="showToast('${item.label}')" class="text-left hover:text-[#006BFF] transition-colors">${item.label}</button>
                         </li>
                       `).join('')}
                     </ul>
                   </div>
 
                   <!-- 3. Ma’lumotlar -->
-                  <div>
-                    <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-4">Ma’lumotlar</h3>
-                    <ul class="space-y-3 text-[14.5px] font-medium text-[#475569]">
+                  <div class="shrink-0">
+                    <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-3.5">Ma’lumotlar</h3>
+                    <ul class="space-y-2 text-[14.5px] leading-[1.4] font-medium text-[#475569]">
                       ${colInfo.map(item => `
                         <li>
-                          <button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="text-left transition-colors ${item.highlight ? 'font-bold text-[#007C7C] hover:text-[#005E5E]' : 'hover:text-[#006BFF]'}">${item.label}</button>
+                          <button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="text-left hover:text-[#006BFF] transition-colors">${item.label}</button>
                         </li>
                       `).join('')}
                     </ul>
                   </div>
 
                   <!-- 4. Yetkazib berish va do‘konlar -->
-                  <div>
-                    <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-4">Yetkazib berish va do‘konlar</h3>
-                    <div class="space-y-3">
+                  <div class="lg:w-[258px] shrink-0">
+                    <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-3.5">Yetkazib berish va do‘konlar</h3>
+                    <div class="space-y-2.5">
                       ${storeActions.map(a => `
-                        <button type="button" onclick="showToast('${a.label}')" class="group w-full h-[54px] px-4 rounded-[14px] bg-[#F2F5FA] hover:bg-[#EAF2FF] border border-[#E6ECF4] hover:border-[#BFD7FF] flex items-center justify-between gap-3 text-left transition-all">
+                        <button type="button" onclick="showToast('${a.label}')" class="group w-full h-[52px] px-4 rounded-[14px] bg-[#F2F5FA] hover:bg-[#EAF2FF] border border-[#E6ECF4] hover:border-[#BFD7FF] flex items-center justify-between gap-3 text-left transition-all">
                           <span class="inline-flex items-center gap-3 min-w-0">
                             <span class="w-9 h-9 rounded-xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)] text-[#1E293B] group-hover:text-[#006BFF] flex items-center justify-center shrink-0 transition-colors">
                               ${ico(a.icon, 'w-[19px] h-[19px]')}
@@ -6808,15 +6808,15 @@
                   </div>
 
                   <!-- 5. Biz bilan aloqa + Ijtimoiy tarmoqlar -->
-                  <div class="space-y-6">
+                  <div class="shrink-0 space-y-5">
                     <div>
-                      <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-4">Biz bilan aloqa</h3>
-                      <div class="space-y-3 text-[14.5px] font-medium text-[#475569]">
+                      <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-3.5">Biz bilan aloqa</h3>
+                      <div class="space-y-2 text-[14.5px] leading-[1.4] font-medium text-[#475569]">
                         <a href="tel:+998712000105" onclick="event.preventDefault(); showToast('+998 71 200 01 05')" class="flex items-start gap-2.5 group">
                           ${ico('phone', 'w-[18px] h-[18px] text-[#475569] group-hover:text-[#006BFF] mt-0.5 transition-colors')}
                           <span>
-                            <span class="block text-[16px] font-extrabold text-[#0F172A] group-hover:text-[#006BFF] whitespace-nowrap leading-tight transition-colors">+998 71 200 01 05</span>
-                            <span class="block text-[12.5px] font-medium text-[#64748B] mt-0.5 whitespace-nowrap">Har kuni: 09:00 – 00:00</span>
+                            <span class="block text-[15.5px] font-extrabold text-[#0F172A] group-hover:text-[#006BFF] whitespace-nowrap leading-tight transition-colors">+998 71 200 01 05</span>
+                            <span class="block text-[12px] font-medium text-[#64748B] mt-0.5 whitespace-nowrap">Har kuni: 09:00 – 00:00</span>
                           </span>
                         </a>
                         <button type="button" onclick="showToast('info@asaxiy.uz')" class="flex items-center gap-2.5 hover:text-[#006BFF] transition-colors">
@@ -6835,7 +6835,7 @@
                     </div>
 
                     <div>
-                      <h4 class="text-[17px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-3.5">Ijtimoiy tarmoqlar</h4>
+                      <h4 class="text-[17px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-3">Ijtimoiy tarmoqlar</h4>
                       <div class="flex items-center gap-2.5">
                         ${socialButtons.map(s => `
                           <button type="button" onclick="showToast('Asaxiy ${s.name}')" aria-label="${s.name}" class="w-10 h-10 rounded-full bg-[#EEF2F7] hover:bg-[#006BFF] text-[#334155] hover:text-white flex items-center justify-center transition-all">

@@ -1142,6 +1142,38 @@
       'Aloqa markazi': 'Контакт-центр',
       'Har kuni 09:00 dan 21:00 gacha': 'Ежедневно с 09:00 до 21:00',
       'Barcha huquqlar himoyalangan': 'Все права защищены',
+      // Rasmiy Asaxiy.uz footer (barcha ustunlar, afzalliklar va to‘lov turlari)
+      'Endi bozorga borishga hojat yo‘q': 'Больше не нужно ходить на базар',
+      'Bizda qulay narxlar va uyga yetkazib berish mavjud': 'У нас выгодные цены и доставка до дома',
+      'Tez yetkazib berish': 'Быстрая доставка',
+      'Bizning xizmatimiz sizni ajablantiradi': 'Наш сервис вас приятно удивит',
+      'Shartlar va muddatlar mahsulot sahifasida': 'Условия и сроки на странице товара',
+      'Asaxiy kafolati': 'Гарантия Asaxiy',
+      'Ishonchli sifat va nosozlik yuzaga kelganda yordam.': 'Надёжное качество и помощь при неисправности.',
+      'Asaxiy haqida': 'Об Asaxiy',
+      'Asaxiyda karyera': 'Карьера в Asaxiy',
+      'Litsenziya va guvohnoma': 'Лицензии и сертификаты',
+      '«Asaxiy» siyosati': 'Политика «Asaxiy»',
+      'Biz bilan aloqa': 'Контакты',
+      'Mijozlar uchun': 'Для клиентов',
+      'Ko‘p so‘raladigan savollar': 'Часто задаваемые вопросы',
+      '«El-yurt ishonchi» statusi': 'Статус «Эл-юрт ишончи»',
+      '«Asaxiy Plus»': '«Asaxiy Plus»',
+      '«Asaxiy Plus» Ommaviy Oferta Shartnomasi': 'Публичная оферта «Asaxiy Plus»',
+      'Muddatli to‘lov ofertasi': 'Оферта рассрочки',
+      'Ommaviy oferta': 'Публичная оферта',
+      'Bizning brendlarimiz': 'Наши бренды',
+      'Yangiliklar': 'Новости',
+      'Blog': 'Блог',
+      'Sayt xaritasi': 'Карта сайта',
+      'Yetkazib berish va do‘konlar': 'Доставка и магазины',
+      'Bizning do‘konlar': 'Наши магазины',
+      'Har kuni: 09:00 – 00:00': 'Ежедневно: 09:00 – 00:00',
+      'Telegram bot': 'Telegram-бот',
+      'Gavhar 124, Toshkent': 'Гавхар 124, Ташкент',
+      'Ijtimoiy tarmoqlar': 'Социальные сети',
+      'To‘lov turlari': 'Способы оплаты',
+      '2015 – 2026 Internet-do‘kon asaxiy.uz: Maishiy texnikalar va boshqalar. Mahsulotni yetkazib berish barcha viloyatlarda amalga oshiriladi. Barcha huquqlar himoyalangan.': '2015 – 2026 Интернет-магазин asaxiy.uz: Бытовая техника и многое другое. Доставка товаров осуществляется во все регионы. Все права защищены.',
       'Mahsulot topilmadi': 'Товары не найдены',
       'Barcha tovarlarni ko‘rsatish': 'Показать все товары',
       // Mega-menyu: barcha 18 ta Asaxiy kategoriyasi va ichki bo‘limlari
@@ -1602,6 +1634,9 @@
       ruler: '<path d="M16 3 3 16l5 5L21 8l-5-5ZM7.5 11.5l2 2M10.5 8.5l2 2M13.5 5.5l2 2"/>',
       wrench: '<path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L3 18l3 3 5.9-5.9a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.8-2.8 2.4-2.8Z"/>',
       coffee: '<path d="M17 8h1.5a3 3 0 0 1 0 6H17M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8ZM6 2v3M10 2v3M14 2v3"/>',
+      store: '<path d="M3 9 4.5 4h15L21 9M3 9a3 3 0 0 0 6 0M9 9a3 3 0 0 0 6 0M15 9a3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-5h4v5"/>',
+      mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+      send: '<path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/>',
     };
 
     function ico(name, cls = 'w-4 h-4', fill = 'none') {
@@ -6512,7 +6547,7 @@
             </div>
           </section>
 
-          <!-- 7. MASHHUR BRENDLAR + 4 TA ISHONCH USTUNI -->
+          <!-- 7. MASHHUR BRENDLAR -->
           <section class="space-y-4">
             <h2 class="${isMobile ? 'text-lg' : 'text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">Mashhur brendlar</h2>
             ${isMobile ? `
@@ -6532,60 +6567,308 @@
                 `).join('')}
               </div>
             `}
+          </section>
+        </main>`;
+    }
 
-            <div class="${isMobile ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2'}">
-              ${[
-                { icon: 'truck',      title: 'Tezkor yetkazib berish',     sub: 'Toshkentda 24 soat, viloyatlarga 2–3 kun', tint: 'text-[#006BFF] bg-[#EDF4FF]' },
-                { icon: 'gem',        title: 'Asaxiy Invest — 2% keshbek', sub: 'Har xariddan keshbek va bepul kuryer',     tint: 'text-[#007C7C] bg-[#EDF9F7]' },
-                { icon: 'creditCard', title: 'Qulay muddatli to‘lov',      sub: '3, 6 va 12 oyga shaffof grafik',           tint: 'text-[#F26500] bg-[#FFF4EB]' },
-                { icon: 'shieldCheck',title: '1 yil rasmiy kafolat',       sub: 'Barcha texnika rasmiy servis kafolatida',  tint: 'text-[#007C7C] bg-[#EDF9F7]' },
-              ].map(p => `
-                <div class="rounded-2xl bg-white border border-[#E6EAF0] ${isMobile ? 'p-3 space-y-2' : 'p-4 flex items-center gap-3.5'}">
-                  <span class="${isMobile ? 'w-9 h-9 rounded-lg' : 'w-11 h-11 rounded-xl'} ${p.tint} flex items-center justify-center shrink-0">
-                    ${ico(p.icon, isMobile ? 'w-[18px] h-[18px]' : 'w-5 h-5')}
-                  </span>
-                  <div class="min-w-0">
-                    <div class="${isMobile ? 'text-xs leading-snug' : 'text-sm'} font-bold text-[#0F172A]">${p.title}</div>
-                    <div class="${isMobile ? 'text-[11px] leading-snug' : 'text-xs'} text-[#64748B] mt-0.5">${p.sub}</div>
+    function renderSiteFooter() {
+      const isMobile = isCompactMobile();
+      const pillars = [
+        {
+          icon: 'package',
+          title: 'Endi bozorga borishga hojat yo‘q',
+          sub: 'Bizda qulay narxlar va uyga yetkazib berish mavjud',
+        },
+        {
+          icon: 'truck',
+          title: 'Tez yetkazib berish',
+          sub: 'Bizning xizmatimiz sizni ajablantiradi',
+        },
+        {
+          icon: 'creditCard',
+          title: 'Bo‘lib to‘lash',
+          sub: 'Shartlar va muddatlar mahsulot sahifasida',
+        },
+        {
+          icon: 'shieldCheck',
+          title: 'Asaxiy kafolati',
+          sub: 'Ishonchli sifat va nosozlik yuzaga kelganda yordam.',
+        },
+      ];
+
+      const colAbout = [
+        { label: 'Biz haqimizda' },
+        { label: 'Asaxiyda karyera' },
+        { label: 'Litsenziya va guvohnoma' },
+        { label: '«Asaxiy» siyosati' },
+        { label: 'Biz bilan aloqa' },
+      ];
+
+      const colClients = [
+        { label: 'Ko‘p so‘raladigan savollar' },
+        { label: '«El-yurt ishonchi» statusi' },
+        { label: '«Asaxiy Plus»' },
+        { label: '«Asaxiy Plus» Ommaviy Oferta Shartnomasi' },
+        { label: 'Muddatli to‘lov ofertasi' },
+        { label: 'Ommaviy oferta' },
+      ];
+
+      const colInfo = [
+        { label: 'Bizning brendlarimiz' },
+        { label: 'Yangiliklar' },
+        { label: 'Blog' },
+        { label: 'Asaxiy Invest', action: 'openInvestModal()', highlight: true },
+        { label: 'Sayt xaritasi' },
+      ];
+
+      const storeActions = [
+        { icon: 'store', label: 'Bizning do‘konlar' },
+        { icon: 'mapPin', label: 'Olib ketish punktlari' },
+        { icon: 'truck', label: 'Yetkazib berish' },
+      ];
+
+      const paymentLogos = [
+        { name: 'Uzcard · Humo', src: 'assets/payments/uzcard-humo.svg', cls: 'h-6' },
+        { name: 'Visa · Mastercard', src: 'assets/payments/master-visa.svg', cls: 'h-[22px]' },
+        { name: 'Payme', src: 'assets/payments/payme.svg', cls: 'h-[19px]' },
+        { name: 'Xazna', src: 'assets/payments/xazna.png', cls: 'h-[18px]' },
+        { name: 'Uzum Bank', src: 'assets/payments/uzum-bank.svg', cls: 'h-[24px]' },
+        { name: 'Click', src: 'assets/payments/click.png', cls: 'h-[21px]' },
+        { name: 'Paynet', src: 'assets/payments/paynet.svg', cls: 'h-[27px]' },
+      ];
+
+      const socialButtons = [
+        {
+          name: 'Facebook',
+          svg: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2H7.5v3H10V21h3.5Z"/></svg>',
+        },
+        {
+          name: 'Telegram',
+          svg: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434Z"/></svg>',
+        },
+        {
+          name: 'Instagram',
+          svg: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+        },
+        {
+          name: 'YouTube',
+          svg: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.3-1.6.4-3.2.4-4.8s-.1-3.2-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>',
+        },
+      ];
+
+      return `
+        <footer class="${isMobile ? 'mt-4' : 'mt-6'}">
+          <!-- 1. ASAXIY AFZALLIKLARI (Ko‘k brend polosasi ichidagi toza oq karta) -->
+          <div class="bg-gradient-to-r from-[#006BFF] via-[#0063EE] to-[#0058D8] ${isMobile ? 'px-3.5 py-4' : 'py-7 px-4 lg:px-6'}">
+            <div class="${isMobile ? '' : 'max-w-[1370px] mx-auto'}">
+              <div class="bg-white ${isMobile ? 'rounded-2xl divide-y divide-[#EEF2F6]' : 'rounded-[22px] grid grid-cols-2 lg:grid-cols-4 lg:divide-x divide-[#EEF2F6] shadow-[0_18px_40px_-18px_rgba(6,28,74,0.34)]'}">
+                ${pillars.map(p => `
+                  <div class="${isMobile ? 'p-3.5 flex items-center gap-3' : 'px-6 py-5 flex items-start gap-3.5'}">
+                    <span class="${isMobile ? 'w-10 h-10 rounded-xl' : 'w-12 h-12 rounded-2xl'} bg-[#EDF4FF] text-[#006BFF] flex items-center justify-center shrink-0">
+                      ${ico(p.icon, isMobile ? 'w-5 h-5' : 'w-[22px] h-[22px]')}
+                    </span>
+                    <div class="min-w-0">
+                      <div class="${isMobile ? 'text-[13px]' : 'text-[14.5px]'} font-bold text-[#0F172A] leading-snug">${p.title}</div>
+                      <p class="${isMobile ? 'text-[11.5px]' : 'text-[12.5px]'} text-[#64748B] leading-relaxed mt-0.5">${p.sub}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. ASOSIY FOOTER (Ma’lumotlar, Do‘konlar, Aloqa va To‘lov turlari) -->
+          <div class="bg-white border-t border-[#E4E8EF]">
+            <div class="${isMobile ? 'px-3.5 pt-5 pb-6 space-y-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 pt-11 pb-8 space-y-9'}">
+              ${isMobile ? `
+                <!-- Mobil tuzilma: tezkor do‘kon tugmalari + 2 ustunli havolalar + aloqa -->
+                <div class="space-y-2">
+                  <div class="text-[14px] font-bold text-[#0F172A] mb-2">Yetkazib berish va do‘konlar</div>
+                  ${storeActions.map(a => `
+                    <button type="button" onclick="showToast('${a.label}')" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FA] active:bg-[#EDF4FF] border border-[#EAEFF5] flex items-center justify-between gap-2.5 text-left">
+                      <span class="inline-flex items-center gap-2.5 text-[13px] font-semibold text-[#0F172A]">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-[#E4E8EF] text-[#006BFF] flex items-center justify-center shrink-0">${ico(a.icon, 'w-3.5 h-3.5')}</span>
+                        <span>${a.label}</span>
+                      </span>
+                      ${ico('chevronRight', 'w-4 h-4 text-[#94A3B8] shrink-0')}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="grid grid-cols-2 gap-x-4 gap-y-5">
+                  <div>
+                    <div class="text-[13.5px] font-bold text-[#0F172A] mb-2.5">Asaxiy haqida</div>
+                    <ul class="space-y-2 text-[12.5px] text-[#64748B]">
+                      ${colAbout.map(item => `<li><button type="button" onclick="showToast('${item.label}')" class="text-left hover:text-[#006BFF] transition-colors">${item.label}</button></li>`).join('')}
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="text-[13.5px] font-bold text-[#0F172A] mb-2.5">Ma’lumotlar</div>
+                    <ul class="space-y-2 text-[12.5px] text-[#64748B]">
+                      ${colInfo.map(item => `<li><button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="text-left transition-colors ${item.highlight ? 'font-semibold text-[#007C7C]' : 'hover:text-[#006BFF]'}">${item.label}</button></li>`).join('')}
+                    </ul>
+                  </div>
+                  <div class="col-span-2 pt-1 border-t border-[#F1F5F9]">
+                    <div class="text-[13.5px] font-bold text-[#0F172A] mb-2.5">Mijozlar uchun</div>
+                    <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-[12px] text-[#64748B]">
+                      ${colClients.map(item => `<li><button type="button" onclick="showToast('${item.label}')" class="text-left leading-snug hover:text-[#006BFF] transition-colors">${item.label}</button></li>`).join('')}
+                    </ul>
                   </div>
                 </div>
-              `).join('')}
-            </div>
-          </section>
 
-          <!-- 8. FOOTER -->
-          <footer class="${isMobile ? 'rounded-2xl p-4' : 'rounded-[24px] p-8'} bg-white border border-[#E4E8EF]">
-            <div class="${isMobile ? 'grid grid-cols-1 gap-4 pb-4' : 'grid grid-cols-2 lg:grid-cols-4 gap-6 pb-6'} border-b border-[#EEF2F6]">
-              <div class="space-y-2.5">
-                ${BRAND_LOGOS.asaxiy(isMobile ? 'h-7' : 'h-8')}
-                <p class="text-xs text-[#64748B] leading-relaxed">O‘zbekiston bo‘ylab texnika, kitoblar va elektronika onlayn do‘koni.</p>
-              </div>
-              <div class="${isMobile ? 'grid grid-cols-2 gap-4' : 'contents'}">
-                <div class="space-y-2 ${isMobile ? 'text-xs' : 'text-sm'}">
-                  <div class="font-bold text-[#0F172A]">Ma’lumotlar</div>
-                  <button type="button" onclick="showToast('Biz haqimizda')" class="block text-[#64748B] hover:text-[#006BFF]">Biz haqimizda</button>
-                  <button type="button" onclick="showToast('Muddatli to‘lov shartlari')" class="block text-[#64748B] hover:text-[#006BFF]">Muddatli to‘lov shartlari</button>
-                  <button type="button" onclick="showToast('Yetkazib berish va to‘lov')" class="block text-[#64748B] hover:text-[#006BFF]">Yetkazib berish va to‘lov</button>
+                <div class="pt-4 border-t border-[#F1F5F9] space-y-3.5">
+                  <div class="text-[14px] font-bold text-[#0F172A]">Biz bilan aloqa</div>
+                  <div class="space-y-2 text-[13px] text-[#475569]">
+                    <a href="tel:+998712000105" onclick="event.preventDefault(); showToast('+998 71 200 01 05')" class="flex items-start gap-2.5">
+                      ${ico('phone', 'w-4 h-4 text-[#64748B] mt-0.5')}
+                      <span>
+                        <span class="block font-bold text-[#0F172A]">+998 71 200 01 05</span>
+                        <span class="block text-[11.5px] text-[#94A3B8]">Har kuni: 09:00 – 00:00</span>
+                      </span>
+                    </a>
+                    <button type="button" onclick="showToast('info@asaxiy.uz')" class="flex items-center gap-2.5 hover:text-[#006BFF]">
+                      ${ico('mail', 'w-4 h-4 text-[#64748B]')}
+                      <span>info@asaxiy.uz</span>
+                    </button>
+                    <button type="button" onclick="showToast('Telegram bot')" class="flex items-center gap-2.5 hover:text-[#006BFF]">
+                      ${ico('send', 'w-4 h-4 text-[#64748B]')}
+                      <span>Telegram bot</span>
+                    </button>
+                    <button type="button" onclick="showToast('Gavhar 124, Toshkent')" class="flex items-center gap-2.5 hover:text-[#006BFF]">
+                      ${ico('mapPin', 'w-4 h-4 text-[#64748B]')}
+                      <span>Gavhar 124, Toshkent</span>
+                    </button>
+                  </div>
+                  <div class="pt-1 flex items-center justify-between gap-2">
+                    <span class="text-[13px] font-bold text-[#0F172A]">Ijtimoiy tarmoqlar</span>
+                    <div class="flex items-center gap-2">
+                      ${socialButtons.map(s => `
+                        <button type="button" onclick="showToast('Asaxiy ${s.name}')" aria-label="${s.name}" class="w-9 h-9 rounded-full bg-[#F5F7FA] hover:bg-[#006BFF] text-[#475569] hover:text-white flex items-center justify-center transition-colors">
+                          ${s.svg}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
                 </div>
-                <div class="space-y-2 ${isMobile ? 'text-xs' : 'text-sm'}">
-                  <div class="font-bold text-[#0F172A]">Asaxiy Invest</div>
-                  <button type="button" onclick="openInvestModal()" class="block text-[#007C7C] font-semibold hover:underline">Asaxiy Invest — 2% keshbek</button>
-                  <button type="button" onclick="openHomeItem('home-book-hayot')" class="block text-[#64748B] hover:text-[#006BFF]">Asaxiy Books</button>
-                  <button type="button" onclick="showToast('Olib ketish punktlari')" class="block text-[#64748B] hover:text-[#006BFF]">Olib ketish punktlari</button>
+              ` : `
+                <!-- Desktop 5 ustunli toza va muvozanatli tuzilma -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-12 gap-x-6 gap-y-8">
+                  <!-- 1. Asaxiy haqida -->
+                  <div class="lg:col-span-2">
+                    <h3 class="text-[15.5px] font-extrabold text-[#0F172A] tracking-[-0.01em] mb-4">Asaxiy haqida</h3>
+                    <ul class="space-y-2.5 text-[13.5px] text-[#64748B]">
+                      ${colAbout.map(item => `
+                        <li>
+                          <button type="button" onclick="showToast('${item.label}')" class="text-left hover:text-[#006BFF] transition-colors">${item.label}</button>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- 2. Mijozlar uchun -->
+                  <div class="lg:col-span-3">
+                    <h3 class="text-[15.5px] font-extrabold text-[#0F172A] tracking-[-0.01em] mb-4">Mijozlar uchun</h3>
+                    <ul class="space-y-2.5 text-[13.5px] text-[#64748B]">
+                      ${colClients.map(item => `
+                        <li>
+                          <button type="button" onclick="showToast('${item.label}')" class="text-left leading-snug hover:text-[#006BFF] transition-colors">${item.label}</button>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- 3. Ma’lumotlar -->
+                  <div class="lg:col-span-2">
+                    <h3 class="text-[15.5px] font-extrabold text-[#0F172A] tracking-[-0.01em] mb-4">Ma’lumotlar</h3>
+                    <ul class="space-y-2.5 text-[13.5px] text-[#64748B]">
+                      ${colInfo.map(item => `
+                        <li>
+                          <button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="text-left transition-colors ${item.highlight ? 'font-semibold text-[#007C7C] hover:text-[#006161]' : 'hover:text-[#006BFF]'}">${item.label}</button>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- 4. Yetkazib berish va do‘konlar -->
+                  <div class="lg:col-span-3">
+                    <h3 class="text-[15.5px] font-extrabold text-[#0F172A] tracking-[-0.01em] mb-4">Yetkazib berish va do‘konlar</h3>
+                    <div class="space-y-2.5 max-w-[270px]">
+                      ${storeActions.map(a => `
+                        <button type="button" onclick="showToast('${a.label}')" class="group w-full px-3.5 py-2.5 rounded-xl bg-[#F5F7FA] hover:bg-[#EDF4FF] border border-[#EAEEF4] hover:border-[#C5DCFF] flex items-center justify-between gap-3 text-left transition-all">
+                          <span class="inline-flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-lg bg-white border border-[#E4E8EF] group-hover:border-[#C5DCFF] text-[#334155] group-hover:text-[#006BFF] flex items-center justify-center shrink-0 transition-colors">
+                              ${ico(a.icon, 'w-4 h-4')}
+                            </span>
+                            <span class="text-[13.5px] font-bold text-[#0F172A] group-hover:text-[#006BFF] truncate transition-colors">${a.label}</span>
+                          </span>
+                          ${ico('chevronRight', 'w-4 h-4 text-[#94A3B8] group-hover:text-[#006BFF] group-hover:translate-x-0.5 shrink-0 transition-all')}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <!-- 5. Biz bilan aloqa + Ijtimoiy tarmoqlar -->
+                  <div class="lg:col-span-2 space-y-5">
+                    <div>
+                      <h3 class="text-[15.5px] font-extrabold text-[#0F172A] tracking-[-0.01em] mb-4">Biz bilan aloqa</h3>
+                      <div class="space-y-2.5 text-[13.5px] text-[#64748B]">
+                        <a href="tel:+998712000105" onclick="event.preventDefault(); showToast('+998 71 200 01 05')" class="flex items-start gap-2.5 group">
+                          ${ico('phone', 'w-4 h-4 text-[#64748B] group-hover:text-[#006BFF] mt-0.5 transition-colors')}
+                          <span>
+                            <span class="block font-bold text-[#0F172A] group-hover:text-[#006BFF] whitespace-nowrap transition-colors">+998 71 200 01 05</span>
+                            <span class="block text-[11.5px] text-[#94A3B8] mt-0.5 whitespace-nowrap">Har kuni: 09:00 – 00:00</span>
+                          </span>
+                        </a>
+                        <button type="button" onclick="showToast('info@asaxiy.uz')" class="flex items-center gap-2.5 hover:text-[#006BFF] transition-colors">
+                          ${ico('mail', 'w-4 h-4 text-[#64748B]')}
+                          <span>info@asaxiy.uz</span>
+                        </button>
+                        <button type="button" onclick="showToast('Telegram bot')" class="flex items-center gap-2.5 hover:text-[#006BFF] transition-colors">
+                          ${ico('send', 'w-4 h-4 text-[#64748B]')}
+                          <span>Telegram bot</span>
+                        </button>
+                        <button type="button" onclick="showToast('Gavhar 124, Toshkent')" class="flex items-center gap-2.5 hover:text-[#006BFF] transition-colors text-left">
+                          ${ico('mapPin', 'w-4 h-4 text-[#64748B]')}
+                          <span>Gavhar 124, Toshkent</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 class="text-[14.5px] font-extrabold text-[#0F172A] tracking-[-0.01em] mb-3">Ijtimoiy tarmoqlar</h4>
+                      <div class="flex items-center gap-2">
+                        ${socialButtons.map(s => `
+                          <button type="button" onclick="showToast('Asaxiy ${s.name}')" aria-label="${s.name}" class="w-9 h-9 rounded-full bg-[#F5F7FA] hover:bg-[#006BFF] text-[#475569] hover:text-white flex items-center justify-center transition-all">
+                            ${s.svg}
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `}
+
+              <!-- 3. TO‘LOV TURLARI (Rasmiy logotiplar bilan) -->
+              <div class="space-y-3.5">
+                <h3 class="${isMobile ? 'text-[14px]' : 'text-[15.5px]'} font-extrabold text-[#0F172A] tracking-[-0.01em]">To‘lov turlari</h3>
+                <div class="${isMobile ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-3'}">
+                  ${paymentLogos.map(pay => `
+                    <div class="${isMobile ? 'h-11 px-2.5 rounded-xl' : 'h-[52px] px-4 rounded-xl'} bg-[#F5F7FA] hover:bg-white border border-[#EAEFF5] hover:border-[#D5DFEC] hover:shadow-[0_4px_12px_-6px_rgba(15,23,42,0.12)] flex items-center justify-center transition-all" title="${pay.name}">
+                      <img src="${pay.src}" alt="${pay.name}" loading="lazy" class="${pay.cls} w-auto max-w-full object-contain select-none" />
+                    </div>
+                  `).join('')}
                 </div>
               </div>
-              <div class="space-y-1.5 ${isMobile ? 'text-xs' : 'text-sm'}">
-                <div class="font-bold text-[#0F172A]">Aloqa markazi</div>
-                <a href="tel:+998712000105" onclick="event.preventDefault(); showToast('+998 71 200 01 05')" class="block text-base font-extrabold text-[#0F172A] hover:text-[#006BFF]">+998 71 200 01 05</a>
-                <div class="text-xs text-[#64748B]">Har kuni 09:00 dan 21:00 gacha</div>
+
+              <!-- 4. HUQUQIY QATOR -->
+              <div class="pt-5 border-t border-[#EEF2F6] text-center">
+                <p class="${isMobile ? 'text-[11.5px]' : 'text-[13px]'} text-[#64748B] leading-relaxed">
+                  2015 – 2026 Internet-do‘kon asaxiy.uz: Maishiy texnikalar va boshqalar. Mahsulotni yetkazib berish barcha viloyatlarda amalga oshiriladi. Barcha huquqlar himoyalangan.
+                </p>
               </div>
             </div>
-            <div class="pt-3.5 flex items-center justify-between flex-wrap gap-2 text-[11px] text-[#94A3B8]">
-              <span>© 2026 Asaxiy.uz · Barcha huquqlar himoyalangan</span>
-              <span>Asaxiy Sans · Asaxiy Invest</span>
-            </div>
-          </footer>
-        </main>`;
+          </div>
+        </footer>`;
     }
 
     function renderIphoneStatusBar() {
@@ -6793,7 +7076,7 @@
       `;
 
       const productMainInner = `
-        <main class="${isMobile ? 'px-3.5 py-3' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
+        <main class="${isMobile ? 'px-3.5 py-3 pb-4' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-10'}">
           ${breadcrumbsHtml}
           ${pdpGridHtml}
           ${renderBundle()}
@@ -6819,6 +7102,7 @@
             <div class="mobile-scroll-area" onscroll="updateMobileShellScrollUI(this)">
               ${renderHeader()}
               ${mainView}
+              ${renderSiteFooter()}
             </div>
             ${state.page === 'product' && !state.mobileCatalogOpen ? renderMobileBottomBar(prod, pricing) : renderMobileTabBar()}
             ${renderMobileCatalogDrawer()}
@@ -6826,10 +7110,10 @@
       } else if (isMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
-        root.innerHTML = `${renderHeader()}${mainView}${state.page === 'product' && !state.mobileCatalogOpen ? renderMobileBottomBar(prod, pricing) : renderMobileTabBar()}${renderMobileCatalogDrawer()}`;
+        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${state.page === 'product' && !state.mobileCatalogOpen ? renderMobileBottomBar(prod, pricing) : renderMobileTabBar()}${renderMobileCatalogDrawer()}`;
       } else {
         wrapper.className = 'w-full min-h-screen overflow-x-clip';
-        root.innerHTML = `${renderHeader()}${mainView}`;
+        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}`;
         if (state.page === 'product') renderStickyBar();
         else stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
       }

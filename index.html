@@ -3821,11 +3821,6 @@
     }
 
     function renderQuickMetaBlock(prod, skuInfo, deliv) {
-      const deliveryLabel = deliv.isDigital
-        ? 'Darhol ilovada'
-        : prod.outOfStock
-          ? 'Sotuvga chiqqach aniqlanadi'
-          : `${deliv.courierEta} (${deliv.zone.city})`;
       return `
         <div class="space-y-3 text-sm">
           ${prod.category === 'electronics' ? `
@@ -3851,21 +3846,6 @@
               <span class="font-bold text-[#0F172A]">${prod.publisherName}</span>
             </div>
           `}
-
-          <div class="flex items-baseline">
-            <span class="text-[#64748B] shrink-0">Holati:</span>
-            <span class="dot-leader"></span>
-            <span class="inline-flex items-center gap-1.5 font-bold ${prod.outOfStock ? 'text-[#64748B]' : skuInfo.isLowStock ? 'text-[#C2410C]' : 'text-[#008F7A]'}">
-              <span class="w-2 h-2 rounded-full ${prod.outOfStock ? 'bg-[#94A3B8]' : skuInfo.isLowStock ? 'bg-[#F26500]' : 'bg-[#008F7A]'}"></span>
-              <span>${skuInfo.stockText}</span>
-            </span>
-          </div>
-
-          <div class="flex items-baseline">
-            <span class="text-[#64748B] shrink-0">Yetkazib berish:</span>
-            <span class="dot-leader"></span>
-            <span class="font-bold ${prod.outOfStock ? 'text-[#64748B] font-semibold' : 'text-[#0F172A]'}">${deliveryLabel}</span>
-          </div>
         </div>
         <div class="mt-4 pt-3.5 border-t border-[#F1F5F9] flex items-center">
           <button onclick="jumpToFullSpecs()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#006BFF] hover:text-[#0052CC] transition-colors group">

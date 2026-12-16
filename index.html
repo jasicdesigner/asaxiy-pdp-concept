@@ -178,6 +178,54 @@
     .invest-info-wrap.is-open .invest-info-btn {
       background-color: #DFF5F2;
     }
+
+    /* =====================================================================
+       YANGI YIL (NEW YEAR) BAYRAMONA DIZAYN REJIMI — PREMIUM WINTER CRAFT
+       ===================================================================== */
+    body.ny-theme {
+      background-color: #EDF3FB;
+      background-image:
+        radial-gradient(960px 420px at 14% 0%, rgba(56, 189, 248, 0.10), transparent 62%),
+        radial-gradient(840px 380px at 88% 0%, rgba(251, 191, 36, 0.08), transparent 60%);
+      background-attachment: fixed;
+    }
+    .ny-frost-line {
+      height: 2px;
+      background: linear-gradient(90deg, #006BFF 0%, #38BDF8 28%, #F59E0B 50%, #38BDF8 72%, #006BFF 100%);
+      opacity: 0.85;
+    }
+    @keyframes nySnowFall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: var(--flake-op, 0.55); }
+      50% { transform: translate3d(var(--flake-drift, 14px), 48vh, 0) rotate(180deg); }
+      90% { opacity: var(--flake-op, 0.55); }
+      100% { transform: translate3d(calc(var(--flake-drift, 14px) * -0.5), 108vh, 0) rotate(360deg); opacity: 0; }
+    }
+    @keyframes nyTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .ny-snow-layer {
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 25;
+    }
+    .ny-flake {
+      position: absolute;
+      top: -24px;
+      left: var(--flake-x, 50%);
+      width: var(--flake-sz, 10px);
+      height: var(--flake-sz, 10px);
+      color: var(--flake-color, rgba(147, 197, 253, 0.85));
+      will-change: transform, opacity;
+      animation: nySnowFall var(--flake-dur, 14s) linear var(--flake-delay, 0s) infinite;
+    }
+    .ny-twinkle {
+      animation: nyTwinkle 3.2s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ny-flake, .ny-twinkle { animation: none !important; opacity: 0.35; }
+    }
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -237,6 +285,17 @@
         <button id="btn-view-mobile" onclick="switchViewport('mobile')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
           <span>Mobil</span>
+        </button>
+      </div>
+
+      <!-- 4. Mavsumiy dizayn rejimi (Standart / Yangi yil) -->
+      <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
+        <button id="btn-theme-default" onclick="switchTheme('default')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1 whitespace-nowrap">
+          <span>Standart</span>
+        </button>
+        <button id="btn-theme-newyear" onclick="switchTheme('newyear')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/><path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/></svg>
+          <span>Yangi yil</span>
         </button>
       </div>
     </div>
@@ -1176,6 +1235,27 @@
       'Ijtimoiy tarmoqlar': 'Социальные сети',
       'To‘lov turlari': 'Способы оплаты',
       '2015 – 2026 Internet-do‘kon asaxiy.uz: Maishiy texnikalar va boshqalar. Mahsulotni yetkazib berish barcha viloyatlarda amalga oshiriladi. Barcha huquqlar himoyalangan.': '2015 – 2026 Интернет-магазин asaxiy.uz: Бытовая техника и многое другое. Доставка товаров осуществляется во все регионы. Все права защищены.',
+      // Yangi yil (New Year) bayramona dizayn rejimi tarjimalari
+      'Standart': 'Стандарт',
+      'Yangi yil': 'Новый год',
+      'Yangi yil bayram dizayni yoqildi': 'Включён новогодний дизайн',
+      'Standart dizayn rejimi yoqildi': 'Включён стандартный дизайн',
+      'Yangi yil aksiyasi — sovg‘alarga −24% gacha': 'Новогодняя акция — скидки на подарки до −24%',
+      'Yangi yil chegirmalari': 'Новогодние скидки',
+      'YANGI YIL 2027 · −24%': 'НОВЫЙ ГОД 2027 · −24%',
+      'Yangi yil sovg‘alari — eng yaxshi narxlarda': 'Новогодние подарки — по лучшим ценам',
+      'Apple iPhone 18 Pro va top gadjetlar: 2% keshbek va bayramona bepul yetkazish': 'Apple iPhone 18 Pro и топ-гаджеты: 2% кэшбэк и бесплатная праздничная доставка',
+      'Sovg‘alarni tanlash': 'Выбрать подарки',
+      'ASAXIY INVEST · BAYRAM BONUSI': 'ASAXIY INVEST · НОВОГОДНИЙ БОНУС',
+      'Yangi yil xaridlarida 2% keshbek va bepul kuryer': '2% кэшбэк и бесплатный курьер на новогодние покупки',
+      'Barcha sovg‘alarda bepul kuryer yetkazib berish va pasaytirilgan nasiya ustamasi': 'Бесплатная курьерская доставка на все подарки и сниженная ставка рассрочки',
+      'ASAXIY BOOKS · QISHKI TO‘PLAM': 'ASAXIY BOOKS · ЗИМНЯЯ КОЛЛЕКЦИЯ',
+      'Yaqinlaringiz uchun eng sara bayram kitoblari': 'Лучшие подарочные книги для близких',
+      'Bayramona sovg‘a qadoqlash bilan Qog‘oz, Audio va Elektron formatlarda': 'С праздничной упаковкой в бумажном, аудио и электронном форматах',
+      'Bayram taklifi': 'Праздничное предложение',
+      'Yangi yil sovg‘alari': 'Новогодние подарки',
+      'Bayramona qadoqlash — bepul': 'Праздничная упаковка — бесплатно',
+      'Bayram qadoqlash': 'Подарочная упаковка',
       'Mahsulot topilmadi': 'Товары не найдены',
       'Barcha tovarlarni ko‘rsatish': 'Показать все товары',
       // Mega-menyu: barcha 18 ta Asaxiy kategoriyasi va ichki bo‘limlari
@@ -1639,6 +1719,7 @@
       store: '<path d="M3 9 4.5 4h15L21 9M3 9a3 3 0 0 0 6 0M9 9a3 3 0 0 0 6 0M15 9a3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-5h4v5"/>',
       mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
       send: '<path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/>',
+      snowflake: '<path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/><path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/>',
     };
 
     function ico(name, cls = 'w-4 h-4', fill = 'none') {
@@ -2440,6 +2521,7 @@
       productKey: 'pad7',
       userMode: 'investor',
       viewport: 'desktop',
+      theme: 'default',
       page: 'home',
       homeCategory: 'all',
       homeSlide: 0,
@@ -3371,10 +3453,41 @@
         </div>`;
     }
 
+    function renderSnowfallLayer(scoped = false) {
+      if (state.theme !== 'newyear') return '';
+      const flakes = [
+        { x: 4,  sz: 10, dur: 15, delay: -2,  drift: 16,  op: 0.48, color: 'rgba(147,197,253,0.85)' },
+        { x: 11, sz: 7,  dur: 19, delay: -8,  drift: -12, op: 0.40, color: 'rgba(191,219,254,0.9)' },
+        { x: 18, sz: 12, dur: 17, delay: -4,  drift: 20,  op: 0.42, color: 'rgba(147,197,253,0.8)' },
+        { x: 26, sz: 8,  dur: 14, delay: -11, drift: -15, op: 0.45, color: 'rgba(251,191,36,0.55)' },
+        { x: 34, sz: 9,  dur: 21, delay: -6,  drift: 14,  op: 0.36, color: 'rgba(147,197,253,0.85)' },
+        { x: 43, sz: 11, dur: 16, delay: -13, drift: -18, op: 0.40, color: 'rgba(186,230,253,0.9)' },
+        { x: 52, sz: 8,  dur: 18, delay: -3,  drift: 12,  op: 0.42, color: 'rgba(147,197,253,0.85)' },
+        { x: 61, sz: 13, dur: 20, delay: -9,  drift: -14, op: 0.38, color: 'rgba(191,219,254,0.85)' },
+        { x: 69, sz: 9,  dur: 15, delay: -5,  drift: 18,  op: 0.46, color: 'rgba(251,191,36,0.52)' },
+        { x: 77, sz: 11, dur: 17, delay: -14, drift: -16, op: 0.42, color: 'rgba(147,197,253,0.85)' },
+        { x: 85, sz: 8,  dur: 19, delay: -7,  drift: 15,  op: 0.40, color: 'rgba(186,230,253,0.9)' },
+        { x: 93, sz: 12, dur: 16, delay: -1,  drift: -12, op: 0.46, color: 'rgba(147,197,253,0.85)' },
+        { x: 15, sz: 7,  dur: 22, delay: -15, drift: 10,  op: 0.35, color: 'rgba(191,219,254,0.85)' },
+        { x: 38, sz: 10, dur: 18, delay: -10, drift: -10, op: 0.38, color: 'rgba(147,197,253,0.85)' },
+        { x: 65, sz: 7,  dur: 21, delay: -16, drift: 12,  op: 0.36, color: 'rgba(186,230,253,0.85)' },
+        { x: 89, sz: 9,  dur: 15, delay: -12, drift: -14, op: 0.42, color: 'rgba(251,191,36,0.48)' },
+      ];
+      return `
+        <div id="ny-snow-layer" aria-hidden="true" class="ny-snow-layer ${scoped ? 'absolute inset-0 rounded-[40px]' : 'fixed inset-0'}">
+          ${flakes.map(f => `
+            <span class="ny-flake" style="--flake-x:${f.x}%;--flake-sz:${f.sz}px;--flake-dur:${f.dur}s;--flake-delay:${f.delay}s;--flake-drift:${f.drift}px;--flake-op:${f.op};--flake-color:${f.color};">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+            </span>
+          `).join('')}
+        </div>`;
+    }
+
     function renderHeader() {
       const isMobile = isCompactMobile();
       const simulatedMobile = isSimulatedMobile();
       const isInvestor = state.userMode === 'investor';
+      const isNY = state.theme === 'newyear';
       const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
       const wishCount = state.wishlist.size;
       const compareCount = state.compared.size;
@@ -3384,8 +3497,17 @@
       return `
         <!-- 1-QATLAM: IXCHAM UTILITY STRIP (Skroll paytida yuqoriga ketib yashirinadi) -->
         ${!isMobile ? `
-          <div class="bg-[#F8FAFC] border-b border-[#EEF2F6] relative z-30">
-            <div class="max-w-[1370px] mx-auto px-4 lg:px-6 h-10 flex items-center justify-end gap-5 text-[13px] text-[#475569]">
+          <div class="${isNY ? 'bg-gradient-to-r from-[#EBF4FF] via-[#F5F9FF] to-[#FFF9EB] border-b border-[#DCE8F8]' : 'bg-[#F8FAFC] border-b border-[#EEF2F6]'} relative z-30">
+            <div class="max-w-[1370px] mx-auto px-4 lg:px-6 h-10 flex items-center ${isNY ? 'justify-between' : 'justify-end'} gap-5 text-[13px] text-[#475569]">
+              ${isNY ? `
+                <button type="button" onclick="openHomePage(); setHomeCategory('discount', true)" class="inline-flex items-center gap-2 text-[#0B3C9E] hover:text-[#006BFF] font-semibold whitespace-nowrap transition-colors">
+                  <span class="w-5 h-5 rounded-full bg-white border border-[#BFDBFE] text-[#006BFF] flex items-center justify-center shrink-0">
+                    ${ico('snowflake', 'w-3 h-3')}
+                  </span>
+                  <span>Yangi yil aksiyasi — sovg‘alarga −24% gacha</span>
+                </button>
+              ` : ''}
+              <div class="flex items-center gap-5">
               <button onclick="openInvestModal()" class="inline-flex items-center gap-1.5 font-semibold text-[#007C7C] hover:underline whitespace-nowrap">
                 ${isInvestor ? HAVASKOR_MEDALLION(16) : ico('gem', 'w-4 h-4')}
                 <span>${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest — 2% keshbek'}</span>
@@ -3417,10 +3539,11 @@
                 <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="px-2.5 py-0.5 rounded-md text-xs font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">O‘zb</button>
                 <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="px-2.5 py-0.5 rounded-md text-xs font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">Рус</button>
               </div>
+              </div>
             </div>
           </div>
         ` : `
-          <div class="bg-[#F8FAFC] border-b border-[#EEF2F6]">
+          <div class="${isNY ? 'bg-gradient-to-r from-[#EBF4FF] via-[#F5F9FF] to-[#FFF9EB] border-b border-[#DCE8F8]' : 'bg-[#F8FAFC] border-b border-[#EEF2F6]'}">
             <div class="px-3.5 h-9 flex items-center justify-between gap-2 text-xs">
               <button onclick="openInvestModal()" class="inline-flex items-center gap-1.5 font-semibold text-[#007C7C] truncate min-w-0">
                 ${isInvestor ? HAVASKOR_MEDALLION(15) : ico('gem', 'w-3.5 h-3.5')}
@@ -3439,8 +3562,14 @@
           <div class="${isMobile ? 'px-3.5 pt-2 pb-2' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[74px]'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
             <div class="flex items-center gap-3.5 shrink-0">
-              <button onclick="openHomePage()" aria-label="Asaxiy bosh sahifa" class="flex items-center">
+              <button onclick="openHomePage()" aria-label="Asaxiy bosh sahifa" class="relative flex items-center">
                 ${BRAND_LOGOS.asaxiy(isMobile ? 'h-[26px]' : 'h-[38px]')}
+                ${isNY ? `
+                  <span aria-hidden="true" class="pointer-events-none absolute ${isMobile ? '-top-1.5 -left-1.5 w-4 h-4' : '-top-2 -left-2 w-5 h-5'} rounded-full bg-white border border-[#BFDBFE] shadow-sm flex items-center justify-center text-[#006BFF]">
+                    <svg class="${isMobile ? 'w-2.5 h-2.5' : 'w-3 h-3'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+                    <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#F59E0B]"></span>
+                  </span>
+                ` : ''}
               </button>
               ${!isMobile ? `
                 <button onclick="event.stopPropagation(); toggleCatalog()" aria-expanded="${state.catalogOpen}" class="h-12 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-[15px] inline-flex items-center gap-2 transition-all shadow-sm">
@@ -3572,27 +3701,34 @@
               </div>
             ` : ''}
           `}
+          ${isNY ? '<div class="ny-frost-line" aria-hidden="true"></div>' : ''}
         </header>
 
         <!-- 3-QATLAM: GORIZONTAL KATEGORIYA MENYUSI (Skroll qilinganda logo qatori ostiga kirib vaqtincha yashirinadi) -->
         ${isMobile ? `
           <nav aria-label="Asosiy kategoriyalar" class="bg-white border-b border-[#E4E8EF] px-3.5 py-2.5">
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-              ${HEADER_CATEGORIES.map(c => `
-                <button onclick="handleHeaderCategory('${c.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap inline-flex items-center gap-1.5 transition-colors bg-[#F5F7FA] text-[#0F172A] hover:text-[#006BFF]">
-                  ${c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-[18px] h-[18px] object-contain shrink-0" onerror="this.style.display='none'" />` : ''}
-                  <span>${c.label}</span>
-                </button>`).join('')}
+              ${HEADER_CATEGORIES.map(c => {
+                const isNySuper = isNY && c.id === 'super';
+                return `
+                  <button onclick="handleHeaderCategory('${c.id}')" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${isNySuper ? 'bg-[#FFF1F2] text-[#BE123C] border border-[#FECDD3] font-bold' : 'bg-[#F5F7FA] text-[#0F172A] hover:text-[#006BFF] font-medium'}">
+                    ${isNySuper ? ico('snowflake', 'w-3.5 h-3.5 text-[#E11D48]') : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-[18px] h-[18px] object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                    <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
+                  </button>`;
+              }).join('')}
             </div>
           </nav>
         ` : `
           <nav aria-label="Asosiy kategoriyalar" class="bg-white border-b border-[#E4E8EF] relative z-20">
             <div class="max-w-[1370px] mx-auto px-4 lg:px-6 h-[52px] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-              ${HEADER_CATEGORIES.map(c => `
-                <button onclick="handleHeaderCategory('${c.id}')" class="px-2.5 h-10 rounded-lg text-[14.5px] font-medium text-[#0F172A] hover:text-[#006BFF] whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0">
-                  ${c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-6 h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : ''}
-                  <span>${c.label}</span>
-                </button>`).join('')}
+              ${HEADER_CATEGORIES.map(c => {
+                const isNySuper = isNY && c.id === 'super';
+                return `
+                  <button onclick="handleHeaderCategory('${c.id}')" class="px-3 h-9 rounded-lg text-[14.5px] whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0 ${isNySuper ? 'bg-[#FFF1F2] hover:bg-[#FFE4E6] text-[#BE123C] border border-[#FECDD3] font-bold' : 'font-medium text-[#0F172A] hover:text-[#006BFF]'}">
+                    ${isNySuper ? ico('snowflake', 'w-4 h-4 text-[#E11D48]') : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-6 h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                    <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
+                  </button>`;
+              }).join('')}
             </div>
           </nav>
         `}`;
@@ -3609,7 +3745,7 @@
         : prod.badge?.type === 'top'
           ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-extrabold tracking-wide">TOP</span>`
           : pricing.discountPct > 0
-            ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg bg-[#F26500] text-white text-xs font-extrabold tracking-wide">CHEGIRMA · −${pricing.discountPct}%</span>`
+            ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg ${state.theme === 'newyear' ? 'bg-gradient-to-r from-[#E11D48] to-[#F26500]' : 'bg-[#F26500]'} text-white text-xs font-extrabold tracking-wide inline-flex items-center gap-1.5">${state.theme === 'newyear' ? ico('snowflake', 'w-3.5 h-3.5') : ''}<span>CHEGIRMA · −${pricing.discountPct}%</span></span>`
             : '';
 
       const newBadgeHtml = prod.isNew
@@ -4061,7 +4197,8 @@
         : null;
 
       return `
-        <aside class="min-w-0 rounded-[20px] bg-white border border-[#E4E8EF] shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)]">
+        <aside class="min-w-0 rounded-[20px] bg-white border ${state.theme === 'newyear' ? 'border-[#CBDDF6]' : 'border-[#E4E8EF]'} shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)]">
+          ${state.theme === 'newyear' ? '<div class="mx-5 h-[3px] rounded-b-full bg-gradient-to-r from-[#006BFF] via-[#38BDF8] to-[#F59E0B]" aria-hidden="true"></div>' : ''}
           <!-- YUQORI NARX VA XARID BLOKI (Pastki yetkazish qismidan nafis soya bilan ajralib turadi) -->
           <div class="relative z-10 bg-white rounded-[19px] p-4 sm:p-5 space-y-4 ${!isDigital ? 'shadow-[0_1px_0_rgba(226,232,240,0.95),0_12px_20px_-14px_rgba(15,23,42,0.18)]' : ''}">
           ${!isDigital ? `
@@ -4398,6 +4535,16 @@
                       <div class="text-[13px] font-bold text-[#007C7C] leading-tight">Bepul</div>
                     </div>
                   </div>
+
+                  ${state.theme === 'newyear' ? `
+                    <div class="pt-2 border-t border-[#E3EAF3] flex items-center justify-between gap-2 text-[12px]">
+                      <span class="inline-flex items-center gap-1.5 font-semibold text-[#0B3C9E]">
+                        ${ico('gift', 'w-3.5 h-3.5 text-[#E11D48] shrink-0')}
+                        <span>Bayram qadoqlash</span>
+                      </span>
+                      <span class="font-bold text-[#007C7C]">Bepul</span>
+                    </div>
+                  ` : ''}
                 </div>
               </div>
             </div>
@@ -6057,7 +6204,7 @@
       const topBadgeHtml = item.outOfStock
         ? `<span class="px-2 py-0.5 rounded-lg bg-[#64748B] text-white text-[11px] font-bold">Sotuvda yo‘q</span>`
         : discountPct > 0
-          ? `<span class="px-2 py-0.5 rounded-lg bg-[#F26500] text-white text-[11px] font-extrabold shadow-[0_4px_10px_-4px_rgba(242,101,0,0.55)]">−${discountPct}%</span>`
+          ? `<span class="px-2 py-0.5 rounded-lg ${state.theme === 'newyear' ? 'bg-gradient-to-r from-[#E11D48] to-[#F26500]' : 'bg-[#F26500]'} text-white text-[11px] font-extrabold shadow-[0_4px_10px_-4px_rgba(242,101,0,0.45)]">−${discountPct}%</span>`
           : item.badge?.type === 'top'
             ? `<span class="px-2 py-0.5 rounded-lg bg-[#0F172A] text-white text-[11px] font-extrabold">TOP</span>`
             : item.badge?.type === 'new'
@@ -6174,11 +6321,128 @@
     function renderHomePage() {
       const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
+      const isNY = state.theme === 'newyear';
       const deal = HOME_DEALS[state.homeDealIndex] || HOME_DEALS[0];
       const dealDisc = deal.oldPrice ? Math.round((1 - deal.price / deal.oldPrice) * 100) : 0;
       const dealInst = calcAsaxiyInstallment(deal.price, 12, isInvestor);
 
-      const slides = [
+      const nyHeroDecorSvg = isNY ? `
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-10 select-none" viewBox="0 0 960 352" preserveAspectRatio="xMidYMid slice" fill="none">
+          <!-- Yumshoq oltin-qishki bokeh yorug‘liklari -->
+          <circle cx="88" cy="48" r="95" fill="url(#nyGlowGold)" opacity="0.22"/>
+          <circle cx="870" cy="70" r="130" fill="url(#nyGlowIce)" opacity="0.26"/>
+          <circle cx="520" cy="310" r="120" fill="url(#nyGlowIce)" opacity="0.18"/>
+          <!-- Yuqori o‘ng osilib turgan shampan-oltin bayram sharlari -->
+          <g opacity="0.92">
+            <line x1="874" y1="0" x2="874" y2="54" stroke="#FDE68A" stroke-width="1.2" stroke-opacity="0.65"/>
+            <rect x="869" y="51" width="10" height="5" rx="1.5" fill="#FDE68A"/>
+            <circle cx="874" cy="72" r="17" fill="url(#nyBaubleGold)"/>
+            <circle cx="868" cy="66" r="4" fill="#FFFFFF" opacity="0.45"/>
+
+            <line x1="918" y1="0" x2="918" y2="34" stroke="#BFDBFE" stroke-width="1.2" stroke-opacity="0.6"/>
+            <rect x="914" y="32" width="8" height="4" rx="1" fill="#E0F2FE"/>
+            <circle cx="918" cy="48" r="12.5" fill="url(#nyBaubleIce)"/>
+            <circle cx="914" cy="43" r="3" fill="#FFFFFF" opacity="0.5"/>
+
+            <line x1="836" y1="0" x2="836" y2="26" stroke="#FDE68A" stroke-width="1" stroke-opacity="0.5"/>
+            <circle cx="836" cy="36" r="9" fill="url(#nyBaubleRuby)"/>
+            <circle cx="833" cy="33" r="2.2" fill="#FFFFFF" opacity="0.45"/>
+          </g>
+          <!-- Nafis qor parchalari va oltin yulduzchalar -->
+          <g stroke="#E0F2FE" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+            <g transform="translate(476 42) scale(0.9)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+            <g transform="translate(556 88) scale(0.65)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+            <g transform="translate(912 274) scale(0.95)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+            <g transform="translate(446 286) scale(0.7)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+          </g>
+          <g fill="#FDE68A">
+            <path class="ny-twinkle" d="M510 56l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/>
+            <path class="ny-twinkle" style="animation-delay:1.1s" d="M826 112l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6 1.6-4Z"/>
+            <path class="ny-twinkle" style="animation-delay:2s" d="M402 44l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5 1.5-3.5Z"/>
+          </g>
+          <!-- Pastki nafis qorli qirg‘oq va archa siluetlari -->
+          <path d="M0 334 Q240 314 490 330 T960 322 L960 352 L0 352 Z" fill="#FFFFFF" opacity="0.08"/>
+          <path d="M895 352 L922 288 L949 352 Z M926 352 L948 304 L970 352 Z" fill="#FFFFFF" opacity="0.10"/>
+          <defs>
+            <radialGradient id="nyGlowGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(88 48) scale(95)"><stop stop-color="#FDE68A"/><stop offset="1" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+            <radialGradient id="nyGlowIce" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(870 70) scale(130)"><stop stop-color="#93C5FD"/><stop offset="1" stop-color="#93C5FD" stop-opacity="0"/></radialGradient>
+            <radialGradient id="nyBaubleGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(868 64) rotate(45) scale(26)"><stop stop-color="#FEF3C7"/><stop offset="0.55" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></radialGradient>
+            <radialGradient id="nyBaubleIce" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(913 42) rotate(45) scale(20)"><stop stop-color="#F0F9FF"/><stop offset="0.55" stop-color="#60A5FA"/><stop offset="1" stop-color="#1D4ED8"/></radialGradient>
+            <radialGradient id="nyBaubleRuby" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(833 32) rotate(45) scale(14)"><stop stop-color="#FFE4E6"/><stop offset="0.55" stop-color="#F43F5E"/><stop offset="1" stop-color="#9F1239"/></radialGradient>
+          </defs>
+        </svg>` : '';
+
+      const slides = isNY ? [
+        {
+          bg: 'from-[#061C4F] via-[#0A3A9C] to-[#1360E2]',
+          tagCls: 'bg-[#FEF3C7] text-[#92400E] ring-1 ring-[#FDE68A]',
+          tag: 'YANGI YIL 2027 · −24%',
+          title: 'Yangi yil sovg‘alari — eng yaxshi narxlarda',
+          sub: 'Apple iPhone 18 Pro va top gadjetlar: 2% keshbek va bayramona bepul yetkazish',
+          cta: 'Sovg‘alarni tanlash',
+          action: "openHomeItem('home-iphone-burgundy')",
+          mobileImg: 'images/iphone-burgundy-0.webp',
+          visual: `
+            <div class="relative w-full h-full flex items-center justify-center">
+              <div class="absolute w-64 h-64 rounded-full bg-[#38BDF8]/25 blur-2xl"></div>
+              <div class="relative z-10 bg-white rounded-[22px] p-3 shadow-[0_24px_48px_-14px_rgba(3,18,58,0.58)] ring-2 ring-[#FDE68A]/50 -rotate-6 translate-x-5">
+                <img src="images/iphone-glacier-0.webp" alt="iPhone 18 Pro Glacier Blue" class="h-[200px] w-[168px] object-contain" />
+              </div>
+              <div class="relative z-20 bg-white rounded-[22px] p-3 shadow-[0_28px_54px_-14px_rgba(3,18,58,0.62)] ring-2 ring-white/80 rotate-3 -translate-x-4">
+                <span class="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-gradient-to-br from-[#F59E0B] to-[#E11D48] text-white shadow-md flex items-center justify-center">
+                  ${ico('gift', 'w-4 h-4')}
+                </span>
+                <img src="images/iphone-burgundy-0.webp" alt="iPhone 18 Pro Burgundy" class="h-[220px] w-[182px] object-contain" />
+              </div>
+            </div>`,
+        },
+        {
+          bg: 'from-[#042F2E] via-[#005B57] to-[#088F86]',
+          tagCls: 'bg-white/15 text-[#FEF3C7] border border-[#FDE68A]/35',
+          tag: 'ASAXIY INVEST · BAYRAM BONUSI',
+          title: 'Yangi yil xaridlarida 2% keshbek va bepul kuryer',
+          sub: 'Barcha sovg‘alarda bepul kuryer yetkazib berish va pasaytirilgan nasiya ustamasi',
+          cta: 'Imtiyozlarni ko‘rish',
+          action: 'openInvestModal()',
+          mobileImg: null,
+          visual: `
+            <div class="w-full max-w-[260px] rounded-2xl bg-white/12 backdrop-blur-md border border-[#FDE68A]/35 p-5 text-white space-y-3.5 shadow-2xl">
+              <div class="flex items-center gap-2.5">
+                ${HAVASKOR_MEDALLION(28)}
+                <div>
+                  <div class="text-sm font-extrabold">Asaxiy Invest</div>
+                  <div class="text-xs text-[#FEF3C7]">Havaskor maqomi</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div class="rounded-xl bg-white/10 p-3">
+                  <div class="text-xl font-extrabold">2%</div>
+                  <div class="text-[11px] text-white/80">Keshbek</div>
+                </div>
+                <div class="rounded-xl bg-white/10 p-3">
+                  <div class="text-xl font-extrabold">0 so‘m</div>
+                  <div class="text-[11px] text-white/80">Kuryer</div>
+                </div>
+              </div>
+            </div>`,
+        },
+        {
+          bg: 'from-[#3B0A1E] via-[#6B1230] to-[#9B1D43]',
+          tagCls: 'bg-[#FEF3C7] text-[#92400E]',
+          tag: 'ASAXIY BOOKS · QISHKI TO‘PLAM',
+          title: 'Yaqinlaringiz uchun eng sara bayram kitoblari',
+          sub: 'Bayramona sovg‘a qadoqlash bilan Qog‘oz, Audio va Elektron formatlarda',
+          cta: 'Kitoblarni ko‘rish',
+          action: "openHomeItem('home-book-hayot')",
+          mobileImg: 'images/book-hayot-0.webp',
+          visual: `
+            <div class="relative w-full h-full flex items-center justify-center">
+              <div class="absolute w-52 h-52 rounded-full bg-[#FDE68A]/20 blur-2xl"></div>
+              <img src="images/bundle-bk-1.webp" alt="Xotira kundaligi" class="relative z-10 h-[228px] object-contain -rotate-6 translate-x-6 rounded-lg shadow-2xl" />
+              <img src="images/book-hayot-0.webp" alt="Hayot qadri" class="relative z-20 h-[252px] object-contain rotate-3 -translate-x-4 rounded-lg shadow-2xl" />
+            </div>`,
+        },
+      ] : [
         {
           bg: 'from-[#0044B3] via-[#006BFF] to-[#2989FF]',
           tagCls: 'bg-[#F26500] text-white',
@@ -6261,6 +6525,7 @@
           <section class="${isMobile ? 'space-y-3.5' : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_328px] gap-5 items-stretch'}">
             <!-- Chap: 3-slaydli editorial karusel -->
             <div class="relative ${isMobile ? 'rounded-2xl p-4 pb-10 min-h-[196px]' : 'rounded-[24px] h-[352px] px-10 py-8'} bg-gradient-to-br ${activeSlide.bg} overflow-hidden flex items-center justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(0,68,179,0.55)]">
+              ${nyHeroDecorSvg}
               <div class="relative z-20 ${isMobile ? 'flex-1 min-w-0 space-y-2' : 'max-w-[460px] space-y-3.5'}">
                 <span class="inline-flex items-center ${isMobile ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'} rounded-full font-extrabold tracking-wide ${activeSlide.tagCls}">
                   ${activeSlide.tag}
@@ -6313,22 +6578,25 @@
 
             <!-- O‘ng / Mobil ixcham gorizontal: Kun mahsuloti (Deal of the Day) -->
             ${isMobile ? `
-              <div class="bg-white rounded-2xl border border-[#E4E8EF] p-3.5 space-y-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div class="bg-white rounded-2xl border ${isNY ? 'border-[#CBDDF6]' : 'border-[#E4E8EF]'} p-3.5 space-y-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
-                    <span class="text-sm font-extrabold text-[#0F172A]">Kun mahsuloti</span>
+                    <span class="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0F172A]">
+                      ${isNY ? ico('snowflake', 'w-3.5 h-3.5 text-[#006BFF]') : ''}
+                      <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
+                    </span>
                     <div class="flex items-center gap-1">
                       ${HOME_DEALS.map((_, idx) => `
                         <button type="button" onclick="setHomeDeal(${idx})" aria-label="Taklif ${idx + 1}" class="h-1.5 rounded-full transition-all ${state.homeDealIndex === idx ? 'w-4 bg-[#006BFF]' : 'w-1.5 bg-[#CBD5E1]'}"></button>
                       `).join('')}
                     </div>
                   </div>
-                  <span id="home-deal-timer" class="px-2 py-0.5 rounded-md bg-[#FFF4EB] text-[#C2410C] text-[11px] font-extrabold tracking-wide">${formatDealCountdown(state.homeDealSeconds)}</span>
+                  <span id="home-deal-timer" class="px-2 py-0.5 rounded-md ${isNY ? 'bg-[#FFF1F2] text-[#BE123C]' : 'bg-[#FFF4EB] text-[#C2410C]'} text-[11px] font-extrabold tracking-wide">${formatDealCountdown(state.homeDealSeconds)}</span>
                 </div>
 
                 <div class="flex items-center gap-3">
-                  <div onclick="openHomeItem('${deal.id}')" class="relative w-[92px] h-[92px] rounded-xl bg-[#F7F9FC] p-2 flex items-center justify-center shrink-0 cursor-pointer">
-                    ${dealDisc > 0 ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#F26500] text-white text-[10px] font-extrabold">−${dealDisc}%</span>` : ''}
+                  <div onclick="openHomeItem('${deal.id}')" class="relative w-[92px] h-[92px] rounded-xl bg-white border border-[#F1F5F9] p-2 flex items-center justify-center shrink-0 cursor-pointer">
+                    ${dealDisc > 0 ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded ${isNY ? 'bg-gradient-to-r from-[#E11D48] to-[#F26500]' : 'bg-[#F26500]'} text-white text-[10px] font-extrabold">−${dealDisc}%</span>` : ''}
                     <img src="${deal.images[0]}" alt="${deal.title}" class="w-full h-full object-contain mix-blend-multiply" />
                   </div>
                   <div class="flex-1 min-w-0 space-y-1">
@@ -6345,14 +6613,18 @@
                 </div>
               </div>
             ` : `
-              <div class="bg-white rounded-[24px] border border-[#E4E8EF] p-5 flex flex-col justify-between gap-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div class="relative overflow-hidden bg-white rounded-[24px] border ${isNY ? 'border-[#CBDDF6]' : 'border-[#E4E8EF]'} p-5 flex flex-col justify-between gap-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]">
+                ${isNY ? '<div class="absolute top-0 left-6 right-6 h-[3px] rounded-b-full bg-gradient-to-r from-[#006BFF] via-[#38BDF8] to-[#F59E0B]" aria-hidden="true"></div>' : ''}
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[15px] font-extrabold text-[#0F172A]">Kun mahsuloti</span>
-                  <span id="home-deal-timer" class="px-2.5 py-1 rounded-lg bg-[#FFF4EB] text-[#C2410C] text-xs font-extrabold tracking-wide">${formatDealCountdown(state.homeDealSeconds)}</span>
+                  <span class="inline-flex items-center gap-1.5 text-[15px] font-extrabold text-[#0F172A]">
+                    ${isNY ? ico('snowflake', 'w-4 h-4 text-[#006BFF]') : ''}
+                    <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
+                  </span>
+                  <span id="home-deal-timer" class="px-2.5 py-1 rounded-lg ${isNY ? 'bg-[#FFF1F2] text-[#BE123C]' : 'bg-[#FFF4EB] text-[#C2410C]'} text-xs font-extrabold tracking-wide">${formatDealCountdown(state.homeDealSeconds)}</span>
                 </div>
 
-                <div onclick="openHomeItem('${deal.id}')" class="relative h-[148px] rounded-2xl bg-[#F7F9FC] p-3 flex items-center justify-center cursor-pointer group overflow-hidden">
-                  ${dealDisc > 0 ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#F26500] text-white text-[11px] font-extrabold">−${dealDisc}%</span>` : ''}
+                <div onclick="openHomeItem('${deal.id}')" class="relative h-[148px] rounded-2xl bg-white border border-[#F1F5F9] p-3 flex items-center justify-center cursor-pointer group overflow-hidden">
+                  ${dealDisc > 0 ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg ${isNY ? 'bg-gradient-to-r from-[#E11D48] to-[#F26500]' : 'bg-[#F26500]'} text-white text-[11px] font-extrabold">−${dealDisc}%</span>` : ''}
                   <img src="${deal.images[0]}" alt="${deal.title}" class="h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
                   <div class="absolute bottom-2 right-2.5 flex items-center gap-1" onclick="event.stopPropagation()">
                     ${HOME_DEALS.map((_, idx) => `
@@ -6386,12 +6658,13 @@
             <section class="-mx-3.5 px-3.5 flex items-stretch gap-2.5 overflow-x-auto no-scrollbar">
               ${HOME_QUICK_CATS.map(cat => {
                 const active = state.homeCategory === cat.id;
+                const isNyAccent = isNY && cat.accent;
                 return `
-                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="w-[82px] shrink-0 rounded-2xl border p-2 flex flex-col items-center text-center gap-1.5 transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/80' : cat.accent ? 'border-[#FED7B3] bg-[#FFF8F2]' : 'border-[#E6EAF0] bg-white'}">
-                    <span class="w-12 h-12 rounded-xl ${cat.accent ? 'bg-white' : 'bg-[#F7F9FC]'} p-1.5 flex items-center justify-center">
+                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="w-[82px] shrink-0 rounded-2xl border p-2 flex flex-col items-center text-center gap-1.5 transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/80' : isNyAccent ? 'border-[#FECDD3] bg-gradient-to-br from-[#FFF1F2] to-[#FFFBEB]' : cat.accent ? 'border-[#FED7B3] bg-[#FFF8F2]' : 'border-[#E6EAF0] bg-white'}">
+                    <span class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center">
                       <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply" />
                     </span>
-                    <span class="text-[11px] font-bold leading-tight line-clamp-1 w-full ${active ? 'text-[#006BFF]' : cat.accent ? 'text-[#C2410C]' : 'text-[#0F172A]'}">${cat.label}</span>
+                    <span class="text-[11px] font-bold leading-tight line-clamp-1 w-full ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : cat.accent ? 'text-[#C2410C]' : 'text-[#0F172A]'}">${isNyAccent ? 'Yangi yil sovg‘alari' : cat.label}</span>
                   </button>`;
               }).join('')}
             </section>
@@ -6399,14 +6672,15 @@
             <section class="grid grid-cols-3 lg:grid-cols-6 gap-3">
               ${HOME_QUICK_CATS.map(cat => {
                 const active = state.homeCategory === cat.id;
+                const isNyAccent = isNY && cat.accent;
                 return `
-                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="group rounded-2xl border p-3 flex items-center gap-3 text-left transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/80 shadow-sm' : cat.accent ? 'border-[#FED7B3] bg-[#FFF8F2] hover:border-[#F26500]' : 'border-[#E6EAF0] bg-white hover:border-[#CBD5E1] hover:shadow-sm'}">
-                    <span class="w-12 h-12 rounded-xl ${cat.accent ? 'bg-white' : 'bg-[#F7F9FC]'} p-1.5 flex items-center justify-center shrink-0">
+                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="group rounded-2xl border p-3 flex items-center gap-3 text-left transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF]/80 shadow-sm' : isNyAccent ? 'border-[#FECDD3] bg-gradient-to-br from-[#FFF1F2] to-[#FFFBEB] hover:border-[#E11D48]' : cat.accent ? 'border-[#FED7B3] bg-[#FFF8F2] hover:border-[#F26500]' : 'border-[#E6EAF0] bg-white hover:border-[#CBD5E1] hover:shadow-sm'}">
+                    <span class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
                       <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105" />
                     </span>
                     <span class="min-w-0">
-                      <span class="block text-[13.5px] font-bold ${active ? 'text-[#006BFF]' : cat.accent ? 'text-[#C2410C]' : 'text-[#0F172A]'} truncate">${cat.label}</span>
-                      <span class="block text-xs ${cat.accent ? 'text-[#F26500] font-bold' : 'text-[#64748B]'}">${cat.count}</span>
+                      <span class="block text-[13.5px] font-bold ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : cat.accent ? 'text-[#C2410C]' : 'text-[#0F172A]'} truncate">${isNyAccent ? 'Yangi yil sovg‘alari' : cat.label}</span>
+                      <span class="block text-xs ${isNyAccent ? 'text-[#E11D48] font-bold' : cat.accent ? 'text-[#F26500] font-bold' : 'text-[#64748B]'}">${cat.count}</span>
                     </span>
                   </button>`;
               }).join('')}
@@ -6663,11 +6937,29 @@
         },
       ];
 
+      const isNY = state.theme === 'newyear';
       return `
         <footer class="${isMobile ? 'mt-4' : 'mt-8'}">
           <!-- 1. ASAXIY AFZALLIKLARI (Asaxiy.uz rasmiy SVG ikonkalari bilan ko‘k brend polosasi) -->
-          <div class="bg-[#006BFF] ${isMobile ? 'px-3.5 py-4' : 'py-10 px-4 lg:px-6'}">
-            <div class="${isMobile ? '' : 'max-w-[1370px] mx-auto'}">
+          <div class="relative overflow-hidden ${isNY ? 'bg-gradient-to-r from-[#06205C] via-[#0052CC] to-[#006BFF]' : 'bg-[#006BFF]'} ${isMobile ? 'px-3.5 py-4' : 'py-10 px-4 lg:px-6'}">
+            ${isNY ? `
+              <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full select-none" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice" fill="none">
+                <g stroke="#BFDBFE" stroke-width="1.4" stroke-linecap="round" opacity="0.35">
+                  <g transform="translate(64 44) scale(0.95)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+                  <g transform="translate(260 24) scale(0.65)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+                  <g transform="translate(1375 56) scale(1.05)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+                  <g transform="translate(1240 26) scale(0.7)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+                  <g transform="translate(88 186) scale(0.75)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+                  <g transform="translate(1352 178) scale(0.8)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+                </g>
+                <g fill="#FDE68A">
+                  <path class="ny-twinkle" d="M148 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6 1.6-4Z"/>
+                  <path class="ny-twinkle" style="animation-delay:1.4s" d="M1310 34l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8 1.8-4.2Z"/>
+                  <path class="ny-twinkle" style="animation-delay:0.8s" d="M720 18l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5 1.5-3.5Z"/>
+                </g>
+              </svg>
+            ` : ''}
+            <div class="relative z-10 ${isMobile ? '' : 'max-w-[1370px] mx-auto'}">
               <div class="bg-white ${isMobile ? 'rounded-2xl divide-y divide-[#EEF2F6]' : 'rounded-[20px] px-9 py-8 grid grid-cols-2 lg:grid-cols-[1.18fr_0.94fr_0.92fr_0.96fr] gap-7 shadow-[0_12px_36px_-8px_rgba(255,255,255,0.22),0_20px_48px_-20px_rgba(3,30,85,0.24)]'}">
                 ${pillars.map(p => `
                   <div class="${isMobile ? 'p-3.5 flex items-center gap-3.5' : 'flex items-center gap-4'}">
@@ -7036,10 +7328,24 @@
         const active = state.viewport === v;
         el.className = `px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 ${active ? 'bg-[#006BFF] text-white shadow-sm' : 'text-slate-300 hover:text-white'}`;
       });
+
+      ['default', 'newyear'].forEach(t => {
+        const el = document.getElementById(`btn-theme-${t}`);
+        if (!el) return;
+        const active = state.theme === t;
+        el.className = `px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
+          active
+            ? (t === 'newyear'
+                ? 'bg-gradient-to-r from-[#006BFF] via-[#1D7BFF] to-[#0EA5E9] text-white ring-1 ring-amber-300/75 shadow-[0_0_14px_-4px_rgba(56,189,248,0.85)]'
+                : 'bg-[#006BFF] text-white shadow-sm')
+            : 'text-slate-300 hover:text-white'
+        }`;
+      });
     }
 
     function renderApp() {
       updateControlBarUI();
+      document.body.classList.toggle('ny-theme', state.theme === 'newyear');
       const prod = PRODUCTS[state.productKey];
       const pricing = getPricing();
       const isMobile = isCompactMobile();
@@ -7102,9 +7408,10 @@
 
       if (simulatedMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
-        wrapper.className = 'w-full py-2 flex justify-center bg-[#E2E8F0] min-h-[calc(100vh-48px)]';
+        wrapper.className = `w-full py-2 flex justify-center ${state.theme === 'newyear' ? 'bg-[#DCE8F8]' : 'bg-[#E2E8F0]'} min-h-[calc(100vh-48px)]`;
         root.innerHTML = `
           <div class="mobile-viewport-shell">
+            ${renderSnowfallLayer(true)}
             ${renderIphoneStatusBar()}
             <div class="mobile-scroll-area" onscroll="updateMobileShellScrollUI(this)">
               ${renderHeader()}
@@ -7117,10 +7424,10 @@
       } else if (isMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
-        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${state.page === 'product' && !state.mobileCatalogOpen ? renderMobileBottomBar(prod, pricing) : renderMobileTabBar()}${renderMobileCatalogDrawer()}`;
+        root.innerHTML = `${renderSnowfallLayer(false)}${renderHeader()}${mainView}${renderSiteFooter()}${state.page === 'product' && !state.mobileCatalogOpen ? renderMobileBottomBar(prod, pricing) : renderMobileTabBar()}${renderMobileCatalogDrawer()}`;
       } else {
         wrapper.className = 'w-full min-h-screen overflow-x-clip';
-        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}`;
+        root.innerHTML = `${renderSnowfallLayer(false)}${renderHeader()}${mainView}${renderSiteFooter()}`;
         if (state.page === 'product') renderStickyBar();
         else stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
       }
@@ -7167,6 +7474,12 @@
       state.mobileCatalogOpen = false;
       state.mobileCatalogCatId = null;
       renderApp();
+    }
+
+    function switchTheme(theme) {
+      state.theme = theme;
+      renderApp();
+      showToast(theme === 'newyear' ? 'Yangi yil bayram dizayni yoqildi' : 'Standart dizayn rejimi yoqildi');
     }
 
     function openSubPage(pageName) {

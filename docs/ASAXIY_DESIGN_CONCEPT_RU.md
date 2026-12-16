@@ -2,7 +2,7 @@
 
 **Проект:** Универсальный e-commerce интерфейс Asaxiy.uz + экосистема Asaxiy Invest  
 **Охват:** Главная страница, мега-меню каталога (18 категорий), карточка товара (электроника, печатные и цифровые книги, товары не в наличии), Корзина, Сравнение, Избранное, глобальный футер, Desktop и Mobile (`iPhone 18 Pro · 402×874`)  
-**Интерактивный прототип:** https://jasicdesigner.github.io/asaxiy-pdp-concept/  
+**Интерактивный прототип:** [jasicdesigner.github.io/asaxiy-pdp-concept](https://jasicdesigner.github.io/asaxiy-pdp-concept/)  
 **Языки интерфейса:** Узбекский (`O‘zb`) и Русский (`Рус`)
 
 ---

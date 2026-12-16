@@ -2,7 +2,7 @@
 
 **Loyiha:** Asaxiy.uz Universal E-Commerce + Asaxiy Invest Ekotizimi  
 **Qamrov:** Bosh sahifa, 18 kategoriyali Katalog, Mahsulot sahifasi (Elektronika, Kitoblar, Raqamli mahsulotlar, Sotuvda yo‘q tovarlar), Savatcha, Taqqoslash, Sevimlilar, Global Footer, Desktop va Mobil (`iPhone 18 Pro · 402×874`)  
-**Interaktiv prototip:** https://jasicdesigner.github.io/asaxiy-pdp-concept/  
+**Interaktiv prototip:** [jasicdesigner.github.io/asaxiy-pdp-concept](https://jasicdesigner.github.io/asaxiy-pdp-concept/)  
 **Tillari:** O‘zbekcha (`O‘zb`) va Ruscha (`Рус`)
 
 ---

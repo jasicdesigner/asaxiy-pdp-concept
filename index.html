@@ -198,7 +198,6 @@
     }
     .ny-sale {color:#11386d;background:#edf5ff;border:1px solid #c6daf6;font-weight:700}
     .ny-sale:hover {background:#daeaff}
-    .ny-theme #home-popular-section {scroll-margin-top:100px}
     .ny-home {position:relative;isolation:isolate}
     @media(min-width:1460px) {
       .ny-home::before,.ny-home::after {
@@ -289,6 +288,69 @@
     @media (prefers-reduced-motion: reduce) {
       .ny-flake, .ny-twinkle { animation: none !important; opacity: 0.35; }
     }
+
+    #rail-mode {display:flex;align-items:center;flex:none;gap:2px;padding:3px;background:#1e293b;border:1px solid #334155;border-radius:9px}
+    #rail-mode[hidden],.shelf [hidden] {display:none}
+    #rail-mode span {padding:0 6px;color:#cbd5e1}
+    #rail-mode button {border-radius:6px;padding:5px 9px;font-weight:600}
+    #rail-mode button[aria-pressed=true] {background:#006bff;color:white}
+    #rail-mode button:hover:not([aria-pressed=true]) {background:#334155}
+    .shelf {--count:5;--gap:16px;scroll-margin-top:136px;min-width:0}
+    @media(max-width:1160px){.shelf {--count:4}}
+    @media(max-width:930px){.shelf {--count:3}}
+    .shelf-head,.shelf-controls,.shelf-tabs {display:flex;align-items:center}
+    .shelf-head {gap:16px;min-height:40px;margin-bottom:14px;position:relative}
+    .shelf-head h2 {font-size:24px;letter-spacing:-.025em;font-weight:800;line-height:1.2}
+    .shelf-more {color:#0062e8;font-weight:700;font-size:14px;flex:none;min-height:36px}
+    .shelf-more:hover {text-decoration:underline}
+    .shelf-controls {margin-left:auto;gap:8px}
+    .shelf-controls button {width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:white;border:1px solid #dbe3ef;color:#17243a;transition:background .18s,color .18s}
+    .shelf-controls button:disabled {color:#98a6ba;background:transparent;cursor:default}
+    .shelf-controls button:enabled:hover {color:white;background:#006bff;border-color:#006bff}
+    .shelf :focus-visible {outline:2px solid #006bff;outline-offset:2px}
+    .shelf-tabs {gap:6px;overflow-x:auto;margin-bottom:14px}
+    .shelf-body {position:relative}
+    .shelf-track {display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% + var(--gap))/var(--count) - var(--gap));gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+    .shelf-track::-webkit-scrollbar {display:none}
+    .shelf-track>article {min-width:0;scroll-snap-align:start}
+    .shelf.expanded .shelf-track {grid-auto-flow:row;grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+    .shelf.expanded .shelf-controls,.shelf.compact .shelf-controls {display:none}
+    .shelf.compact {--count:2;--gap:10px;scroll-margin-top:112px}
+    .shelf.compact .shelf-head {gap:8px;margin-bottom:8px}
+    .shelf.compact h2 {font-size:18px}
+    .shelf.compact .shelf-more {margin-left:auto;font-size:12px}
+    .shelf.compact .shelf-track {grid-auto-columns:max(148px,44%)}
+    .shelf.compact .shelf-tabs {margin-bottom:10px}
+    .legacy-rails .shelf-more {margin-left:auto}
+    .legacy-rails .shelf-controls {position:absolute;left:-19px;right:-19px;top:50%;transform:translateY(-50%);justify-content:space-between;pointer-events:none;z-index:21}
+    .legacy-rails .shelf-controls button {pointer-events:auto;background:white;border-color:#006bff;color:#006bff;width:38px;height:38px}
+    .legacy-rails .shelf-controls button:disabled {opacity:.65}
+    .legacy-rails .compact:not(.expanded) .shelf-controls:not([hidden]) {display:flex;left:-12px;right:-12px}
+    .legacy-rails .compact .shelf-controls button {width:32px;height:32px}
+    @media(min-width:1200px){
+      .shelf:not(.compact):has(.shelf-tabs) {display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;align-items:center}
+      .shelf:not(.compact):has(.shelf-tabs) .shelf-head {display:contents}
+      .shelf:not(.compact):has(.shelf-tabs) h2 {grid-area:1/1;margin-bottom:14px}
+      .shelf:not(.compact):has(.shelf-tabs) .shelf-tabs {grid-area:1/2}
+      .shelf:not(.compact):has(.shelf-tabs) .shelf-body {grid-column:1/-1}
+      .shelf:not(.compact):has(.shelf-tabs) .shelf-actions {grid-area:1/3;margin-bottom:14px}
+    }
+    .shelf-actions {display:flex;align-items:center;gap:18px;margin-left:auto;flex:none}
+    body:not(.legacy-rails) .shelf:not(.compact) .shelf-actions {display:contents}
+    @media(min-width:1200px){
+      body:not(.legacy-rails) .shelf:not(.compact):has(.shelf-tabs) {grid-template-columns:auto auto minmax(0,1fr) auto}
+      body:not(.legacy-rails) .shelf:not(.compact):has(.shelf-tabs) .shelf-more {grid-area:1/2;margin-bottom:14px}
+      body:not(.legacy-rails) .shelf:not(.compact):has(.shelf-tabs) .shelf-tabs {grid-area:1/3}
+      body:not(.legacy-rails) .shelf:not(.compact):has(.shelf-tabs) .shelf-controls {grid-area:1/4;margin-bottom:14px}
+    }
+    .shelf-track,.shelf-controls button {scroll-margin-top:145px}
+    @media(max-width:1660px){#prototype-bar>div:first-child {display:none}}
+    @media(max-width:1460px){
+      #prototype-bar {padding-inline:10px;gap:7px}
+      #prototype-bar>div:nth-child(2) {gap:6px}
+      #prototype-bar>div:nth-child(2) button {padding-inline:6px}
+      #prototype-bar>button:last-child span {display:none}
+    }
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -296,7 +358,7 @@
   <!-- ===================================================================== -->
   <!-- PROTOTIP BOSHQARUV PANELI (Tovar + Investor maqomi + Ekran rejimi)    -->
   <!-- ===================================================================== -->
-  <div class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 px-3 sm:px-5 flex items-center justify-between gap-3 border-b border-slate-800 text-xs">
+  <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 px-3 sm:px-5 flex items-center justify-between gap-3 border-b border-slate-800 text-xs">
     <div class="hidden 2xl:flex items-center gap-2 font-bold tracking-wide text-slate-200 shrink-0">
       <span class="w-2 h-2 rounded-full bg-[#006BFF]"></span>
       <span>ASAXIY.UZ KONSEPTI</span>
@@ -363,7 +425,12 @@
       </div>
     </div>
 
-    <button onclick="openInvestModal()" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#007C7C]/30 hover:bg-[#007C7C]/50 border border-[#08C4B6]/40 text-[#8CF5EC] font-medium transition-colors hidden sm:flex items-center gap-1.5">
+    <div id="rail-mode" role="group" aria-label="Karusel">
+      <span>Karusel</span>
+      <button data-layout="old" onclick="selectRails('old')" aria-pressed="false">Eski</button>
+      <button data-layout="new" onclick="selectRails('new')" aria-pressed="true">Yangi</button>
+    </div>
+    <button onclick="openInvestModal()" aria-label="Asaxiy Invest" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#007C7C]/30 hover:bg-[#007C7C]/50 border border-[#08C4B6]/40 text-[#8CF5EC] font-medium transition-colors hidden sm:flex items-center gap-1.5">
       <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20M12 21 8.5 9 12 3l3.5 6L12 21Z"/></svg>
       <span>Asaxiy Invest</span>
     </button>
@@ -1237,6 +1304,7 @@
       'Xabar berish': 'Сообщить',
       'Savatchaga': 'В корзину',
       'Yangi': 'Новинка',
+      'Karusel': 'Карусель',
       'Qog‘oz · Audio · Elektron': 'Бумажная · Аудио · Электронная',
       'Asaxiy Books — Bestseller kitoblar': 'Asaxiy Books — Бестселлеры',
       'Barcha kitoblar': 'Все книги',
@@ -2588,6 +2656,8 @@
       theme: 'newyear',
       page: 'home',
       homeCategory: 'all',
+      railLayout: 'new',
+      openShelves: new Set(),
       homeSlide: 0,
       homeDealIndex: 0,
       homeDealSeconds: 5 * 3600 + 42 * 60 + 18,
@@ -6272,7 +6342,7 @@
       return `
         <article data-home-card="${item.id}" class="group bg-white rounded-2xl border border-[#E6EAF0] hover:border-[#CBD5E1] hover:shadow-[0_14px_32px_-18px_rgba(15,23,42,0.18)] transition-all duration-200 flex flex-col overflow-hidden">
           <!-- 1. Sof oq rasm sahnasi + Hover-galereya -->
-          <div class="relative aspect-square bg-white border-b border-[#F1F5F9] ${isMobile ? 'p-2.5' : 'p-4'} flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage('${item.id}', 0)">
+          <div class="relative aspect-square bg-white border-b border-[#F1F5F9] ${isMobile ? 'p-2.5' : 'p-4'} flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage(this, '${item.id}', 0)">
             ${topBadgeHtml ? `<div class="absolute ${isMobile ? 'top-2 left-2' : 'top-2.5 left-2.5'} z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
 
             <!-- Yuqori o‘ng: Sevimlilar (+ desktop’da hover Taqqoslash) -->
@@ -6288,14 +6358,14 @@
             </div>
 
             <!-- Asosiy rasm -->
-            <img id="home-img-${item.id}" src="${item.images[0]}" alt="${item.title}" loading="lazy" class="${isMobile ? 'w-[86%] h-[86%]' : 'w-[84%] h-[84%]'} object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.04] ${item.outOfStock ? 'opacity-70 saturate-[0.7]' : ''}" />
+            <img data-home-image src="${item.images[0]}" alt="${item.title}" loading="lazy" class="${isMobile ? 'w-[86%] h-[86%]' : 'w-[84%] h-[84%]'} object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.04] ${item.outOfStock ? 'opacity-70 saturate-[0.7]' : ''}" />
 
             <!-- Ko‘p rasmli mahsulotlarda sichqoncha bilan silliq ko‘rib chiqish zonalari -->
             ${hasMultiImgs && !isMobile ? `
               <div class="absolute inset-0 z-10 grid" style="grid-template-columns: repeat(${item.images.length}, minmax(0, 1fr))">
-                ${item.images.map((_, idx) => `<span onmouseenter="previewHomeCardImage('${item.id}', ${idx})"></span>`).join('')}
+                ${item.images.map((_, idx) => `<span onmouseenter="previewHomeCardImage(this, '${item.id}', ${idx})"></span>`).join('')}
               </div>
-              <div id="home-dots-${item.id}" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+              <div data-home-dots class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 ${item.images.map((_, idx) => `<span data-dot="${idx}" class="h-1 rounded-full transition-all ${idx === 0 ? 'w-3 bg-[#006BFF]' : 'w-1 bg-[#CBD5E1]'}"></span>`).join('')}
               </div>
             ` : ''}
@@ -6374,6 +6444,104 @@
             </div>
           </div>
         </article>`;
+    }
+
+    function selectRails(layout) {
+      state.railLayout = layout;
+      document.body.classList.toggle('legacy-rails', layout === 'old');
+      const mode = document.getElementById('rail-mode');
+      mode.hidden = state.page !== 'home';
+      mode.querySelectorAll('button').forEach(b => {
+        b.setAttribute('aria-pressed', b.dataset.layout === layout);
+        b.textContent = state.lang === 'ru' ? (b.dataset.layout === 'old' ? 'Старый' : 'Новый') : (b.dataset.layout === 'old' ? 'Eski' : 'Yangi');
+      });
+      document.querySelectorAll('.shelf').forEach(s => {
+        const target = s.querySelector(layout === 'old' ? '.shelf-body' : '.shelf-actions');
+        const controls = s.querySelector('.shelf-controls');
+        if (controls.parentElement !== target) target.append(controls);
+      });
+    }
+
+    function renderShelf(key, title, items, filters = '') {
+      const mobile = isCompactMobile();
+      const expanded = state.openShelves.has(key);
+      const ru = state.lang === 'ru';
+      return `<section id="home-${key}-section" class="shelf ${mobile ? 'compact' : ''} ${expanded ? 'expanded' : ''}" aria-labelledby="title-${key}">
+        <div class="shelf-head">
+          <h2 id="title-${key}">${title}</h2>
+          <div class="shelf-actions">
+            <button class="shelf-more" aria-controls="rail-${key}" aria-expanded="${expanded}" onclick="toggleShelf('${key}')">
+              ${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (mobile ? (ru ? 'Все' : 'Barchasi') : (ru ? 'Смотреть все' : 'Barchasini ko‘rish'))}
+            </button>
+            <div class="shelf-controls">
+              <button aria-controls="rail-${key}" aria-label="${ru ? 'Предыдущие товары' : 'Oldingi mahsulotlar'}" disabled>${ico('chevronLeft','w-5 h-5')}</button>
+              <button aria-controls="rail-${key}" aria-label="${ru ? 'Следующие товары' : 'Keyingi mahsulotlar'}">${ico('chevronRight','w-5 h-5')}</button>
+            </div>
+          </div>
+        </div>
+        ${filters}
+        <div class="shelf-body">
+          <div class="shelf-track" tabindex="0" role="group" aria-labelledby="title-${key}" id="rail-${key}" data-filter="${filters ? state.homeCategory : ''}">
+            ${items.map(renderHomeProductCard).join('')}
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function toggleShelf(key) {
+      if (!state.openShelves.delete(key)) state.openShelves.add(key);
+      renderApp();
+      document.querySelector('#home-' + key + '-section .shelf-more')?.focus({preventScroll:true});
+    }
+
+    function syncRail(track) {
+      const shelf = track.closest('.shelf');
+      const controls = shelf.querySelector('.shelf-controls');
+      const [prev,next] = controls.children;
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end <= 1;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= end - 1;
+      shelf.querySelector('.shelf-more').hidden = !shelf.classList.contains('expanded') && end <= 1;
+    }
+
+    const railObserver = new ResizeObserver(entries => entries.forEach(({target}) => syncRail(target)));
+
+    function cardStride(track) {
+      if (track.children.length < 2) return 0;
+      const first = track.children[0].getBoundingClientRect();
+      return track.children[1].getBoundingClientRect().left - first.left;
+    }
+
+    function initShelves(saved) {
+      selectRails(state.railLayout);
+      document.querySelectorAll('.shelf-track').forEach(track => {
+        const shelf = track.closest('.shelf');
+        const [prev,next] = shelf.querySelector('.shelf-controls').children;
+        const move = direction => {
+          if (track.children.length < 2) return;
+          const stride = cardStride(track);
+          if (!stride) return;
+          const count = Math.round(track.clientWidth / stride);
+          const index = Math.round(track.scrollLeft / stride) + direction * Math.max(1, count-1);
+          track.scrollTo({left:index * stride,
+            behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+        };
+        prev.onclick = () => move(-1);
+        next.onclick = () => move(1);
+        track.onkeydown = e => {
+          if (e.target !== track || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+          e.preventDefault();
+          move(e.key === 'ArrowLeft' ? -1 : 1);
+        };
+        track.onscroll = () => syncRail(track);
+        track.scrollLeft = (saved.get(track.id + track.dataset.filter) || 0) * cardStride(track);
+        syncRail(track);
+        railObserver.observe(track);
+      });
+      const tabs = document.querySelector('.shelf-tabs');
+      const active = tabs?.querySelector('[aria-pressed=true]');
+      if (active) tabs.scrollLeft = active.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - active.offsetWidth)/2;
     }
 
     function renderHomePage() {
@@ -6684,19 +6852,9 @@
             </section>
           `}
 
-          <!-- 3. OMMABOP TOVARLAR (Mobil: 2 ustun | Desktop: 5 ustun) -->
-          <section id="home-popular-section" class="space-y-3.5">
-            <div class="${isMobile ? 'space-y-2.5' : 'flex items-center justify-between flex-wrap gap-3'}">
-              <div class="${isMobile ? 'flex items-center justify-between gap-2' : 'flex items-center gap-3 flex-wrap'}">
-                <h2 class="${isMobile ? 'text-lg' : 'text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">Ommabop tovarlar</h2>
-                ${isMobile ? `
-                  <button type="button" onclick="setHomeCategory('all')" class="text-xs font-bold text-[#006BFF] inline-flex items-center gap-0.5 shrink-0">
-                    <span>Barchasi</span>
-                    ${ico('chevronRight', 'w-3.5 h-3.5')}
-                  </button>
-                ` : `
-                  <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Kategoriya filtri">
-                    ${[
+          ${renderShelf('popular', 'Ommabop tovarlar', filteredCatalog, `
+            <div class="shelf-tabs no-scrollbar" role="group" aria-label="Kategoriya filtri">
+                  ${[
                       { id: 'all',         label: 'Barchasi' },
                       { id: 'smartphones', label: 'Smartfonlar' },
                       { id: 'tablets',     label: 'Planshetlar' },
@@ -6711,46 +6869,7 @@
                           ${tab.label}
                         </button>`;
                     }).join('')}
-                  </div>
-                `}
-              </div>
-              ${isMobile ? `
-                <div class="-mx-3.5 px-3.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Kategoriya filtri">
-                  ${[
-                    { id: 'all',         label: 'Barchasi' },
-                    { id: 'smartphones', label: 'Smartfonlar' },
-                    { id: 'tablets',     label: 'Planshetlar' },
-                    { id: 'laptops',     label: 'Noutbuklar' },
-                    { id: 'books',       label: 'Kitoblar' },
-                    { id: 'accessories', label: 'Aksessuarlar' },
-                    { id: 'discount',    label: 'Chegirmalar' },
-                  ].map(tab => {
-                    const active = state.homeCategory === tab.id;
-                    return `
-                      <button type="button" onclick="setHomeCategory('${tab.id}')" aria-pressed="${active}" class="h-8 px-3 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${active ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569]'}">
-                        ${tab.label}
-                      </button>`;
-                  }).join('')}
-                </div>
-              ` : `
-                <button type="button" onclick="setHomeCategory('all')" class="text-sm font-bold text-[#006BFF] hover:underline inline-flex items-center gap-1">
-                  <span>Barcha mahsulotlar</span>
-                  ${ico('chevronRight', 'w-4 h-4')}
-                </button>
-              `}
-            </div>
-
-            ${filteredCatalog.length > 0 ? `
-              <div class="${isMobile ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4'}">
-                ${filteredCatalog.slice(0, 10).map(renderHomeProductCard).join('')}
-              </div>
-            ` : `
-              <div class="bg-white rounded-2xl border border-[#E4E8EF] p-8 text-center">
-                <div class="text-sm font-bold text-[#0F172A]">Mahsulot topilmadi</div>
-                <button type="button" onclick="setHomeCategory('all')" class="mt-3 h-10 px-5 rounded-xl bg-[#006BFF] text-white text-xs font-bold">Barcha tovarlarni ko‘rsatish</button>
-              </div>
-            `}
-          </section>
+            </div>`)}
 
           <!-- 4. ASAXIY INVEST BANNERI (Oddiy / Investor rejimiga moslashadi) -->
           <section class="rounded-2xl border ${isInvestor ? 'bg-[#F0FAF8] border-[#B8E5DF]' : 'bg-white border-[#E4E8EF]'} ${isMobile ? 'p-4 space-y-3' : 'rounded-[24px] p-7 flex items-center justify-between gap-5'}">
@@ -6773,20 +6892,9 @@
             </button>
           </section>
 
-          <!-- 5. ASAXIY BOOKS — BESTSELLER KITOBLAR -->
-          <section class="space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="${isMobile ? 'text-lg' : 'text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">Asaxiy Books — Bestseller kitoblar</h2>
-              <button type="button" onclick="openHomeItem('home-book-hayot')" class="${isMobile ? 'text-xs' : 'text-sm'} font-bold text-[#006BFF] hover:underline inline-flex items-center gap-0.5 shrink-0">
-                <span>Barcha kitoblar</span>
-                ${ico('chevronRight', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
-              </button>
-            </div>
-            <div class="${isMobile ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4'}">
-              ${booksShelf.map(renderHomeProductCard).join('')}
-              ${HOME_CATALOG.filter(it => it.category === 'accessories').slice(0, isMobile ? 1 : 2).map(renderHomeProductCard).join('')}
-            </div>
-          </section>
+          ${renderShelf('books', 'Asaxiy Books', booksShelf)}
+          ${renderShelf('gadgets', state.lang === 'ru' ? 'Телефоны и гаджеты' : 'Telefonlar va gadjetlar',
+            HOME_CATALOG.filter(it => ['smartphones','tablets','accessories'].includes(it.category)))}
 
           <!-- 6. IKКI MOBIL ILOVA BANNERI (Asaxiy Market + Asaxiy Books) -->
           <section class="${isMobile ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-2 gap-5'}">
@@ -7341,6 +7449,10 @@
     }
 
     function renderApp() {
+      railObserver.disconnect();
+      const savedRails = new Map(Array.from(document.querySelectorAll('.shelf-track'),
+        t => [t.id + t.dataset.filter, Math.round(t.scrollLeft / (cardStride(t) || 1))]));
+      const mobileScroll = document.querySelector('.mobile-scroll-area:has(.shelf)')?.scrollTop;
       updateControlBarUI();
       document.body.classList.toggle('ny-theme', state.theme === 'newyear');
       const prod = PRODUCTS[state.productKey];
@@ -7431,6 +7543,8 @@
 
       if (state.lightboxOpen) renderLightbox();
       applyGlobalLanguage();
+      initShelves(savedRails);
+      if (mobileScroll && simulatedMobile && state.page === 'home') document.querySelector('.mobile-scroll-area').scrollTop = mobileScroll;
       if (state.catalogOpen) syncMegaCatPill(state.activeCatalogId, true);
       updateStickyScrollUI();
     }
@@ -7594,6 +7708,7 @@
     }
 
     function setHomeCategory(catId, scrollToShelf = false) {
+      state.openShelves.delete('popular');
       state.homeCategory = catId;
       renderApp();
       if (scrollToShelf) {
@@ -7618,14 +7733,15 @@
       renderApp();
     }
 
-    function previewHomeCardImage(itemId, idx) {
+    function previewHomeCardImage(source, itemId, idx) {
+      const card = source.closest('article');
       const item = HOME_CATALOG.find(i => i.id === itemId);
       if (!item || !item.images[idx]) return;
-      const img = document.getElementById(`home-img-${itemId}`);
+      const img = card.querySelector("[data-home-image]");
       if (img && img.getAttribute('src') !== item.images[idx]) {
         img.setAttribute('src', item.images[idx]);
       }
-      const dots = document.getElementById(`home-dots-${itemId}`);
+      const dots = card.querySelector("[data-home-dots]");
       if (dots) {
         dots.querySelectorAll('[data-dot]').forEach(d => {
           const active = Number(d.getAttribute('data-dot')) === idx;

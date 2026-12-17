@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="fonts/asaxiy-sans/web_woff2/asaxiy-sans.css" />
 
   <link rel="stylesheet" href="assets/market.css" />
-  <link rel="stylesheet" href="assets/plus/plus.css" />
+  <link rel="stylesheet" href="assets/plus/plus.css?v=2" />
   <script src="assets/plus/plus.js"></script>
 
   <style>
@@ -3606,10 +3606,10 @@
               ` : ''}
               <div class="flex items-center gap-4">
               ${!hasPlus() ? `
-                <button type="button" onclick="openPlus()" class="pl-util-pill" aria-label="Asaxiy Plus obunasi">
+                <button type="button" onclick="openPlus()" class="pl-util-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F4F1FF] hover:bg-[#EAE4FF] border border-[#DDD6FE] text-[#49339F] text-[12.5px] font-bold leading-none whitespace-nowrap shrink-0 transition-colors" aria-label="Asaxiy Plus obunasi">
                   ${plusBadge(15, true)}
                   <span>Asaxiy Plus</span>
-                  ${ico('chevronRight', 'w-3.5 h-3.5 text-[#7C5CE6]')}
+                  ${ico('chevronRight', 'w-3.5 h-3.5 text-[#7C5CE6] shrink-0')}
                 </button>
                 <span class="w-px h-4 bg-[#E2E8F0]"></span>
               ` : ''}
@@ -3652,7 +3652,7 @@
             <div class="px-3.5 h-9 flex items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2 min-w-0">
                 ${!hasPlus() ? `
-                  <button type="button" onclick="openPlus()" class="pl-util-pill compact shrink-0" aria-label="Asaxiy Plus obunasi">
+                  <button type="button" onclick="openPlus()" class="pl-util-pill compact inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F4F1FF] border border-[#DDD6FE] text-[#49339F] text-[11px] font-bold leading-none whitespace-nowrap shrink-0" aria-label="Asaxiy Plus obunasi">
                     ${plusBadge(13, true)}
                     <span>Asaxiy Plus</span>
                   </button>
@@ -5847,7 +5847,7 @@
                   ${hasPlus() && p.cashback ? `
                     <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F0FAF9] border border-[#C7E8E5] text-[10px] font-bold text-[#007C7C]">
                       ${plusBadge(14,true)}
-                      <span>+${formatPrice(p.cashback)} keshbek</span>
+                      <span>+${formatNum(p.cashback)} ${pl('keshbek','кешбэка')}</span>
                     </div>
                   ` : ''}
                 </div>
@@ -6310,7 +6310,7 @@
 
               <!-- Tinch nasiya yoki Asaxiy Invest keshbek signali (og‘ir ramkasiz!) -->
               ${!item.outOfStock ? (hasPlus() ? `
-                <div class="pl-note">${plusBadge(14,true)}<span>+${formatPrice(cashback)} ${pl('keshbek','кешбэка')}</span></div>
+                <div class="pl-note">${plusBadge(14,true)}<span>+${formatNum(cashback)} ${pl('keshbek','кешбэка')}</span></div>
               ` : `
                 <div class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#F3F6FA] text-[#475569] ${isMobile ? 'text-[10.5px]' : 'text-[11.5px]'} font-semibold max-w-full">
                   <span class="truncate">${item.bookFormats ? 'Qog‘oz · Audio · Elektron' : `${formatPrice(inst12.monthly)} × 12 oy`}</span>

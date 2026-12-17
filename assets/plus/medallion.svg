@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="360" viewBox="0 0 480 360">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fffeff"/><stop offset=".17" stop-color="#9792fd"/><stop offset=".3" stop-color="#5256f7"/><stop offset=".52" stop-color="#1935bf"/><stop offset=".72" stop-color="#8983ff"/><stop offset=".83" stop-color="#ffd5ff"/><stop offset=".91" stop-color="#db43d9"/><stop offset="1" stop-color="#4a1ba5"/></linearGradient>
+<linearGradient id="face" x1=".1" y1=".84" x2=".96" y2=".14"><stop stop-color="#1451f8"/><stop offset=".27" stop-color="#5b7dff"/><stop offset=".6" stop-color="#b788f9"/><stop offset=".94" stop-color="#ff198c"/></linearGradient>
+<radialGradient id="flare" cx=".25" cy=".12" r=".9"><stop stop-color="white" stop-opacity=".79"/><stop offset=".53" stop-color="#d6efff" stop-opacity="0"/><stop offset=".89" stop-color="#5000ba" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity=".44"/></radialGradient>
+<linearGradient id="ice" x1=".2" y1=".04" x2=".78" y2="1"><stop stop-color="#bad9ff"/><stop offset=".22" stop-color="#fff"/><stop offset=".65" stop-color="#fffaff"/><stop offset=".89" stop-color="#dcdfff"/><stop offset="1" stop-color="white"/></linearGradient>
+<linearGradient id="shimmer"><stop stop-color="#f2ffff"/><stop offset=".38" stop-color="#fafaff" stop-opacity=".2"/><stop offset=".75" stop-color="#fbd9ff"/><stop offset="1" stop-color="white" stop-opacity=".32"/></linearGradient>
+<path id="mark" d="M329.9236 135.5403C329.8632 135.6670 329.8031 135.7957 329.7441 135.9272L326.0398 144.0388C325.8130 144.4354 325.8130 144.5618 325.5863 144.9043C324.5278 146.3284 322.2598 146.3462 321.3527 144.1290L317.5115 135.6667L309.0492 131.8255C306.8320 130.9184 306.8498 128.6504 308.2740 127.5919C308.6164 127.3652 308.7428 127.3652 309.1394 127.1384L317.2510 123.4341C317.3825 123.3751 317.5112 123.3150 317.6379 123.2546L321.3527 115.0710C322.2598 112.8538 324.5278 112.8716 325.5863 114.2957C325.8130 114.6382 325.8130 114.7646 326.0398 115.1612L329.7441 123.2728L329.7946 123.3836L329.9054 123.4341L338.0170 127.1384C338.4136 127.3652 338.5400 127.3652 338.8825 127.5919C340.3066 128.6504 340.3244 130.9184 338.1072 131.8255Z" transform="scale(5.42 -5.42) translate(-323.58 -129.6)"/>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<g id="coin">
+<circle r="132" cx="-15" cy="8" fill="url(#rim)" stroke="#c6d4ff" stroke-width="1.6"/>
+<circle r="131" fill="url(#face)" stroke="url(#shimmer)" stroke-width="3"/>
+<circle r="130" fill="url(#flare)"/>
+<path d="M-124 26A127 127 0 0 1 40 -120" fill="none" stroke="white" stroke-width="2" opacity=".54"/>
+<path d="M-121 38A127 127 0 0 0 114 53" fill="none" stroke="#ffdfff" stroke-width="1.6" opacity=".45"/>
+<use xlink:href="#mark" x="-9" y="17" fill="#25088c" opacity=".5" filter="url(#blur)"/>
+<use xlink:href="#mark" fill="url(#rim)" stroke="#ffebff" stroke-width="1.8"/>
+<use xlink:href="#mark" x="7" y="-5" fill="url(#ice)" stroke="white" stroke-width="2.5"/>
+</g></defs>
+<use xlink:href="#coin" transform="translate(303 166) rotate(-27) scale(.86 1.06) rotate(11)"/>
+<use xlink:href="#coin" transform="translate(105 262) rotate(28) scale(.31 .41) rotate(-9)"/>
+<g fill="#fff"><use xlink:href="#mark" transform="translate(100 84) scale(.145)"/><use xlink:href="#mark" transform="translate(127 60) scale(.06)"/><use xlink:href="#mark" transform="translate(441 248) scale(.08)"/></g>
+</svg>

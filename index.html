@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asaxiy.uz — Universal PDP + Asaxiy Invest Konsepti</title>
+  <title>Asaxiy.uz — Asaxiy Plus va Invest</title>
 
   <!-- Asaxiy brend shrifti: Asaxiy Sans v2.001 (9 ta vazn: 100–900, ss02) -->
   <link rel="preload" href="fonts/asaxiy-sans/web_woff2/AsaxiySans-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -12,47 +12,9 @@
   <link rel="preload" href="fonts/asaxiy-sans/web_woff2/AsaxiySans-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/asaxiy-sans/web_woff2/asaxiy-sans.css" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Asaxiy Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            serif: ['"Asaxiy Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"Asaxiy Sans"', 'ui-monospace', 'monospace'],
-          },
-          colors: {
-            market: {
-              blue: '#006BFF',
-              blueHover: '#0052CC',
-              softBlue: '#EDF4FF',
-              ink: '#0F172A',
-              slate: '#64748B',
-              bg: '#F5F7FA',
-              border: '#E4E8EF',
-              red: '#E53935',
-            },
-            promo: {
-              DEFAULT: '#F26500',
-              hover: '#DC5A00',
-              price: '#E05A00',
-              text: '#C2410C',
-              soft: '#FFF4EB',
-              border: '#FED7B3',
-            },
-            invest: {
-              primary: '#007C7C',
-              secondary: '#08C4B6',
-              bg: '#F0FAF9',
-              border: '#C7E8E5',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="assets/market.css" />
+  <link rel="stylesheet" href="assets/plus/plus.css" />
+  <script src="assets/plus/plus.js"></script>
 
   <style>
     html, body, button, input, select, textarea {
@@ -393,12 +355,9 @@
 
       <!-- 2. Asaxiy Invest maqomi -->
       <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
-        <button id="btn-mode-investor" onclick="switchUserMode('investor')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <span class="w-2 h-2 rounded-full bg-[#08C4B6]"></span><span>Investor (Havaskor)</span>
-        </button>
-        <button id="btn-mode-regular" onclick="switchUserMode('regular')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1 whitespace-nowrap">
-          <span>Oddiy xaridor</span>
-        </button>
+        <button id="btn-mode-regular" onclick="switchUserMode('regular')">Oddiy xaridor</button>
+        <button id="btn-mode-plus" onclick="switchUserMode('plus')"><img src="assets/plus/star.svg" width="15" height="15" alt=""> Plus</button>
+        <button id="btn-mode-investor" onclick="switchUserMode('investor')"><span class="w-2 h-2 rounded-full bg-[#08C4B6]"></span>Investor + Plus</button>
       </div>
 
       <!-- 3. Ekran rejimi -->
@@ -486,6 +445,7 @@
   <!-- ===================================================================== -->
   <!-- ASAXIY INVEST IMTIYOZLARI MODALI                                      -->
   <!-- ===================================================================== -->
+  <dialog id="plus-dialog" aria-labelledby="plus-title" onclick="if(event.target===this)this.close()"></dialog>
   <dialog id="invest-modal" aria-labelledby="invest-modal-title" class="m-auto w-[calc(100%_-_2rem)] max-w-[28rem] max-h-[calc(100dvh_-_2rem)] overflow-y-auto rounded-3xl border border-[#E4E8EF] bg-white p-5 text-[#0F172A] shadow-2xl backdrop:bg-slate-900/60 backdrop:backdrop-blur-[3px] sm:p-7">
     <form method="dialog">
       <button type="submit" autofocus aria-label="Yopish" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-[#475569] transition-colors hover:bg-[#F1F5F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007C7C]">
@@ -688,6 +648,9 @@
     // 1.5. TO‘LIQ RUS TILI INTERFEYSI (O‘zb <-> Рус)
     // -------------------------------------------------------------------------
     const RU_EXACT = {
+      'Investor + Plus':'Инвестор + Plus',
+      'Plus keshbeki':'Кешбэк Plus',
+      'Bepul (Plus)':'Бесплатно (Plus)',
       // Prototip boshqaruv paneli
       'Yo‘q': 'Нет',
       'Investor (Havaskor)': 'Инвестор (Любитель)',
@@ -1735,8 +1698,8 @@
       const isRu = state.lang === 'ru';
       document.documentElement.lang = isRu ? 'ru' : 'uz';
       document.title = isRu
-        ? 'Asaxiy.uz — Универсальная карточка товара + Концепт Asaxiy Invest'
-        : 'Asaxiy.uz — Universal PDP + Asaxiy Invest Konsepti';
+        ? 'Asaxiy.uz — Asaxiy Plus и Invest'
+        : 'Asaxiy.uz — Asaxiy Plus va Invest';
       applyLanguageToElement(document.body);
     }
 
@@ -2651,9 +2614,9 @@
     // -------------------------------------------------------------------------
     const state = {
       productKey: 'pad7',
-      userMode: 'investor',
+      userMode: 'plus',
       viewport: 'desktop',
-      theme: 'newyear',
+      theme: 'default',
       page: 'home',
       homeCategory: 'all',
       railLayout: 'new',
@@ -2741,7 +2704,7 @@
     function getDeliveryInfo(productKey = state.productKey) {
       const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
       const pricing = getPricingFor(productKey);
-      const isInvestor = state.userMode === 'investor';
+      const waived = hasPlus() || pricing.price >= 500000;
       const zone = getDeliveryZone();
       if (prod.outOfStock) {
         return {
@@ -2765,14 +2728,14 @@
           isCourierFree: true,
         };
       }
-      const isCourierFree = isInvestor;
+      const isCourierFree = waived;
       return {
         zone,
         isDigital: false,
         courierEta: zone.courierEta,
         pickupEta: zone.pickupEta,
         courierCost: isCourierFree ? 0 : zone.courierCost,
-        regularCourierCost: zone.courierCost,
+        regularCourierCost: pricing.price >= 500000 ? 0 : zone.courierCost,
         isCourierFree,
       };
     }
@@ -2882,7 +2845,7 @@
         const price = st.price;
         const oldPrice = st.oldPrice;
         const discountPct = oldPrice ? Math.round((1 - price / oldPrice) * 100) : 0;
-        const cashback = Math.round(price * 0.02);
+        const cashback = reward(price);
         return {
           price,
           oldPrice,
@@ -2899,7 +2862,7 @@
         const price = fmt.price + delta;
         const oldPrice = fmt.oldPrice ? fmt.oldPrice + delta : null;
         const discountPct = oldPrice ? Math.round((1 - price / oldPrice) * 100) : 0;
-        const cashback = Math.round(price * 0.02);
+        const cashback = fmt.digital ? 0 : reward(price,true);
         const edDisplay = fmt.id === 'audio' ? (ed.audioLabel || ed.label) : ed.label;
         return {
           price,
@@ -3644,7 +3607,7 @@
               <div class="flex items-center gap-5">
               <button onclick="openInvestModal()" class="inline-flex items-center gap-1.5 font-semibold text-[#007C7C] hover:underline whitespace-nowrap">
                 ${isInvestor ? HAVASKOR_MEDALLION(16) : ico('gem', 'w-4 h-4')}
-                <span>${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest — 2% keshbek'}</span>
+                <span>${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest'}</span>
               </button>
               <span class="w-px h-4 bg-[#E2E8F0]"></span>
               <button onclick="showToast('Asaxiy olib ketish punktlari xaritasi')" class="inline-flex items-center gap-1.5 hover:text-[#006BFF] transition-colors whitespace-nowrap">
@@ -3681,7 +3644,7 @@
             <div class="px-3.5 h-9 flex items-center justify-between gap-2 text-xs">
               <button onclick="openInvestModal()" class="inline-flex items-center gap-1.5 font-semibold text-[#007C7C] truncate min-w-0">
                 ${isInvestor ? HAVASKOR_MEDALLION(15) : ico('gem', 'w-3.5 h-3.5')}
-                <span class="truncate">${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest — 2% keshbek'}</span>
+                <span class="truncate">${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest'}</span>
               </button>
               <div class="inline-flex items-center p-0.5 rounded-md bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
                 <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="px-2 py-0.5 rounded text-[11px] font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">O‘zb</button>
@@ -3699,6 +3662,7 @@
               <button onclick="openHomePage()" aria-label="Asaxiy bosh sahifa" class="relative flex items-center">
                 ${BRAND_LOGOS.asaxiy(isMobile ? 'h-[26px]' : 'h-[38px]')}
               </button>
+              <button class="pl-brand" onclick="openPlus()" aria-label="Asaxiy Plus">${hasPlus() ? plusBadge(isMobile ? 21 : 23,isMobile) : `<span class="pl-note">${plusBadge(17,true)} Plus</span>`}</button>
               ${!isMobile ? `
                 <button onclick="event.stopPropagation(); toggleCatalog()" aria-expanded="${state.catalogOpen}" class="h-12 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-[15px] inline-flex items-center gap-2 transition-all shadow-sm">
                   ${ico(state.catalogOpen ? 'x' : 'menu', 'w-5 h-5')}
@@ -3757,14 +3721,14 @@
               <!-- Profil tugmasi + Dropdown menyu -->
               <div class="relative">
                 <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="Profil" aria-expanded="${state.profileMenuOpen}" class="${isMobile ? 'h-9 px-1.5' : 'h-12 pl-2.5 pr-3.5'} rounded-xl border ${isInvestor ? 'border-[#C7E8E5] bg-[#F0FAF9]/80 hover:border-[#08C4B6]' : 'border-[#E4E8EF] bg-[#F8FAFC] hover:border-[#006BFF]/40'} flex items-center gap-1.5 transition-all">
-                  <span class="${isMobile ? 'w-6 h-6 text-xs' : 'w-8 h-8 text-sm'} rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white font-bold flex items-center justify-center shrink-0">J</span>
+                  <span class="${hasPlus()?'pl-avatar':''} ${isMobile ? 'w-6 h-6 text-xs' : 'w-8 h-8 text-sm'} rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white font-bold flex items-center justify-center shrink-0">J</span>
                   ${!isMobile ? `
                     <div class="text-left leading-tight">
                       <div class="text-[13px] font-bold text-[#0F172A] flex items-center gap-1">
                         <span>Jasur</span>
                         ${isInvestor ? HAVASKOR_MEDALLION(14) : ''}
                       </div>
-                      <div class="text-[11px] font-semibold ${isInvestor ? 'text-[#007C7C]' : 'text-[#64748B]'}">${isInvestor ? 'Havaskor' : 'Kabinet'}</div>
+                      <div class="text-[11px] font-semibold ${isInvestor ? 'text-[#007C7C]' : 'text-[#64748B]'}">${isInvestor ? 'Havaskor' : hasPlus() ? 'Plus' : 'Kabinet'}</div>
                     </div>
                   ` : (isInvestor ? HAVASKOR_MEDALLION(14) : '')}
                 </button>
@@ -3776,15 +3740,16 @@
                         <span>Jasur</span>
                         ${isInvestor ? HAVASKOR_MEDALLION(15) : ''}
                       </div>
-                      <div class="text-[11px] ${isInvestor ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'} mt-0.5">${isInvestor ? 'Asaxiy Invest · 2% keshbek faol' : 'Oddiy foydalanuvchi'}</div>
+                      <div class="text-[11px] ${isInvestor ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'} mt-0.5">${hasPlus() ? plInfo() : 'Oddiy foydalanuvchi'}</div>
                     </div>
+                    <button class="pl-link" onclick="openPlus()">${plusBadge(17,true)} Asaxiy Plus ${plArrow()}</button>
                     <button onclick="openInvestModal(); state.profileMenuOpen=false;" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('gem', 'w-4 h-4 text-[#007C7C]')}<span>Asaxiy Invest kabineti</span>
                     </button>
                     <button onclick="showToast('Mening buyurtmalarim va trek'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('package', 'w-4 h-4 text-[#64748B]')}<span>Buyurtmalarim (Trek)</span>
                     </button>
-                    <button onclick="showToast('Asaxiy Books — Mening kutubxonam'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
+                    <button onclick="openPlus('books')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('library', 'w-4 h-4 text-[#64748B]')}<span>Kutubxonam</span>
                     </button>
                     <button onclick="showToast('Muddatli to‘lov jadvali va to‘lovlar'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
@@ -4106,6 +4071,7 @@
                     </button>`;
                 }).join('')}
               </div>
+            ${hasPlus() && !activeFmt.digital ? `<button class="pl-note" onclick="openPlus('books')">${plusBadge(15,true)} ${pl('Audio va elektron formatlar Plus bilan bepul','Аудио и электронная версия бесплатны с Plus')}</button>` : ''}
             </div>
 
             <!-- 2. Til va yozuv tanlagichi (Narxsiz: Lotin / Kirill / Ruscha / Inglizcha) -->
@@ -4316,6 +4282,7 @@
       const deliv = getDeliveryInfo();
       const offer = getSelectedInstallmentOffer();
       const isDigital = pricing.isDigital;
+      if(isDigital && hasPlus()) return plusDigitalCard();
       const effectiveBuyMode = isDigital ? 'cash' : state.buyMode;
       const digitalCtaLabel = state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
       const cheaperProvider = offer.uzumOffer
@@ -4375,63 +4342,7 @@
               </div>
             ` : ''}
 
-            <!-- ASAXIY INVEST IMTIYOZLARI -->
-            ${isInvestor ? `
-              <div class="relative rounded-xl bg-[#F2FBF9] border border-[#BDE7E1] px-3.5 py-3">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="inline-flex items-center gap-2 min-w-0">
-                    ${HAVASKOR_MEDALLION(19)}
-                    <span class="text-[13px] font-bold text-[#007C7C] truncate">Asaxiy Invest</span>
-                    <span class="px-2 py-0.5 rounded-md bg-[#007C7C] text-white text-[11px] font-bold tracking-wide shrink-0">Havaskor</span>
-                  </div>
-                  <div class="invest-info-wrap static ${state.rewardPopoverOpen ? 'is-open' : ''}">
-                    <button type="button" onclick="event.stopPropagation(); toggleRewardPopover()" aria-label="Sarmoyador imtiyozlari haqida" aria-expanded="${state.rewardPopoverOpen}" class="invest-info-btn w-7 h-7 rounded-full hover:bg-[#DFF5F2] text-[#007C7C] flex items-center justify-center shrink-0 transition-colors">
-                      ${ico('info', 'w-4 h-4')}
-                    </button>
-                    <div onclick="event.stopPropagation()" role="dialog" aria-label="Havaskor maqomi haqida" class="invest-info-popover absolute left-0 right-0 top-[38px] pt-2 z-30">
-                      <div class="relative bg-white rounded-2xl border border-[#C7E8E5] shadow-[0_14px_34px_-10px_rgba(15,23,42,0.18)] p-4 text-left space-y-2.5">
-                        <span class="pointer-events-none absolute -top-[6px] right-[22px] w-3 h-3 rotate-45 bg-white border-l border-t border-[#C7E8E5]"></span>
-                        <div class="flex items-center justify-between gap-2">
-                          <div class="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#007C7C]">
-                            ${HAVASKOR_MEDALLION(16)}
-                            <span>Havaskor maqomi faol</span>
-                          </div>
-                          <button type="button" onclick="event.stopPropagation(); toggleRewardPopover()" aria-label="Yopish" class="w-6 h-6 rounded-full hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] flex items-center justify-center transition-colors">
-                            ${ico('x', 'w-3.5 h-3.5')}
-                          </button>
-                        </div>
-                        <div class="space-y-1.5 text-[12.5px] font-medium text-[#334155]">
-                          <div class="flex items-center gap-1.5">
-                            ${ico('check', 'w-4 h-4 text-[#007C7C] shrink-0')}
-                            <span>${isDigital ? 'Darhol ilovada ochiladi' : `Bepul kuryer (−${formatPrice(deliv.regularCourierCost)})`}</span>
-                          </div>
-                          <div class="flex items-center gap-1.5">
-                            ${ico('check', 'w-4 h-4 text-[#007C7C] shrink-0')}
-                            <span>Xariddan so‘ng tushadi</span>
-                          </div>
-                        </div>
-                        <p class="pt-2 border-t border-[#E6F4F2] text-xs text-[#64748B] leading-relaxed">To‘liq to‘lov xaridlaridan 2% keshbek hisobingizga tushadi.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mt-2 flex items-center gap-2 flex-wrap">
-                  <span class="text-base leading-tight font-extrabold text-[#0F172A]">
-                    <span class="text-[#007C7C]">+${formatPrice(pricing.cashback)}</span> keshbek
-                  </span>
-                  <span class="px-2 py-0.5 rounded-md bg-white text-[11px] font-extrabold text-[#007C7C] ring-1 ring-[#C7E8E5]">2%</span>
-                </div>
-              </div>
-            ` : `
-              <button type="button" onclick="openInvestModal()" class="group w-full px-3.5 py-3 rounded-xl bg-[#F4FBF9] hover:bg-[#EAF8F5] border border-[#D3EFEA] hover:border-[#08C4B6] flex items-center justify-between gap-2 text-left text-[13.5px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007C7C]/50">
-                <span class="inline-flex items-center gap-2 min-w-0">
-                  ${HAVASKOR_MEDALLION(18)}
-                  <span class="text-[#334155] truncate">Investorlarga: <b class="font-extrabold text-[#007C7C]">+${formatPrice(pricing.cashback)}</b> keshbek</span>
-                </span>
-                ${ico('chevronRight', 'w-4 h-4 text-[#007C7C] shrink-0 transition-transform group-hover:translate-x-0.5')}
-              </button>
-            `}
+            ${plusOffer(pricing.cashback,isDigital)}
 
             <!-- Asosiy harakat tugmalari -->
             ${isDigital ? `
@@ -4640,8 +4551,8 @@
                     </div>
                     <div class="text-right shrink-0">
                       ${deliv.isCourierFree ? `
-                        <div class="text-[13px] font-bold text-[#007C7C] leading-tight">Bepul</div>
-                        <div class="text-[11px] text-[#94A3B8] line-through leading-tight mt-0.5">${formatPrice(deliv.regularCourierCost)}</div>
+                        <div class="text-[13px] font-bold text-[#007C7C] leading-tight">${hasPlus() && deliv.regularCourierCost ? 'Bepul (Plus)' : 'Bepul'}</div>
+                        ${deliv.regularCourierCost ? `<div class="text-[11px] text-[#94A3B8] line-through leading-tight mt-0.5">${formatPrice(deliv.regularCourierCost)}</div>` : ''}
                       ` : `
                         <div class="text-[13px] font-bold text-[#0F172A] leading-tight">${formatPrice(deliv.regularCourierCost)}</div>
                       `}
@@ -4686,6 +4597,7 @@
     function renderBundle() {
       const prod = PRODUCTS[state.productKey];
       const pricing = getPricing();
+      if (pricing.isDigital && hasPlus()) return '';
       const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
       const deliv = getDeliveryInfo();
@@ -4763,7 +4675,7 @@
       const bundleOriginalTotal = pricing.price + extraOriginal;
       const bundleTotal = pricing.price + extraDiscounted;
       const totalItems = 1 + selectedExtras.length;
-      const bundleCashback = Math.round(bundleTotal * 0.02);
+      const bundleCashback = pricing.cashback + selectedExtras.reduce((n,b)=>n+reward(Math.round(b.price*.9),b.id==='b-bk-1'),0);
 
       // Mobil ko‘rinish uchun yirik rasmli, tartibli gorizontal kartochka shabloni
       const mainCardMobile = `
@@ -4976,15 +4888,7 @@
                   </div>
                   <div class="mt-1 text-[26px] leading-tight font-extrabold text-[#0F172A] tracking-[-0.02em] whitespace-nowrap">${formatPrice(bundleTotal)}</div>
 
-                  ${isInvestor ? `
-                    <div class="mt-3 px-3 py-2 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] flex items-center justify-between gap-2 text-[13px]">
-                      <span class="inline-flex items-center gap-1.5 text-[#334155] font-medium whitespace-nowrap">
-                        ${HAVASKOR_MEDALLION(17)}
-                        <span>Keshbek (2%)</span>
-                      </span>
-                      <span class="font-extrabold text-[#007C7C] whitespace-nowrap">+${formatPrice(bundleCashback)}</span>
-                    </div>
-                  ` : ''}
+                  ${hasPlus() ? `<div class="pl-note mt-3">${plusBadge(16,true)} Plus keshbeki <b>+${formatPrice(bundleCashback)}</b></div>` : ''}
                 </div>
               </div>
 
@@ -5133,12 +5037,12 @@
     // 11. TO‘LIQ SAVATCHA SAHIFASI (JORIY SAHIFA ICHIDA OCHILADI)
     // -------------------------------------------------------------------------
     function getCartTotals() {
-      const selected = state.cart.filter(i => i.selected !== false);
+      const selected = state.cart.filter(i => i.selected !== false && !includedInPlus(i));
       const count = selected.reduce((s, i) => s + i.qty, 0);
       const rawSum = selected.reduce((s, i) => s + (i.oldPrice || i.price) * i.qty, 0);
       const finalSum = selected.reduce((s, i) => s + i.price * i.qty, 0);
       const discount = Math.max(0, rawSum - finalSum);
-      const cashback = Math.round(finalSum * 0.02);
+      const cashback = selected.reduce((n,i)=>n+(i.digital?0:reward(i.price,plusBook(i))*i.qty),0);
       return { selected, count, rawSum, finalSum, discount, cashback };
     }
 
@@ -5146,9 +5050,11 @@
       const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
       const totals = getCartTotals();
-      const allSelected = state.cart.length > 0 && state.cart.every(i => i.selected !== false);
-      const deliveryFree = isInvestor || totals.finalSum >= 500000 || totals.finalSum === 0;
-      const deliveryCost = deliveryFree ? 0 : 25000;
+      const eligible = state.cart.filter(i=>!includedInPlus(i));
+      const allSelected = eligible.length > 0 && eligible.every(i=>i.selected !== false);
+      const standardCost = totals.finalSum >= 500000 || !totals.selected.some(i=>!i.digital) ? 0 : getDeliveryZone().courierCost;
+      const deliveryCost = hasPlus() ? 0 : standardCost;
+      const deliveryFree = deliveryCost === 0;
       const grandTotal = totals.finalSum + deliveryCost;
 
       const cartAsaxiy = calcAsaxiyInstallment(totals.finalSum, state.cartMonths, isInvestor);
@@ -5183,6 +5089,9 @@
               </button>
             </div>
           ` : `
+            ${!eligible.length ? `<section class="pl-digital">${plusBadge(24)}<h2>${pl('Bu kitoblar obunangizga kiradi','Книги входят в подписку')}</h2>
+            ${state.cart.map((item,idx)=>`<div class="pl-row"><span>${item.title}<small>${item.variant}</small></span><button aria-label="O‘chirish" class="p-2" style="margin-left:auto" onclick="removeCartItem(${idx})">${ico('trash')}</button></div>`).join('')}
+            <button class="pl-primary" onclick="openPlus('books')">Asaxiy Books ${plArrow()}</button></section>` : `
             <!-- Hozir to‘lash / Bo‘lib to‘lash tablari -->
             <div class="grid grid-cols-2 p-1 rounded-2xl bg-white border border-[#E4E8EF] mb-5">
               <button onclick="setCartTab('cash')" class="h-11 rounded-xl text-sm font-bold transition-all ${state.cartTab === 'cash' ? 'bg-[#F5F7FA] text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
@@ -5212,6 +5121,9 @@
 
                 <div class="divide-y divide-[#F1F5F9]">
                   ${state.cart.map((item, idx) => {
+                    if(includedInPlus(item))return `<div class="p-4 flex items-center gap-2">
+                      <button class="pl-benefit" onclick="openPlus('books')">${plusBadge(20,true)}<span>${item.title}<small>${item.variant} · ${pl('Plus bilan bepul. Jami summaga kiritilmadi.','Бесплатно с Plus. Не входит в сумму заказа.')}</small></span>${plArrow()}</button>
+                      <button aria-label="O‘chirish" class="p-2" onclick="removeCartItem(${idx})">${ico('trash')}</button></div>`;
                     const checked = item.selected !== false;
                     const wished = state.wishlist.has(item.productKey || item.key);
                     return `
@@ -5296,14 +5208,14 @@
                   ` : ''}
                   <div class="flex items-center justify-between">
                     <span class="text-[#64748B]">Yetkazib berish:</span>
-                    <span class="font-bold ${deliveryFree ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${deliveryFree ? 'Bepul' : formatPrice(deliveryCost)}</span>
+                    <span class="font-bold ${deliveryFree ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${deliveryFree ? (standardCost ? 'Bepul (Plus)' : 'Bepul') : formatPrice(deliveryCost)}</span>
                   </div>
-                  ${isInvestor && state.cartTab === 'cash' && totals.cashback > 0 ? `
-                    <div class="p-2.5 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] flex items-center justify-between text-[#007C7C]">
-                      <span class="inline-flex items-center gap-1.5 font-semibold">${HAVASKOR_MEDALLION(14)} Investor keshbeki (2%)</span>
-                      <span class="font-extrabold">+${formatPrice(totals.cashback)}</span>
-                    </div>
-                  ` : ''}
+                  ${totals.count && (standardCost || (state.cartTab==='cash' && totals.cashback)) ? `
+                    <button class="pl-benefit" onclick="openPlus()">
+                      ${plusBadge(19,true)}<span>${hasPlus()?pl('Plus imtiyozlari','Преимущества Plus'):pl('Plus bilan','С Plus')}
+                      ${standardCost ? `<small>${pl('Yetkazishdan tejaysiz','Экономия на доставке')} · ${formatPrice(standardCost)}</small>`:''}
+                      ${state.cartTab==='cash' && totals.cashback ? `<small>${pl('Keshbek','Кешбэк')} · +${formatPrice(totals.cashback)}</small>`:''}</span>${plArrow()}
+                    </button>` : ''}
                   ${isInvestor && state.cartTab === 'installment' && totals.finalSum > 0 ? `
                     <div class="p-2.5 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] space-y-1 text-[#007C7C]">
                       <div class="flex items-center gap-1.5 font-bold">${HAVASKOR_MEDALLION(14)} Investorga chegirma narx!</div>
@@ -5316,7 +5228,7 @@
                   <span class="text-sm font-bold text-[#0F172A]">Jami:</span>
                   <div class="text-right">
                     <div class="text-xl font-extrabold ${isInvestor && state.cartTab === 'installment' ? 'text-[#007C7C]' : 'text-[#0F172A]'}">
-                      ${state.cartTab === 'installment' ? formatPrice(cartAsaxiy.total) : formatPrice(grandTotal)}
+                      ${state.cartTab === 'installment' ? formatPrice(cartAsaxiy.total + deliveryCost) : formatPrice(grandTotal)}
                     </div>
                     ${state.cartTab === 'installment' && totals.finalSum > 0 ? `
                       <div class="text-[11px] font-semibold text-[#007C7C]">${formatPrice(cartAsaxiy.monthly)} × ${state.cartMonths} oy</div>
@@ -5329,6 +5241,7 @@
                 </button>
               </aside>
             </div>
+            `}
           `}
         </main>`;
     }
@@ -5417,14 +5330,14 @@
           }),
         },
         {
-          label: 'Asaxiy Invest keshbeki (2%)',
+          label: hasPlus() ? 'Plus keshbeki' : pl('Plus bilan keshbek','Кешбэк с Plus'),
           values: visibleKeys.map(k => {
             const p = getPricingFor(k);
             return {
               raw: String(p.cashback),
               html: `
                 <span class="inline-flex items-center gap-1 text-xs font-bold text-[#007C7C]">
-                  ${ico('coins', 'w-3.5 h-3.5')}
+                  ${plusBadge(14,true)}
                   <span>+${formatPrice(p.cashback)}</span>
                 </span>`,
             };
@@ -5915,9 +5828,9 @@
                   <div class="mt-1 text-[11px] font-semibold ${isInvestor ? 'text-[#007C7C]' : 'text-[#64748B]'}">
                     ${formatPrice(inst12.monthly)}/oy · 12 oy
                   </div>
-                  ${isInvestor ? `
+                  ${hasPlus() && p.cashback ? `
                     <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F0FAF9] border border-[#C7E8E5] text-[10px] font-bold text-[#007C7C]">
-                      ${ico('coins', 'w-3 h-3')}
+                      ${plusBadge(14,true)}
                       <span>+${formatPrice(p.cashback)} keshbek</span>
                     </div>
                   ` : ''}
@@ -6001,9 +5914,9 @@
                     <span class="text-[11px] font-semibold ${isInvestor ? 'text-[#007C7C]' : 'text-[#64748B]'}">
                       ${formatPrice(inst12.monthly)}/oy · 12 oy
                     </span>
-                    ${isInvestor ? `
+                    ${hasPlus() && p.cashback ? `
                       <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F0FAF9] border border-[#C7E8E5] text-[10px] font-bold text-[#007C7C]">
-                        ${ico('coins', 'w-3 h-3')}
+                        ${plusBadge(14,true)}
                         +${formatPrice(p.cashback)}
                       </span>
                     ` : ''}
@@ -6086,11 +5999,11 @@
                     <div class="mt-0.5 text-sm font-extrabold text-[#C2410C]">−${formatPrice(totalSavings)}</div>
                   </div>
                 ` : ''}
-                ${isInvestor ? `
+                ${hasPlus() ? `
                   <div class="pl-0 sm:pl-6 sm:border-l sm:border-[#EEF2F6]">
-                    <div class="text-[11px] font-medium text-[#64748B]">Asaxiy Invest keshbeki</div>
+                    <div class="text-[11px] font-medium text-[#64748B]">Plus keshbeki</div>
                     <div class="mt-0.5 inline-flex items-center gap-1 text-sm font-extrabold text-[#007C7C]">
-                      ${ico('coins', 'w-4 h-4')}
+                      ${plusBadge(14,true)}
                       <span>+${formatPrice(totalCashback)}</span>
                     </div>
                   </div>
@@ -6200,7 +6113,7 @@
       const cartItem = state.cart.find(i => i.key === pricing.variantKey);
       const isDigital = pricing.isDigital;
       const effectiveBuyMode = isDigital ? 'cash' : state.buyMode;
-      const digitalCtaLabel = state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
+      const digitalCtaLabel = hasPlus() ? plusReadLabel() : state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
 
       document.getElementById('sticky-bar-content').innerHTML = `
         <div class="flex items-center gap-3 min-w-0">
@@ -6229,7 +6142,7 @@
             </button>
           ` : isDigital ? `
             <div class="text-right">
-              <div class="text-[17px] font-extrabold text-[#0F172A]">${formatPrice(pricing.price)}</div>
+              <div class="text-[17px] font-extrabold text-[#0F172A]">${hasPlus()?pl('Plus bilan bepul','Бесплатно с Plus'):formatPrice(pricing.price)}</div>
               <div class="text-xs text-[#007C7C] font-medium">Asaxiy Books ilovasida</div>
             </div>
             <button onclick="openQuickBuy('cash')" class="px-5 h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors">
@@ -6254,7 +6167,7 @@
       const offer = getSelectedInstallmentOffer();
       const isDigital = pricing.isDigital;
       const effectiveBuyMode = isDigital ? 'cash' : state.buyMode;
-      const digitalCtaLabel = state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
+      const digitalCtaLabel = hasPlus() ? plusReadLabel() : state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
       const posCls = isSimulatedMobile() ? 'absolute bottom-0 left-0 right-0 z-20' : 'fixed bottom-0 left-0 right-0 z-40';
 
       return `
@@ -6278,7 +6191,7 @@
             </button>
           ` : isDigital ? `
             <div class="min-w-0">
-              <div class="text-base font-extrabold text-[#0F172A] leading-tight">${formatPrice(pricing.price)}</div>
+              <div class="text-base font-extrabold text-[#0F172A] leading-tight">${hasPlus()?pl('Plus bilan bepul','Бесплатно с Plus'):formatPrice(pricing.price)}</div>
               <div class="text-[11px] font-semibold text-[#007C7C] truncate">Asaxiy Books ilovasida</div>
             </div>
             <button onclick="openQuickBuy('cash')" class="flex-1 h-11 rounded-xl bg-[#006BFF] text-white font-bold text-xs flex items-center justify-center gap-1.5 px-3">
@@ -6290,7 +6203,7 @@
               <div class="text-base font-extrabold text-[#0F172A] leading-tight">${formatPrice(pricing.price)}</div>
               ${pricing.oldPrice
                 ? `<div class="text-[11px] text-[#64748B] line-through truncate">${formatPrice(pricing.oldPrice)}</div>`
-                : state.userMode === 'investor'
+                : hasPlus()
                   ? `<div class="text-[11px] font-semibold text-[#007C7C] truncate">+${formatPrice(pricing.cashback)} keshbek</div>`
                   : `<div class="text-[11px] font-medium text-[#64748B] truncate">To‘liq to‘lov</div>`}
             </div>
@@ -6321,7 +6234,7 @@
       const isCompared = state.compared.has(item.pdpKey);
       const isAlertActive = state.restockAlerts.has(item.pdpKey);
       const discountPct = item.oldPrice ? Math.round((1 - item.price / item.oldPrice) * 100) : 0;
-      const cashback = Math.round(item.price * 0.02);
+      const cashback = reward(item.price,plusBook(item));
       const inst12 = calcAsaxiyInstallment(item.price, 12, isInvestor);
       const hasMultiImgs = item.images.length > 1;
 
@@ -6380,11 +6293,8 @@
               </div>
 
               <!-- Tinch nasiya yoki Asaxiy Invest keshbek signali (og‘ir ramkasiz!) -->
-              ${!item.outOfStock ? (isInvestor ? `
-                <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#EDF9F7] text-[#007C7C] ${isMobile ? 'text-[10.5px]' : 'text-[11.5px]'} font-bold max-w-full">
-                  ${HAVASKOR_MEDALLION(isMobile ? 12 : 13)}
-                  <span class="truncate">+${formatPrice(cashback)}</span>
-                </div>
+              ${!item.outOfStock ? (hasPlus() ? `
+                <div class="pl-note">${plusBadge(14,true)}<span>+${formatPrice(cashback)} ${pl('keshbek','кешбэка')}</span></div>
               ` : `
                 <div class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#F3F6FA] text-[#475569] ${isMobile ? 'text-[10.5px]' : 'text-[11.5px]'} font-semibold max-w-full">
                   <span class="truncate">${item.bookFormats ? 'Qog‘oz · Audio · Elektron' : `${formatPrice(inst12.monthly)} × 12 oy`}</span>
@@ -6559,36 +6469,7 @@
           cta: 'Sovg‘alarni tanlash',
           action: "setHomeCategory('discount', true)",
         },
-        {
-          bg: 'ny-secondary',
-          tagCls: 'bg-white/15 text-[#FEF3C7] border border-[#FDE68A]/35',
-          tag: 'ASAXIY INVEST · BAYRAM BONUSI',
-          title: 'Yangi yil xaridlarida 2% keshbek va bepul kuryer',
-          sub: 'Barcha sovg‘alarda bepul kuryer yetkazib berish va pasaytirilgan nasiya ustamasi',
-          cta: 'Imtiyozlarni ko‘rish',
-          action: 'openInvestModal()',
-          mobileImg: null,
-          visual: `
-            <div class="w-full max-w-[260px] rounded-2xl bg-white/12 backdrop-blur-md border border-[#FDE68A]/35 p-5 text-white space-y-3.5 shadow-2xl">
-              <div class="flex items-center gap-2.5">
-                ${HAVASKOR_MEDALLION(28)}
-                <div>
-                  <div class="text-sm font-extrabold">Asaxiy Invest</div>
-                  <div class="text-xs text-[#FEF3C7]">Havaskor maqomi</div>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <div class="rounded-xl bg-white/10 p-3">
-                  <div class="text-xl font-extrabold">2%</div>
-                  <div class="text-[11px] text-white/80">Keshbek</div>
-                </div>
-                <div class="rounded-xl bg-white/10 p-3">
-                  <div class="text-xl font-extrabold">0 so‘m</div>
-                  <div class="text-[11px] text-white/80">Kuryer</div>
-                </div>
-              </div>
-            </div>`,
-        },
+
         {
           bg: 'ny-secondary',
           tagCls: 'bg-[#FEF3C7] text-[#92400E]',
@@ -6611,7 +6492,7 @@
           tagCls: 'bg-[#F26500] text-white',
           tag: 'SUPERNARX · −24%',
           title: 'Apple iPhone 18 Pro — mavsum taklifi',
-          sub: '2% keshbek va 12 oygacha qulay muddatli to‘lov',
+          sub: pl('Plus bilan 2% keshbek. 12 oygacha nasiya ham mavjud.','Кешбэк 2% с Plus. Доступна рассрочка до 12 месяцев.'),
           cta: 'Mahsulotni ko‘rish',
           action: "openHomeItem('home-iphone-burgundy')",
           mobileImg: 'images/iphone-burgundy-0.webp',
@@ -6626,36 +6507,7 @@
               </div>
             </div>`,
         },
-        {
-          bg: 'from-[#04393E] via-[#006666] to-[#008C85]',
-          tagCls: 'bg-white/15 text-[#A7F3EE] border border-white/20',
-          tag: 'ASAXIY INVEST · HAVASKOR',
-          title: 'Har xariddan 2% keshbek va bepul yetkazib berish',
-          sub: 'Barcha jismoniy tovarlarda bepul kuryer hamda pasaytirilgan nasiya ustamasi',
-          cta: 'Imtiyozlarni ko‘rish',
-          action: 'openInvestModal()',
-          mobileImg: null,
-          visual: `
-            <div class="w-full max-w-[260px] rounded-2xl bg-white/12 backdrop-blur-md border border-white/20 p-5 text-white space-y-3.5 shadow-2xl">
-              <div class="flex items-center gap-2.5">
-                ${HAVASKOR_MEDALLION(28)}
-                <div>
-                  <div class="text-sm font-extrabold">Asaxiy Invest</div>
-                  <div class="text-xs text-[#A7F3EE]">Havaskor maqomi</div>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <div class="rounded-xl bg-white/10 p-3">
-                  <div class="text-xl font-extrabold">2%</div>
-                  <div class="text-[11px] text-white/80">Keshbek</div>
-                </div>
-                <div class="rounded-xl bg-white/10 p-3">
-                  <div class="text-xl font-extrabold">0 so‘m</div>
-                  <div class="text-[11px] text-white/80">Kuryer</div>
-                </div>
-              </div>
-            </div>`,
-        },
+
         {
           bg: 'from-[#182234] via-[#24324A] to-[#344563]',
           tagCls: 'bg-[#F26500] text-white',
@@ -6673,6 +6525,7 @@
             </div>`,
         },
       ];
+      slides.unshift({plus:true, bg:'pl-hero pl-back'+(isMobile?' small':'')});
       const activeSlide = slides[state.homeSlide % slides.length];
 
       const filteredCatalog = HOME_CATALOG.filter(it => {
@@ -6687,7 +6540,8 @@
           <!-- 1. HERO QATORI: INTERAKTIV BANNER KARUSEL + KUN MAHSULOTI -->
           <section class="${isMobile ? 'space-y-3.5' : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_328px] gap-5 items-stretch'}">
             <!-- Chap: 3-slaydli editorial karusel -->
-            <div class="relative ${isMobile ? 'rounded-2xl p-4 pb-10 min-h-[196px]' : 'rounded-[24px] h-[352px] px-10 py-8'} ${isNY ? '' : 'bg-gradient-to-br'} ${activeSlide.bg} overflow-hidden flex items-center justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(0,68,179,0.55)]">
+            <div class="relative ${isMobile ? 'rounded-2xl p-4 pb-10 min-h-[196px]' : 'rounded-[24px] h-[352px] px-10 py-8'} ${isNY || activeSlide.plus ? '' : 'bg-gradient-to-br'} ${activeSlide.bg} overflow-hidden flex items-center justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(0,68,179,0.55)]">
+              ${activeSlide.plus ? plusHome() : `
               <div class="relative z-20 ${activeSlide.campaign ? "ny-copy" : ""} ${isMobile ? 'flex-1 min-w-0 space-y-2' : 'max-w-[460px] space-y-3.5'}">
                 <span class="inline-flex items-center ${isMobile ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'} rounded-full font-extrabold tracking-wide ${activeSlide.tagCls}">
                   ${activeSlide.tag}
@@ -6720,6 +6574,7 @@
                 <div class="flex flex-1 h-full items-center justify-center pointer-events-none select-none pr-4">
                   ${activeSlide.visual}
                 </div>
+              `}
               `}
 
               <!-- Pastki boshqaruv: chapda slayd nuqtalari, o‘ngda nafis strelkalar -->
@@ -6875,10 +6730,10 @@
               </div>
               <div class="min-w-0">
                 <h2 class="${isMobile ? 'text-[15px] leading-snug' : 'text-xl'} font-extrabold text-[#0F172A] tracking-[-0.015em]">
-                  ${isInvestor ? 'Havaskor maqomingiz faol — 2% keshbek va bepul kuryer' : 'Asaxiy Invest bilan har xariddan 2% keshbek'}
+                  ${isInvestor ? pl('Asaxiy Invest · Havaskor','Asaxiy Invest · Любитель') : pl('Investorlar uchun Plus bepul','Бесплатный Plus для инвесторов')}
                 </h2>
                 <p class="mt-1 ${isMobile ? 'text-xs' : 'text-sm'} text-[#475569] leading-relaxed">
-                  Investorlarga barcha jismoniy tovarlarda bepul kuryer va pasaytirilgan nasiya ustamasi amal qiladi.
+                  ${pl('Plus avtomatik ulanadi. Asaxiy Nasiya orqali bo‘lib to‘lashda ustama kamayadi.','Plus подключается автоматически. Для инвесторов снижена наценка в Asaxiy Nasiya.')}
                 </p>
               </div>
             </div>
@@ -6989,8 +6844,8 @@
       const colClients = [
         { label: 'Ko‘p so‘raladigan savollar' },
         { label: '«El-yurt ishonchi» statusi' },
-        { label: '«Asaxiy Plus»' },
-        { label: '«Asaxiy Plus» Ommaviy Oferta Shartnomasi' },
+        { label: '«Asaxiy Plus»', action:'openPlus()' },
+        { label: '«Asaxiy Plus» Ommaviy Oferta Shartnomasi', action:`window.open('https://asaxiy.uz/page/asaxiy-plus-oferta','_blank','noopener')` },
         { label: 'Muddatli to‘lov ofertasi' },
         { label: 'Ommaviy oferta' },
       ];
@@ -7416,10 +7271,11 @@
         el.className = `px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-[#006BFF] text-white shadow-sm' : 'text-slate-300 hover:text-white'}`;
       });
 
-      ['investor', 'regular'].forEach(m => {
+      ['investor', 'regular', 'plus'].forEach(m => {
         const el = document.getElementById(`btn-mode-${m}`);
         if (!el) return;
         const active = state.userMode === m;
+        el.setAttribute('aria-pressed',String(active));
         el.className = `px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${active ? (m === 'investor' ? 'bg-[#007C7C] text-white shadow-sm' : 'bg-[#006BFF] text-white shadow-sm') : 'text-slate-300 hover:text-white'}`;
       });
 
@@ -7448,7 +7304,10 @@
       railObserver.disconnect();
       const savedRails = new Map(Array.from(document.querySelectorAll('.shelf-track'),
         t => [t.id + t.dataset.filter, Math.round(t.scrollLeft / (cardStride(t) || 1))]));
-      const mobileScroll = document.querySelector('.mobile-scroll-area:has(.shelf)')?.scrollTop;
+      const mobileScroll = document.querySelector('.mobile-scroll-area')?.scrollTop;
+      const viewKey = state.page + ':' + state.productKey;
+      const sameView = document.getElementById('app-root').dataset.view===viewKey;
+      document.getElementById('app-root').dataset.view=viewKey;
       updateControlBarUI();
       document.body.classList.toggle('ny-theme', state.theme === 'newyear');
       const prod = PRODUCTS[state.productKey];
@@ -7540,7 +7399,7 @@
       if (state.lightboxOpen) renderLightbox();
       applyGlobalLanguage();
       initShelves(savedRails);
-      if (mobileScroll && simulatedMobile && state.page === 'home') document.querySelector('.mobile-scroll-area').scrollTop = mobileScroll;
+      if (mobileScroll && simulatedMobile && sameView) document.querySelector('.mobile-scroll-area').scrollTop = mobileScroll;
       if (state.catalogOpen) syncMegaCatPill(state.activeCatalogId, true);
       updateStickyScrollUI();
     }
@@ -7567,12 +7426,13 @@
     }
 
     function switchUserMode(mode) {
+      if(mode==='investor' && state.userMode==='plus') membership.renewal=false;
       state.userMode = mode;
       state.rewardPopoverOpen = false;
       state.investRatePopoverOpen = false;
       state.sharePopoverOpen = false;
-      renderApp();
-      showToast(mode === 'investor' ? 'Asaxiy Invest (Havaskor) rejimi faollashdi' : 'Oddiy xaridor rejimi yoqildi');
+      refreshMembership();
+      showToast(mode === 'plus' ? pl('Asaxiy Plus faol','Asaxiy Plus активен') : mode === 'investor' ? 'Asaxiy Invest (Havaskor) rejimi faollashdi' : 'Oddiy xaridor rejimi yoqildi');
     }
 
     function switchViewport(vp) {
@@ -7585,7 +7445,7 @@
 
     function switchTheme(theme) {
       state.theme = theme;
-      if (theme === 'newyear') state.homeSlide = 0;
+      state.homeSlide = theme === 'newyear' ? 1 : 0;
       renderApp();
       showToast(theme === 'newyear' ? 'Yangi yil bayram dizayni yoqildi' : 'Standart dizayn rejimi yoqildi');
     }
@@ -7759,7 +7619,7 @@
           productKey: item.pdpKey,
           title: item.title,
           brand: prod.brand ? prod.brand.name : 'Asaxiy',
-          variant: item.category === 'books' ? 'Qog‘oz · Lotin' : (item.color ? `${item.color}, ${item.storage || ''} GB`.replace(',  GB', '') : 'Rasmiy kafolat'),
+          variant: item.id==='home-book-bookmark' ? pl('Xatcho‘p','Закладка') : item.category === 'books' ? 'Qog‘oz · Lotin' : (item.color ? `${item.color}, ${item.storage || ''} GB`.replace(',  GB', '') : 'Rasmiy kafolat'),
           price: item.price,
           oldPrice: item.oldPrice,
           img: item.images[0],
@@ -8237,12 +8097,14 @@
     function addProductToCart(productKey, silent = false) {
       const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
       const pricing = getPricingFor(prod.id);
+      if(pricing.isDigital && hasPlus()){if(!silent)openPlus('books');return;}
       const existing = state.cart.find(i => i.key === pricing.variantKey);
       if (existing) existing.qty += 1;
       else {
         state.cart.push({
           key: pricing.variantKey,
           productKey: prod.id,
+          digital: pricing.isDigital,
           title: getTitleFor(prod.id),
           brand: prod.brand.name,
           variant: pricing.variantLabel,
@@ -8310,6 +8172,7 @@
 
     function addBundleToCart() {
       const prod = PRODUCTS[state.productKey];
+      if(getPricing().isDigital && hasPlus())return openPlus('books');
       addCurrentToCart();
       const selectedExtras = getProductBundles().filter(b => state.bundleChecked[b.id]);
       selectedExtras.forEach(b => {
@@ -8339,8 +8202,9 @@
     function setCartTab(t) { state.cartTab = t; renderApp(); }
     function setCartMonths(m) { state.cartMonths = m; renderApp(); }
     function toggleCartSelectAll() {
-      const allSelected = state.cart.every(i => i.selected !== false);
-      state.cart.forEach(i => i.selected = !allSelected);
+      const eligible = state.cart.filter(i=>!includedInPlus(i));
+      const allSelected = eligible.every(i => i.selected !== false);
+      eligible.forEach(i => i.selected = !allSelected);
       renderApp();
     }
     function toggleCartItemSelect(idx) {
@@ -8418,8 +8282,7 @@
 
     function renderQuickBuyModal() {
       if (!quickBuyContext) return;
-      const isInvestor = state.userMode === 'investor';
-      const deliv = getDeliveryInfo();
+      const deliv = getDeliveryInfo(quickBuyContext.productKey || state.productKey);
       let title, skuCode, isDigital, isInst, basePrice, offer;
 
       if (quickBuyContext.type === 'alt') {
@@ -8442,7 +8305,7 @@
         offer = getSelectedInstallmentOffer(productKey);
       }
 
-      const deliveryCost = isDigital ? 0 : (state.quickBuyDelivery === 'pickup' ? 0 : (isInvestor ? 0 : deliv.regularCourierCost));
+      const deliveryCost = isDigital ? 0 : (state.quickBuyDelivery === 'pickup' ? 0 : (hasPlus() || basePrice>=500000 ? 0 : deliv.zone.courierCost));
       const grandTotal = (isInst ? offer.total : basePrice) + deliveryCost;
 
       document.getElementById('quickbuy-content').innerHTML = `
@@ -8490,19 +8353,20 @@
             <div class="grid grid-cols-2 gap-2" role="group" aria-label="Qabul qilish usuli">
               <button type="button" onclick="setQuickBuyDelivery('courier')" aria-pressed="${state.quickBuyDelivery === 'courier'}" class="p-2.5 rounded-xl border text-left transition-all ${state.quickBuyDelivery === 'courier' ? 'border-[#006BFF] bg-[#EDF4FF]/60' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
                 <div class="text-xs font-bold text-[#0F172A]">Kuryer · ${deliv.courierEta}</div>
-                <div class="text-[11px] ${isInvestor ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'}">${isInvestor ? 'Bepul (Invest)' : formatPrice(deliv.regularCourierCost)}</div>
+                <div class="text-[11px] text-[#475569]">${basePrice>=500000 ? 'Bepul' : hasPlus() ? 'Bepul (Plus)' : formatPrice(deliv.zone.courierCost)}</div>
               </button>
               <button type="button" onclick="setQuickBuyDelivery('pickup')" aria-pressed="${state.quickBuyDelivery === 'pickup'}" class="p-2.5 rounded-xl border text-left transition-all ${state.quickBuyDelivery === 'pickup' ? 'border-[#006BFF] bg-[#EDF4FF]/60' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
                 <div class="text-xs font-bold text-[#0F172A]">Punkt · ${deliv.pickupEta}</div>
                 <div class="text-[11px] text-[#007C7C] font-semibold">Bepul</div>
               </button>
             </div>
-            ${!isInst && deliveryCost > 0 ? `
+            ${deliveryCost > 0 ? `
               <div class="pt-1 flex items-center justify-between text-xs">
                 <span class="text-[#64748B]">Jami (yetkazib berish bilan)</span>
                 <span class="font-extrabold text-[#0F172A]">${formatPrice(grandTotal)}</span>
               </div>
             ` : ''}
+            ${hasPlus() && !isInst ? `<div class="pl-note">${plusBadge(15,true)} Plus keshbeki <b>+${formatPrice(reward(basePrice,quickBuyContext.productKey==='book'))}</b></div>` : ''}
           </div>
         `}
 
@@ -8521,6 +8385,7 @@
     }
 
     function openQuickBuyFor(productKey, mode) {
+      if(hasPlus() && getPricingFor(productKey).isDigital)return openPlus('books');
       quickBuyContext = { type: 'product', productKey, mode };
       renderQuickBuyModal();
       openModal('quickbuy-modal');
@@ -8606,7 +8471,6 @@
 
     function openInvestModal() {
       const dialog = document.getElementById('invest-modal');
-      const pricing = getPricing();
       const language = state.lang === 'ru' ? 'ru' : 'uz';
       document.getElementById('invest-modal-content').innerHTML = `
         <header class="pr-10">
@@ -8615,14 +8479,10 @@
         </header>
         <ul class="mt-4 divide-y divide-[#EDF1F2] border-y border-[#EDF1F2]">
           <li class="flex items-center gap-3 py-3.5">
-            <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF8F7] text-[#007C7C]">${ico('coins', 'h-5 w-5')}</span>
+            ${plusBadge(36,true)}
             <div>
-              <p class="text-[15px] font-bold leading-snug">2% keshbek</p>
-              <p class="mt-0.5 text-sm leading-snug text-[#475569]">
-                ${PRODUCTS[state.productKey].outOfStock
-                  ? 'To‘liq to‘lov bilan xarid qilganda'
-                  : `<span>Ushbu xarid uchun</span> <strong class="font-semibold text-[#007C7C]">${formatPrice(pricing.cashback)}</strong>`}
-              </p>
+              <p class="text-[15px] font-bold">${pl('Asaxiy Plus avtomatik ulanadi','Asaxiy Plus подключается автоматически')}</p>
+              <p class="mt-0.5 text-sm text-[#475569]">${pl('Alohida to‘lovsiz. Kitoblarga 5%, boshqa tovarlarga 2% keshbek.','Без доплаты. Кешбэк 5% за книги и 2% за остальные товары.')}</p>
             </div>
           </li>
           <li class="flex items-center gap-3 py-3.5">
@@ -8795,21 +8655,21 @@
             </span>
             <span class="text-slate-300">·</span>
             <span class="text-xs text-[#64748B]">${pricing.variantLabel}</span>
-            ${isInvestor ? `
+            ${hasPlus() && !pricing.isDigital ? `
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[11px] font-bold text-[#007C7C]">
-                ${HAVASKOR_MEDALLION(14)} +${formatPrice(pricing.cashback)} keshbek
+                ${plusBadge(14,true)} +${formatPrice(pricing.cashback)} keshbek
               </span>
             ` : ''}
           </div>
 
           <div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-4">
             <div class="text-left md:text-right">
-              <div class="font-extrabold text-base sm:text-lg text-[#0F172A] leading-tight">${formatPrice(pricing.price)}</div>
+              <div class="font-extrabold text-base sm:text-lg text-[#0F172A] leading-tight">${pricing.isDigital && hasPlus()?pl('Plus bilan bepul','Бесплатно с Plus'):formatPrice(pricing.price)}</div>
               ${pricing.oldPrice ? `<div class="text-[11px] text-[#64748B] line-through">${formatPrice(pricing.oldPrice)}</div>` : ''}
             </div>
-            <button onclick="addCurrentToCart()" class="px-5 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors shadow-sm">
+            <button onclick="${pricing.isDigital && hasPlus()?`closeLightbox();openPlus('books')`:'addCurrentToCart()'}" class="px-5 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors shadow-sm">
               ${ico('cart', 'w-4 h-4')}
-              <span>${currentCartItem ? `Savatchada (${currentCartItem.qty})` : 'Savatchaga qo‘shish'}</span>
+              <span>${pricing.isDigital && hasPlus()?plusReadLabel():currentCartItem ? `Savatchada (${currentCartItem.qty})` : 'Savatchaga qo‘shish'}</span>
             </button>
           </div>
         </div>`;

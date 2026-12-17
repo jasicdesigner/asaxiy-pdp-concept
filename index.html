@@ -3604,7 +3604,15 @@
                   <span>Yangi yil aksiyasi — sovg‘alarga −24% gacha</span>
                 </button>
               ` : ''}
-              <div class="flex items-center gap-5">
+              <div class="flex items-center gap-4">
+              ${!hasPlus() ? `
+                <button type="button" onclick="openPlus()" class="pl-util-pill" aria-label="Asaxiy Plus obunasi">
+                  ${plusBadge(15, true)}
+                  <span>Asaxiy Plus</span>
+                  ${ico('chevronRight', 'w-3.5 h-3.5 text-[#7C5CE6]')}
+                </button>
+                <span class="w-px h-4 bg-[#E2E8F0]"></span>
+              ` : ''}
               <button onclick="openInvestModal()" class="inline-flex items-center gap-1.5 font-semibold text-[#007C7C] hover:underline whitespace-nowrap">
                 ${isInvestor ? HAVASKOR_MEDALLION(16) : ico('gem', 'w-4 h-4')}
                 <span>${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest'}</span>
@@ -3642,10 +3650,18 @@
         ` : `
           <div class="${isNY ? 'ny-strip' : 'bg-[#F8FAFC] border-b border-[#EEF2F6]'}">
             <div class="px-3.5 h-9 flex items-center justify-between gap-2 text-xs">
-              <button onclick="openInvestModal()" class="inline-flex items-center gap-1.5 font-semibold text-[#007C7C] truncate min-w-0">
-                ${isInvestor ? HAVASKOR_MEDALLION(15) : ico('gem', 'w-3.5 h-3.5')}
-                <span class="truncate">${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest'}</span>
-              </button>
+              <div class="flex items-center gap-2 min-w-0">
+                ${!hasPlus() ? `
+                  <button type="button" onclick="openPlus()" class="pl-util-pill compact shrink-0" aria-label="Asaxiy Plus obunasi">
+                    ${plusBadge(13, true)}
+                    <span>Asaxiy Plus</span>
+                  </button>
+                ` : ''}
+                <button onclick="openInvestModal()" class="inline-flex items-center gap-1 font-semibold text-[#007C7C] truncate min-w-0">
+                  ${isInvestor ? HAVASKOR_MEDALLION(15) : ico('gem', 'w-3.5 h-3.5')}
+                  <span class="truncate">${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest'}</span>
+                </button>
+              </div>
               <div class="inline-flex items-center p-0.5 rounded-md bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
                 <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="px-2 py-0.5 rounded text-[11px] font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">O‘zb</button>
                 <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="px-2 py-0.5 rounded text-[11px] font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">Рус</button>
@@ -3662,7 +3678,7 @@
               <button onclick="openHomePage()" aria-label="Asaxiy bosh sahifa" class="relative flex items-center">
                 ${BRAND_LOGOS.asaxiy(isMobile ? 'h-[26px]' : 'h-[38px]')}
               </button>
-              <button class="pl-brand" onclick="openPlus()" aria-label="Asaxiy Plus">${hasPlus() ? plusBadge(isMobile ? 21 : 23,isMobile) : `<span class="pl-note">${plusBadge(17,true)} Plus</span>`}</button>
+              ${hasPlus() ? `<button class="pl-brand" onclick="openPlus()" aria-label="Asaxiy Plus">${plusBadge(isMobile ? 21 : 23, isMobile)}</button>` : ''}
               ${!isMobile ? `
                 <button onclick="event.stopPropagation(); toggleCatalog()" aria-expanded="${state.catalogOpen}" class="h-12 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-[15px] inline-flex items-center gap-2 transition-all shadow-sm">
                   ${ico(state.catalogOpen ? 'x' : 'menu', 'w-5 h-5')}

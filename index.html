@@ -568,6 +568,52 @@
     .find-page.narrow .find-cats button {white-space:nowrap}
     .find-page.narrow .find-options {font-size:13px;gap:6px 12px}
     .find-page.narrow select {width:100%}
+    body:has(#quickbuy-modal[open]) {overflow:hidden}
+    #quickbuy-modal {margin:auto;width:min(552px,95vw);max-width:95vw;max-height:92dvh;border:0;border-radius:22px;background:white;color:#122037;overscroll-behavior:contain;box-shadow:0 20px 70px #0d244340;font-size:14px}
+    #quickbuy-modal.narrow {width:min(390px,96vw)}
+    #quickbuy-modal::backdrop {background:#0c183a88;backdrop-filter:blur(4px)}
+    #quickbuy-modal :is(header,.co-headline,.co-item,.co-row,footer>div,.co-ok) {display:flex;align-items:center;justify-content:space-between;gap:12px}
+    #quickbuy-modal header,#quickbuy-modal footer {position:sticky;z-index:1;background:white;padding:14px 22px}
+    #quickbuy-modal header {top:0;border-bottom:1px solid #e6ebf2}
+    #quickbuy-modal footer {bottom:0;border-top:1px solid #e6ebf2}
+    #quickbuy-modal header small {color:#005ed8;font-weight:700;letter-spacing:.06em}
+    #quickbuy-modal h2 {font-size:21px;font-weight:750;line-height:1.22;letter-spacing:-.025em;outline:none}
+    #quickbuy-modal h3 {font-size:16px;font-weight:700;margin:16px 0 8px}
+    #quickbuy-modal p,.co-item small {display:block;color:#536279;font-size:13px;line-height:1.45;overflow-wrap:anywhere;margin:5px 0}
+    #quickbuy-modal button {min-height:44px;font-weight:650;border-radius:12px}
+    .co-close {padding:10px}
+    .co-body {padding:10px 22px 16px}
+    .co-item {padding:12px 0;border-bottom:1px solid #e4ebf5;flex-wrap:wrap}
+    .co-item>div {flex:1;min-width:min(175px,100%);overflow-wrap:anywhere}
+    .co-headline {margin:13px 0 7px}
+    #quickbuy-modal .co-headline h3 {margin:0}
+    .co-link {font-size:12px;color:#005bce;text-align:right}
+    .co-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .co-body label {color:#455675;font-size:13px;font-weight:550}
+    .co-body label:only-child,.co-body label:first-child:has(+[hidden]) {grid-column:1/-1}
+    .co-body input,.co-body select {display:block;width:100%;border:1px solid #cdd8e6;background:#fff;border-radius:11px;min-height:44px;padding:9px 10px;color:#112238;margin-top:4px;font-size:15px;scroll-margin-block:100px}
+    .co-method {margin:12px 0}
+    .co-method button {background:white;border:1px solid #d2ddea;padding:8px}
+    .co-method button[aria-pressed=true] {background:#eef5ff;border-color:#006bff;color:#0055ca}
+    .co-method small {display:block;font-size:12px;font-weight:500}
+    .co-summary {margin-top:16px;border-radius:15px;background:#f4f7fb;padding:14px}
+    .co-row {margin:6px 0;flex-wrap:wrap}
+    .co-row b {margin-left:auto;font-variant-numeric:tabular-nums}
+    .co-total {font-size:18px;font-weight:750;border-top:1px solid #dce4ef;margin-top:10px;padding-top:10px}
+    .co-plus,.co-invest,.co-ok {font-size:13px;color:#006c64;font-weight:600}
+    .co-ok {background:#e9faf4;border-radius:12px;padding:14px;justify-content:flex-start!important}
+    .co-plus {margin-top:10px;color:#483890}
+    .co-plus img {display:inline-block;vertical-align:middle}
+    .co-primary {flex:1;background:#005fe4;color:white}
+    .co-primary:hover {background:#004cba}
+    .co-edit {padding:0 14px;background:#eef4ff;color:#0056c8}
+    #quickbuy-modal #co-error {color:#af2338;font-weight:600}
+    #co-error:empty {display:none}
+    #quickbuy-modal :focus-visible:not(h2) {outline:2px solid #006bff;outline-offset:2px}
+    #quickbuy-modal.narrow :is(.co-body,header,footer) {padding-inline:14px}
+    #quickbuy-modal.narrow .co-pair:not(.co-method) {grid-template-columns:1fr}
+    #quickbuy-modal.narrow :is(input,select) {font-size:16px}
+    #quickbuy-modal.narrow h2 {font-size:18px}
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -667,14 +713,7 @@
   <!-- ===================================================================== -->
   <!-- TEZKOR XARID MODALI                                                   -->
   <!-- ===================================================================== -->
-  <div id="quickbuy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
-    <div class="bg-white rounded-2xl border border-[#E4E8EF] w-full max-w-md p-6 relative shadow-2xl">
-      <button onclick="closeModal('quickbuy-modal')" aria-label="Yopish" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <div id="quickbuy-content"></div>
-    </div>
-  </div>
+  <dialog id="quickbuy-modal" aria-labelledby="co-heading" onclose="if(!this.open)discardOrder()"></dialog>
 
   <!-- ===================================================================== -->
   <!-- NARX KUZATUVI MODALI                                                  -->
@@ -2858,7 +2897,6 @@
       selectedCity: 'Toshkent',
       deliveryZoneId: 'toshkent-chilonzor',
       deliveryPickerOpen: false,
-      quickBuyDelivery: 'courier',
       lang: 'uz',
       catalogOpen: false,
       activeCatalogId: 'smartphones',
@@ -5313,6 +5351,8 @@
       const isInvestor = state.userMode === 'investor';
       const totals = getCartTotals();
       const eligible = state.cart.filter(i=>!includedInPlus(i));
+      const digitalOnly=totals.count>0 && totals.selected.every(i=>i.digital);
+      if(digitalOnly)state.cartTab='cash';
       const allSelected = eligible.length > 0 && eligible.every(i=>i.selected !== false);
       const standardCost = totals.finalSum >= 500000 || !totals.selected.some(i=>!i.digital) ? 0 : getDeliveryZone().courierCost;
       const deliveryCost = hasPlus() ? 0 : standardCost;
@@ -5359,7 +5399,7 @@
               <button onclick="setCartTab('cash')" class="h-11 rounded-xl text-sm font-bold transition-all ${state.cartTab === 'cash' ? 'bg-[#F5F7FA] text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
                 Hozir to‘lash
               </button>
-              <button onclick="setCartTab('installment')" class="h-11 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${state.cartTab === 'installment' ? 'bg-[#F5F7FA] text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
+              <button onclick="setCartTab('installment')" ${digitalOnly?'disabled style="opacity:.45"':''} class="h-11 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${state.cartTab === 'installment' ? 'bg-[#F5F7FA] text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
                 <span>Bo‘lib to‘lash</span>
                 ${isInvestor ? `<span class="px-2 py-0.5 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-[10px] font-bold">Investor chegirmasi</span>` : ''}
               </button>
@@ -7654,6 +7694,7 @@
       document.getElementById('lightbox-modal').classList.add('hidden');
       document.body.style.overflow='';
       if(bookDialog().open)bookDialog().close();
+      if(orderDialog().open)closeModal('quickbuy-modal');
       restoreRoute(e.state);
       renderApp(true);
       const area=document.querySelector('.mobile-scroll-area') || window;
@@ -8154,14 +8195,9 @@
       showToast(`${alt.title} savatchaga qo‘shildi`);
     }
 
-    let quickBuyContext = null;
-
     function openQuickBuyAltLaptop(altId) {
-      const alt = OOS_LAPTOP_ALTERNATIVES.find(a => a.id === altId);
-      if (!alt) return;
-      quickBuyContext = { type: 'alt', altId, mode: 'cash' };
-      renderQuickBuyModal();
-      openModal('quickbuy-modal');
+      const alt=OOS_LAPTOP_ALTERNATIVES.find(a=>a.id===altId);
+      if(alt)beginOrder([{...alt,variant:alt.specLine,qty:1}],false,'cash');
     }
 
     function setBuyMode(mode) {
@@ -8757,10 +8793,8 @@
       renderApp();
       showToast('Savatcha tozalandi');
     }
-    function checkoutCart() {
-      const totals = getCartTotals();
-      if (totals.count === 0) return;
-      showToast(`Buyurtmangiz (${totals.count} ta mahsulot) qabul qilindi!`);
+    function checkoutCart(){
+      beginOrder(getCartTotals().selected,true,state.cartTab,'asaxiy',state.cartMonths);
     }
 
     // Audio parcha pleyeri
@@ -8927,139 +8961,205 @@
     }
 
     function closeModal(id) {
+      if(id==='quickbuy-modal'){orderDialog().close();discardOrder();return}
       const m = document.getElementById(id);
       if (!m) return;
       m.classList.add('hidden');
       m.classList.remove('flex');
     }
 
-    function setQuickBuyDelivery(method) {
-      state.quickBuyDelivery = method;
-      renderQuickBuyModal();
-      applyLanguageToElement(document.getElementById('quickbuy-modal'));
+    // Prototype only. Contact details live only in the open dialog.
+    let checkout=null;
+    const orderDialog=()=>document.getElementById('quickbuy-modal');
+    const orderField=id=>document.getElementById('co-'+id);
+    function discardOrder(){
+      checkout=null;
+      orderDialog().replaceChildren();
     }
-
-    function renderQuickBuyModal() {
-      if (!quickBuyContext) return;
-      const deliv = getDeliveryInfo(quickBuyContext.productKey || state.productKey);
-      let title, skuCode, isDigital, isInst, basePrice, offer;
-
-      if (quickBuyContext.type === 'alt') {
-        const alt = OOS_LAPTOP_ALTERNATIVES.find(a => a.id === quickBuyContext.altId);
-        if (!alt) return;
-        title = alt.title;
-        skuCode = alt.artikul;
-        isDigital = false;
-        isInst = false;
-        basePrice = alt.price;
-      } else {
-        const productKey = quickBuyContext.productKey;
-        const pricing = getPricingFor(productKey);
-        const skuInfo = getSkuInfo(productKey);
-        title = getTitleFor(productKey);
-        skuCode = skuInfo.artikul;
-        isDigital = pricing.isDigital;
-        isInst = !isDigital && quickBuyContext.mode === 'installment';
-        basePrice = pricing.price;
-        offer = getSelectedInstallmentOffer(productKey);
-      }
-
-      const deliveryCost = isDigital ? 0 : (state.quickBuyDelivery === 'pickup' ? 0 : (hasPlus() || basePrice>=500000 ? 0 : deliv.zone.courierCost));
-      const grandTotal = (isInst ? offer.total : basePrice) + deliveryCost;
-
-      document.getElementById('quickbuy-content').innerHTML = `
-        <span class="text-[11px] font-bold uppercase tracking-wider ${isInst ? 'text-[#C2410C]' : 'text-[#006BFF]'}">
-          ${isInst ? 'Bo‘lib to‘lashga ariza' : isDigital ? 'Raqamli xarid' : '1 klikda buyurtma arizasi'}
-        </span>
-        <h3 class="font-bold text-base sm:text-lg text-[#0F172A] mt-1 leading-snug">${title}</h3>
-        <div class="text-[11px] text-[#64748B] mt-0.5">Artikul: <b class="text-[#0F172A]">${skuCode}</b></div>
-
-        <!-- Tanlangan to‘lov taklifi (kartochka bilan 100% mos) -->
-        <div class="mt-3 p-3.5 rounded-xl ${isInst ? 'bg-[#FFF8F3] border border-[#FED7B3]' : 'bg-[#F5F7FA] border border-[#E4E8EF]'} space-y-2 text-xs">
-          ${isInst ? `
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[#64748B]">Hamkor va muddat</span>
-              <span class="font-bold text-[#0F172A]">${offer.providerName} · ${offer.months} oy</span>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[#64748B]">Oylik to‘lov</span>
-              <span class="text-base font-extrabold ${offer.isInvestorDiscounted ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${formatPrice(offer.monthly)}/oy</span>
-            </div>
-            <div class="pt-2 border-t border-[#FED7B3]/70 flex items-center justify-between gap-2">
-              <span class="text-[#64748B]">Umumiy qiymat</span>
-              <span class="font-extrabold text-[#0F172A]">${formatPrice(offer.total)}</span>
-            </div>
-          ` : `
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[#64748B]">Mahsulot narxi</span>
-              <span class="text-base font-extrabold text-[#0F172A]">${formatPrice(basePrice)}</span>
-            </div>
-          `}
+    function openQuickBuyFor(productKey,mode){
+      if(PRODUCTS[productKey].outOfStock)return;
+      const p=getPricingFor(productKey);
+      if(p.isDigital && hasPlus())return openPlus('books');
+      const offer=getSelectedInstallmentOffer(productKey);
+      beginOrder([{productKey,qty:1,title:getTitleFor(productKey),variant:p.variantLabel,price:p.price,digital:p.isDigital}],
+        false,mode,offer.providerId,offer.months);
+    }
+    function openQuickBuy(mode){openQuickBuyFor(state.productKey,mode)}
+    function beginOrder(lines,fromCart,mode,provider='asaxiy',months=12){
+      if(!lines.length||orderDialog().open)return;
+      const physical=lines.some(i=>!i.digital);
+      checkout={lines,fromCart,physical,step:'edit',zone:getDeliveryZone(),method:physical?'courier':'digital',
+        payment:physical&&mode==='installment'?provider:'card',months,point:'1',phone:'',name:'',address:''};
+      orderDialog().classList.toggle('narrow',isCompactMobile());
+      drawOrder();
+      orderDialog().showModal();
+    }
+    function orderQuote(c){
+      const subtotal=c.lines.reduce((sum,i)=>sum+i.price*i.qty,0);
+      const baseDelivery=c.method==='courier' && subtotal<500000?c.zone.courierCost:0;
+      const delivery=hasPlus()?0:baseDelivery;
+      const plan=c.payment==='asaxiy'?calcAsaxiyInstallment(subtotal,c.months,state.userMode==='investor'):
+        c.payment==='uzum'?calcUzumInstallment(subtotal,c.months):null;
+      const saving=plan && c.payment==='asaxiy' && state.userMode==='investor'?
+        calcAsaxiyInstallment(subtotal,c.months,false).total-plan.total:0;
+      const cashback=hasPlus()&&!plan?c.lines.reduce((s,i)=>s+(i.digital?0:reward(i.price,plusBook(i))*i.qty),0):0;
+      return {subtotal,delivery,baseDelivery,plan,saving,cashback,total:(plan?plan.total:subtotal)+delivery};
+    }
+    function orderPayments(){
+      return {card:pl('Onlayn karta','Картой онлайн'),cash:pl('Olganda to‘lash','При получении'),asaxiy:'Asaxiy Nasiya',uzum:'Uzum Nasiya'};
+    }
+    function orderRow(label,value,cls=''){
+      return `<div class="co-row ${cls}"><span>${label}</span><b>${value}</b></div>`;
+    }
+    function orderSummary(c){
+      const q=orderQuote(c);
+      return `<div class="co-summary">
+        ${orderRow(pl('Mahsulotlar','Товары'),formatPrice(q.subtotal))}
+        ${q.plan?orderRow(pl('Nasiya ustamasi','Наценка за рассрочку'),formatPrice(q.plan.total-q.subtotal)):''}
+        ${q.plan?orderRow(pl('Oylik to‘lov','Ежемесячный платёж'),formatPrice(q.plan.monthly)+' × '+c.months+pl(' oy',' мес.')):''}
+        ${c.physical?orderRow(c.method==='pickup'?pl('Olib ketish','Самовывоз'):pl('Kuryer','Курьер'),q.delivery?formatPrice(q.delivery):pl('Bepul','Бесплатно')):''}
+        ${q.plan && q.delivery?`<p>${pl('Kuryer haqi alohida, bir marta to‘lanadi.','Курьер оплачивается отдельно один раз.')}</p>`:''}
+        ${orderRow(pl('Jami','Итого'),formatPrice(q.total),'co-total')}
+        ${q.saving?orderRow(pl('Invest chegirmasi hisobga olindi','Скидка Invest учтена'),formatPrice(q.saving),'co-invest'):''}
+        ${hasPlus() && c.physical?`<div class="co-plus">
+          ${plusBadge(17)} ${state.userMode==='investor'?pl('Invest orqali bepul','Бесплатно с Invest'):pl('Obuna faol','Подписка активна')}
+          ${q.baseDelivery?orderRow(pl('Yetkazishdan tejaldi','Экономия на доставке'),formatPrice(q.baseDelivery)):''}
+          ${q.cashback?orderRow(pl('Keyingi xarid uchun','Кешбэк на следующую покупку'),'+'+formatPrice(q.cashback)+' '+pl('keshbek','')):''}</div>`:''}
+        </div>`;
+    }
+    function orderItems(c){
+      return c.lines.map(i=>`<div class="co-item"><div><strong>${safeQuery(i.title)}</strong>
+        <small>${safeQuery(i.variant||'')} · ${i.qty} ${pl('ta','шт.')}</small></div><b>${formatPrice(i.price*i.qty)}</b></div>`).join('');
+    }
+    function orderETA(c){
+      return translateOrder(c.method==='courier'?c.zone.courierEta:c.zone.pickupEta);
+    }
+    function translateOrder(value){return state.lang==='ru'?translateTextToRu(value):value}
+    function orderLocation(c){
+      return c.method==='pickup'?c.zone.label+' · '+pl('Demo punkt','Демопункт')+' №'+c.point:c.zone.label+', '+safeQuery(c.address);
+    }
+    function orderButton(title,action,cls='co-primary'){
+      return `<button type="button" class="${cls}" onclick="${action}">${title}</button>`;
+    }
+    function orderEditor(c){
+      const choices=orderPayments();
+      return `<div class="co-headline"><h3>${pl('Qabul qiluvchi','Получатель')}</h3>
+        ${orderButton(pl('Namuna bilan to‘ldirish','Заполнить примером'),'fillOrderExample()','co-link')}</div>
+        <div class="co-pair">
+        <label>${pl('Ism','Имя')}<input id="co-name" maxlength="50" autocomplete="off" placeholder="${pl('Ismingiz','Ваше имя')}" required></label>
+        <label>${pl('Telefon','Телефон')}<input id="co-phone" type="tel" autocomplete="off" maxlength="22" placeholder="+998 00 000 00 00" required></label></div>
+        ${c.physical?`<h3>${pl('Yetkazib berish','Доставка')}</h3>
+          <label>${pl('Hudud','Регион')}<select id="co-zone" onchange="updateOrder()">
+          ${DELIVERY_ZONES.map(z=>`<option value="${z.id}" ${z.id===c.zone.id?'selected':''}>${z.label}</option>`).join('')}</select></label>
+          <div class="co-pair co-method">${['courier','pickup'].map(m=>`<button type="button" id="co-${m}" onclick="checkout.method='${m}';updateOrder()"></button>`).join('')}</div>
+          <label id="co-point-label">${pl('Olib ketish punkti','Пункт выдачи')}<select id="co-point" onchange="updateOrder()">
+            <option value="1">${pl('Demo punkt','Демопункт')} №1</option><option value="2">${pl('Demo punkt','Демопункт')} №2</option>
+          </select></label>
+          <label id="co-address-label">${pl('Ko‘cha, uy va xonadon','Улица, дом и квартира')}<input id="co-address" maxlength="90" autocomplete="off" placeholder="${pl('Masalan, Bog‘ ko‘chasi, 12-uy','Например, ул. Бог, дом 12')}"></label>
+          <p id="co-eta"></p>`:''}
+        ${c.lines.some(i=>i.digital)?`<p>${pl('Raqamli kitob Asaxiy Books ilovasida shu telefon raqamiga bog‘lanadi.','Цифровая книга привязывается к этому номеру в Asaxiy Books.')}</p>`:''}
+        <h3>${pl('To‘lov','Оплата')}</h3>
+        <div class="co-pair">
+          <label>${pl('To‘lov usuli','Способ оплаты')}<select id="co-pay" onchange="updateOrder()">
+          ${Object.entries(choices).filter(([id])=>c.physical||id==='card').map(([id,title])=>`<option value="${id}" ${c.payment===id?'selected':''}>${title}</option>`).join('')}</select></label>
+          <label id="co-duration">${pl('Muddat','Срок')}<select id="co-months" onchange="updateOrder()"></select></label>
         </div>
-
-        <!-- Olish / yetkazib berish sharti (tasdiqlashdan oldin aniq ko‘rsatiladi) -->
-        ${isDigital ? `
-          <div class="mt-3 p-3 rounded-xl bg-[#EDF4FF]/70 border border-[#BFDBFE] text-xs flex items-start gap-2">
-            ${ico('zap', 'w-4 h-4 text-[#006BFF] mt-0.5')}
-            <div>
-              <div class="font-bold text-[#0F172A]">Asaxiy Books ilovasida darhol ochiladi</div>
-              <div class="text-[11px] text-[#475569]">Yetkazib berish talab etilmaydi · Bepul</div>
-            </div>
-          </div>
-        ` : `
-          <div class="mt-3 space-y-1.5">
-            <div class="text-xs font-semibold text-[#0F172A]">Qabul qilish usuli (${deliv.zone.label})</div>
-            <div class="grid grid-cols-2 gap-2" role="group" aria-label="Qabul qilish usuli">
-              <button type="button" onclick="setQuickBuyDelivery('courier')" aria-pressed="${state.quickBuyDelivery === 'courier'}" class="p-2.5 rounded-xl border text-left transition-all ${state.quickBuyDelivery === 'courier' ? 'border-[#006BFF] bg-[#EDF4FF]/60' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
-                <div class="text-xs font-bold text-[#0F172A]">Kuryer · ${deliv.courierEta}</div>
-                <div class="text-[11px] text-[#475569]">${basePrice>=500000 ? 'Bepul' : hasPlus() ? 'Bepul (Plus)' : formatPrice(deliv.zone.courierCost)}</div>
-              </button>
-              <button type="button" onclick="setQuickBuyDelivery('pickup')" aria-pressed="${state.quickBuyDelivery === 'pickup'}" class="p-2.5 rounded-xl border text-left transition-all ${state.quickBuyDelivery === 'pickup' ? 'border-[#006BFF] bg-[#EDF4FF]/60' : 'border-[#E4E8EF] bg-white hover:border-slate-300'}">
-                <div class="text-xs font-bold text-[#0F172A]">Punkt · ${deliv.pickupEta}</div>
-                <div class="text-[11px] text-[#007C7C] font-semibold">Bepul</div>
-              </button>
-            </div>
-            ${deliveryCost > 0 ? `
-              <div class="pt-1 flex items-center justify-between text-xs">
-                <span class="text-[#64748B]">Jami (yetkazib berish bilan)</span>
-                <span class="font-extrabold text-[#0F172A]">${formatPrice(grandTotal)}</span>
-              </div>
-            ` : ''}
-            ${hasPlus() && !isInst ? `<div class="pl-note">${plusBadge(15,true)} Plus keshbeki <b>+${formatPrice(reward(basePrice,quickBuyContext.productKey==='book'))}</b></div>` : ''}
-          </div>
-        `}
-
-        <form onsubmit="submitQuickBuy(event)" class="mt-3.5 space-y-3">
-          <div>
-            <label for="qb-phone" class="block text-xs font-semibold text-[#0F172A] mb-1">Telefon raqamingiz</label>
-            <input id="qb-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
-          </div>
-          <button type="submit" class="w-full h-11 rounded-xl ${isInst ? 'bg-[#F26500] hover:bg-[#DC5A00]' : 'bg-[#006BFF] hover:bg-[#0052CC]'} text-white font-bold text-sm transition-colors">
-            ${isDigital ? 'Xaridni rasmiylashtirish' : 'Buyurtma so‘rovini yuborish'}
-          </button>
-          <p class="text-[11px] text-[#64748B] text-center leading-snug">
-            ${isDigital ? 'To‘lov tasdiqlangach, kitob Asaxiy Books kutubxonangizda ochiladi' : 'Operator 10 daqiqa ichida qo‘ng‘iroq qilib buyurtma va yetkazib berishni tasdiqlaydi'}
-          </p>
-        </form>`;
+        <div id="co-summary" aria-live="polite"></div>`;
     }
-
-    function openQuickBuyFor(productKey, mode) {
-      if(hasPlus() && getPricingFor(productKey).isDigital)return openPlus('books');
-      quickBuyContext = { type: 'product', productKey, mode };
-      renderQuickBuyModal();
-      openModal('quickbuy-modal');
+    function fillOrderExample(){
+      orderField('name').value=pl('Sinov','Пример');
+      orderField('phone').value='+998 00 000 00 00';
+      if(checkout.physical)orderField('address').value=pl('Namuna ko‘chasi, 12-uy','Улица Пример, 12');
+      orderField('error').textContent='';
     }
-
-    function openQuickBuy(mode) {
-      openQuickBuyFor(state.productKey, mode);
+    function updateOrder(){
+      const c=checkout;
+      if(c.physical)c.zone=DELIVERY_ZONES.find(z=>z.id===orderField('zone').value)||c.zone;
+      c.payment=orderField('pay').value;
+      const months=orderField('months');
+      const terms=c.payment==='uzum'?[6,12]:[3,6,12];
+      c.months=Number(months.value)||c.months;
+      if(!terms.includes(c.months))c.months=terms[0];
+      months.innerHTML=terms.map(n=>`<option value="${n}" ${n===c.months?'selected':''}>${n} ${pl('oy','мес.')}</option>`).join('');
+      months.value=String(c.months);
+      const q=orderQuote(c);
+      orderField('duration').hidden=!q.plan;
+      if(c.physical){
+        const pickup=c.method==='pickup';
+        orderField('point-label').hidden=!pickup;
+        orderField('point').disabled=!pickup;
+        c.point=orderField('point').value;
+        orderField('address-label').hidden=pickup;
+        orderField('address').disabled=pickup;
+        const courier=orderQuote({...c,method:'courier'}).delivery;
+        for(const method of ['courier','pickup']){
+          const b=orderField(method);
+          b.setAttribute('aria-pressed',String(method===c.method));
+          b.innerHTML=(method==='pickup'?pl('Olib ketish','Самовывоз'):pl('Kuryer','Курьер'))+
+            '<small>'+(method==='courier'&&courier?formatPrice(courier):pl('Bepul','Бесплатно'))+'</small>';
+        }
+        orderField('eta').textContent=(pickup?orderLocation(c)+' · ':'')+orderETA(c);
+      }
+      orderField('summary').innerHTML=orderSummary(c);
+      orderField('error').textContent='';
     }
-
-    function submitQuickBuy(e) {
+    function drawOrder(){
+      const c=checkout,edit=c.step==='edit',done=c.step==='done';
+      const title=done?pl('Sinov yakunlandi','Проверка завершена'):edit?pl('Buyurtmani rasmiylashtirish','Оформление заказа'):pl('Buyurtmani tekshiring','Проверьте заказ');
+      const dialog=orderDialog();
+      dialog.innerHTML=`<form onsubmit="advanceOrder(event)" novalidate autocomplete="off">
+        <header><div><small>${done?'DEMO':(edit?'1 / 2':'2 / 2')+' · DEMO'}</small><h2 id="co-heading" tabindex="-1">${title}</h2></div>
+          ${orderButton(ico('x','w-5 h-5'),"closeModal('quickbuy-modal')",'co-close')}</header>
+        <div class="co-body">
+        ${done?`<div class="co-ok">${ico('check','w-5 h-5')}${pl('Demo buyurtma tasdiqlandi','Демозаказ подтверждён')}</div>`:''}
+        <p>${pl('Sinov rejimi. Haqiqiy buyurtma yuborilmaydi va pul yechilmaydi.','Деморежим. Заказ не отправляется, деньги не списываются.')}</p>
+        ${orderItems(c)}
+        ${edit?orderEditor(c):`
+          ${!done?`<h3>${pl('Qabul qiluvchi','Получатель')}</h3><p>${safeQuery(c.name)} · ${safeQuery(c.phone)}</p>`:''}
+          ${c.physical?`<h3>${c.method==='pickup'?pl('Olib ketish','Самовывоз'):pl('Kuryer','Курьер')} · ${orderETA(c)}</h3>
+            <p>${done && c.method==='courier'?c.zone.label:orderLocation(c)}</p>`:''}
+          ${c.lines.some(i=>i.digital)?'<h3>Asaxiy Books</h3>':''}
+          <h3>${orderPayments()[c.payment]}</h3>${orderSummary(c)}`}
+        </div>
+        <footer><p role="alert" id="co-error"></p><div>
+        ${!edit&&!done?orderButton(pl('Tahrirlash','Изменить'),"checkout.step='edit';drawOrder()",'co-edit'):''}
+        ${done?orderButton(pl('Xaridni davom ettirish','Продолжить покупки'),"closeModal('quickbuy-modal');openHomePage()"):
+        `<button class="co-primary" type="submit">${edit?pl('Tekshirish','Проверить'):pl('Tasdiqlash','Подтвердить')}</button>`}
+        </div></footer></form>`;
+      dialog.querySelector('.co-close').setAttribute('aria-label',pl('Yopish','Закрыть'));
+      if(edit){
+        orderField('pay').value=c.payment;
+        if(c.physical){
+          orderField('zone').value=c.zone.id;
+          orderField('point').value=c.point;
+        }
+        for(const key of ['name','phone','address'])if(orderField(key))orderField(key).value=c[key];
+        updateOrder();
+      }
+      dialog.scrollTop=0;
+      orderField('heading').focus();
+    }
+    function advanceOrder(e){
       e.preventDefault();
-      closeModal('quickbuy-modal');
-      showToast('Buyurtmangiz qabul qilindi! Operatorimiz tez orada bog‘lanadi.');
+      const c=checkout;
+      if(!c||c.step==='done')return;
+      if(c.step==='edit'){
+        const error=(key,text)=>{orderField('error').textContent=text;orderField(key).focus()};
+        for(const key of ['name','phone','address'])if(orderField(key))c[key]=orderField(key).value.trim();
+        if(!/\p{L}/u.test(c.name))return error('name',pl('Ismingizni kiriting','Укажите имя'));
+        if(!/^(?:\+?998)?\d{9}$/.test(c.phone.replace(/[\s()-]/g,'')))return error('phone',pl('9 xonali telefon raqamini kiriting','Введите 9 цифр номера'));
+        if(c.method==='courier' && c.address.length<4)return error('address',pl('Ko‘cha va uy raqamini kiriting','Укажите улицу и номер дома'));
+        c.step='review';
+      }else{
+        c.step='done';
+        c.phone=c.address=c.name='';
+        if(c.fromCart){
+          state.cart=state.cart.filter(item=>!c.lines.includes(item));
+          renderApp();
+        }
+      }
+      drawOrder();
     }
-
     function submitPriceWatch(e) {
       e.preventDefault();
       state.priceWatch.add(state.productKey);
@@ -9403,7 +9503,7 @@
 
     // Klaviatura boshqaruvi (Lightbox va Popoverlar)
     document.addEventListener('keydown', e => {
-      if(bookDialog().open)return;
+      if(bookDialog().open||orderDialog().open)return;
       if (e.key === 'Escape') {
         if (state.lightboxOpen) {
           if (state.lightboxMode === 'grid') setLightboxMode('photo');

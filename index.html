@@ -474,8 +474,10 @@
     .sku-body {display:flex;flex-direction:column;flex:1;min-width:0;padding:14px}
     .sku-price {font-size:clamp(16px,8.4cqi,20px);font-weight:800;line-height:1.2;letter-spacing:-.035em;color:#0f172a;font-variant-numeric:tabular-nums}
     .sku-price del,.sku-price .no-sale {display:block;height:17px;margin-top:2px;font-size:12px;line-height:17px;font-weight:500;letter-spacing:0;color:#68758a}
-    .sku-instalment {align-self:flex-start;max-width:100%;border-radius:6px;border:1px solid #ff9b63;background:#fff9f4;color:#ac4207;font-size:12px;font-weight:650;line-height:16px;padding:2px 7px;margin-top:6px}
-    .sku-instalment.invest {background:#effbf9;border-color:#8ed5c9;color:#006c64}
+    .sku-instalment {align-self:flex-start;max-width:100%;border-radius:6px;border:1px solid currentColor;background:#fff;color:#F8703F;font-size:12px;font-weight:650;line-height:16px;padding:2px 7px;margin-top:6px}
+    @media (hover:hover) and (pointer:fine) {
+      [data-home-card]:not(:hover) .sku-tools .sku-compare:not(:focus-visible) {opacity:0;pointer-events:none}
+    }
     .sku-instalment.unavailable {visibility:hidden;min-height:22px}
     [data-home-card] .sku-title {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;width:100%;margin-top:7px;font-size:14px;font-weight:650;line-height:1.32;height:2.64em;color:#152239}
     [data-home-card] .sku-title:hover {color:#005ad7}
@@ -6654,7 +6656,7 @@
                 ${ico('heart', isMobile ? 'w-[15px] h-[15px]' : 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
               </button>
               ${!compactItems.has(item.id) ? `
-                <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
+                <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="sku-compare w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
                   ${ico('scale', 'w-[16px] h-[16px]')}
                 </button>
               ` : ''}
@@ -6680,7 +6682,7 @@
               ${item.oldPrice?`<del>${formatPrice(item.oldPrice)}</del>`:'<span class="no-sale" aria-hidden="true"></span>'}
             </div>
             ${item.outOfStock?`<span class="sku-instalment unavailable" aria-hidden="true"></span>`:
-              `<span class="sku-instalment ${isInvestor?'invest':''}">${formatPrice(inst12.monthly)} × 12 ${pl('oy','мес.')}</span>`}
+              `<span class="sku-instalment">${formatPrice(inst12.monthly)} × 12 ${pl('oy','мес.')}</span>`}
             <button type="button" onclick="openHomeItem('${item.id}')" title="${item.title}" class="sku-title">${item.title}</button>
             <div class="sku-rating">
               ${item.reviews>0?`${ico('star','w-3.5 h-3.5 text-amber-400 shrink-0','#FBBF24')}<b>${item.rating.toFixed(1)}</b><span>(${item.reviews})</span>`:pl('Sharhlar yo‘q','Нет отзывов')}

@@ -503,6 +503,37 @@
     .perk-calc>.perk-row:last-of-type {color:#392d85}
     .perk-calc p {font-size:12px;line-height:1.5;color:#505e74;margin-top:9px}
     .invest-extra {color:#006960;border-top:1px solid #d8dfee;padding-top:4px;margin-top:10px}
+    .format-choice button {height:auto;min-height:90px;padding:9px 2px;flex-direction:column;line-height:1.2;gap:6px;font-size:13px}
+    .format-choice small {font-size:12px;display:grid;place-items:center;min-height:18px;font-weight:600}
+    .book-library,.book-tools,.book-tools button,#book-room header,#book-room button,.read-tools,.reading-line {display:flex;align-items:center;gap:8px}
+    .book-library,.book-tools button {color:#0055c9;font-weight:650;font-size:13px;min-height:42px}
+    .book-library svg:last-child {margin-left:auto}
+    .book-library {width:100%;padding:0 6px}
+    .library-entry {display:flex;justify-content:flex-end}
+    .library-entry .book-library {width:auto;border-radius:12px;background:white;padding-inline:14px}
+    .book-tools {justify-content:center;flex-wrap:wrap;margin-top:12px}
+    .book-tools button {white-space:nowrap;background:white;border:1px solid #dfe6f0;border-radius:22px;box-shadow:0 4px 14px #172d5012;padding:0 12px}
+    .book-tools button:hover,.book-library:hover,#book-room button:not(.book-next):enabled:hover {background:#edf4ff}
+    body:has(#book-room[open]) {overflow:hidden}
+    #book-room {margin:auto;width:min(510px,94vw);max-height:90dvh;border:0;border-radius:22px;padding:0 20px 20px;color:#142039;background:white;overscroll-behavior:contain}
+    #book-room::backdrop {background:#07193485;backdrop-filter:blur(4px)}
+    #book-room header {justify-content:space-between;color:#0061dc;position:sticky;top:0;background:white;padding-block:6px;border-bottom:1px solid #e4eaf4}
+    #book-room button,#book-room select {min-height:44px;justify-content:center;font-size:14px;font-weight:600;color:#0057c8;border-radius:11px;padding:0 10px}
+    #book-room h2 {font-size:24px;font-weight:750;letter-spacing:-.03em;margin-top:16px;outline:none}
+    #book-room h3 {font-size:15px;font-weight:700;margin-top:20px}
+    #book-room p {font-size:13px;color:#526079;line-height:1.5;margin:6px 0 12px}
+    #book-room article {font-family:Georgia,serif;line-height:1.7;padding:20px;background:#faf7ef;border-radius:14px;color:#32291e}
+    #book-room .read-tools {justify-content:space-between;flex-wrap:wrap;margin:10px 0;font-size:13px}
+    #book-room .read-tools button,#book-room select {background:#eff5ff;font-size:13px}
+    #book-room button:disabled {color:#73839a;background:#f4f6f9}
+    #book-room .book-next {background:#005ee1;color:white;width:100%;margin-top:14px}
+    #book-room .book-pick {width:100%;justify-content:space-between;text-align:left;padding:10px 0;border-bottom:1px solid #e4eaf4;border-radius:0}
+    #book-room .reading-line {padding-block:12px;border-bottom:1px solid #e4eaf4}
+    #book-room .reading-line button:first-child {flex:1;justify-content:start;text-align:left;padding:6px;gap:14px}
+    .reading-line img {width:64px;height:90px;object-fit:contain}
+    .reading-line strong,.reading-line small,.reading-line progress {display:block;color:#162842}
+    .reading-line small {font-size:12px;color:#526079;margin-top:4px}
+    .reading-line progress {height:7px;accent-color:#006bff;width:100%;margin:6px 0}
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -700,34 +731,7 @@
   <!-- ===================================================================== -->
   <!-- KITOB PARCHASINI O‘QISH MODALI                                        -->
   <!-- ===================================================================== -->
-  <div id="excerpt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-[2px]">
-    <div class="bg-white rounded-2xl border border-[#E4E8EF] w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-6 py-4 border-b border-[#E4E8EF] flex items-center justify-between bg-[#F5F7FA]">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#006BFF]">Asaxiy Books · Namuna parcha</span>
-          <h3 class="font-bold text-base text-[#0F172A]">Nikolas Sparks — Hayot qadri (1-bob)</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="flex items-center bg-white border border-[#E4E8EF] rounded-lg p-0.5">
-            <button onclick="changeExcerptFont(-1)" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-100 rounded-md">A-</button>
-            <button onclick="changeExcerptFont(1)" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-100 rounded-md">A+</button>
-          </div>
-          <button onclick="closeModal('excerpt-modal')" aria-label="Yopish" class="w-8 h-8 rounded-lg hover:bg-slate-200 flex items-center justify-center text-slate-600">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-      </div>
-      <div id="excerpt-body" class="flex-1 overflow-y-auto p-6 sm:p-8 font-sans text-[#0F172A] leading-relaxed space-y-4" style="font-size: 16px;">
-        <p class="text-xs font-sans uppercase tracking-widest text-[#64748B] font-semibold">1-BOB · OKEAN BO‘YIDAGI TONG</p>
-        <p>Ba’zan inson hayotidagi eng katta burilishlar shovqin-suron bilan emas, balki tonggi sokinlikda, dengiz shabadasi deraza pardalarini ohista tebratgan lahzada boshlanadi. Men o‘sha kuni ertalab sohil bo‘yida turar ekanman, vaqtning naqadar tez o‘tishini va biz ko‘pincha eng qadrli daqiqalarni keyinga qoldirishimizni ilk bor chuqur his qildim.</p>
-        <p>Qahva finjonini qo‘limda tutib, ufqqa termuldim. Quyoshning ilk nurlari suv yuzasida oltin rang iz qoldirar, uzoqda esa baliqchi qayig‘i sokin to‘lqinlarni yorib o‘tardi. Odamlar baxt haqida gapirganda ko‘pincha ulkan marralarni nazarda tutadilar, vaholanki haqiqiy hayot qadri — yoningdagi yaqiningning bir og‘iz iliq so‘zi va samimiy tabassumida yashirin.</p>
-      </div>
-      <div class="px-6 py-3.5 border-t border-[#E4E8EF] bg-[#F5F7FA] flex items-center justify-between text-xs text-[#64748B]">
-        <span>1 / 10-bet (Bepul tanishuv)</span>
-        <button onclick="closeModal('excerpt-modal'); addCurrentToCart();" class="px-4 py-2 rounded-lg bg-[#006BFF] hover:bg-[#0052CC] text-white font-semibold transition-colors">To‘liq kitobni xarid qilish</button>
-      </div>
-    </div>
-  </div>
+  <dialog id="book-room" aria-label="Asaxiy Books" onclose="stopAudio()"></dialog>
 
   <!-- ===================================================================== -->
   <!-- TO‘LIQ EKRANLI PREMIUM GALEREYA (G‘ildirak navigatsiya, Grid, Video)  -->
@@ -2863,15 +2867,12 @@
       bundleChecked: { 'b-ip-1': true, 'b-pd-1': true, 'b-bk-1': true },
       cartTab: 'cash',
       cartMonths: 12,
-      audioOpen: false,
-      audioPlaying: false,
-      audioSeconds: 0,
       lightboxOpen: false,
       lightboxMode: 'photo',
-      excerptFontSize: 16,
+      excerptFontSize: 19,
     };
 
-    let audioTimer = null;
+
     let artikulCopyTimer = null;
     let shareCopyTimer = null;
     let catalogHoverTimer = null;
@@ -3958,7 +3959,7 @@
                     <button onclick="showToast('Mening buyurtmalarim va trek'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('package', 'w-4 h-4 text-[#64748B]')}<span>Buyurtmalarim (Trek)</span>
                     </button>
-                    <button onclick="openPlus('books')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
+                    <button onclick="openShelf()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('library', 'w-4 h-4 text-[#64748B]')}<span>Kutubxonam</span>
                     </button>
                     <button onclick="showToast('Muddatli to‘lov jadvali va to‘lovlar'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
@@ -4061,9 +4062,6 @@
         </button>
       `).join('');
 
-      const audioMins = Math.floor(state.audioSeconds / 60);
-      const audioSecs = String(state.audioSeconds % 60).padStart(2, '0');
-
       return `
         <section class="min-w-0">
           <div class="flex ${isMobile ? 'flex-col-reverse gap-2.5' : 'flex-row gap-3.5 items-start'}">
@@ -4097,36 +4095,10 @@
                     ${ico('play', 'w-3.5 h-3.5')}
                     <span>Video sharh</span>
                   </button>
-                ` : `
-                  <!-- Kitob uchun pastki o‘rta: Parcha o‘qish va Audio parcha -->
-                  <div class="absolute ${isMobile ? 'bottom-3' : 'bottom-4'} left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
-                    <button onclick="event.stopPropagation(); openModal('excerpt-modal');" class="h-9 px-3.5 rounded-full bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
-                      ${ico('book', 'w-4 h-4')}
-                      <span>Parcha o‘qish</span>
-                    </button>
-                    <button onclick="event.stopPropagation(); toggleAudioPreview();" class="h-9 px-3.5 rounded-full border shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${state.audioOpen ? 'bg-[#006BFF] text-white border-[#006BFF]' : 'bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border-[#E4E8EF] hover:border-[#006BFF]'}">
-                      ${ico('headphones', 'w-4 h-4')}
-                      <span>Audio parcha</span>
-                    </button>
-                  </div>
-                `}
+                ` : ''}
               </div>
+              ${prod.category==='book'?bookTools('hayot'):''}
 
-              <!-- Kitob audio parcha pleyeri -->
-              ${prod.category === 'book' && state.audioOpen ? `
-                <div class="mt-3 p-3 rounded-xl bg-white border border-[#C7E8E5] shadow-sm flex items-center gap-3">
-                  <button onclick="toggleAudioPlay()" aria-label="Ijro etish" class="w-10 h-10 rounded-full bg-[#007C7C] text-white flex items-center justify-center shrink-0">
-                    ${ico(state.audioPlaying ? 'pause' : 'play', 'w-4 h-4')}
-                  </button>
-                  <div class="flex-1 min-w-0">
-                    <div class="text-[13px] font-bold text-[#0F172A] truncate">1-bob · Audio namuna</div>
-                    <div class="mt-1.5 flex items-center gap-1 h-4 ${state.audioPlaying ? '' : 'wave-paused'}">
-                      ${[0.4,0.8,0.6,1,0.5,0.9,0.7,0.4,0.85,0.6,0.95,0.5,0.75,0.45,0.8].map((h, i) => `<span class="wave-bar w-1 rounded-full bg-[#007C7C]" style="height:${Math.round(h*14)}px;animation-delay:${i*0.06}s"></span>`).join('')}
-                    </div>
-                  </div>
-                  <span class="text-xs font-semibold text-[#007C7C] shrink-0">${audioMins}:${audioSecs} / 0:45</span>
-                </div>
-              ` : ''}
             </div>
           </div>
         </section>`;
@@ -4266,19 +4238,22 @@
 
         return `
           <div class="space-y-4">
-            <!-- 1. Format tanlagichi (Narxsiz: Qog‘oz / Audio / Elektron) -->
+            <!-- 1. Format va narx -->
             <div>
               <div class="text-[13.5px] text-[#64748B] mb-2.5">Format: <span class="font-bold text-[#0F172A]">${activeFmt.label}</span></div>
-              <div class="grid grid-cols-3 gap-2" role="group" aria-label="Kitob turi">
+              <div class="format-choice grid grid-cols-3 gap-2" role="group" aria-label="Kitob turi">
                 ${prod.formats.map(f => {
                   const active = activeFmt.id === f.id;
+                  const delta = f.digital ? activeEd.deltaDigital : activeEd.deltaPaper;
                   return `
                     <button type="button" onclick="selectFormat('${f.id}')" aria-pressed="${active}" class="h-11 px-2.5 rounded-xl border text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
                       ${ico(f.icon || 'book', `w-[18px] h-[18px] shrink-0 ${active ? 'text-[#006BFF]' : 'text-[#64748B]'}`)}
-                      <span class="truncate">${f.label}</span>
+                      <span>${f.label}</span>
+                      <small>${f.digital && hasPlus()?plusBadge(17):formatPrice(f.price+(delta||0))}</small>
                     </button>`;
                 }).join('')}
               </div>
+            <button class="book-library" onclick="openShelf()">${ico('library','w-4 h-4')}${shelfName()}${plArrow()}</button>
             ${hasPlus() && !activeFmt.digital ? `<button class="pl-note" onclick="openPlus('books')">${plusBadge(15,true)} ${pl('Audio va elektron formatlar Plus bilan bepul','Аудио и электронная версия бесплатны с Plus')}</button>` : ''}
             </div>
 
@@ -6988,6 +6963,7 @@
             </button>
           </section>
 
+          <div class="library-entry"><button class="book-library" onclick="openShelf()">${ico('library','w-4 h-4')}${shelfName()}${plArrow()}</button></div>
           ${renderShelf('books', 'Asaxiy Books', booksShelf)}
           ${renderShelf('gadgets', state.lang === 'ru' ? 'Телефоны и гаджеты' : 'Telefonlar va gadjetlar',
             HOME_CATALOG.filter(it => ['smartphones','tablets','accessories'].includes(it.category)))}
@@ -7568,6 +7544,7 @@
             <h1 class="text-2xl font-bold">${i.title}</h1>
             ${i.oldPrice ? `<del class="block text-sm text-[#64748B]">${formatPrice(i.oldPrice)}</del>` : ''}
             <div class="text-3xl font-extrabold">${formatPrice(i.price)}</div>
+            ${i.bookFormats?bookTools('xotira'):''}
             ${plusOffer()}
             <button class="w-full bg-[#006BFF] text-white rounded-xl font-bold h-12" onclick="${qty?'openCartPage()':`addHomeItemToCart('${i.id}')`}">
               ${qty ? pl('Savatchaga o‘tish','Перейти в корзину')+' ('+qty+')' : pl('Savatchaga qo‘shish','В корзину')}</button>
@@ -7644,6 +7621,7 @@
       stopAudio();
       document.getElementById('lightbox-modal').classList.add('hidden');
       document.body.style.overflow='';
+      if(bookDialog().open)bookDialog().close();
       restoreRoute(e.state);
       renderApp(true);
       const area=document.querySelector('.mobile-scroll-area') || window;
@@ -8633,31 +8611,159 @@
     }
 
     // Audio parcha pleyeri
-    function toggleAudioPreview() {
-      state.audioOpen = !state.audioOpen;
-      if (!state.audioOpen) stopAudio();
-      renderApp();
-    }
-    function toggleAudioPlay() {
-      state.audioPlaying = !state.audioPlaying;
-      if (state.audioPlaying) {
-        clearInterval(audioTimer);
-        audioTimer = setInterval(() => {
-          state.audioSeconds = (state.audioSeconds + 1) % 46;
-          renderApp();
-        }, 1000);
-      } else {
-        clearInterval(audioTimer);
+    // Original interface samples, independent of licensed book content.
+    const samples = {
+      hayot: {
+        uz:['Tongda eski qayiqni suvga tushirdik. Dadam eshkaklarni menga uzatdi. Birinchi marta u orqa o‘rindiqqa o‘tirib, yo‘lni tanlashni menga qoldirdi.',
+          'Ko‘l o‘rtasiga yetganimizda shamol tindi. Dadam cho‘ntagidan ikki dona o‘rik chiqardi. Birini menga berdi, ikkinchisini esa odatdagidek teng ikkiga bo‘ldi.',
+          'Qirg‘oqqa qaytganimizda soat hali yetti ham bo‘lmagan edi. O‘sha tongdan qolgan bitta surat bor. Unda ikkalamiz ham yo‘qmiz. Faqat yonma-yon turgan ikki juft ho‘l tufli.'],
+        ru:['На рассвете мы спустили старую лодку на воду. Отец протянул мне вёсла. Впервые он сел на корме и позволил мне выбрать путь.',
+          'Посреди озера ветер стих. Отец достал из кармана два абрикоса. Один он отдал мне, а второй по привычке разделил пополам.',
+          'Когда мы вернулись, не было и семи. От того утра остался один снимок. На нём лишь две пары мокрых туфель у берега.'],
+        en:['At dawn we launched the old boat. Dad handed me the oars. For the first time, he sat in the stern and let me pick the route.',
+          'The wind died in the middle of the lake. Dad took two apricots out of his pocket. He gave me one and split the other in half, as always.',
+          'It was still before seven when we came back. I have one photograph from that morning. All it shows is two pairs of wet shoes, side by side.']
+      },
+      xotira:{
+        uz:['Eski daftar orasidan tramvay chiptasi tushdi. Orqasiga ko‘k siyoh bilan bir manzil va kichik xarita chizilgan edi.',
+          'Ko‘chaning nomi o‘zgargan, lekin burchakdagi tut daraxti hamon joyida edi. Bir paytlar uning soyasida yoz bo‘yi kitob sotardik.',
+          'Darvoza ochildi. Bir qizcha qo‘lida kitob bilan chiqdi. Muqovasidagi oq dog‘ni ko‘rib, o‘zimning birinchi kitobimni tanidim.'],
+        ru:['Из старой тетради выпал трамвайный билет. На обороте синими чернилами был написан адрес и нарисована маленькая карта.',
+          'Улицу переименовали, но шелковица на углу осталась. Когда-то в её тени мы всё лето продавали книги.',
+          'Калитка открылась. Вышла девочка с книгой в руках. По белому пятну на обложке я узнал свою первую книгу.']
       }
-      renderApp();
+    };
+    const shelfKey='asaxiy.books.demo.1';
+    const bookDialog=()=>document.getElementById('book-room');
+    const sampleItem=id=>HOME_CATALOG.find(i=>i.id==='home-book-'+id);
+    const shelfName=()=>pl('Kutubxonam','Моя библиотека');
+    const sampleNotice=()=>pl('Demo matn · asardan olingan parcha emas','Демотекст · не отрывок из книги');
+    function loadShelf(){
+      try{
+        const data=JSON.parse(localStorage.getItem(shelfKey));
+        if(Array.isArray(data))return data.filter(r=>r && ['hayot','xotira'].includes(r.id) &&
+          ['audio','ebook'].includes(r.mode) && Object.hasOwn(samples[r.id],r.lang) &&
+          Number.isInteger(r.page) && r.page>=0 && r.page<samples[r.id][r.lang].length);
+      }catch{}
+      return [];
     }
-    function stopAudio() {
-      state.audioOpen = false;
-      state.audioPlaying = false;
-      state.audioSeconds = 0;
-      clearInterval(audioTimer);
+    let shelfRecords=loadShelf(), reading=null, speech=null, speed=1;
+    function saveReading(){
+      shelfRecords=[{...reading},...shelfRecords.filter(r=>r.id!==reading.id||r.mode!==reading.mode||r.lang!==reading.lang)];
+      try{localStorage.setItem(shelfKey,JSON.stringify(shelfRecords))}catch{}
     }
-
+    function stopAudio(){
+      if(!speech)return;
+      speech=null;
+      window.speechSynthesis?.cancel();
+    }
+    function showBookRoom(html){
+      const dialog=bookDialog();
+      dialog.innerHTML=`<header><b>Asaxiy Books</b><button aria-label="${pl('Yopish','Закрыть')}" onclick="bookDialog().close()">${ico('x','w-5 h-5')}</button></header>${html}`;
+      if(!dialog.open)dialog.showModal();
+      dialog.scrollTop=0;
+      dialog.querySelector('h2')?.focus({preventScroll:true});
+    }
+    function openShelf(){
+      stopAudio();
+      if(state.profileMenuOpen){state.profileMenuOpen=false;renderApp()}
+      const entries=shelfRecords.map((r,n)=>{
+        const item=sampleItem(r.id), count=samples[r.id][r.lang].length;
+        return `<div class="reading-line"><button onclick="resumeSample(${n})">
+          <img src="${item.images[0]}" alt=""><span><strong>${item.title.replace(' (Asaxiy Books)','')}</strong>
+          <small>${r.mode==='audio'?pl('Audio','Аудио'):pl('Matn','Текст')} · ${r.lang.toUpperCase()} · ${r.page+1} / ${count}</small>
+          <progress max="${count}" value="${r.page+1}"></progress>
+          ${pl('Davom ettirish','Продолжить')}</span></button>
+          <button aria-label="${pl('Ro‘yxatdan olib tashlash','Убрать из списка')} — ${item.title}" onclick="removeSample(${n})">${ico('trash','w-4 h-4')}</button></div>`;
+      }).join('');
+      showBookRoom(`<h2 tabindex="-1">${shelfName()}</h2>
+        <p>${pl('Namuna ochilganda oxirgi sahifa shu brauzerda saqlanadi.','Страница демотекста сохраняется в этом браузере.')}</p>
+        ${entries || `<p>${pl('Hali namuna ochmadingiz. Quyidan kitob tanlang.','Вы ещё не открывали демотекст. Выберите книгу ниже.')}</p>`}
+        <h3>${pl('Kitob tanlash','Выбрать книгу')}</h3>
+        ${Object.keys(samples).map(id=>`<button class="book-pick" onclick="bookDialog().close();openHomeItem('home-book-${id}')">${sampleItem(id).title.replace(' (Asaxiy Books)','')}${plArrow()}</button>`).join('')}
+        ${bookAppLink()}`);
+    }
+    function bookAppLink(){
+      return `<button class="book-next" onclick="bookDialog().close();openPlus('books')">${hasPlus()?pl('Plus bilan ilovada foydalanish','Открыть в приложении с Plus'):pl('Plus tariflarini ko‘rish','Тарифы Plus')}</button>`;
+    }
+    function removeSample(n){
+      const removed=shelfRecords.splice(n,1)[0];
+      try{localStorage.setItem(shelfKey,JSON.stringify(shelfRecords))}catch{}
+      openShelf();
+      const undo=document.createElement('button');
+      undo.textContent=pl('Bekor qilish','Отменить удаление');
+      undo.onclick=()=>{reading=removed;saveReading();openShelf()};
+      bookDialog().querySelector('h2').after(undo);
+    }
+    function resumeSample(n){
+      const r=shelfRecords[n];
+      startSample(r.id,r.mode,r.lang);
+    }
+    function startSample(id,mode,lang){
+      if(mode==='audio')window.speechSynthesis?.getVoices();
+      stopAudio();
+      const requested=lang || (id==='hayot'?state.selectedBookEdition:state.lang);
+      lang=Object.hasOwn(samples[id],requested)?requested:'uz';
+      const prev=shelfRecords.find(r=>r.id===id && r.mode===mode && r.lang===lang);
+      reading={id,mode,lang,page:prev?.page||0};
+      drawSample();
+    }
+    function turnSample(delta){
+      stopAudio();
+      reading.page=Math.min(samples[reading.id][reading.lang].length-1,Math.max(0,reading.page+delta));
+      drawSample();
+    }
+    function drawSample(){
+      saveReading();
+      const {id,mode,lang,page}=reading, lines=samples[id][lang],audio=mode==='audio';
+      const control=audio?`<button id="speak-sample" onclick="toggleSpeech()">${pl('Tinglash','Слушать')}</button>
+        <select aria-label="${pl('Tezlik','Скорость')}" onchange="speed=Number(this.value);if(speech){stopAudio();toggleSpeech()}">
+          ${[0.8,1,1.25,1.5].map(v=>`<option value="${v}" ${speed===v?'selected':''}>${v}×</option>`).join('')}</select>`:
+        `<button onclick="changeExcerptFont(-1)" aria-label="${pl('Kichraytirish','Уменьшить')}">A−</button><button onclick="changeExcerptFont(1)" aria-label="${pl('Kattalashtirish','Увеличить')}">A+</button>`;
+      showBookRoom(`<h2 tabindex="-1">${sampleItem(id).title.split(': ')[1].replace(' (Asaxiy Books)','')}</h2>
+        <p>${sampleNotice()}</p>
+        <div class="read-tools"><select aria-label="${pl('Namuna tili','Язык примера')}" onchange="startSample('${id}','${mode}',this.value)">
+          ${Object.keys(samples[id]).map(v=>`<option value="${v}" ${lang===v?'selected':''}>${({uz:'O‘zbek · Lotin',ru:'Русский',en:'English'})[v]}</option>`).join('')}</select>${control}</div>
+        <article id="excerpt-body" lang="${lang}" style="font-size:${state.excerptFontSize}px">${lines[page]}</article>
+        ${audio?`<p role="status">${pl('Qurilma ovozi · har bo‘lim alohida saqlanadi','Голос устройства · сохраняется номер фрагмента')}</p>`:''}
+        <div class="read-tools"><button onclick="turnSample(-1)" ${page===0?'disabled':''}>${pl('Oldingi','Назад')}</button>
+          <b aria-live="polite">${page+1} / ${lines.length}</b>
+          ${page===lines.length-1?`<button onclick="turnSample(-${page})">${pl('Boshidan','Сначала')}</button>`:`<button onclick="turnSample(1)">${pl('Keyingi','Далее')}</button>`}</div>
+        <button class="book-pick" onclick="openShelf()">${ico('library','w-5 h-5')}${shelfName()}${plArrow()}</button>${bookAppLink()}`);
+    }
+    function toggleSpeech(){
+      const synth=window.speechSynthesis, btn=document.getElementById('speak-sample');
+      const status=bookDialog().querySelector('[role=status]');
+      if(speech){
+        stopAudio();btn.textContent=pl('Tinglash','Слушать');return;
+      }
+      const unavailable=()=>{
+        speech=null;btn.textContent=pl('Tinglash','Слушать');
+        status.textContent=pl('Bu tilda ovoz topilmadi. Boshqa tilni tanlang yoki matnni o‘qing.','Голос недоступен. Выберите другой язык или прочитайте текст.');
+      };
+      if(!synth || !window.SpeechSynthesisUtterance)return unavailable();
+      const voices=synth.getVoices(),voice=voices.find(v=>v.lang.toLowerCase().split(/[-_]/)[0]===reading.lang);
+      if(!voice)return unavailable();
+      const u=new SpeechSynthesisUtterance(samples[reading.id][reading.lang][reading.page]);
+      u.lang=({ru:'ru-RU',en:'en-US',uz:'uz-UZ'})[reading.lang];
+      if(voice)u.voice=voice;
+      u.rate=speed;
+      u.onerror=()=>{if(speech===u)unavailable()};
+      u.onend=()=>{
+        if(speech!==u)return;
+        speech=null;
+        if(reading.page+1<samples[reading.id][reading.lang].length){turnSample(1);toggleSpeech()}
+        else{btn.textContent=pl('Qayta tinglash','Слушать снова');status.textContent=pl('Namuna tugadi','Конец примера')}
+      };
+      speech=u;
+      btn.textContent=pl('To‘xtatish','Стоп');
+      status.textContent=pl('Qurilma ovozi','Голос устройства');
+      try{synth.speak(u)}catch{unavailable()}
+    }
+    function bookTools(id){
+      return `<div class="book-tools"><button onclick="startSample('${id}','ebook')">${pl('Matn namunasi','Демотекст')}</button>
+        <button onclick="startSample('${id}','audio')">${pl('Audio namuna','Демоаудио')}</button></div>`;
+    }
     // Modallar
     function openModal(id) {
       const m = document.getElementById(id);
@@ -9144,6 +9250,7 @@
 
     // Klaviatura boshqaruvi (Lightbox va Popoverlar)
     document.addEventListener('keydown', e => {
+      if(bookDialog().open)return;
       if (e.key === 'Escape') {
         if (state.lightboxOpen) {
           if (state.lightboxMode === 'grid') setLightboxMode('photo');
@@ -9151,7 +9258,7 @@
           return;
         }
         closeSearchDropdown();
-        ['quickbuy-modal', 'pricewatch-modal', 'question-modal', 'review-modal', 'excerpt-modal'].forEach(closeModal);
+        ['quickbuy-modal', 'pricewatch-modal', 'question-modal', 'review-modal'].forEach(closeModal);
         if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen) {
           state.rewardPopoverOpen = false;
           state.investRatePopoverOpen = false;

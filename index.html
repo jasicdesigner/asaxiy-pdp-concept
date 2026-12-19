@@ -614,6 +614,54 @@
     #quickbuy-modal.narrow .co-pair:not(.co-method) {grid-template-columns:1fr}
     #quickbuy-modal.narrow :is(input,select) {font-size:16px}
     #quickbuy-modal.narrow h2 {font-size:18px}
+    .visit-strip>div:first-child,.visit-item,.view-account,.account-link,#personal-panel header,#personal-panel label {display:flex;align-items:center;gap:10px}
+    .visit-strip>div:first-child,#personal-panel header {justify-content:space-between}
+    .visit-strip h2,#personal-panel h2 {font-size:20px;font-weight:750;letter-spacing:-.025em}
+    .visit-strip>div:first-child button,.why-picks,.visit-clear {color:#0056ca;font-weight:600;font-size:13px;min-height:42px}
+    .visit-track {display:flex;gap:12px;scroll-snap-type:x mandatory;overflow:auto;padding-block:4px}
+    .visit-item {scroll-snap-align:start;flex:none;width:252px;padding:10px;background:white;border:1px solid #e3e9f1;border-radius:14px;text-align:left;font-size:13px;line-height:1.35}
+    .visit-item:hover,.account-link:hover,.view-account:hover {background:#f4f8ff;border-color:#c1d6f6}
+    .visit-item img {width:54px;height:60px;object-fit:contain;flex:none;mix-blend-mode:multiply}
+    .visit-item span span {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    .visit-item b {display:block;margin-top:5px;color:#102039;font-size:14px}
+    .view-account {width:100%;padding:10px 12px;font-size:12px;font-weight:500;border-radius:12px}
+    .why-picks {grid-column:1/-1;text-align:left;margin-bottom:6px}
+    body:has(#personal-panel[open]) {overflow:hidden}
+    #personal-panel {background:white;color:#142139;width:min(440px,94vw);padding:0 18px 18px;border:0;border-radius:22px;max-height:82dvh;margin:auto}
+    #personal-panel.small {width:min(398px,100vw);margin:auto auto 0;border-radius:24px 24px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+    #personal-panel::backdrop {background:#091b3a70;backdrop-filter:blur(3px)}
+    #personal-panel header {position:sticky;top:0;background:white;padding:10px 0;z-index:1}
+    #personal-panel header button,.reach-back {display:grid;place-items:center;width:44px;height:44px;background:#eff4fa;border-radius:14px;flex:none}
+    #personal-panel .visit-item {width:100%;margin-top:8px}
+    #personal-panel p {font-size:14px;color:#51637a;line-height:1.55;margin:8px 0}
+    #personal-panel label {min-height:48px;font-weight:600;font-size:15px}
+    #personal-panel input {accent-color:#006bff;width:20px;height:20px}
+    #personal-panel strong {display:block;color:#005cce;background:#eef5ff;padding:14px;border-radius:14px;margin-bottom:8px}
+    .account-link {width:100%;min-height:54px;border-bottom:1px solid #edf1f7;font-weight:600;font-size:15px}
+    .account-link svg:last-child {margin-left:auto}
+    [data-thumb-nav] {background:#fff;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+    [data-thumb-nav] button {position:relative;min-width:0;min-height:49px;font-size:11px}
+    [data-thumb-nav] button[aria-current=page] {background:#eff5ff;border-radius:13px;color:#0055c7}
+    .reach-bar,[data-product-dock] {display:flex;align-items:center;gap:8px;bottom:0;left:0;right:0;z-index:35;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e2e8ef;font-size:14px}
+    .reach-bar {flex-wrap:wrap}
+    .reach-bar b {font-size:14px;max-width:42%}
+    .reach-main {flex:1;background:#005fe5;border-radius:12px;font-weight:650;min-height:46px;color:white;font-size:13px}
+    [data-product-dock]>button:not(.reach-back) {min-height:46px;height:auto;padding:6px;min-width:0}
+    [data-product-dock] .truncate {white-space:normal;overflow:visible}
+    .reach-bar:has(nav) {padding-bottom:0}
+    .reach-bar [data-thumb-nav] {position:static;width:100%;flex:0 0 calc(100% + 24px);margin-inline:-12px}
+    .mobile-scroll-area:has(~.reach-bar nav),#viewport-wrapper:has(.reach-bar.fixed nav) {padding-bottom:calc(156px + env(safe-area-inset-bottom))}
+    .mobile-viewport-shell .visit-strip h2 {font-size:17px}
+    .mobile-viewport-shell .visit-item {width:215px}
+    .shelf.compact .shelf-tabs button {min-height:42px}
+    @media(max-width:767px){
+      .visit-strip h2 {font-size:17px}
+      .visit-item {width:215px}
+      #viewport-wrapper:has([data-thumb-nav], [data-product-dock], .reach-bar) {padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+      [data-home-card] button[onclick^="toggleWishlist"] {width:42px;height:42px}
+    }
+    @media(max-width:360px){[data-thumb-nav] button {font-size:10px}.reach-bar b {font-size:12px}}
+    @media(prefers-reduced-motion:reduce){.visit-item,.shelf-track,[data-thumb-nav] button {scroll-behavior:auto;transition:none}}
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -804,6 +852,7 @@
   <!-- ===================================================================== -->
   <!-- KITOB PARCHASINI O‘QISH MODALI                                        -->
   <!-- ===================================================================== -->
+  <dialog id="personal-panel" aria-labelledby="personal-title"></dialog>
   <dialog id="book-room" aria-label="Asaxiy Books" onclose="stopAudio()"></dialog>
 
   <!-- ===================================================================== -->
@@ -2054,7 +2103,8 @@
       zoomOut: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>',
       grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
       list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
-      chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+      eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+      chevronLeft: ' <path d="m15 18-6-6 6-6"/>',
       arrowLeft: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
       trash: '<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
       camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.2"/>',
@@ -4027,6 +4077,7 @@
                     <button onclick="showToast('Mening buyurtmalarim va trek'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('package', 'w-4 h-4 text-[#64748B]')}<span>Buyurtmalarim (Trek)</span>
                     </button>
+                    <button class="view-account" onclick="showPersonal(true)">${ico('eye')}${viewedLabel()}</button>
                     <button onclick="openShelf()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('library', 'w-4 h-4 text-[#64748B]')}<span>Kutubxonam</span>
                     </button>
@@ -4464,7 +4515,7 @@
       const pricing = getPricing();
       const isInvestor = state.userMode === 'investor';
       const isWatched = state.priceWatch.has(prod.id);
-      const cartItem = state.cart.find(i => i.key === pricing.variantKey);
+      const cartItem = cartMatch(pricing.variantKey);
 
       // SOTUVDA YO‘Q (OUT-OF-STOCK) MAXSUS KONVERSIYA TIKLASH BLOKI
       // (Apple, Amazon, Ozon, Uzum ilg‘or yechimlari asosida)
@@ -5861,7 +5912,7 @@
                       const r = getRatingFor(k);
                       const inst12 = calcAsaxiyInstallment(p.price, 12, isInvestor);
                       const wished = state.wishlist.has(k);
-                      const cartItem = state.cart.find(i => i.key === p.variantKey);
+                      const cartItem = cartMatch(p.variantKey);
                       const isBestPrice = minPrice !== null && p.price === minPrice;
 
                       return `
@@ -6055,7 +6106,7 @@
         const inst12 = calcAsaxiyInstallment(p.price, 12, isInvestor);
         const isCompared = state.compared.has(k);
         const isWatched = state.priceWatch.has(k);
-        const cartItem = state.cart.find(i => i.key === p.variantKey);
+        const cartItem = cartMatch(p.variantKey);
 
         const badge = prod.outOfStock
           ? `<span class="px-2.5 py-0.5 rounded-full bg-[#475569] text-white text-[10px] font-bold tracking-wide">Sotuvda yo‘q</span>`
@@ -6408,7 +6459,7 @@
       const prod = PRODUCTS[state.productKey];
       const pricing = getPricing();
       const offer = getSelectedInstallmentOffer();
-      const cartItem = state.cart.find(i => i.key === pricing.variantKey);
+      const cartItem = cartMatch(pricing.variantKey);
       const isDigital = pricing.isDigital;
       const effectiveBuyMode = isDigital ? 'cash' : state.buyMode;
       const digitalCtaLabel = hasPlus() ? plusReadLabel() : state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
@@ -6461,7 +6512,7 @@
     }
 
     function renderMobileBottomBar(prod, pricing) {
-      const cartItem = state.cart.find(i => i.key === pricing.variantKey);
+      const cartItem = cartMatch(pricing.variantKey);
       const offer = getSelectedInstallmentOffer();
       const isDigital = pricing.isDigital;
       const effectiveBuyMode = isDigital ? 'cash' : state.buyMode;
@@ -6469,7 +6520,8 @@
       const posCls = isSimulatedMobile() ? 'absolute bottom-0 left-0 right-0 z-20' : 'fixed bottom-0 left-0 right-0 z-40';
 
       return `
-        <div class="${posCls} bg-white/95 backdrop-blur-md border-t border-[#E4E8EF] px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-[0_-8px_24px_-16px_rgba(15,23,42,0.18)]">
+        <div data-product-dock class="${posCls} bg-white/95 backdrop-blur-md border-t border-[#E4E8EF] px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-[0_-8px_24px_-16px_rgba(15,23,42,0.18)]">
+          <button aria-label="${pl('Orqaga','Назад')}" class="reach-back" onclick="mobileBack()">${ico('chevronLeft','w-5 h-5')}</button>
           ${prod.outOfStock ? `
             <div class="min-w-0">
               <div class="text-[11px] font-bold text-[#64748B] leading-tight">Sotuvda yo‘q</div>
@@ -6527,7 +6579,7 @@
     function renderHomeProductCard(item) {
       const isInvestor = state.userMode === 'investor';
       const isMobile = isCompactMobile();
-      const cartItem = state.cart.find(c => c.key === item.id);
+      const cartItem = cartMatch(item.id);
       const wishKey = compactItems.has(item.id) ? item.id : item.pdpKey;
       const isWished = state.wishlist.has(wishKey);
       const isCompared = state.compared.has(item.pdpKey);
@@ -6677,6 +6729,7 @@
           </div>
         </div>
         ${filters}
+        ${key==='popular'&&state.homeCategory==='personal'?`<button class="why-picks" onclick="showPersonal(true)">${pl('Ko‘rgan mahsulotlaringiz asosida · Boshqarish','По вашим просмотрам · Настроить')}</button>`:''}
         <div class="shelf-body">
           <div class="shelf-track" tabindex="0" role="group" aria-labelledby="title-${key}" id="rail-${key}" data-filter="${filters ? state.homeCategory : ''}">
             ${items.map(renderHomeProductCard).join('')}
@@ -6819,7 +6872,9 @@
       slides.unshift({plus:true, bg:'pl-hero pl-back'+(isMobile?' small':'')});
       const activeSlide = slides[state.homeSlide % slides.length];
 
-      const filteredCatalog = HOME_CATALOG.filter(it => {
+      const picks=personalizedItems();
+      if(state.homeCategory==='personal' && !picks.length)state.homeCategory='all';
+      const filteredCatalog = state.homeCategory==='personal'?picks:HOME_CATALOG.filter(it => {
         if (state.homeCategory === 'all') return true;
         if (state.homeCategory === 'discount') return !!it.oldPrice;
         return it.category === state.homeCategory;
@@ -6994,10 +7049,12 @@
             </section>
           `}
 
-          ${renderShelf('popular', 'Ommabop tovarlar', filteredCatalog, `
+          ${recentStrip()}
+          ${renderShelf('popular', state.homeCategory==='personal'?pl('Sizga mos mahsulotlar','Подборка для вас'):'Ommabop tovarlar', filteredCatalog, `
             <div class="shelf-tabs no-scrollbar" role="group" aria-label="Kategoriya filtri">
                   ${[
                       { id: 'all',         label: 'Barchasi' },
+                      ...(picks.length?[{id:'personal',label:pl('Siz uchun','Для вас')}]:[]),
                       { id: 'smartphones', label: 'Smartfonlar' },
                       { id: 'tablets',     label: 'Planshetlar' },
                       { id: 'laptops',     label: 'Noutbuklar' },
@@ -7439,36 +7496,36 @@
       const isInvestor = state.userMode === 'investor';
       const posCls = isSimulatedMobile() ? 'absolute bottom-0 left-0 right-0 z-30' : 'fixed bottom-0 left-0 right-0 z-40';
       const isHome = state.page === 'home' && !state.mobileCatalogOpen;
-      const isCat = state.mobileCatalogOpen;
+      const isCat = state.mobileCatalogOpen || state.page==='search';
       const isCart = state.page === 'cart' && !state.mobileCatalogOpen;
       const isWish = state.page === 'wishlist' && !state.mobileCatalogOpen;
 
       return `
-        <nav aria-label="Mobil navigatsiya" class="${posCls} bg-white/96 backdrop-blur-md border-t border-[#E6EAF0] px-1 pt-1.5 pb-2 shadow-[0_-6px_20px_-14px_rgba(15,23,42,0.16)]">
+        <nav data-thumb-nav aria-label="${pl('Mobil navigatsiya','Мобильная навигация')}" class="${posCls} bg-white/96 backdrop-blur-md border-t border-[#E6EAF0] px-1 pt-1.5 pb-2 shadow-[0_-6px_20px_-14px_rgba(15,23,42,0.16)]">
           <div class="grid grid-cols-5">
-            <button type="button" onclick="openHomePage()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isHome ? 'text-[#006BFF]' : 'text-[#64748B]'}">
+            <button type="button" aria-current="${isHome?'page':'false'}" onclick="openHomePage()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isHome ? 'text-[#006BFF]' : 'text-[#64748B]'}">
               ${ico('home', 'w-[21px] h-[21px]')}
               <span>Asosiy</span>
             </button>
-            <button type="button" onclick="openMobileCatalog()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCat ? 'text-[#006BFF]' : 'text-[#64748B]'}">
+            <button type="button" aria-current="${isCat?'page':'false'}" onclick="openMobileCatalog()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCat ? 'text-[#006BFF]' : 'text-[#64748B]'}">
               ${ico('grid', 'w-[21px] h-[21px]')}
               <span>Katalog</span>
             </button>
-            <button type="button" onclick="openCartPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCart ? 'text-[#006BFF]' : 'text-[#64748B]'}">
+            <button type="button" aria-current="${isCart?'page':'false'}" onclick="openCartPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCart ? 'text-[#006BFF]' : 'text-[#64748B]'}">
               <span class="relative">
                 ${ico('cart', 'w-[21px] h-[21px]')}
                 ${cartCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
               </span>
               <span>Savatcha</span>
             </button>
-            <button type="button" onclick="openWishlistPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isWish ? 'text-[#E53935]' : 'text-[#64748B]'}">
+            <button type="button" aria-current="${isWish?'page':'false'}" onclick="openWishlistPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isWish ? 'text-[#E53935]' : 'text-[#64748B]'}">
               <span class="relative">
                 ${ico('heart', 'w-[21px] h-[21px]', isWish ? 'currentColor' : 'none')}
                 ${wishCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#E53935] text-white text-[9.5px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
               </span>
               <span>Sevimlilar</span>
             </button>
-            <button type="button" onclick="openInvestModal()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors text-[#64748B]">
+            <button type="button" onclick="showPersonal()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors text-[#64748B]">
               <span class="relative">
                 ${ico('user', 'w-[21px] h-[21px]')}
                 ${isInvestor ? '<span class="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-[#08C4B6] ring-2 ring-white"></span>' : ''}
@@ -7642,6 +7699,135 @@
     }
     const storeKey='asaxiy.pdp.v2.1';
     const productKeys=Object.keys(PRODUCTS);
+    // Keep only product identifiers and selected options on this device.
+    const catalogVariants=new Map(HOME_CATALOG.filter(item=>!compactItems.has(item.id)).map(item=>[
+      item.id,item.pdpKey==='book'?'book-hardcover-uz-lat':[item.pdpKey,item.color,item.storage].join('-')
+    ]));
+    const cartIdentity=key=>catalogVariants.get(key)||key;
+    const cartMatch=key=>state.cart.find(i=>cartIdentity(i.key)===cartIdentity(key));
+
+    const viewedKey='asaxiy.viewed.1';
+    const profileDialog=()=>document.getElementById('personal-panel');
+    const viewedLabel=()=>pl('Yaqinda ko‘rilganlar','Недавно просмотренные');
+    function validVisit(v){
+      if(!v)return false;
+      if(compactItems.has(v.id))return true;
+      if(!productKeys.includes(v.id)||!Array.isArray(v.pair)||v.pair.length!==2)return false;
+      const p=PRODUCTS[v.id], [a,b]=v.pair;
+      return v.id==='book'?p.formats.some(f=>f.id===a)&&p.editions.some(e=>e.id===b&&(a!=='audio'||e.audioLabel)):
+        p.colors.some(c=>c.id===a)&&p.storages.some(t=>t.id===b);
+    }
+    function loadVisits(){
+      try{
+        const data=JSON.parse(localStorage.getItem(viewedKey));
+        if(data.enabled===false)return {enabled:false,list:[]};
+        return {enabled:true,list:data.list.filter(validVisit).slice(0,10)};
+      }catch{return {enabled:true,list:[]}}
+    }
+    const visits=loadVisits();
+    function saveVisits(){
+      try{localStorage.setItem(viewedKey,JSON.stringify(visits))}catch{}
+    }
+    function recordVisit(){
+      if(!visits.enabled||!['product','detail'].includes(state.page))return;
+      const id=state.page==='detail'?state.catalogId:state.productKey;
+      const pair=state.page==='detail'?null:selection(id);
+      const first=visits.list[0];
+      if(first?.id===id && String(first.pair)===String(pair))return;
+      visits.list=[{id,pair},...visits.list.filter(v=>v.id!==id)].slice(0,10);
+      saveVisits();
+    }
+    function visitInfo({id,pair}){
+      const item=compactItems.get(id);
+      if(item)return {title:item.title,image:item.images[0],price:item.price,group:item.pdpKey,category:item.category};
+      const p=PRODUCTS[id], [a,b]=pair;
+      if(id==='book'){
+        const f=p.formats.find(f=>f.id===a),e=p.editions.find(e=>e.id===b);
+        return {title:p.baseTitle+' · '+translateOrder(f.label)+' · '+translateOrder(a==='audio'?e.audioLabel:e.shortLabel),
+          price:f.price+(f.digital?e.deltaDigital:e.deltaPaper),image:PRODUCT_IMAGES.book.default[0],group:id,category:'books',digital:f.digital};
+      }
+      const color=p.colors.find(c=>c.id===a),storage=p.storages.find(s=>s.id===b);
+      return {title:p.baseTitle+' '+storage.label+' '+color.name,price:storage.price,image:PRODUCT_IMAGES[id][a][0],
+        group:id,category:{iphone:'smartphones',pad7:'tablets',macbook:'laptops'}[id],out:p.outOfStock};
+    }
+    function reopenVisit(index){
+      const v=visits.list[index];
+      if(!v)return;
+      if(profileDialog().open)profileDialog().close();
+      if(compactItems.has(v.id))return openHomeItem(v.id);
+      selectVariant(v.id,v.pair);
+      switchProduct(v.id);
+    }
+    function personalizedItems(){
+      if(!visits.enabled||!visits.list.length)return [];
+      const seen=new Set(visits.list.map(v=>v.id));
+      const related=visits.list.slice(0,5).map(visitInfo);
+      return HOME_CATALOG.filter(i=>!i.outOfStock && !seen.has(compactItems.has(i.id)?i.id:i.pdpKey)
+        && !state.cart.some(line=>line.key===i.id || (!compactItems.has(i.id)&&!line.bundleId&&line.productKey===i.pdpKey&&!compactItems.has(line.key))))
+        .map(item=>({item,score:related.reduce((total,v,n)=>total+(5-n)*(item.pdpKey===v.group?3:item.category===v.category?1:0),0)}))
+        .filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.item.reviews-a.item.reviews).map(x=>x.item);
+    }
+    function visitCards(){
+      return visits.list.map((v,n)=>{
+        const info=visitInfo(v);
+        return `<button class="visit-item" onclick="reopenVisit(${n})"><img alt="" src="${info.image}">
+          <span><span>${info.title}</span><b>${info.out?pl('Sotuvda yo‘q','Нет в наличии'):info.digital&&hasPlus()?pl('Plus bilan bepul','Бесплатно с Plus'):formatPrice(info.price)}</b></span></button>`;
+      }).join('');
+    }
+    function recentStrip(){
+      if(!visits.list.length)return '';
+      return `<section class="visit-strip"><div><h2>${viewedLabel()}</h2>
+        <button onclick="showPersonal(true)">${pl('Boshqarish','Управление')}</button></div>
+        <div class="visit-track" role="group" aria-label="${viewedLabel()}" tabindex="0">${visitCards()}</div></section>`;
+    }
+    function changeHistory(action){
+      if(action==='clear')visits.list=[];
+      else visits.enabled=!visits.enabled;
+      if(!visits.enabled)visits.list=[];
+      saveVisits();
+      if(state.homeCategory==='personal')state.homeCategory='all';
+      renderApp();
+      showPersonal(true);
+    }
+    function showPersonal(historyView=false){
+      if(state.profileMenuOpen){state.profileMenuOpen=false;renderApp()}
+      const dialog=profileDialog();
+      dialog.classList.toggle('small',isCompactMobile());
+      const action=(icon,label,fn)=>`<button class="account-link" onclick="profileDialog().close();${fn}">${ico(icon,'w-5 h-5')}${label}${plArrow()}</button>`;
+      dialog.innerHTML=`<header><h2 id="personal-title">${historyView?viewedLabel():pl('Kabinet','Кабинет')}</h2>
+        <button aria-label="${pl('Yopish','Закрыть')}" onclick="profileDialog().close()">${ico('x','w-5 h-5')}</button></header>
+        ${historyView?`<p>${pl('Oxirgi 10 ta mahsulot shu brauzerda saqlanadi. Tavsiyalar so‘nggi 5 ta mahsulotga asoslanadi. O‘chirsangiz, tarix ham tozalanadi.','В этом браузере сохраняются последние 10 товаров. Рекомендации основаны на последних пяти. Отключение очистит историю.')}</p>
+          <label><input type="checkbox" ${visits.enabled?'checked':''} onchange="changeHistory('toggle')">${pl('Tarix va tavsiyalar','История и рекомендации')}</label>
+          ${visits.list.length?`<button class="visit-clear" onclick="changeHistory('clear')">${pl('Tarixni tozalash','Очистить историю')}</button>${visitCards()}`:`<p>${pl('Ko‘rish tarixi bo‘sh','История пуста')}</p>`}`:
+        `<strong>Jasur · ${hasPlus()?'Plus · '+plInfo():pl('Oddiy xaridor','Покупатель')}</strong>
+          ${action('user','Asaxiy Plus','openPlus()')}
+          ${action('gem','Asaxiy Invest','openInvestModal()')}
+          ${action('library',shelfName(),'openShelf()')}
+          ${action('scale',pl('Taqqoslash','Сравнение'),'openComparePage()')}
+          <button class="account-link" onclick="showPersonal(true)">${ico('eye','w-5 h-5')}${viewedLabel()}${plArrow()}</button>`}`;
+      if(!dialog.open)dialog.showModal();
+      dialog.scrollTop=0;
+    }
+    function mobileBack(){
+      if(history.state?.withinShop)history.back();else openHomePage();
+    }
+    function mobileDock(prod,pricing){
+      if(state.mobileCatalogOpen)return renderMobileTabBar();
+      if(state.page==='product')return renderMobileBottomBar(prod,pricing);
+      const detail=state.page==='detail';
+      const totals=state.page==='cart'?getCartTotals():null;
+      if(!detail&&!totals?.count)return renderMobileTabBar();
+      const item=detail?compactItems.get(state.catalogId):null;
+      const inCart=detail&&state.cart.some(i=>i.key===item.id);
+      const amount=detail?item.price:orderQuote({lines:totals.selected,method:totals.selected.some(i=>!i.digital)?'courier':'digital',
+        payment:state.cartTab==='installment'?'asaxiy':'card',zone:getDeliveryZone(),months:state.cartMonths}).total;
+      const handler=detail?(inCart?'openCartPage()':`addHomeItemToCart('${item.id}')`):'checkoutCart()';
+      return `<div class="reach-bar ${isSimulatedMobile()?'absolute':'fixed'}">
+        <button class="reach-back" aria-label="${pl('Orqaga','Назад')}" onclick="mobileBack()">${ico('chevronLeft','w-5 h-5')}</button>
+        <b>${formatPrice(amount)}</b><button class="reach-main" onclick="${handler}">${detail?(inCart?pl('Savatga o‘tish','В корзину'):pl('Savatchaga','Добавить')):pl('Rasmiylashtirish','Оформить')}</button>
+        ${!detail?renderMobileTabBar():''}</div>`;
+    }
+
     function savePreferences() {
       const {cart,wishlist,compared,userMode,lang}=state;
       try {
@@ -7677,7 +7863,7 @@
       const prev=history.state;
       if(prev?.pdp && prev.key!==route.key) {
         history.replaceState({...prev,y:document.querySelector('.mobile-scroll-area')?.scrollTop ?? window.scrollY},'');
-        history.pushState(route,'');
+        history.pushState({...route,withinShop:true},'');
       } else history.replaceState({...prev,...route},'');
     }
     function restoreRoute(r) {
@@ -7693,6 +7879,7 @@
       stopAudio();
       document.getElementById('lightbox-modal').classList.add('hidden');
       document.body.style.overflow='';
+      if(profileDialog().open)profileDialog().close();
       if(bookDialog().open)bookDialog().close();
       if(orderDialog().open)closeModal('quickbuy-modal');
       restoreRoute(e.state);
@@ -7701,12 +7888,17 @@
       area.scrollTo({top:e.state.y||0,behavior:'instant'});
     });
 
+    let previousView='';
     function renderApp(fromHistory = false) {
+      const viewStamp=routeKey()+(state.page==='product'?selection(state.productKey).join(':'):'');
+      if(viewStamp!==previousView)recordVisit();
+      previousView=viewStamp;
       savePreferences();
       if (fromHistory !== true) syncRoute();
       railObserver.disconnect();
       const savedRails = new Map(Array.from(document.querySelectorAll('.shelf-track'),
         t => [t.id + t.dataset.filter, Math.round(t.scrollLeft / (cardStride(t) || 1))]));
+      const visitScroll=document.querySelector('.visit-track')?.scrollLeft;
       const mobileScroll = document.querySelector('.mobile-scroll-area')?.scrollTop;
       const viewKey = routeKey();
       const sameView = document.getElementById('app-root').dataset.view===viewKey;
@@ -7786,13 +7978,13 @@
               ${mainView}
               ${renderSiteFooter()}
             </div>
-            ${state.page === 'product' && !state.mobileCatalogOpen ? renderMobileBottomBar(prod, pricing) : renderMobileTabBar()}
+            ${mobileDock(prod,pricing)}
             ${renderMobileCatalogDrawer()}
           </div>`;
       } else if (isMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
-        root.innerHTML = `${renderSnowfallLayer(false)}${renderHeader()}${mainView}${renderSiteFooter()}${state.page === 'product' && !state.mobileCatalogOpen ? renderMobileBottomBar(prod, pricing) : renderMobileTabBar()}${renderMobileCatalogDrawer()}`;
+        root.innerHTML = `${renderSnowfallLayer(false)}${renderHeader()}${mainView}${renderSiteFooter()}${mobileDock(prod,pricing)}${renderMobileCatalogDrawer()}`;
       } else {
         wrapper.className = 'w-full min-h-screen overflow-x-clip';
         root.innerHTML = `${renderSnowfallLayer(false)}${renderHeader()}${mainView}${renderSiteFooter()}`;
@@ -7803,6 +7995,7 @@
       if (state.lightboxOpen) renderLightbox();
       applyGlobalLanguage();
       initShelves(savedRails);
+      if(visitScroll&&sameView&&root.querySelector('.visit-track'))root.querySelector('.visit-track').scrollLeft=visitScroll;
       if (mobileScroll && simulatedMobile && sameView) document.querySelector('.mobile-scroll-area').scrollTop = mobileScroll;
       if (state.catalogOpen) syncMegaCatPill(state.activeCatalogId, true);
       updateStickyScrollUI();
@@ -8020,7 +8213,7 @@
     function addHomeItemToCart(itemId,silent=false) {
       const item = HOME_CATALOG.find(i => i.id === itemId);
       if (!item || item.outOfStock) return;
-      const existing = state.cart.find(c => c.key === item.id);
+      const existing = cartMatch(item.id);
       if (existing) {
         existing.qty += 1;
       } else {
@@ -8044,7 +8237,7 @@
     }
 
     function stepHomeItemQty(itemId, delta) {
-      const idx = state.cart.findIndex(c => c.key === itemId);
+      const idx = state.cart.indexOf(cartMatch(itemId));
       if (idx === -1) return;
       state.cart[idx].qty += delta;
       if (state.cart[idx].qty <= 0) {
@@ -8356,6 +8549,7 @@
     }
 
     function toggleProfileMenu() {
+      if(isCompactMobile())return showPersonal();
       state.profileMenuOpen = !state.profileMenuOpen;
       state.catalogOpen = false;
       state.cityPopoverOpen = false;
@@ -8664,7 +8858,7 @@
       const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
       const pricing = getPricingFor(prod.id);
       if(pricing.isDigital && hasPlus()){if(!silent)openPlus('books');return;}
-      const existing = state.cart.find(i => i.key === pricing.variantKey);
+      const existing = cartMatch(pricing.variantKey);
       if (existing) existing.qty += 1;
       else {
         state.cart.push({
@@ -9317,7 +9511,7 @@
       const isPhoto = state.lightboxMode === 'photo';
       const isGrid = state.lightboxMode === 'grid';
       const isVideo = state.lightboxMode === 'video';
-      const currentCartItem = state.cart.find(i => i.key === pricing.variantKey);
+      const currentCartItem = cartMatch(pricing.variantKey);
 
       document.getElementById('lightbox-counter').textContent = isVideo ? 'Video' : isGrid ? `Setka (${count})` : `${state.activeThumb + 1} / ${count}`;
       document.getElementById('lightbox-title').textContent = getTitle();
@@ -9503,7 +9697,7 @@
 
     // Klaviatura boshqaruvi (Lightbox va Popoverlar)
     document.addEventListener('keydown', e => {
-      if(bookDialog().open||orderDialog().open)return;
+      if(profileDialog().open||bookDialog().open||orderDialog().open)return;
       if (e.key === 'Escape') {
         if (state.lightboxOpen) {
           if (state.lightboxMode === 'grid') setLightboxMode('photo');

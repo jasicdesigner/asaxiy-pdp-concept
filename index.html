@@ -446,6 +446,51 @@
       background: #007C7C;
       color: #ffffff;
     }
+    /* V2.2 — header and catalog */
+    #site-sticky-header {background:#fff}
+    #site-sticky-header [data-catalog] {background:#edf4ff;color:#0058ce;box-shadow:none}
+    #site-sticky-header [data-catalog]:is(:hover,[aria-expanded=true]) {background:#dceaff}
+    #site-sticky-header form {background:#f6f8fc;border:1px solid #c9d5e6;padding:3px;gap:2px}
+    #site-sticky-header form:focus-within {background:white;border-color:#006bff;box-shadow:0 0 0 3px #006bff20}
+    #site-sticky-header form input::placeholder {color:#58677c;opacity:1}
+    #site-sticky-header form>span {color:#536987;padding-left:10px}
+    #site-sticky-header form button[type=submit] {border-radius:9px;background:#0061e6;color:white;padding-inline:18px}
+    #site-sticky-header form button[type=submit]:hover {background:#004fbe}
+    #site-sticky-header[data-size=small] form {height:46px;font-size:16px}
+    #site-sticky-header[data-size=small] form button[type=submit] {display:grid;place-items:center;width:44px;height:100%;padding:0}
+    #site-sticky-header button:focus-visible,[data-home-card] button:focus-visible {outline:2px solid #005bd9;outline-offset:-2px;opacity:1}
+    #site-sticky-header button[aria-current=page]:not([onclick="openWishlistPage()"]) {color:#0056cb;background:#edf4ff}
+    @media(min-width:768px) and (max-width:1000px){
+      #site-sticky-header[data-size=wide] [data-catalog] {padding-inline:12px}
+      #site-sticky-header[data-size=wide] [data-catalog] span {display:none}
+    }
+    [data-home-card] {container-type:inline-size;min-width:0;transition:border-color .18s,box-shadow .18s}
+    [data-home-card]:focus-within {border-color:#80afff}
+    [data-home-card] .sku-discount {background:#ffede5;color:#a33308;box-shadow:none}
+    [data-home-card] .sku-title {font-size:15px;font-weight:550;line-height:1.35;height:2.7em;min-height:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    [data-home-card] .sku-price {margin-top:12px;font-variant-numeric:tabular-nums}
+    [data-home-card] .sku-price>div:first-child span {font-size:clamp(15px,9cqi,20px);font-weight:750;letter-spacing:-.035em}
+    [data-home-card] .sku-price>div:last-child {height:17px;font-size:12px}
+    .sku-benefit {min-height:20px;color:#43536a;font-size:13px;line-height:20px;font-weight:500}
+    .sku-benefit .pl-note {font-size:inherit;line-height:inherit}
+    .sku-action>button,.sku-action>div {min-height:44px;box-shadow:none;border-radius:11px;font-size:14px}
+    .sku-action>button[onclick^="addHome"] {background:#0061e6}
+    .sku-action>button[onclick^="addHome"]:hover {background:#0052c9}
+    .sku-action>div>button {min-width:40px;min-height:42px}
+    [data-home-card] button[onclick^="toggleWishlist"] {width:36px;height:36px}
+    [data-home-card] button[onclick^="toggleCompare"]:focus-visible {pointer-events:auto}
+    @media (hover:none) {
+      [data-home-card] button[onclick^="toggleCompare"] {opacity:1;pointer-events:auto}
+    }
+    @container (max-width:190px) {
+      [data-home-card] .sku-title {font-size:13px}
+      .sku-benefit {font-size:11px;line-height:16px;min-height:16px}
+      [data-home-card] .sku-price {margin-top:8px}
+      .sku-action>button {font-size:12px;gap:4px}
+      .sku-action>div>button {min-width:34px}
+      .sku-action>div>button:nth-child(2) {min-width:0;padding-inline:0}
+      .sku-benefit {overflow-wrap:anywhere}
+    }
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -797,7 +842,7 @@
       'Asaxiy Invest — 2% keshbek': 'Asaxiy Invest — 2% кэшбэк',
       'Olib ketish punktlari': 'Пункты выдачи',
       'Bo‘limlar': 'Категории',
-      'Mahsulot, brend yoki artikul bo‘yicha qidirish...': 'Поиск по товару, бренду или артикулу...',
+      'Mahsulot, brend yoki artikul': 'Товар, бренд или артикул',
       'Mahsulot yoki artikul qidirish...': 'Поиск товара или артикула...',
       'Rasm orqali qidirish': 'Поиск по фото',
       'Qidirish': 'Найти',
@@ -3810,7 +3855,7 @@
         `}
 
         <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
-        <header id="site-sticky-header" class="sticky ${stickyTopCls} bg-white/95 backdrop-blur-md border-b border-[#E4E8EF] transition-shadow duration-200">
+        <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white/95 backdrop-blur-md border-b border-[#E4E8EF] transition-shadow duration-200">
           <div class="${isMobile ? 'px-3.5 pt-2 pb-2' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[74px]'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
             <div class="flex items-center gap-3.5 shrink-0">
@@ -3819,7 +3864,7 @@
               </button>
               ${hasPlus() ? `<button class="pl-brand" onclick="openPlus()" aria-label="Asaxiy Plus">${plusBadge(isMobile ? 21 : 23, isMobile)}</button>` : ''}
               ${!isMobile ? `
-                <button onclick="event.stopPropagation(); toggleCatalog()" aria-expanded="${state.catalogOpen}" class="h-12 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-[15px] inline-flex items-center gap-2 transition-all shadow-sm">
+                <button data-catalog aria-label="${pl('Bo‘limlar','Каталог')}" onclick="event.stopPropagation(); toggleCatalog()" aria-expanded="${state.catalogOpen}" class="h-12 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-[15px] inline-flex items-center gap-2 transition-all shadow-sm">
                   ${ico(state.catalogOpen ? 'x' : 'menu', 'w-5 h-5')}
                   <span>Bo‘limlar</span>
                 </button>
@@ -3831,10 +3876,7 @@
               <div class="flex-1 max-w-2xl relative" onclick="event.stopPropagation()">
                 <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="flex items-center h-12 rounded-xl bg-[#F5F7FA] border-[1.5px] border-[#E4E8EF] focus-within:bg-white focus-within:border-[#006BFF] focus-within:ring-4 focus-within:ring-[#006BFF]/10 transition-all overflow-hidden">
                   <span class="pl-4 text-[#94A3B8] flex items-center">${ico('search', 'w-5 h-5')}</span>
-                  <input id="header-search-input" type="text" onfocus="openSearchDropdown()" oninput="filterSearchSuggestions(this.value)" placeholder="Mahsulot, brend yoki artikul bo‘yicha qidirish..." class="flex-1 h-full px-3 bg-transparent text-[15px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none min-w-0" autocomplete="off" />
-                  <button type="button" onclick="showToast('Rasm orqali vizual qidiruv — kamera / fayl tanlash')" title="Rasm orqali qidirish" aria-label="Rasm orqali qidirish" class="w-11 h-full text-[#64748B] hover:text-[#006BFF] flex items-center justify-center transition-colors shrink-0">
-                    ${ico('camera', 'w-5 h-5')}
-                  </button>
+                  <input id="header-search-input" aria-label="${pl('Mahsulot qidirish','Поиск товара')}" type="search" onfocus="openSearchDropdown()" oninput="filterSearchSuggestions(this.value)" placeholder="Mahsulot, brend yoki artikul" class="flex-1 h-full px-3 bg-transparent text-[15px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none min-w-0" autocomplete="off" />
                   <button type="submit" class="h-full px-6 bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm tracking-wide transition-colors shrink-0">
                     Qidirish
                   </button>
@@ -3851,23 +3893,23 @@
             <!-- O‘ng: Desktop’da 4 tugma, Mobil’da toza Taqqoslash + Profil (qolganlari pastki Tab Bar’da) -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
               ${!isMobile ? `
-                <button onclick="openComparePage()" class="relative px-3 py-1.5 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF] font-semibold' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF] font-medium'} flex flex-col items-center gap-1 text-xs transition-colors">
+                <button onclick="openComparePage()" aria-label="Taqqoslash" aria-current="${state.page==='compare'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF] font-semibold' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF] font-medium'} flex flex-col items-center gap-1 text-xs transition-colors">
                   ${ico('scale', 'w-[22px] h-[22px]')}
                   <span>Taqqoslash</span>
                   ${compareCount > 0 ? `<span class="absolute top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#006BFF] text-white text-[10px] font-bold flex items-center justify-center">${compareCount}</span>` : ''}
                 </button>
-                <button onclick="openWishlistPage()" class="relative px-3 py-1.5 rounded-xl ${state.page === 'wishlist' ? 'bg-[#FEF2F2] text-[#E53935] font-semibold' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#E53935] font-medium'} flex flex-col items-center gap-1 text-xs transition-colors">
+                <button onclick="openWishlistPage()" aria-label="Sevimlilar" aria-current="${state.page==='wishlist'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'wishlist' ? 'bg-[#FEF2F2] text-[#E53935] font-semibold' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#E53935] font-medium'} flex flex-col items-center gap-1 text-xs transition-colors">
                   ${ico('heart', 'w-[22px] h-[22px]', state.page === 'wishlist' ? 'currentColor' : 'none')}
                   <span>Sevimlilar</span>
                   ${wishCount > 0 ? `<span class="absolute top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E53935] text-white text-[10px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
                 </button>
-                <button onclick="openCartPage()" aria-label="Savatcha" class="relative px-3 py-1.5 rounded-xl ${state.page === 'cart' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF]'} flex flex-col items-center gap-1 text-xs font-semibold transition-colors">
+                <button onclick="openCartPage()" aria-label="Savatcha" aria-current="${state.page==='cart'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'cart' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF]'} flex flex-col items-center gap-1 text-xs font-semibold transition-colors">
                   ${ico('cart', 'w-[22px] h-[22px]')}
                   <span>Savatcha</span>
                   ${cartCount > 0 ? `<span class="absolute top-0.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#006BFF] text-white text-[10px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
                 </button>
               ` : `
-                <button onclick="openComparePage()" aria-label="Taqqoslash" class="relative w-9 h-9 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'bg-[#F2F5F9] text-[#475569]'} flex items-center justify-center transition-colors">
+                <button onclick="openComparePage()" aria-label="Taqqoslash" aria-current="${state.page==='compare'?'page':'false'}" class="relative w-9 h-9 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'bg-[#F2F5F9] text-[#475569]'} flex items-center justify-center transition-colors">
                   ${ico('scale', 'w-[18px] h-[18px]')}
                   ${compareCount > 0 ? `<span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center">${compareCount}</span>` : ''}
                 </button>
@@ -3920,9 +3962,8 @@
             <!-- Mobil qidiruv qatori (Logo bilan birga tepada saqlanadi) -->
             <div class="px-3.5 pb-2.5">
               <form onsubmit="event.preventDefault(); showToast('Qidiruv natijalari — demo');" class="flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
-                <span class="pl-3 text-[#94A3B8]">${ico('search', 'w-[18px] h-[18px]')}</span>
-                <input type="text" placeholder="Mahsulot yoki artikul qidirish..." aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-2.5 bg-transparent text-[13.5px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none min-w-0" />
-                <button type="button" onclick="showToast('Rasm orqali qidiruv — kamera')" title="Rasm orqali qidirish" aria-label="Rasm orqali qidirish" class="w-10 h-full text-[#64748B] hover:text-[#006BFF] flex items-center justify-center shrink-0">${ico('camera', 'w-[18px] h-[18px]')}</button>
+                <input type="search" enterkeyhint="search" placeholder="Mahsulot, brend yoki artikul" aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-3 bg-transparent min-w-0 focus:outline-none" />
+                <button type="submit" aria-label="${pl('Qidirish','Поиск')}">${ico('search','w-5 h-5')}</button>
               </form>
             </div>
           ` : `
@@ -6446,7 +6487,7 @@
       const topBadgeHtml = item.outOfStock
         ? `<span class="px-2 py-0.5 rounded-lg bg-[#64748B] text-white text-[11px] font-bold">Sotuvda yo‘q</span>`
         : discountPct > 0
-          ? `<span class="px-2 py-0.5 rounded-lg ${state.theme === 'newyear' ? 'bg-[#bd233c]' : 'bg-[#F26500]'} text-white text-[11px] font-extrabold shadow-[0_4px_10px_-4px_rgba(242,101,0,0.45)]">−${discountPct}%</span>`
+          ? `<span class="px-2 py-0.5 rounded-lg ${state.theme === 'newyear' ? 'bg-[#bd233c]' : 'sku-discount'} text-white text-[11px] font-extrabold shadow-[0_4px_10px_-4px_rgba(242,101,0,0.45)]">−${discountPct}%</span>`
           : item.badge?.type === 'top'
             ? `<span class="px-2 py-0.5 rounded-lg bg-[#0F172A] text-white text-[11px] font-extrabold">TOP</span>`
             : item.badge?.type === 'new'
@@ -6454,7 +6495,7 @@
               : '';
 
       return `
-        <article data-home-card="${item.id}" class="group bg-white rounded-2xl border border-[#E6EAF0] hover:border-[#CBD5E1] hover:shadow-[0_14px_32px_-18px_rgba(15,23,42,0.18)] transition-all duration-200 flex flex-col overflow-hidden">
+        <article data-home-card="${item.id}" data-size="${isMobile ? 'small' : 'wide'}" class="group bg-white rounded-2xl border border-[#E6EAF0] hover:border-[#CBD5E1] hover:shadow-[0_14px_32px_-18px_rgba(15,23,42,0.18)] transition-all duration-200 flex flex-col overflow-hidden">
           <!-- 1. Sof oq rasm sahnasi + Hover-galereya -->
           <div class="relative aspect-square bg-white border-b border-[#F1F5F9] ${isMobile ? 'p-2.5' : 'p-4'} flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage(this, '${item.id}', 0)">
             ${topBadgeHtml ? `<div class="absolute ${isMobile ? 'top-2 left-2' : 'top-2.5 left-2.5'} z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
@@ -6485,32 +6526,11 @@
             ` : ''}
           </div>
 
-          <!-- 2. Narx-birinchi (Price-First) toza ma’lumot bloki -->
+          <!-- 2. Nomi, reytingi, narxi va xarid shartlari -->
           <div class="${isMobile ? 'p-2.5 gap-2' : 'p-3.5 gap-2.5'} flex-1 flex flex-col justify-between">
             <div class="${isMobile ? 'space-y-1' : 'space-y-1.5'}">
-              <!-- Narx (Barcha asosiy narxlar qora rangda) -->
-              <div>
-                <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="${isMobile ? 'text-[15px]' : 'text-[18px]'} leading-tight font-extrabold tracking-[-0.02em] ${item.outOfStock ? 'text-[#64748B]' : 'text-[#0F172A]'}">${formatPrice(item.price)}</span>
-                </div>
-                ${item.oldPrice ? `<div class="${isMobile ? 'text-[11px]' : 'text-xs'} text-[#94A3B8] line-through leading-snug mt-0.5">${formatPrice(item.oldPrice)}</div>` : `<div class="${isMobile ? 'h-[15px]' : 'h-[18px]'}"></div>`}
-              </div>
-
-              <!-- Tinch nasiya yoki Asaxiy Invest keshbek signali (og‘ir ramkasiz!) -->
-              ${!item.outOfStock ? (hasPlus() ? `
-                <div class="pl-note">${plusBadge(14,true)}<span>+${formatNum(cashback)} ${pl('keshbek','кешбэка')}</span></div>
-              ` : `
-                <div class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#F3F6FA] text-[#475569] ${isMobile ? 'text-[10.5px]' : 'text-[11.5px]'} font-semibold max-w-full">
-                  <span class="truncate">${item.bookFormats ? 'Qog‘oz · Audio · Elektron' : `${formatPrice(inst12.monthly)} × 12 oy`}</span>
-                </div>
-              `) : `
-                <div class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#64748B] ${isMobile ? 'text-[10.5px]' : 'text-[11.5px]'} font-semibold">
-                  <span>Sotuvda yo‘q</span>
-                </div>
-              `}
-
               <!-- Mahsulot nomi -->
-              <button type="button" onclick="openHomeItem('${item.id}')" class="block w-full text-left ${isMobile ? 'text-[12.5px] min-h-[2.1rem]' : 'text-sm min-h-[2.4rem]'} font-semibold text-[#0F172A] group-hover:text-[#006BFF] leading-[1.32] line-clamp-2 transition-colors">
+              <button type="button" onclick="openHomeItem('${item.id}')" title="${item.title}" class="sku-title block w-full text-left ${isMobile ? 'text-[12.5px] min-h-[2.1rem]' : 'text-sm min-h-[2.4rem]'} font-semibold text-[#0F172A] group-hover:text-[#006BFF] leading-[1.32] line-clamp-2 transition-colors">
                 ${item.title}
               </button>
 
@@ -6526,10 +6546,23 @@
                   <span class="text-[#64748B] truncate">Yangi mahsulot</span>
                 `}
               </div>
+              <div class="sku-price">
+                <div class="flex items-baseline gap-1.5 flex-wrap">
+                  <span class="${isMobile ? 'text-[15px]' : 'text-[18px]'} leading-tight font-extrabold tracking-[-0.02em] ${item.outOfStock ? 'text-[#64748B]' : 'text-[#0F172A]'}">${formatPrice(item.price)}</span>
+                </div>
+                ${item.oldPrice ? `<div class="${isMobile ? 'text-[11px]' : 'text-xs'} text-[#64748B] line-through leading-snug mt-0.5">${formatPrice(item.oldPrice)}</div>` : `<div class="${isMobile ? 'h-[15px]' : 'h-[18px]'}"></div>`}
+              </div>
+
+              <div class="sku-benefit">
+              ${!item.outOfStock ? (hasPlus() ? `
+                <div class="pl-note">${plusBadge(14,true)}<span>+${formatNum(cashback)} ${pl('keshbek','кешбэка')}</span></div>
+              ` : `
+                <span>${item.bookFormats ? pl('Qog‘oz · Audio · Elektron','Бумага · Аудио · Электро') : formatNum(inst12.monthly)+pl(' so‘m × 12 oy',' сум × 12 мес.')}</span>
+              `) : ''}
+              </div>
             </div>
 
-            <!-- 3. Yagona aniq harakat tugmasi (Savatchaga <-> jonli − 1 + stepper) -->
-            <div class="pt-0.5">
+            <div class="sku-action">
               ${item.outOfStock ? `
                 <button type="button" onclick="toggleRestockAlert('${item.pdpKey}')" class="w-full ${isMobile ? 'h-9 text-xs' : 'h-10 text-[13px]'} rounded-xl border font-bold flex items-center justify-center gap-1.5 transition-all ${isAlertActive ? 'bg-[#F0FAF9] border-[#C7E8E5] text-[#007C7C]' : 'bg-[#F8FAFC] hover:bg-[#EDF4FF] border-[#E4E8EF] hover:border-[#006BFF]/40 text-[#334155] hover:text-[#006BFF]'}">
                   ${ico(isAlertActive ? 'check' : 'bell', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
@@ -6546,7 +6579,7 @@
                   </button>
                 </div>
               ` : `
-                <button type="button" onclick="addHomeItemToCart('${item.id}')" class="w-full ${isMobile ? 'h-9 text-xs' : 'h-10 text-[13.5px]'} rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.98] text-white font-bold flex items-center justify-center gap-1.5 transition-all shadow-[0_6px_14px_-8px_rgba(0,107,255,0.55)]">
+                <button type="button" aria-label="${pl('Savatchaga qo‘shish','В корзину')} — ${item.title}" onclick="addHomeItemToCart('${item.id}')" class="w-full ${isMobile ? 'h-9 text-xs' : 'h-10 text-[13.5px]'} rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.98] text-white font-bold flex items-center justify-center gap-1.5 transition-all shadow-[0_6px_14px_-8px_rgba(0,107,255,0.55)]">
                   ${ico('cart', isMobile ? 'w-3.5 h-3.5' : 'w-[17px] h-[17px]')}
                   <span>Savatchaga</span>
                 </button>

@@ -662,6 +662,14 @@
     }
     @media(max-width:360px){[data-thumb-nav] button {font-size:10px}.reach-bar b {font-size:12px}}
     @media(prefers-reduced-motion:reduce){.visit-item,.shelf-track,[data-thumb-nav] button {scroll-behavior:auto;transition:none}}
+    .shelf.compact .library-entry button {padding-inline:12px}
+    .why-picks {min-height:32px;margin-top:-6px;margin-bottom:10px}
+    @media(min-width:960px){
+      .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) {grid-auto-columns:calc((100% - var(--gap))/2)}
+      .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) article {flex-direction:row}
+      .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) article>div:first-child {width:44%;align-self:center;border:0}
+      .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) article>div:last-child {min-width:0;padding:20px}
+    }
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -6718,6 +6726,7 @@
       return `<section id="home-${key}-section" class="shelf ${mobile ? 'compact' : ''} ${expanded ? 'expanded' : ''}" aria-labelledby="title-${key}">
         <div class="shelf-head">
           <h2 id="title-${key}">${title}</h2>
+          ${key==='books'?`<div class="library-entry"><button aria-label="${shelfName()}" class="book-library" onclick="openShelf()">${ico('library','w-4 h-4')}${mobile?'':shelfName()}</button></div>`:''}
           <div class="shelf-actions">
             <button class="shelf-more" aria-controls="rail-${key}" aria-expanded="${expanded}" onclick="toggleShelf('${key}')">
               ${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (mobile ? (ru ? 'Все' : 'Barchasi') : (ru ? 'Смотреть все' : 'Barchasini ko‘rish'))}
@@ -7091,7 +7100,6 @@
             </button>
           </section>
 
-          <div class="library-entry"><button class="book-library" onclick="openShelf()">${ico('library','w-4 h-4')}${shelfName()}${plArrow()}</button></div>
           ${renderShelf('books', 'Asaxiy Books', booksShelf)}
           ${renderShelf('gadgets', state.lang === 'ru' ? 'Телефоны и гаджеты' : 'Telefonlar va gadjetlar',
             HOME_CATALOG.filter(it => ['smartphones','tablets','accessories'].includes(it.category)))}
@@ -7699,13 +7707,13 @@
     }
     const storeKey='asaxiy.pdp.v2.1';
     const productKeys=Object.keys(PRODUCTS);
-    // Keep only product identifiers and selected options on this device.
     const catalogVariants=new Map(HOME_CATALOG.filter(item=>!compactItems.has(item.id)).map(item=>[
       item.id,item.pdpKey==='book'?'book-hardcover-uz-lat':[item.pdpKey,item.color,item.storage].join('-')
     ]));
     const cartIdentity=key=>catalogVariants.get(key)||key;
     const cartMatch=key=>state.cart.find(i=>cartIdentity(i.key)===cartIdentity(key));
 
+    // Keep only product identifiers and selected options on this device.
     const viewedKey='asaxiy.viewed.1';
     const profileDialog=()=>document.getElementById('personal-panel');
     const viewedLabel=()=>pl('Yaqinda ko‘rilganlar','Недавно просмотренные');

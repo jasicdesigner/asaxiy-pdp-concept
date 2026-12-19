@@ -448,8 +448,8 @@
     }
     /* V2.2 — header and catalog */
     #site-sticky-header {background:#fff}
-    #site-sticky-header [data-catalog] {background:#edf4ff;color:#0058ce;box-shadow:none}
-    #site-sticky-header [data-catalog]:is(:hover,[aria-expanded=true]) {background:#dceaff}
+    #site-sticky-header [data-catalog] {background:#006BFF;color:#fff;box-shadow:none}
+    #site-sticky-header [data-catalog]:is(:hover,[aria-expanded=true]) {background:#0052CC}
     #site-sticky-header form {background:#f6f8fc;border:1px solid #c9d5e6;padding:3px;gap:2px}
     #site-sticky-header form:focus-within {background:white;border-color:#006bff;box-shadow:0 0 0 3px #006bff20}
     #site-sticky-header form input::placeholder {color:#58677c;opacity:1}
@@ -4170,8 +4170,8 @@
               ${HEADER_CATEGORIES.map(c => {
                 const isNySuper = isNY && c.id === 'super';
                 return `
-                  <button onclick="handleHeaderCategory('${c.id}')" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${isNySuper ? 'ny-sale' : c.id === 'super' ? 'sale-badge font-bold' : 'bg-[#F5F7FA] text-[#0F172A] hover:text-[#006BFF] font-medium'}">
-                    ${isNySuper ? ico('gift','w-4 h-4') : c.id === 'super' ? '<b>%</b>' : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-[18px] h-[18px] object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                  <button onclick="handleHeaderCategory('${c.id}')" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${isNySuper ? 'ny-sale' : 'bg-[#F5F7FA] text-[#0F172A] hover:text-[#006BFF] font-medium'}">
+                    ${isNySuper ? ico('gift','w-4 h-4') : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-[18px] h-[18px] object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
                     <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
                   </button>`;
               }).join('')}
@@ -4183,8 +4183,8 @@
               ${HEADER_CATEGORIES.map(c => {
                 const isNySuper = isNY && c.id === 'super';
                 return `
-                  <button onclick="handleHeaderCategory('${c.id}')" class="px-3 h-9 rounded-lg text-[14.5px] whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0 ${isNySuper ? 'ny-sale' : c.id === 'super' ? 'sale-badge font-bold' : 'font-medium text-[#0F172A] hover:text-[#006BFF]'}">
-                    ${isNySuper ? ico('gift','w-4 h-4') : c.id === 'super' ? '<b>%</b>' : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-6 h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                  <button onclick="handleHeaderCategory('${c.id}')" class="px-3 h-9 rounded-lg text-[14.5px] whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0 ${isNySuper ? 'ny-sale' : 'font-medium text-[#0F172A] hover:text-[#006BFF]'}">
+                    ${isNySuper ? ico('gift','w-4 h-4') : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-6 h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
                     <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
                   </button>`;
               }).join('')}

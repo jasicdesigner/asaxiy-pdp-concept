@@ -466,30 +466,55 @@
     }
     [data-home-card] {container-type:inline-size;min-width:0;transition:border-color .18s,box-shadow .18s}
     [data-home-card]:focus-within {border-color:#80afff}
-    [data-home-card] .sku-discount {background:#ffede5;color:#a33308;box-shadow:none}
-    [data-home-card] .sku-title {font-size:15px;font-weight:550;line-height:1.35;height:2.7em;min-height:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-    [data-home-card] .sku-price {margin-top:12px;font-variant-numeric:tabular-nums}
-    [data-home-card] .sku-price>div:first-child span {font-size:clamp(15px,9cqi,20px);font-weight:750;letter-spacing:-.035em}
-    [data-home-card] .sku-price>div:last-child {height:17px;font-size:12px}
-    .sku-benefit {min-height:20px;color:#43536a;font-size:13px;line-height:20px;font-weight:500}
-    .sku-benefit .pl-note {font-size:inherit;line-height:inherit}
-    .sku-action>button,.sku-action>div {min-height:44px;box-shadow:none;border-radius:11px;font-size:14px}
-    .sku-action>button[onclick^="addHome"] {background:#0061e6}
-    .sku-action>button[onclick^="addHome"]:hover {background:#0052c9}
-    .sku-action>div>button {min-width:40px;min-height:42px}
-    [data-home-card] button[onclick^="toggleWishlist"] {width:36px;height:36px}
-    [data-home-card] button[onclick^="toggleCompare"]:focus-visible {pointer-events:auto}
-    @media (hover:none) {
-      [data-home-card] button[onclick^="toggleCompare"] {opacity:1;pointer-events:auto}
+    [data-home-card] .sku-discount {display:inline-flex;align-items:center;background:#c31b3a;color:white;padding:3px 8px;line-height:1.2;font-size:11px;font-weight:750;border-radius:20px;box-shadow:0 2px 5px #ab143326}
+    [data-home-card] .sku-tools button {width:34px;height:34px;opacity:1;background:#ffffffed;box-shadow:0 1px 4px #162c4f0b;border:1px solid #e9edf3}
+    [data-home-card] .sku-tools button[aria-pressed=false]:not(:hover) {color:#65758c}
+    [data-home-card] .sku-tools button[aria-pressed=true] {border-color:transparent;background:#edf5ff}
+    [data-home-card] .sku-tools button[aria-pressed=true]:first-child {background:#fff1f2}
+    .sku-body {display:flex;flex-direction:column;flex:1;min-width:0;padding:14px}
+    .sku-price {font-size:clamp(16px,8.4cqi,20px);font-weight:800;line-height:1.2;letter-spacing:-.035em;color:#0f172a;font-variant-numeric:tabular-nums}
+    .sku-price del,.sku-price .no-sale {display:block;height:17px;margin-top:2px;font-size:12px;line-height:17px;font-weight:500;letter-spacing:0;color:#68758a}
+    .sku-instalment {align-self:flex-start;max-width:100%;border-radius:6px;border:1px solid #ff9b63;background:#fff9f4;color:#ac4207;font-size:12px;font-weight:650;line-height:16px;padding:2px 7px;margin-top:6px}
+    .sku-instalment.invest {background:#effbf9;border-color:#8ed5c9;color:#006c64}
+    .sku-instalment.unavailable {visibility:hidden;min-height:22px}
+    [data-home-card] .sku-title {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;width:100%;margin-top:7px;font-size:14px;font-weight:650;line-height:1.32;height:2.64em;color:#152239}
+    [data-home-card] .sku-title:hover {color:#005ad7}
+    .sku-rating {display:flex;align-items:center;gap:5px;min-height:18px;margin:5px 0 0;font-size:12px;color:#637186}
+    .sku-rating b {color:#26354b}
+    .sku-benefit .pl-note {margin-top:4px;font-size:12px;line-height:17px;flex-wrap:wrap}
+    .sku-action {display:flex;gap:8px;margin-top:auto;padding-top:12px}
+    .sku-action>button,.sku-action>div {min-height:44px;border-radius:11px;box-shadow:none;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;font-size:14px;font-weight:650;line-height:1.2}
+    .sku-action>div {justify-content:space-between}
+    .sku-action>div>button {min-width:38px;min-height:42px}
+    .sku-action .sku-buy {background:#0063ec;color:white;padding:6px 5px;letter-spacing:-.01em}
+    .sku-action .sku-buy:hover {background:#0051c9}
+    .sku-action .sku-cart {background:#eaf3ff;color:#005fdf;flex:0 0 44px}
+    .sku-action .sku-cart:hover {background:#d6e9ff}
+    .sku-action button {transition:background-color .16s}
+    .sku-action button:active {transform:scale(.98)}
+    [data-home-card][data-size=small] .sku-tools {gap:2px;right:4px;top:4px}
+    [data-home-card][data-size=small] .sku-tools button {width:38px;height:38px}
+    [data-home-card][data-size=small] [data-home-image] {width:78%;height:78%}
+    @container (max-width:150px) {
+      .sku-action .sku-buy {padding-inline:1px}
     }
-    @container (max-width:190px) {
+    .sku-short {display:none}
+    @container (max-width:224px) {
+      .sku-body {padding:11px}
+      .sku-action {gap:6px}
+      .sku-buy .sku-short {display:inline}
+      .sku-buy .sku-long {display:none}
+      .sku-action>button {font-size:13px}
+    }
+    @container (max-width:186px) {
+      .sku-body {padding:10px}
       [data-home-card] .sku-title {font-size:13px}
-      .sku-benefit {font-size:11px;line-height:16px;min-height:16px}
-      [data-home-card] .sku-price {margin-top:8px}
-      .sku-action>button {font-size:12px;gap:4px}
+      .sku-price {font-size:clamp(13px,10cqi,16px)}
+      .sku-price del,.sku-rating,.sku-benefit .pl-note {font-size:11px}
+      .sku-instalment {font-size:clamp(10px,7cqi,12px);padding:2px 4px;letter-spacing:-.03em}
+      .sku-action>button {font-size:12px}
       .sku-action>div>button {min-width:34px}
       .sku-action>div>button:nth-child(2) {min-width:0;padding-inline:0}
-      .sku-benefit {overflow-wrap:anywhere}
     }
     .order-perks {align-items:flex-start;gap:9px;padding:12px}
     .order-perks>svg {align-self:center}
@@ -6584,6 +6609,15 @@
       return `${h}:${m}:${r}`;
     }
 
+    function buyCatalogItem(id) {
+      const item=HOME_CATALOG.find(i=>i.id===id);
+      if(!item || item.outOfStock)return;
+      // Purchase the displayed variant, independent of the last PDP selection.
+      const variant=item.bookFormats?pl('Qog‘oz · Lotin','Бумажная · Латиница'):
+        item.category==='accessories'?'':item.storage+' GB';
+      beginOrder([{key:id,productKey:item.pdpKey,title:item.title,price:item.price,variant,qty:1}],false,'cash');
+    }
+
     function renderHomeProductCard(item) {
       const isInvestor = state.userMode === 'investor';
       const isMobile = isCompactMobile();
@@ -6614,13 +6648,13 @@
           <div class="relative aspect-square bg-white border-b border-[#F1F5F9] ${isMobile ? 'p-2.5' : 'p-4'} flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage(this, '${item.id}', 0)">
             ${topBadgeHtml ? `<div class="absolute ${isMobile ? 'top-2 left-2' : 'top-2.5 left-2.5'} z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
 
-            <!-- Yuqori o‘ng: Sevimlilar (+ desktop’da hover Taqqoslash) -->
-            <div class="absolute ${isMobile ? 'top-2 right-2' : 'top-2.5 right-2.5'} z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
+            <!-- Sevimlilar va taqqoslash -->
+            <div class="sku-tools absolute ${isMobile ? 'top-2 right-2' : 'top-2.5 right-2.5'} z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
               <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isWished ? 'text-[#E53935]' : 'text-[#64748B] hover:text-[#E53935]'}">
                 ${ico('heart', isMobile ? 'w-[15px] h-[15px]' : 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
               </button>
-              ${!isMobile && !compactItems.has(item.id) ? `
-                <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF] opacity-0 group-hover:opacity-100 focus-visible:opacity-100'}">
+              ${!compactItems.has(item.id) ? `
+                <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
                   ${ico('scale', 'w-[16px] h-[16px]')}
                 </button>
               ` : ''}
@@ -6640,42 +6674,18 @@
             ` : ''}
           </div>
 
-          <!-- 2. Nomi, reytingi, narxi va xarid shartlari -->
-          <div class="${isMobile ? 'p-2.5 gap-2' : 'p-3.5 gap-2.5'} flex-1 flex flex-col justify-between">
-            <div class="${isMobile ? 'space-y-1' : 'space-y-1.5'}">
-              <!-- Mahsulot nomi -->
-              <button type="button" onclick="openHomeItem('${item.id}')" title="${item.title}" class="sku-title block w-full text-left ${isMobile ? 'text-[12.5px] min-h-[2.1rem]' : 'text-sm min-h-[2.4rem]'} font-semibold text-[#0F172A] group-hover:text-[#006BFF] leading-[1.32] line-clamp-2 transition-colors">
-                ${item.title}
-              </button>
-
-              <!-- Halol ixcham reyting (1 yulduzcha) -->
-              <div class="flex items-center gap-1.5 ${isMobile ? 'text-[11px]' : 'text-xs'} text-[#64748B] pt-0.5">
-                ${item.reviews > 0 ? `
-                  <span class="inline-flex items-center gap-1 min-w-0">
-                    ${ico('star', isMobile ? 'w-3 h-3 text-amber-400 shrink-0' : 'w-3.5 h-3.5 text-amber-400 shrink-0', '#FBBF24')}
-                    <b class="font-bold text-[#0F172A]">${item.rating.toFixed(1)}</b>
-                    <span class="truncate">(${item.reviews})</span>
-                  </span>
-                ` : `
-                  <span class="text-[#64748B] truncate">Yangi mahsulot</span>
-                `}
-              </div>
-              <div class="sku-price">
-                <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="${isMobile ? 'text-[15px]' : 'text-[18px]'} leading-tight font-extrabold tracking-[-0.02em] ${item.outOfStock ? 'text-[#64748B]' : 'text-[#0F172A]'}">${formatPrice(item.price)}</span>
-                </div>
-                ${item.oldPrice ? `<div class="${isMobile ? 'text-[11px]' : 'text-xs'} text-[#64748B] line-through leading-snug mt-0.5">${formatPrice(item.oldPrice)}</div>` : `<div class="${isMobile ? 'h-[15px]' : 'h-[18px]'}"></div>`}
-              </div>
-
-              <div class="sku-benefit">
-              ${!item.outOfStock ? (hasPlus() ? `
-                <div class="pl-note">${plusBadge(14,true)}<span>+${formatNum(cashback)} ${pl('keshbek','кешбэка')}</span></div>
-              ` : `
-                <span>${item.bookFormats ? pl('Qog‘oz · Audio · Elektron','Бумага · Аудио · Электро') : formatNum(inst12.monthly)+pl(' so‘m × 12 oy',' сум × 12 мес.')}</span>
-              `) : ''}
-              </div>
+          <div class="sku-body">
+            <div class="sku-price">
+              ${formatPrice(item.price)}
+              ${item.oldPrice?`<del>${formatPrice(item.oldPrice)}</del>`:'<span class="no-sale" aria-hidden="true"></span>'}
             </div>
-
+            ${item.outOfStock?`<span class="sku-instalment unavailable" aria-hidden="true"></span>`:
+              `<span class="sku-instalment ${isInvestor?'invest':''}">${formatPrice(inst12.monthly)} × 12 ${pl('oy','мес.')}</span>`}
+            <button type="button" onclick="openHomeItem('${item.id}')" title="${item.title}" class="sku-title">${item.title}</button>
+            <div class="sku-rating">
+              ${item.reviews>0?`${ico('star','w-3.5 h-3.5 text-amber-400 shrink-0','#FBBF24')}<b>${item.rating.toFixed(1)}</b><span>(${item.reviews})</span>`:pl('Sharhlar yo‘q','Нет отзывов')}
+            </div>
+            ${hasPlus()? `<div class="sku-benefit">${item.outOfStock?'':`<div class="pl-note">${plusBadge(14,true)}<span>+${formatNum(cashback)} ${pl('keshbek','кешбэка')}</span></div>`}</div>`:''}
             <div class="sku-action">
               ${item.outOfStock ? `
                 <button type="button" onclick="toggleRestockAlert('${item.pdpKey}')" class="w-full ${isMobile ? 'h-9 text-xs' : 'h-10 text-[13px]'} rounded-xl border font-bold flex items-center justify-center gap-1.5 transition-all ${isAlertActive ? 'bg-[#F0FAF9] border-[#C7E8E5] text-[#007C7C]' : 'bg-[#F8FAFC] hover:bg-[#EDF4FF] border-[#E4E8EF] hover:border-[#006BFF]/40 text-[#334155] hover:text-[#006BFF]'}">
@@ -6693,9 +6703,11 @@
                   </button>
                 </div>
               ` : `
-                <button type="button" aria-label="${pl('Savatchaga qo‘shish','В корзину')} — ${item.title}" onclick="addHomeItemToCart('${item.id}')" class="w-full ${isMobile ? 'h-9 text-xs' : 'h-10 text-[13.5px]'} rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.98] text-white font-bold flex items-center justify-center gap-1.5 transition-all shadow-[0_6px_14px_-8px_rgba(0,107,255,0.55)]">
-                  ${ico('cart', isMobile ? 'w-3.5 h-3.5' : 'w-[17px] h-[17px]')}
-                  <span>Savatchaga</span>
+                <button type="button" class="sku-buy" onclick="buyCatalogItem('${item.id}')" aria-label="${pl('Hoziroq xarid qilish','Купить сейчас')} — ${item.title}">
+                  <span class="sku-long">${pl('Hoziroq xarid qilish','Купить сейчас')}</span><span class="sku-short">${pl('Xarid qilish','Купить')}</span>
+                </button>
+                <button type="button" class="sku-cart" aria-label="${pl('Savatchaga qo‘shish','В корзину')} — ${item.title}" title="${pl('Savatchaga qo‘shish','В корзину')}" onclick="addHomeItemToCart('${item.id}')">
+                  ${ico('cart','w-5 h-5')}
                 </button>
               `}
             </div>

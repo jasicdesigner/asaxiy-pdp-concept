@@ -534,6 +534,40 @@
     .reading-line strong,.reading-line small,.reading-line progress {display:block;color:#162842}
     .reading-line small {font-size:12px;color:#526079;margin-top:4px}
     .reading-line progress {height:7px;accent-color:#006bff;width:100%;margin:6px 0}
+    #header-search-dropdown {position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:65;background:white;padding:10px;border:1px solid #dfe6ef;border-radius:16px;box-shadow:0 18px 42px #172c5024;max-height:min(55dvh,510px);overflow:auto;overscroll-behavior:contain}
+    #site-sticky-header[data-size=small] #header-search-dropdown {inset-inline:10px;top:100%}
+    #header-search-dropdown button,.find-caption,.find-recent,.find-options,.find-cats,.find-options label {display:flex;align-items:center;gap:10px}
+    #header-search-dropdown button {padding:7px 10px;text-align:left;border-radius:10px;min-height:38px;font-size:14px}
+    .find-caption {padding:6px 10px;justify-content:space-between;color:#52647b;font-size:13px;font-weight:600}
+    .find-recent button:first-child {flex:1;overflow-wrap:anywhere;min-width:0}
+    .find-hit,.find-all {width:100%;font-weight:500}
+    .find-hit span {min-width:0;overflow-wrap:anywhere}
+    .find-hit img {width:42px;height:44px;object-fit:contain}
+    .find-hit b {display:block;margin-top:2px;font-size:13px}
+    .find-all,.find-page section button {justify-content:center;background:#edf4ff;color:#0058ce;font-weight:650}
+    #header-search-dropdown button:hover {background:#f1f6ff}
+    .find-page {max-width:1370px;margin:auto;padding:18px 24px 40px;color:#0f172a}
+    .find-page h1 {font-size:28px;line-height:1.25;font-weight:750;margin:14px 0;overflow-wrap:anywhere}
+    .find-page h2 {font-size:20px;font-weight:700}
+    .find-cats,.find-options {flex-wrap:wrap;margin:14px 0;font-size:14px;font-weight:550}
+    .find-options {padding:10px 14px;background:white;border-radius:14px;gap:10px 18px}
+    .find-options label {min-height:36px;cursor:pointer}
+    .find-options input {accent-color:#006bff;width:17px;height:17px}
+    .find-options select {margin-left:auto;border-radius:10px;border:1px solid #d7e0ef;padding:9px;background:white}
+    .find-cats button,.find-page section button {border-radius:12px;min-height:42px;padding:0 14px}
+    .find-cats button {border:1px solid #dee6ef;background:white}
+    .find-cats button[aria-pressed=true] {background:#005ee1;border-color:#005ee1;color:white}
+    .find-home,.find-options button,.find-caption button {color:#0059cf;font-weight:600;font-size:14px}
+    .find-page p {font-size:14px;color:#52647b;margin:10px 0}
+    .find-page section {text-align:center;padding:30px 12px;background:white;border-radius:18px;margin:16px 0}
+    .find-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:14px}
+    .find-page.narrow {padding:12px}
+    .find-page.narrow h1 {font-size:22px}
+    .find-page.narrow .find-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .find-page.narrow .find-cats {flex-wrap:nowrap;overflow:auto}
+    .find-page.narrow .find-cats button {white-space:nowrap}
+    .find-page.narrow .find-options {font-size:13px;gap:6px 12px}
+    .find-page.narrow select {width:100%}
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -3718,7 +3752,7 @@
                   <ul class="space-y-2.5">
                     ${col.items.map(it => `
                       <li>
-                        <button onclick="${it.prod ? `selectCatalogProduct('${it.prod}')` : `closeCatalog(); showToast('${it.label} bo‘limi — demo')`}" class="text-[14.5px] text-[#475569] hover:text-[#006BFF] hover:translate-x-0.5 transition-all duration-150 inline-flex items-center gap-2 text-left leading-snug">
+                        <button onclick="searchFromMenu(this.dataset.term)" data-term="${safeQuery(it.label)}" class="text-[14.5px] text-[#475569] hover:text-[#006BFF] hover:translate-x-0.5 transition-all duration-150 inline-flex items-center gap-2 text-left leading-snug">
                           <span>${it.label}</span>
                           ${it.hot ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold shrink-0">TOP</span>` : ''}
                         </button>
@@ -3886,20 +3920,16 @@
 
             <!-- Markaz: Keng Smart Qidiruv + Vizual qidiruv (Kamera) -->
             ${!isMobile ? `
-              <div class="flex-1 max-w-2xl relative" onclick="event.stopPropagation()">
+              <div class="flex-1 max-w-2xl relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
                 <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="flex items-center h-12 rounded-xl bg-[#F5F7FA] border-[1.5px] border-[#E4E8EF] focus-within:bg-white focus-within:border-[#006BFF] focus-within:ring-4 focus-within:ring-[#006BFF]/10 transition-all overflow-hidden">
                   <span class="pl-4 text-[#94A3B8] flex items-center">${ico('search', 'w-5 h-5')}</span>
-                  <input id="header-search-input" aria-label="${pl('Mahsulot qidirish','Поиск товара')}" type="search" onfocus="openSearchDropdown()" oninput="filterSearchSuggestions(this.value)" placeholder="Mahsulot, brend yoki artikul" class="flex-1 h-full px-3 bg-transparent text-[15px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none min-w-0" autocomplete="off" />
+                  <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" aria-label="${pl('Mahsulot qidirish','Поиск товара')}" type="search" placeholder="Mahsulot, brend yoki artikul" class="flex-1 h-full px-3 bg-transparent text-[15px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none min-w-0" autocomplete="off" />
                   <button type="submit" class="h-full px-6 bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm tracking-wide transition-colors shrink-0">
                     Qidirish
                   </button>
                 </form>
 
-                <!-- Jonli qidiruv tavsiyalari oynasi -->
-                <div id="header-search-dropdown" class="hidden absolute left-0 right-0 top-[calc(100%+8px)] z-50 bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-3.5">
-                  <div class="text-xs font-bold uppercase tracking-wider text-[#64748B] px-2 mb-2">Ommabop so‘rovlar</div>
-                  <div id="search-suggestions-list" class="space-y-1"></div>
-                </div>
+                ${searchPanel()}
               </div>
             ` : ''}
 
@@ -3973,11 +4003,12 @@
 
           ${isMobile ? `
             <!-- Mobil qidiruv qatori (Logo bilan birga tepada saqlanadi) -->
-            <div class="px-3.5 pb-2.5">
-              <form onsubmit="event.preventDefault(); showToast('Qidiruv natijalari — demo');" class="flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
-                <input type="search" enterkeyhint="search" placeholder="Mahsulot, brend yoki artikul" aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-3 bg-transparent min-w-0 focus:outline-none" />
+            <div class="px-3.5 pb-2.5 relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
+              <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
+                <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" type="search" autocomplete="off" enterkeyhint="search" placeholder="Mahsulot, brend yoki artikul" aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-3 bg-transparent min-w-0 focus:outline-none" />
                 <button type="submit" aria-label="${pl('Qidirish','Поиск')}">${ico('search','w-5 h-5')}</button>
               </form>
+              ${searchPanel()}
             </div>
           ` : `
             <!-- INTERAKTIV MEGA-MENYU (Ozon standarti: to‘liq ekran, yirik va erkin o‘qishli) -->
@@ -7439,7 +7470,7 @@
                     <div class="text-sm font-extrabold text-[#0F172A] mb-2">${col.title}</div>
                     <div class="space-y-1">
                       ${col.items.map(it => `
-                        <button type="button" onclick="${it.prod ? `selectMobileCatalogProduct('${it.prod}')` : `closeMobileCatalog(); showToast('${it.label} bo‘limi — demo')`}" class="w-full py-2 px-3 rounded-xl hover:bg-[#F5F7FA] text-[13.5px] text-[#334155] flex items-center justify-between gap-2 text-left">
+                        <button type="button" onclick="searchFromMenu(this.dataset.term)" data-term="${safeQuery(it.label)}" class="w-full py-2 px-3 rounded-xl hover:bg-[#F5F7FA] text-[13.5px] text-[#334155] flex items-center justify-between gap-2 text-left">
                           <span>${it.label}</span>
                           ${it.hot ? '<span class="px-1.5 py-0.5 rounded bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold">TOP</span>' : ico('chevronRight', 'w-3.5 h-3.5 text-[#CBD5E1]')}
                         </button>
@@ -7598,11 +7629,11 @@
       } catch {}
     }
     function routeKey() {
-      return state.page+':'+(state.page==='product'?state.productKey:state.page==='detail'?state.catalogId:'');
+      return state.page+':'+(state.page==='search'?searchState.query:state.page==='product'?state.productKey:state.page==='detail'?state.catalogId:'');
     }
     function syncRoute() {
       const {page,productKey,catalogId,homeCategory,homeSlide}=state;
-      const route={pdp:true,key:routeKey(),page,productKey,catalogId,homeCategory,homeSlide,variant:selection(productKey)};
+      const route={pdp:true,search:page==='search'?{...searchState}:null,key:routeKey(),page,productKey,catalogId,homeCategory,homeSlide,variant:selection(productKey)};
       const prev=history.state;
       if(prev?.pdp && prev.key!==route.key) {
         history.replaceState({...prev,y:document.querySelector('.mobile-scroll-area')?.scrollTop ?? window.scrollY},'');
@@ -7614,6 +7645,7 @@
       Object.assign(state,{page:r.page,productKey:r.productKey,catalogId:r.catalogId,
         homeCategory:r.homeCategory,homeSlide:r.homeSlide,activeThumb:0,catalogOpen:false,
         mobileCatalogOpen:false,profileMenuOpen:false,lightboxOpen:false,sharePopoverOpen:false});
+      if(r.page==='search')searchState={...searchDefaults,...r.search};
       if(r.page==='product') selectVariant(r.productKey,r.variant);
     }
     window.addEventListener('popstate',e=>{
@@ -7691,7 +7723,7 @@
           ${renderDetailsAndFeedback()}
         </main>`;
 
-      const mainView = state.page === 'detail' ? renderCatalogDetail() : state.page === 'home'
+      const mainView = state.page === 'search' ? renderSearchPage() : state.page === 'detail' ? renderCatalogDetail() : state.page === 'home'
         ? renderHomePage()
         : state.page === 'cart'
           ? renderCartPage()
@@ -8298,53 +8330,174 @@
     function handleHeaderCategory(id) {
       const cat = HEADER_CATEGORIES.find(c => c.id === id);
       state.catalogOpen = false;
+      const categories={phones:'smartphones',books:'books',abooks:'books',laptops:'laptops'};
+      if(categories[id])return runSearch('',{category:categories[id]},false);
+      if(id==='super')return runSearch('',{sale:true},false);
+      if(id==='tv'||id==='appliance')return runSearch(cat.label,{},false);
       if (cat && cat.action) cat.action();
     }
 
-    function openSearchDropdown() {
-      const dd = document.getElementById('header-search-dropdown');
-      const inp = document.getElementById('header-search-input');
-      if (!dd) return;
-      filterSearchSuggestions(inp ? inp.value : '');
-      dd.classList.remove('hidden');
+    const searchDefaults={query:'',category:'all',sort:'match',stock:false,sale:false};
+    let searchState={...searchDefaults};
+    const searchCategories={
+      all:['Barchasi','Все'],smartphones:['Smartfonlar','Смартфоны'],tablets:['Planshetlar','Планшеты'],
+      laptops:['Noutbuklar','Ноутбуки'],books:['Kitoblar','Книги'],accessories:['Aksessuarlar','Аксессуары']
+    };
+    const searchTerms={
+      smartphones:'telefon смартфон телефон айфон ayfon',tablets:'planshet планшет сяоми',
+      laptops:'noutbuk ноутбук макбук makbuk',books:'kitob книга книги николас спаркс',
+      accessories:'aksessuar аксессуар аксессуары'
+    };
+    const searchSynonyms={
+      'home-book-hayot':'ҳаёт қадри жизнь', 'home-book-xotira':'хотира кундалиги дневник памяти',
+      'home-book-bookmark':'закладка xatchop','home-pad7-keyboard':'клавиатура чехол klaviatura',
+      'home-focus-pen':'стилус qalam','home-magsafe-case':'чехол g‘ilof','home-apple-20w':'зарядка zaryadlovchi adapter'
+    };
+    const cleanQuery=q=>String(q??'').replace(/\s+/g,' ').trim().slice(0,90);
+    const safeQuery=q=>cleanQuery(q).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+    const words=q=>cleanQuery(q).toLowerCase().replace(/['‘’ʼ`ʻ]/g,'').replace(/(\d)(gb|гб)\b/gi,'$1 gb').replace(/гб/g,'gb').replace(/(iphone|айфон|pad|ayfon)(\d)/g,'$1 $2').match(/[\p{L}\d]+/gu)||[];
+    const searchIndex=HOME_CATALOG.map(item=>{
+      const variant=item.pdpKey==='book'?'hardcover-uz-lat':item.color+'-'+item.storage;
+      const sku=compactItems.has(item.id)?'':SKU_MATRIX[item.pdpKey]?.[variant]?.artikul||'';
+      const title=words(item.title);
+      const tokens=[...title,...words(searchTerms[item.category]+' '+(searchSynonyms[item.id]||'')),sku.toLowerCase(),sku.slice(1)];
+      return {item,title,tokens};
+    });
+    // One insertion, deletion, substitution or adjacent transposition. Numbers stay exact.
+    function nearWord(a,b){
+      if(a.length<4||Math.abs(a.length-b.length)>1||/\d/.test(a+b))return false;
+      let k=0;
+      while(k<a.length && a[k]===b[k])k++;
+      if(a.length!==b.length)return a.length>b.length?a.slice(k+1)===b.slice(k):a.slice(k)===b.slice(k+1);
+      return a.slice(k+1)===b.slice(k+1)||(a[k]===b[k+1]&&a[k+1]===b[k]&&a.slice(k+2)===b.slice(k+2));
     }
-
-    function closeSearchDropdown() {
-      const dd = document.getElementById('header-search-dropdown');
-      if (dd) dd.classList.add('hidden');
+    function matchCatalog(query){
+      const parts=words(query);
+      if(query && !parts.length)return [];
+      const hits=[];
+      for(const {item,title,tokens} of searchIndex){
+        let score=0,corrected=false,ok=true;
+        for(const part of parts){
+          if(title.includes(part))score+=6;
+          else if(tokens.includes(part))score+=5;
+          else if(!/\d/.test(part)&&tokens.some(t=>t.startsWith(part)))score+=3;
+          else if(tokens.some(t=>nearWord(part,t))){score++;corrected=true}
+          else {ok=false;break}
+        }
+        if(ok)hits.push({item,score,corrected});
+      }
+      const exact=hits.filter(h=>!h.corrected);
+      return (exact.length?exact:hits).sort((a,b)=>b.score-a.score);
     }
-
-    function filterSearchSuggestions(query) {
-      const list = document.getElementById('search-suggestions-list');
-      if (!list) return;
-      const q = (query || '').trim().toLowerCase();
-      const items = [
-        { key: 'iphone',  title: 'Apple iPhone 18 Pro 256 GB Burgundy', meta: 'Smartfonlar · T100406', price: '20 209 000 so‘m' },
-        { key: 'pad7',    title: 'Xiaomi Pad 7 8/256 GB Gray',          meta: 'Planshetlar · T80819', price: '4 719 000 so‘m' },
-        { key: 'macbook', title: 'Apple MacBook Air 13″ M4 16/256 GB',  meta: 'Noutbuklar · Sotuvda yo‘q', price: '16 490 000 so‘m' },
-        { key: 'book',    title: 'Nikolas Sparks: Hayot qadri',         meta: 'Asaxiy Books · T91512', price: '69 000 so‘m' },
-      ].filter(it => !q || it.title.toLowerCase().includes(q) || it.meta.toLowerCase().includes(q));
-
-      list.innerHTML = items.length > 0 ? items.map(it => `
-        <button type="button" onclick="closeSearchDropdown(); switchProduct('${it.key}')" class="w-full px-2.5 py-2 rounded-xl hover:bg-[#F5F7FA] flex items-center justify-between gap-3 text-left transition-colors">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-9 h-9 rounded-lg bg-[#F8FAFC] border border-[#E4E8EF] p-1 flex items-center justify-center shrink-0">${renderProductSVG(it.key, 0, true)}</span>
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-[#0F172A] truncate">${it.title}</div>
-              <div class="text-[11px] text-[#64748B]">${it.meta}</div>
-            </div>
-          </div>
-          <span class="text-xs font-extrabold text-[#006BFF] shrink-0">${it.price}</span>
-        </button>
-      `).join('') : `<div class="px-3 py-4 text-center text-xs text-[#64748B]">«${query}» bo‘yicha natija topilmadi</div>`;
-      if (state.lang === 'ru') applyLanguageToElement(list);
+    const recentKey='asaxiy.recent.v1';
+    function recentQueries(){
+      try{return JSON.parse(localStorage.getItem(recentKey)).filter(q=>typeof q==='string'&&words(q).length).slice(0,5).map(cleanQuery)}
+      catch{return []}
     }
-
-    function submitHeaderSearch() {
-      const inp = document.getElementById('header-search-input');
-      const val = inp ? inp.value.trim() : '';
-      closeSearchDropdown();
-      showToast(val ? `«${val}» bo‘yicha qidiruv — demo` : 'Qidiruv maydoniga so‘z yoki artikul kiriting');
+    function rememberSearch(q){
+      if(!words(q).length)return;
+      const next=[q,...recentQueries().filter(v=>v.toLowerCase()!==q.toLowerCase())].slice(0,5);
+      try{localStorage.setItem(recentKey,JSON.stringify(next))}catch{}
+    }
+    function removeRecent(n){
+      const entries=recentQueries();
+      if(n<0)entries.length=0;else entries.splice(n,1);
+      try{localStorage.setItem(recentKey,JSON.stringify(entries))}catch{}
+      document.getElementById('header-search-input').focus();
+      openSearchDropdown();
+    }
+    function runSearch(query,filters={},save=true){
+      const q=cleanQuery(query);
+      if(save)rememberSearch(q);
+      searchState={...searchDefaults,...filters,query:q};
+      openSubPage('search');
+      const area=document.querySelector('.mobile-scroll-area');
+      if(area)area.scrollTop=0;
+    }
+    function searchFromMenu(label){
+      const format={'Audio':'audio','Elektron':'ebook','Qog‘oz':'hardcover','Аудио':'audio','Электронная':'ebook','Бумажная':'hardcover'}[label];
+      if(format){
+        state.catalogOpen=false;state.selectedBookEdition='uz-lat';state.selectedFormat=format;
+        switchProduct('book');return;
+      }
+      runSearch(label,{},false);
+    }
+    const searchInput=()=>document.getElementById('header-search-input');
+    function submitHeaderSearch(){runSearch(searchInput().value)}
+    function chooseHit(id){
+      rememberSearch(cleanQuery(searchInput().value));
+      state.catalogOpen=false;openHomeItem(id);
+    }
+    function closeSearchDropdown(){
+      document.getElementById('header-search-dropdown')?.classList.add('hidden');
+      searchInput()?.setAttribute('aria-expanded','false');
+    }
+    function openSearchDropdown(){
+      const input=searchInput(),box=document.getElementById('header-search-dropdown');
+      if(state.catalogOpen || state.profileMenuOpen || state.cityPopoverOpen){
+        const value=input.value;
+        state.catalogOpen=state.profileMenuOpen=state.cityPopoverOpen=false;
+        renderApp();searchInput().value=value;searchInput().focus();return;
+      }
+      const q=cleanQuery(input.value),recent=recentQueries();
+      const hits=matchCatalog(q);
+      const picks=hits.length?hits.slice(0,5).map(h=>h.item):HOME_CATALOG.filter(i=>!i.outOfStock).slice(0,3);
+      const label=!q?pl('Ommabop mahsulotlar','Популярные товары'):!hits.length?pl('Topilmadi. Boshqa takliflar','Нет совпадений. Другие предложения'):hits[0].corrected?pl('O‘xshash natijalar','Похожие результаты'):pl('Mahsulotlar','Товары');
+      box.innerHTML=`${!q && recent.length?`<div class="find-caption">${pl('Oxirgi qidiruvlar','Недавние запросы')}<button onclick="removeRecent(-1)">${pl('Tozalash','Очистить')}</button></div>
+        ${recent.map((v,n)=>`<div class="find-recent"><button onclick="runSearch(recentQueries()[${n}])">${safeQuery(v)}</button><button aria-label="${pl('O‘chirish','Удалить')} ${safeQuery(v)}" onclick="removeRecent(${n})">${ico('x','w-4 h-4')}</button></div>`).join('')}`:''}
+        <div class="find-caption" role="status">${label}</div>
+        ${picks.map(i=>`<button class="find-hit" onclick="chooseHit('${i.id}')"><img alt="" src="${i.images[0]}"><span>${i.title}<b>${i.outOfStock?pl('Sotuvda yo‘q','Нет в наличии'):formatPrice(i.price)}</b></span></button>`).join('')}
+        <button class="find-all" onclick="submitHeaderSearch()">${pl('Barcha natijalar','Все результаты')} (${hits.length}) ${ico('arrowRight','w-4 h-4')}</button>`;
+      box.classList.remove('hidden');box.scrollTop=0;
+      input.setAttribute('aria-expanded','true');
+    }
+    function searchKeys(e){
+      const box=document.getElementById('header-search-dropdown');
+      if(e.key==='Escape'){searchInput().focus();closeSearchDropdown();e.preventDefault();e.stopPropagation();return}
+      if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+      e.preventDefault();
+      if(box.classList.contains('hidden'))openSearchDropdown();
+      const options=[searchInput(),...box.querySelectorAll('button')];
+      options[(options.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)+options.length)%options.length].focus();
+    }
+    function searchPanel(){
+      return `<div id="header-search-dropdown" class="hidden" role="dialog" aria-label="${pl('Qidiruv takliflari','Подсказки поиска')}"></div>`;
+    }
+    function setSearchFilter(key,value){
+      searchState={...searchState,[key]:value};
+      renderApp();
+      document.querySelector('[data-filter-key="'+key+'"]')?.focus({preventScroll:true});
+    }
+    function renderSearchPage(){
+      const {query,category,sort,stock,sale}=searchState;
+      const hits=matchCatalog(query);
+      const pool=hits.map(h=>h.item).filter(i=>(!stock||!i.outOfStock)&&(!sale||i.oldPrice>i.price));
+      const items=pool.filter(i=>category==='all'||i.category===category);
+      const sorts={cheap:(a,b)=>a.price-b.price,expensive:(a,b)=>b.price-a.price,rating:(a,b)=>b.rating-a.rating||b.reviews-a.reviews,popular:(a,b)=>b.reviews-a.reviews};
+      if(Object.hasOwn(sorts,sort))items.sort(sorts[sort]);
+      const labels={match:pl('Mosligi','По соответствию'),cheap:pl('Avval arzonlari','Сначала дешевле'),expensive:pl('Avval qimmatlari','Сначала дороже'),rating:pl('Yuqori reyting','По рейтингу'),popular:pl('Ommabopligi','По популярности')};
+      const filtered=category!=='all'||sale||stock;
+      const recommended=HOME_CATALOG.filter(i=>!i.outOfStock).sort(sorts.popular).slice(0,4);
+      return `<main class="find-page ${isCompactMobile()?'narrow':''}">
+        <button class="find-home" onclick="openHomePage()">← ${pl('Bosh sahifa','Главная')}</button>
+        <h1>${query?'«'+safeQuery(query)+'»':pl('Katalog','Каталог')}</h1>
+        ${hits[0]?.corrected?`<p>${pl('Aniq moslik yo‘q. Yaqin natijalar ko‘rsatildi.','Точных совпадений нет. Показаны похожие товары.')}</p>`:''}
+        <div class="find-cats">${Object.entries(searchCategories).map(([id,name])=>{
+          const count=id==='all'?pool.length:pool.filter(i=>i.category===id).length;
+          return count||id==='all'||id===category?`<button aria-pressed="${category===id}" ${category===id?'data-filter-key="category"':''} onclick="setSearchFilter('category','${id}')">${pl(...name)} · ${count}</button>`:'';
+        }).join('')}</div>
+        <div class="find-options">
+          <label><input type="checkbox" data-filter-key="stock" ${stock?'checked':''} onchange="setSearchFilter('stock',this.checked)">${pl('Sotuvda bor','В наличии')}</label>
+          <label><input type="checkbox" data-filter-key="sale" ${sale?'checked':''} onchange="setSearchFilter('sale',this.checked)">${pl('Chegirmali','Со скидкой')}</label>
+          ${filtered?`<button onclick="runSearch(searchState.query,{},false)">${pl('Filtrlarni tozalash','Сбросить фильтры')}</button>`:''}
+          <select aria-label="${pl('Saralash','Сортировка')}" data-filter-key="sort" onchange="setSearchFilter('sort',this.value)">${Object.entries(labels).map(([id,name])=>`<option value="${id}" ${sort===id?'selected':''}>${name}</option>`).join('')}</select>
+        </div>
+        <p role="status">${pl('Natijalar','Результаты')} · ${items.length}${sort==='popular'?' · '+pl('Sharhlar soni bo‘yicha','По числу отзывов'):''}</p>
+        ${!items.length?`<section><h2>${pl('Mahsulot topilmadi','Товары не найдены')}</h2>
+          <p>${hits.length?pl('Filtrlarni o‘zgartirib ko‘ring.','Попробуйте изменить фильтры.'):pl('Imlo yoki artikulni tekshiring.','Проверьте написание или артикул.')}</p>
+          <button onclick="runSearch('',{},false)">${pl('Katalogni ochish','Весь каталог')}</button></section>
+          ${!hits.length?`<h2>${pl('Boshqa takliflar','Другие предложения')}</h2>`:''}`:''}
+        <div class="find-grid">${(hits.length?items:recommended).map(renderHomeProductCard).join('')}</div></main>`;
     }
     function copyShareLink() {
       const url = getProductUrl();

@@ -251,12 +251,7 @@
       .ny-flake, .ny-twinkle { animation: none !important; opacity: 0.35; }
     }
 
-    #rail-mode {display:flex;align-items:center;flex:none;gap:2px;padding:3px;background:#1e293b;border:1px solid #334155;border-radius:9px}
-    #rail-mode[hidden],.shelf [hidden] {display:none}
-    #rail-mode span {padding:0 6px;color:#cbd5e1}
-    #rail-mode button {border-radius:6px;padding:5px 9px;font-weight:600}
-    #rail-mode button[aria-pressed=true] {background:#006bff;color:white}
-    #rail-mode button:hover:not([aria-pressed=true]) {background:#334155}
+    .shelf [hidden] {display:none}
     .shelf {--count:5;--gap:16px;scroll-margin-top:136px;min-width:0}
     @media(max-width:1160px){.shelf {--count:4}}
     @media(max-width:930px){.shelf {--count:3}}
@@ -283,12 +278,6 @@
     .shelf.compact .shelf-more {margin-left:auto;font-size:12px}
     .shelf.compact .shelf-track {grid-auto-columns:max(148px,44%)}
     .shelf.compact .shelf-tabs {margin-bottom:10px}
-    .legacy-rails .shelf-more {margin-left:auto}
-    .legacy-rails .shelf-controls {position:absolute;left:-19px;right:-19px;top:50%;transform:translateY(-50%);justify-content:space-between;pointer-events:none;z-index:21}
-    .legacy-rails .shelf-controls button {pointer-events:auto;background:white;border-color:#006bff;color:#006bff;width:38px;height:38px}
-    .legacy-rails .shelf-controls button:disabled {opacity:.65}
-    .legacy-rails .compact:not(.expanded) .shelf-controls:not([hidden]) {display:flex;left:-12px;right:-12px}
-    .legacy-rails .compact .shelf-controls button {width:32px;height:32px}
     @media(min-width:1200px){
       .shelf:not(.compact):has(.shelf-tabs) {display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;align-items:center}
       .shelf:not(.compact):has(.shelf-tabs) .shelf-head {display:contents}
@@ -298,20 +287,34 @@
       .shelf:not(.compact):has(.shelf-tabs) .shelf-actions {grid-area:1/3;margin-bottom:14px}
     }
     .shelf-actions {display:flex;align-items:center;gap:18px;margin-left:auto;flex:none}
-    body:not(.legacy-rails) .shelf:not(.compact) .shelf-actions {display:contents}
+    .shelf:not(.compact) .shelf-actions {display:contents}
     @media(min-width:1200px){
-      body:not(.legacy-rails) .shelf:not(.compact):has(.shelf-tabs) {grid-template-columns:auto auto minmax(0,1fr) auto}
-      body:not(.legacy-rails) .shelf:not(.compact):has(.shelf-tabs) .shelf-more {grid-area:1/2;margin-bottom:14px}
-      body:not(.legacy-rails) .shelf:not(.compact):has(.shelf-tabs) .shelf-tabs {grid-area:1/3}
-      body:not(.legacy-rails) .shelf:not(.compact):has(.shelf-tabs) .shelf-controls {grid-area:1/4;margin-bottom:14px}
+      .shelf:not(.compact):has(.shelf-tabs) {grid-template-columns:auto auto minmax(0,1fr) auto}
+      .shelf:not(.compact):has(.shelf-tabs) .shelf-more {grid-area:1/2;margin-bottom:14px}
+      .shelf:not(.compact):has(.shelf-tabs) .shelf-tabs {grid-area:1/3}
+      .shelf:not(.compact):has(.shelf-tabs) .shelf-controls {grid-area:1/4;margin-bottom:14px}
     }
     .shelf-track,.shelf-controls button {scroll-margin-top:145px}
-    @media(max-width:1660px){#prototype-bar>div:first-child {display:none}}
-    @media(max-width:1460px){
-      #prototype-bar {padding-inline:10px;gap:7px}
-      #prototype-bar>div:nth-child(2) {gap:6px}
-      #prototype-bar>div:nth-child(2) button {padding-inline:6px}
-      #prototype-bar>button:last-child span {display:none}
+    #prototype-bar {overflow-x:auto;scrollbar-width:thin;scrollbar-color:#475569 #0f172a}
+    #prototype-bar .demo-row {display:flex;align-items:center;gap:14px;min-width:max-content;width:100%;max-width:1480px;margin:auto;height:100%;padding:0 20px}
+    .demo-brand {display:flex;gap:9px;align-items:center;font-weight:750;letter-spacing:.035em;margin-right:auto}
+    #demo-version {font-variant-numeric:tabular-nums;letter-spacing:0;color:#a5cdff;background:#183358;padding:2px 6px;border-radius:5px}
+    .demo-row [role=group] {gap:2px}
+    .demo-row button {min-height:28px;white-space:nowrap}
+    .demo-row button:hover:not([aria-pressed=true]) {background:#334155}
+    .demo-row button:focus-visible {outline:2px solid #93c5fd;outline-offset:-2px}
+    @media(max-width:1380px){
+      #prototype-bar .demo-row {gap:8px;padding-inline:10px}
+      .demo-row button {padding-inline:7px}
+    }
+    @media(max-width:1180px){
+      .demo-row button svg {display:none}
+      .demo-brand {letter-spacing:0;gap:5px}
+    }
+    @media(max-width:767px){
+      #prototype-bar {scrollbar-width:none}
+      .demo-row button {min-height:34px;padding-inline:10px}
+      .demo-row .demo-brand {font-size:10px;flex-direction:column;align-items:start;gap:1px}
     }
 
     /* Kitoblar uchun "Ovoz bering" bloki — minimalistik va toza premium uslub */
@@ -706,48 +709,41 @@
   <!-- ===================================================================== -->
   <!-- PROTOTIP BOSHQARUV PANELI (Tovar + Investor maqomi + Ekran rejimi)    -->
   <!-- ===================================================================== -->
-  <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 px-3 sm:px-5 flex items-center justify-between gap-3 border-b border-slate-800 text-xs">
-    <div class="hidden 2xl:flex items-center gap-2 font-bold tracking-wide text-slate-200 shrink-0">
-      <span class="w-2 h-2 rounded-full bg-[#006BFF]"></span>
-      <span>ASAXIY.UZ KONSEPTI</span>
+  <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
+    <div class="demo-row">
+      <div class="demo-brand">
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version">V2.8</span>
     </div>
 
-    <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar">
       <!-- 1. Sahifa va Mahsulot tanlagich -->
-      <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
+      <div role="group" aria-label="Sahifa" class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
         <button id="btn-page-home" onclick="openHomePage()" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
           <span>Bosh sahifa</span>
         </button>
-        <span class="w-px h-4 bg-slate-700 mx-0.5 shrink-0"></span>
         <button id="btn-prod-iphone" onclick="switchProduct('iphone')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
           <span>iPhone 18 Pro</span>
         </button>
-        <button id="btn-prod-pad7" onclick="switchProduct('pad7')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-          <span>Xiaomi Pad 7</span>
-        </button>
         <button id="btn-prod-book" onclick="switchProduct('book')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 2 1 3 3 0 0 1 2-1h5.5A2.5 2.5 0 0 1 22 5.5v13A2.5 2.5 0 0 1 19.5 21H14a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4.5A2.5 2.5 0 0 1 2 18.5v-13Z"/><path d="M12 4v17"/></svg>
-          <span>Hayot qadri</span>
+          <span>Kitob</span>
         </button>
         <button id="btn-prod-macbook" onclick="switchProduct('macbook')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
-          <span>MacBook Air</span>
-          <span class="px-1.5 py-0.5 rounded bg-slate-700/90 text-[9px] font-bold text-slate-300 leading-none">Yo‘q</span>
+          <span>Sotuvda yo‘q</span>
         </button>
       </div>
 
-      <!-- 2. Asaxiy Invest maqomi -->
-      <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
+      <!-- Xaridor turi -->
+      <div role="group" aria-label="Xaridor turi" class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
         <button id="btn-mode-regular" onclick="switchUserMode('regular')">Oddiy xaridor</button>
+        <button id="btn-mode-investor" title="Asaxiy Plus avtomatik yoqiladi" onclick="switchUserMode('investor')"><span class="w-2 h-2 rounded-full bg-[#08C4B6]"></span>Investor</button>
         <button id="btn-mode-plus" onclick="switchUserMode('plus')"><img src="assets/plus/star.svg" width="15" height="15" alt=""> Plus</button>
-        <button id="btn-mode-investor" onclick="switchUserMode('investor')"><span class="w-2 h-2 rounded-full bg-[#08C4B6]"></span>Investor + Plus</button>
       </div>
 
       <!-- 3. Ekran rejimi -->
-      <div class="hidden md:flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
+      <div role="group" aria-label="Qurilma" class="hidden md:flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
         <button id="btn-view-desktop" onclick="switchViewport('desktop')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           <span>Desktop</span>
@@ -759,7 +755,7 @@
       </div>
 
       <!-- 4. Mavsumiy dizayn rejimi (Standart / Yangi yil) -->
-      <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
+      <div role="group" aria-label="Mavzu" class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
         <button id="btn-theme-default" onclick="switchTheme('default')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1 whitespace-nowrap">
           <span>Standart</span>
         </button>
@@ -769,16 +765,6 @@
         </button>
       </div>
     </div>
-
-    <div id="rail-mode" role="group" aria-label="Karusel">
-      <span>Karusel</span>
-      <button data-layout="old" onclick="selectRails('old')" aria-pressed="false">Eski</button>
-      <button data-layout="new" onclick="selectRails('new')" aria-pressed="true">Yangi</button>
-    </div>
-    <button onclick="openInvestModal()" aria-label="Asaxiy Invest" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#007C7C]/30 hover:bg-[#007C7C]/50 border border-[#08C4B6]/40 text-[#8CF5EC] font-medium transition-colors hidden sm:flex items-center gap-1.5">
-      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20M12 21 8.5 9 12 3l3.5 6L12 21Z"/></svg>
-      <span>Asaxiy Invest</span>
-    </button>
   </div>
 
   <!-- ===================================================================== -->
@@ -1001,6 +987,8 @@
     // 1.5. TO‘LIQ RUS TILI INTERFEYSI (O‘zb <-> Рус)
     // -------------------------------------------------------------------------
     const RU_EXACT = {
+      'Kitob':'Книга','Investor':'Инвестор','Xaridor turi':'Тип покупателя','Sahifa':'Страница','Qurilma':'Устройство','Mavzu':'Тема',
+      'Asaxiy Plus avtomatik yoqiladi':'Asaxiy Plus подключается автоматически',
       'Investor + Plus':'Инвестор + Plus',
       'Plus keshbeki':'Кешбэк Plus',
       'Bepul (Plus)':'Бесплатно (Plus)',
@@ -1620,7 +1608,6 @@
       'Xabar berish': 'Сообщить',
       'Savatchaga': 'В корзину',
       'Yangi': 'Новинка',
-      'Karusel': 'Карусель',
       'Qog‘oz · Audio · Elektron': 'Бумажная · Аудио · Электронная',
       'Asaxiy Books — Bestseller kitoblar': 'Asaxiy Books — Бестселлеры',
       'Barcha kitoblar': 'Все книги',
@@ -2976,7 +2963,6 @@
       theme: 'default',
       page: 'home',
       homeCategory: 'all',
-      railLayout: 'new',
       openShelves: new Set(),
       homeSlide: 0,
       homeDealIndex: 0,
@@ -6719,22 +6705,6 @@
         </article>`;
     }
 
-    function selectRails(layout) {
-      state.railLayout = layout;
-      document.body.classList.toggle('legacy-rails', layout === 'old');
-      const mode = document.getElementById('rail-mode');
-      mode.hidden = state.page !== 'home';
-      mode.querySelectorAll('button').forEach(b => {
-        b.setAttribute('aria-pressed', b.dataset.layout === layout);
-        b.textContent = state.lang === 'ru' ? (b.dataset.layout === 'old' ? 'Старый' : 'Новый') : (b.dataset.layout === 'old' ? 'Eski' : 'Yangi');
-      });
-      document.querySelectorAll('.shelf').forEach(s => {
-        const target = s.querySelector(layout === 'old' ? '.shelf-body' : '.shelf-actions');
-        const controls = s.querySelector('.shelf-controls');
-        if (controls.parentElement !== target) target.append(controls);
-      });
-    }
-
     function renderShelf(key, title, items, filters = '') {
       const mobile = isCompactMobile();
       const expanded = state.openShelves.has(key);
@@ -6789,7 +6759,6 @@
     }
 
     function initShelves(saved) {
-      selectRails(state.railLayout);
       document.querySelectorAll('.shelf-track').forEach(track => {
         const shelf = track.closest('.shelf');
         const [prev,next] = shelf.querySelector('.shelf-controls').children;
@@ -7631,16 +7600,32 @@
         </div>`;
     }
 
+    // First main commit after this baseline is V2.8. Later commits increment the patch.
+    async function syncDemoVersion() {
+      if (location.hostname !== 'jasicdesigner.github.io') return;
+      const baseline = '33c9c1bc275d2daf250fe97fd8cdfa1439b8e086';
+      const label = document.getElementById('demo-version');
+      try {
+        const response = await fetch('https://api.github.com/repos/jasicdesigner/asaxiy-pdp-concept/compare/'+baseline+'...main?per_page=1');
+        if (!response.ok) return;
+        const {ahead_by} = await response.json();
+        if (Number.isInteger(ahead_by) && ahead_by > 1) label.textContent = 'V2.8.'+(ahead_by-1);
+      } catch { /* Keep the base version when offline. */ }
+    }
+    syncDemoVersion();
+
     function updateControlBarUI() {
       const homeBtn = document.getElementById('btn-page-home');
       if (homeBtn) {
         const homeActive = state.page === 'home';
+        homeBtn.setAttribute('aria-pressed',String(homeActive));
         homeBtn.className = `px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${homeActive ? 'bg-[#006BFF] text-white shadow-sm' : 'text-slate-300 hover:text-white'}`;
       }
-      ['iphone', 'pad7', 'book', 'macbook'].forEach(k => {
+      ['iphone', 'book', 'macbook'].forEach(k => {
         const el = document.getElementById(`btn-prod-${k}`);
         if (!el) return;
         const active = state.page === 'product' && state.productKey === k;
+        el.setAttribute('aria-pressed',String(active));
         el.className = `px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${active ? 'bg-[#006BFF] text-white shadow-sm' : 'text-slate-300 hover:text-white'}`;
       });
 
@@ -7657,12 +7642,14 @@
         if (!el) return;
         const active = state.viewport === v;
         el.className = `px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 ${active ? 'bg-[#006BFF] text-white shadow-sm' : 'text-slate-300 hover:text-white'}`;
+        el.setAttribute('aria-pressed',String(active));
       });
 
       ['default', 'newyear'].forEach(t => {
         const el = document.getElementById(`btn-theme-${t}`);
         if (!el) return;
         const active = state.theme === t;
+        el.setAttribute('aria-pressed',String(active));
         el.className = `px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
           active
             ? (t === 'newyear'

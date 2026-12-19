@@ -14,7 +14,7 @@
 
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=2" />
-  <script src="assets/plus/plus.js"></script>
+  <script src="assets/plus/plus.js?v=23"></script>
 
   <style>
     html, body, button, input, select, textarea {
@@ -491,6 +491,18 @@
       .sku-action>div>button:nth-child(2) {min-width:0;padding-inline:0}
       .sku-benefit {overflow-wrap:anywhere}
     }
+    .order-perks {align-items:flex-start;gap:9px;padding:12px}
+    .order-perks>svg {align-self:center}
+    .order-perks strong {font-size:14px;font-weight:700}
+    .order-perks small {font-size:13px;color:#354260}
+    .order-perks .perks-link {color:#0056c7;font-weight:650;margin-top:6px}
+    .perk-calc {background:#f5f6fc;color:#24324b;padding:14px;margin:12px 0}
+    .perk-calc>strong {display:block;margin-bottom:10px;font-size:14px}
+    .perk-row {display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-top:6px}
+    .perk-row b {margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .perk-calc>.perk-row:last-of-type {color:#392d85}
+    .perk-calc p {font-size:12px;line-height:1.5;color:#505e74;margin-top:9px}
+    .invest-extra {color:#006960;border-top:1px solid #d8dfee;padding-top:4px;margin-top:10px}
   </style>
 </head>
 <body class="bg-[#F5F7FA] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -4538,7 +4550,7 @@
               </div>
             ` : ''}
 
-            ${plusOffer(pricing.cashback,isDigital)}
+            ${plusOffer()}
 
             <!-- Asosiy harakat tugmalari -->
             ${isDigital ? `
@@ -4693,6 +4705,7 @@
               </div>
             </div>
 
+            ${plusOffer()}
             <div class="space-y-2.5">
               <button type="button" onclick="openQuickBuy('installment')" class="w-full h-[52px] rounded-xl bg-[#F26500] hover:bg-[#DC5A00] active:scale-[0.99] text-white font-bold text-[15px] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]">
                 Bo‘lib to‘lashga olish
@@ -5453,12 +5466,7 @@
                     <span class="text-[#64748B]">Yetkazib berish:</span>
                     <span class="font-bold ${deliveryFree ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${deliveryFree ? (standardCost ? 'Bepul (Plus)' : 'Bepul') : formatPrice(deliveryCost)}</span>
                   </div>
-                  ${totals.count && (standardCost || (state.cartTab==='cash' && totals.cashback)) ? `
-                    <button class="pl-benefit" onclick="openPlus()">
-                      ${plusBadge(19,true)}<span>${hasPlus()?pl('Plus imtiyozlari','Преимущества Plus'):pl('Plus bilan','С Plus')}
-                      ${standardCost ? `<small>${pl('Yetkazishdan tejaysiz','Экономия на доставке')} · ${formatPrice(standardCost)}</small>`:''}
-                      ${state.cartTab==='cash' && totals.cashback ? `<small>${pl('Keshbek','Кешбэк')} · +${formatPrice(totals.cashback)}</small>`:''}</span>${plArrow()}
-                    </button>` : ''}
+                  ${plusOffer()}
                   ${isInvestor && state.cartTab === 'installment' && totals.finalSum > 0 ? `
                     <div class="p-2.5 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] space-y-1 text-[#007C7C]">
                       <div class="flex items-center gap-1.5 font-bold">${HAVASKOR_MEDALLION(14)} Investorga chegirma narx!</div>
@@ -7560,7 +7568,7 @@
             <h1 class="text-2xl font-bold">${i.title}</h1>
             ${i.oldPrice ? `<del class="block text-sm text-[#64748B]">${formatPrice(i.oldPrice)}</del>` : ''}
             <div class="text-3xl font-extrabold">${formatPrice(i.price)}</div>
-            ${hasPlus()? `<button class="flex items-center gap-2" onclick="openPlus()">${plusBadge()} ${pl('Bepul yetkazish','Бесплатная доставка')}</button>`:''}
+            ${plusOffer()}
             <button class="w-full bg-[#006BFF] text-white rounded-xl font-bold h-12" onclick="${qty?'openCartPage()':`addHomeItemToCart('${i.id}')`}">
               ${qty ? pl('Savatchaga o‘tish','Перейти в корзину')+' ('+qty+')' : pl('Savatchaga qo‘shish','В корзину')}</button>
             <button class="w-full rounded-xl h-12 font-semibold bg-[#EDF4FF] text-[#006BFF]" aria-pressed="${saved}" onclick="toggleWishlist('${i.id}')">

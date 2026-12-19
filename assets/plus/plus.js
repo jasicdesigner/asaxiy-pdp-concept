@@ -18,15 +18,88 @@ function plusHome(){
   return `${plusArt}<div class="pl-copy"><span>${plusBadge(isCompactMobile()?18:23)} ${plInfo()}</span><h1>${title}</h1><p>${subtitle}</p>
     <button onclick="openPlus()">${active?pl('Imtiyozlarim','Мои преимущества'):pl('Tarifni tanlash','Выбрать тариф')} ${ico('arrowRight','w-4 h-4')}</button></div>`;
 }
-function plusOffer(amount, digital=false, installment=false){
-  const active=hasPlus(),inv=state.userMode==='investor';
-  const title=digital?pl('Plus bilan bepul','Бесплатно с Plus'):installment?pl('Plus bilan bepul yetkazish','Бесплатная доставка с Plus'):`${active?'':pl('Plus bilan ','С Plus ')}+${formatPrice(amount)} ${pl('keshbek','кешбэка')}`;
-  const note=digital?pl('Obuna davomida Asaxiy Books ilovasida','В приложении Asaxiy Books по подписке'):installment?pl('O‘zbekiston bo‘ylab','По всему Узбекистану'):`${state.productKey==='book'?5:2}% · ${getDeliveryInfo().regularCourierCost ? pl('Bepul yetkazib berish','Бесплатная доставка') : pl('To‘liq to‘lovda','При полной оплате')}`;
-  return `<button class="pl-benefit" onclick="openPlus()">${plusBadge(22,true)}<span>${title}<small>${note}</small>${inv?`<small style="color:#006c68;margin-top:5px">${pl('Asaxiy Invest orqali faol','Активно через Asaxiy Invest')}</small>`:''}</span>${plArrow()}</button>`;
+// One estimate per order. Future credit never changes the payable total.
+function orderBenefits(){
+  let lines, installment=false, investorDiscount=0;
+  if(state.page==='cart'){
+    const totals=getCartTotals();
+    lines=totals.selected;
+    installment=state.cartTab==='installment';
+    if(installment && state.userMode==='investor' && totals.count){
+      const total=inv=>calcAsaxiyInstallment(totals.finalSum,state.cartMonths,inv).total;
+      investorDiscount=Math.max(0,total(false)-total(true));
+    }
+  }else if(state.page==='detail'){
+    const item=compactItems.get(state.catalogId);
+    if(!item)return null;
+    lines=[{...item,qty:1}];
+  }else if(state.page==='product'){
+    if(PRODUCTS[state.productKey].outOfStock)return null;
+    const p=getPricing();
+    lines=[{productKey:state.productKey,price:p.price,digital:p.isDigital,qty:1}];
+    installment=!p.isDigital && state.buyMode==='installment';
+    if(installment){
+      const offer=getSelectedInstallmentOffer();
+      if(offer.isInvestorDiscounted)investorDiscount=offer.activeInstallmentSaving;
+    }
+  }else return null;
+  if(!lines.length)return null;
+  const physical=lines.filter(i=>!i.digital);
+  // Digital access replaces the purchase when Plus is activated.
+  const subtotal=physical.reduce((sum,i)=>sum+i.price*i.qty,0);
+  const shipping=physical.length && subtotal<500000 ? getDeliveryZone().courierCost : 0;
+  const credit=book=>installment?0:physical.reduce((sum,i)=>sum+(plusBook(i)===book?reward(i.price,book)*i.qty:0),0);
+  const books=credit(true),goods=credit(false);
+  return {books,goods,shipping,installment,investorDiscount,value:books+goods+shipping,
+    digital:physical.length!==lines.length,physical:physical.length>0};
+}
+function plusOffer(){
+  const b=orderBenefits();
+  if(!b)return '';
+  const inv=state.userMode==='investor';
+  const status=inv?pl('Plus avtomatik ulangan · Invest','Plus подключён через Invest'):
+    hasPlus()?pl('Plus faol','Plus активен'):pl('Plus bilan','С Plus');
+  const credit=b.books+b.goods;
+  const notes=[];
+  if(inv)notes.push(pl('Obuna uchun to‘lov yo‘q','Без платы за подписку'));
+  if(b.shipping)notes.push(pl('Kuryer uchun tejaysiz','Экономия на доставке')+' · '+formatPrice(b.shipping));
+  if(credit)notes.push('+'+formatPrice(credit)+' '+pl('keshbek','кешбэка'));
+  if(b.digital)notes.push(pl('Obuna davomida ilovada bepul','В приложении на срок подписки'));
+  if(b.investorDiscount)notes.push('Asaxiy Nasiya · −'+formatPrice(b.investorDiscount));
+  if(!b.shipping && !credit && !b.digital && !b.investorDiscount)notes.push(pl('Yetkazish obunasiz ham bepul','Доставка бесплатна и без подписки'));
+  return `<button type="button" class="pl-benefit order-perks" onclick="openPlus()">
+    ${plusBadge(22,true)}<span><strong>${status}</strong>
+    ${notes.map(note=>`<small>${note}</small>`).join('')}
+    <small class="perks-link">${pl('Hisobni ko‘rish','Посмотреть расчёт')}</small></span>${plArrow()}</button>`;
+}
+function orderBreakdown(){
+  const b=orderBenefits();
+  if(!b)return '';
+  const row=(label,value)=>`<div class="perk-row"><span>${label}</span><b>${value}</b></div>`;
+  const fee=plusPlans[membership.plan].price;
+  const diff=b.value-fee;
+  const rows=[];
+  if(b.physical)rows.push(row(pl('Kuryer xarajatidan tejash','Экономия на доставке'),formatPrice(b.shipping)));
+  if(b.books)rows.push(row(pl('Kitoblar · 5% keshbek','Книги · 5% кешбэка'),'+'+formatPrice(b.books)));
+  if(b.goods)rows.push(row(pl('Boshqa tovarlar · 2% keshbek','Другие товары · 2% кешбэка'),'+'+formatPrice(b.goods)));
+  if(b.physical)rows.push(row(pl('Plus imtiyozlari jami','Всего с Plus'),formatPrice(b.value)));
+  if(!hasPlus() && b.physical && !b.digital){
+    rows.push(row(membership.plan?pl('Yillik obuna','Годовая подписка'):pl('Oylik obuna','Месячная подписка'),formatPrice(fee)));
+    rows.push(row(diff<0?pl('Obuna narxini qoplashga yetmaydi','До окупаемости не хватает'):pl('Obuna narxidan ortiq foyda','Выгода за вычетом подписки'),formatPrice(Math.abs(diff))));
+  }
+  return `<section class="pl-summary perk-calc" aria-live="polite">
+    <strong>${pl('Shu buyurtma bo‘yicha hisob','Расчёт по этому заказу')}</strong>
+    ${rows.join('')}
+    ${b.digital?`<p>${pl('Raqamli kitob obuna davomida ilovada ochiladi. Kitob narxi hisobga qo‘shilmadi.','Цифровая книга доступна на срок подписки. Её цена не включена в расчёт.')}</p>`:''}
+    ${b.physical?`<p>${b.installment?pl('Nasiya hisobida keshbek yo‘q.','Для рассрочки кешбэк не учтён.'):pl('Keshbek keyingi xarid uchun. Hozirgi to‘lovdan ayrilmaydi.','Кешбэк для следующей покупки. Сумму к оплате не уменьшает.')}
+    ${b.shipping?pl('Hisob kuryer bilan yetkazish uchun.','Расчёт для курьерской доставки.'):pl('Yetkazish obunasiz ham bepul.','Доставка бесплатна и без подписки.')}</p>`:''}
+    ${b.investorDiscount?`<div class="invest-extra">${row(pl('Alohida Invest chegirmasi','Отдельная скидка Invest'),formatPrice(b.investorDiscount))}</div>`:''}
+  </section>`;
 }
 function plusReadLabel(){return state.selectedFormat==='audio'?pl('Ilovada tinglash','Слушать в приложении'):pl('Ilovada o‘qish','Читать в приложении')}
 function plusDigitalCard(){
   return `<section class="pl-digital"><button onclick="openPlus()">${plusBadge(24)}</button>
+    ${state.userMode==='investor'?`<strong>${pl('Asaxiy Invest orqali bepul','Бесплатно с Asaxiy Invest')}</strong>`:''}
     <h2>${pl('Obunangizga kiradi','Входит в подписку')}</h2>
     <p>${pl('Asaxiy Books ilovasiga shu hisob bilan kiring. Obuna faol bo‘lgan davrda kitobdan bepul foydalanasiz.','Войдите в Asaxiy Books с этим же аккаунтом. Книга доступна бесплатно, пока действует подписка.')}</p>
     <button class="pl-primary" onclick="openPlus('books')">${ico(state.selectedFormat==='audio'?'headphones':'book','w-5 h-5')} ${plusReadLabel()}</button>
@@ -37,16 +110,6 @@ function plusRow(icon,title,sub,action=''){
   const attr=tag==='a'?`href="${action}" target="_blank" rel="noopener"`:tag==='button'?`onclick="${action}"`:'';
   return `<${tag} class="pl-row" ${attr}><i>${ico(icon,'w-5 h-5')}</i><span>${title}<small>${sub}</small></span>${action?plArrow():''}</${tag}>`;
 }
-function plusCartSummary(){
-  if(state.page!=='cart' || state.cartTab!=='cash')return '';
-  const totals=getCartTotals();
-  if(!totals.cashback)return '';
-  const byType=[true,false].map(book=>{
-    const sum=totals.selected.reduce((acc,it)=>acc+(plusBook(it)===book && !it.digital?reward(it.price,book)*it.qty:0),0);
-    return sum ? `<div class="pl-note">${book?pl('Kitoblar · 5%','Книги · 5%'):pl('Boshqa tovarlar · 2%','Другие товары · 2%')} <b>+${formatPrice(sum)}</b></div>`:'';
-  }).join('');
-  return `<div class="pl-summary"><strong>${pl('Tanlangan tovarlar uchun keshbek','Кешбэк за выбранные товары')}</strong>${byType}</div>`;
-}
 function plusBenefits(){
   const active=hasPlus();
   return plusRow('truck',pl('Bepul yetkazib berish','Бесплатная доставка'),pl('O‘zbekiston bo‘ylab, buyurtma soni cheklanmagan','По Узбекистану без ограничения числа заказов'))+
@@ -56,6 +119,7 @@ function plusBenefits(){
 }
 function plusTariffs(){
   return `<div class="pl-plans">${plusPlans.map((p,i)=>`<button aria-pressed="${membership.plan===i}" onclick="membership.plan=${i};openPlus('plans',${i})">${i?pl('Yillik','Годовая'):pl('Oylik','Месячная')} ${i?'<em>−17%</em>':''}<strong>${formatPrice(p.price)}</strong>${p.days} ${pl('kun','дней')}</button>`).join('')}</div>
+    ${orderBreakdown()}
     <button class="pl-primary" onclick="openPlus('confirm')">${pl('Davom etish','Продолжить')} · ${formatPrice(plusPlans[membership.plan].price)}</button>
     <button class="pl-quiet" onclick="plusInvest()">${pl('Investorlarga Plus bepul','Для инвесторов Plus бесплатно')}</button>`;
 }
@@ -96,12 +160,12 @@ function openPlus(view='account',focus){
       `<p class="pl-caption">${pl('Bu sinov rejimi. Kartangizdan pul yechilmaydi.','Деморежим. Деньги с карты не спишутся.')} <a href="https://asaxiy.uz/page/asaxiy-plus-oferta" target="_blank" rel="noopener">${pl('Ommaviy oferta','Публичная оферта')}</a></p><button class="pl-primary" onclick="activatePlus()">${pl('Faollashtirish','Активировать')} · ${formatPrice(plan.price)}</button>${back}`;
   }else if(!active){
     title=pl('Asaxiy Plus obunasi','Подписка Asaxiy Plus');sub=pl('Tarifni tanlang','Выберите тариф');
-    body=plusCartSummary()+plusBenefits()+plusTariffs();
+    body=plusTariffs()+plusBenefits();
   }else{
     if(view==='success') title=pl('Plus faollashdi','Plus подключён');
     body=inv ? `<div class="pl-plan invest"><div><strong>${pl('Investor imtiyozi','Привилегия инвестора')}</strong>${pl('Plus uchun alohida to‘lov olinmaydi.','Отдельной платы за Plus нет.')}</div>${HAVASKOR_MEDALLION(28)}</div>` :
       `<div class="pl-plan"><div><strong>${pl('Avtomatik to‘lov','Автоплатёж')}</strong>${membership.renewal?pl('Keyingi to‘lov','Следующий платёж')+' · '+plusEnd()+' · '+formatPrice(plan.price):pl('Obuna tugaydi','Дата окончания')+' · '+plusEnd()}</div><button role="switch" aria-checked="${membership.renewal}" aria-label="${pl('Avtomatik to‘lov','Автоплатёж')}" onclick="plusToggle()"></button></div>`;
-    body+=plusCartSummary()+plusBenefits()+`<details><summary>${pl('Keshbek qanday ishlaydi?','Как работает кешбэк?')}</summary><p>${pl('Keshbek buyurtmani olganingizdan keyin 24 soat ichida hisobingizga tushadi. Uni keyingi xaridga ishlatishingiz mumkin.','Кешбэк поступит в течение 24 часов после получения заказа. Используйте его при следующей покупке.')}</p></details>
+    body+=orderBreakdown()+plusBenefits()+`<details><summary>${pl('Keshbek qanday ishlaydi?','Как работает кешбэк?')}</summary><p>${pl('Keshbek buyurtmani olganingizdan keyin 24 soat ichida hisobingizga tushadi. Uni keyingi xaridga ishlatishingiz mumkin.','Кешбэк поступит в течение 24 часов после получения заказа. Используйте его при следующей покупке.')}</p></details>
       <button class="pl-primary" onclick="this.closest('dialog').close()">${pl('Xaridni davom ettirish','Продолжить покупки')}</button>`;
     if(inv)body+=`<button class="pl-quiet" onclick="plusInvest()">${pl('Investor imtiyozlari','Привилегии инвестора')}</button>`;
   }

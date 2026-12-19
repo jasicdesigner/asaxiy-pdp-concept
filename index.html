@@ -5327,7 +5327,7 @@
                       <button class="pl-benefit" onclick="openPlus('books')">${plusBadge(20,true)}<span>${item.title}<small>${item.variant} · ${pl('Plus bilan bepul. Jami summaga kiritilmadi.','Бесплатно с Plus. Не входит в сумму заказа.')}</small></span>${plArrow()}</button>
                       <button aria-label="O‘chirish" class="p-2" onclick="removeCartItem(${idx})">${ico('trash')}</button></div>`;
                     const checked = item.selected !== false;
-                    const wished = state.wishlist.has(item.productKey || item.key);
+                    const wished = state.wishlist.has(compactItems.has(item.key) ? item.key : item.productKey || item.key);
                     return `
                       <div class="p-4 sm:p-5 flex ${isMobile ? 'flex-col gap-3' : 'items-center gap-4'}">
                         <div class="flex items-center gap-3.5 flex-1 min-w-0">
@@ -5335,18 +5335,18 @@
                             ${checked ? ico('check', 'w-3.5 h-3.5') : ''}
                           </button>
 
-                          <button onclick="openProductFromCart('${item.productKey || state.productKey}')" class="w-20 h-20 aspect-square rounded-xl bg-white border border-[#E4E8EF] p-2 flex items-center justify-center shrink-0">
+                          <button onclick="openCartLine(${idx})" class="w-20 h-20 aspect-square rounded-xl bg-white border border-[#E4E8EF] p-2 flex items-center justify-center shrink-0">
                             ${item.img ? `<img src="${item.img}" alt="${item.title}" class="w-full h-full object-contain mix-blend-multiply" />` : (item.bundleId ? renderBundleSVG(item.bundleId) : renderProductSVG(item.productKey || state.productKey, 0, true))}
                           </button>
 
                           <div class="min-w-0 flex-1">
-                            <button onclick="openProductFromCart('${item.productKey || state.productKey}')" class="text-left text-sm font-bold text-[#0F172A] hover:text-[#006BFF] transition-colors line-clamp-2">${item.title}</button>
+                            <button onclick="openCartLine(${idx})" class="text-left text-sm font-bold text-[#0F172A] hover:text-[#006BFF] transition-colors line-clamp-2">${item.title}</button>
                             <div class="mt-1.5 flex items-center gap-2 flex-wrap">
                               <span class="px-2 py-0.5 rounded-md bg-[#EDF4FF] text-[#006BFF] text-[11px] font-bold">${item.brand || 'Asaxiy'}</span>
                               ${item.variant ? `<span class="text-[11px] text-[#64748B]">${item.variant}</span>` : ''}
                             </div>
                             <div class="mt-2.5 flex items-center gap-2">
-                              <button onclick="toggleWishlist('${item.productKey || item.key}')" title="Sevimlilar" class="text-[#64748B] hover:text-[#E53935] transition-colors">
+                              <button onclick="toggleWishlist('${compactItems.has(item.key) ? item.key : item.productKey || item.key}')" title="Sevimlilar" class="text-[#64748B] hover:text-[#E53935] transition-colors">
                                 ${ico('heart', 'w-4 h-4', wished ? 'currentColor' : 'none')}
                               </button>
                               <button onclick="removeCartItem(${idx})" title="O‘chirish" class="text-[#64748B] hover:text-[#E53935] transition-colors">
@@ -5917,42 +5917,43 @@
     function renderWishlistPage() {
       const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
-      const allKeys = ['iphone', 'pad7', 'macbook', 'book'];
+      const allKeys = [...productKeys,...compactItems.keys()];
       const wishedAll = allKeys.filter(k => state.wishlist.has(k));
-      const unwishedKeys = allKeys.filter(k => !state.wishlist.has(k));
+      const unwishedKeys = productKeys.filter(k => !state.wishlist.has(k));
 
       // Jami qiymat va foyda statistikasi
-      const totalPrice = wishedAll.reduce((s, k) => s + getPricingFor(k).price, 0);
+      const totalPrice = wishedAll.reduce((s, k) => s + wishPricing(k).price, 0);
       const totalSavings = wishedAll.reduce((s, k) => {
-        const p = getPricingFor(k);
+        const p = wishPricing(k);
         return s + (p.oldPrice ? p.oldPrice - p.price : 0);
       }, 0);
-      const totalCashback = wishedAll.reduce((s, k) => s + getPricingFor(k).cashback, 0);
+      const totalCashback = wishedAll.reduce((s, k) => s + wishPricing(k).cashback, 0);
 
-      const elecCount = wishedAll.filter(k => PRODUCTS[k].category === 'electronics').length;
-      const bookCount = wishedAll.filter(k => PRODUCTS[k].category === 'book').length;
-      const discCount = wishedAll.filter(k => getPricingFor(k).discountPct > 0).length;
+      const elecCount = wishedAll.filter(k => wishCategory(k) === 'electronics').length;
+      const bookCount = wishedAll.filter(k => wishCategory(k) === 'book').length;
+      const discCount = wishedAll.filter(k => wishPricing(k).discountPct > 0).length;
 
       // Filtrlash
       let filtered = wishedAll.filter(k => {
-        if (state.wishlistFilter === 'electronics') return PRODUCTS[k].category === 'electronics';
-        if (state.wishlistFilter === 'book') return PRODUCTS[k].category === 'book';
-        if (state.wishlistFilter === 'discount') return getPricingFor(k).discountPct > 0;
+        if (state.wishlistFilter === 'electronics') return wishCategory(k) === 'electronics';
+        if (state.wishlistFilter === 'book') return wishCategory(k) === 'book';
+        if (state.wishlistFilter === 'discount') return wishPricing(k).discountPct > 0;
         return true;
       });
 
       // Saralash
       if (state.wishlistSort === 'price_asc') {
-        filtered = [...filtered].sort((a, b) => getPricingFor(a).price - getPricingFor(b).price);
+        filtered = [...filtered].sort((a, b) => wishPricing(a).price - wishPricing(b).price);
       } else if (state.wishlistSort === 'price_desc') {
-        filtered = [...filtered].sort((a, b) => getPricingFor(b).price - getPricingFor(a).price);
+        filtered = [...filtered].sort((a, b) => wishPricing(b).price - wishPricing(a).price);
       } else if (state.wishlistSort === 'discount') {
-        filtered = [...filtered].sort((a, b) => getPricingFor(b).discountPct - getPricingFor(a).discountPct);
+        filtered = [...filtered].sort((a, b) => wishPricing(b).discountPct - wishPricing(a).discountPct);
       }
 
       const effectiveView = isMobile ? 'grid' : state.wishlistView;
 
       const renderWishCard = k => {
+        if(compactItems.has(k)) return renderHomeProductCard(compactItems.get(k));
         const prod = PRODUCTS[k];
         const p = getPricingFor(k);
         const r = getRatingFor(k);
@@ -6432,7 +6433,8 @@
       const isInvestor = state.userMode === 'investor';
       const isMobile = isCompactMobile();
       const cartItem = state.cart.find(c => c.key === item.id);
-      const isWished = state.wishlist.has(item.pdpKey);
+      const wishKey = compactItems.has(item.id) ? item.id : item.pdpKey;
+      const isWished = state.wishlist.has(wishKey);
       const isCompared = state.compared.has(item.pdpKey);
       const isAlertActive = state.restockAlerts.has(item.pdpKey);
       const discountPct = item.oldPrice ? Math.round((1 - item.price / item.oldPrice) * 100) : 0;
@@ -6459,10 +6461,10 @@
 
             <!-- Yuqori o‘ng: Sevimlilar (+ desktop’da hover Taqqoslash) -->
             <div class="absolute ${isMobile ? 'top-2 right-2' : 'top-2.5 right-2.5'} z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
-              <button type="button" onclick="toggleWishlist('${item.pdpKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isWished ? 'text-[#E53935]' : 'text-[#64748B] hover:text-[#E53935]'}">
+              <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isWished ? 'text-[#E53935]' : 'text-[#64748B] hover:text-[#E53935]'}">
                 ${ico('heart', isMobile ? 'w-[15px] h-[15px]' : 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
               </button>
-              ${!isMobile ? `
+              ${!isMobile && !compactItems.has(item.id) ? `
                 <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF] opacity-0 group-hover:opacity-100 focus-visible:opacity-100'}">
                   ${ico('scale', 'w-[16px] h-[16px]')}
                 </button>
@@ -7502,12 +7504,119 @@
       });
     }
 
-    function renderApp() {
+    // Only exact models can reuse the configurable product page.
+    const compactItems = new Map(HOME_CATALOG.filter(i =>
+      i.category==='accessories' || !i.title.includes(PRODUCTS[i.pdpKey].baseTitle)).map(i => [i.id,i]));
+    const wishCategory = k => compactItems.has(k)
+      ? (plusBook(compactItems.get(k)) ? 'book' : 'electronics') : PRODUCTS[k].category;
+    function wishPricing(k) {
+      const i = compactItems.get(k);
+      if (!i) return getPricingFor(k);
+      return {...i, cashback:reward(i.price,plusBook(i)),
+        discountPct:i.oldPrice ? Math.round(100*(1-i.price/i.oldPrice)) : 0};
+    }
+    function renderCatalogDetail() {
+      const i = compactItems.get(state.catalogId);
+      const saved = state.wishlist.has(i.id);
+      const qty = state.cart.find(c => c.key === i.id)?.qty;
+      return `<main style="max-width:1040px;margin:auto;padding:20px 16px">
+        <button class="text-[#006BFF] font-semibold mb-4" onclick="openHomePage()">← ${pl('Bosh sahifa','Главная')}</button>
+        <div class="bg-white rounded-2xl grid gap-5 p-5" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:center">
+          <img src="${i.images[0]}" alt="${i.title}" class="w-full object-contain" style="height:min(40vh,380px)">
+          <section class="space-y-4">
+            <h1 class="text-2xl font-bold">${i.title}</h1>
+            ${i.oldPrice ? `<del class="block text-sm text-[#64748B]">${formatPrice(i.oldPrice)}</del>` : ''}
+            <div class="text-3xl font-extrabold">${formatPrice(i.price)}</div>
+            ${hasPlus()? `<button class="flex items-center gap-2" onclick="openPlus()">${plusBadge()} ${pl('Bepul yetkazish','Бесплатная доставка')}</button>`:''}
+            <button class="w-full bg-[#006BFF] text-white rounded-xl font-bold h-12" onclick="${qty?'openCartPage()':`addHomeItemToCart('${i.id}')`}">
+              ${qty ? pl('Savatchaga o‘tish','Перейти в корзину')+' ('+qty+')' : pl('Savatchaga qo‘shish','В корзину')}</button>
+            <button class="w-full rounded-xl h-12 font-semibold bg-[#EDF4FF] text-[#006BFF]" aria-pressed="${saved}" onclick="toggleWishlist('${i.id}')">
+              ${saved?pl('Sevimlilardan olib tashlash','Убрать из избранного'):pl('Sevimlilarga qo‘shish','В избранное')}</button>
+          </section>
+        </div></main>`;
+    }
+
+    function selection(k) {
+      return k==='book' ? [state.selectedFormat,state.selectedBookEdition] :
+        [state.selectedColor[k],state.selectedStorage[k]];
+    }
+    function selectVariant(k, pair) {
+      if (!Array.isArray(pair)) return;
+      const p = PRODUCTS[k];
+      if (k==='book') {
+        if (p.formats.some(f=>f.id===pair[0])) state.selectedFormat=pair[0];
+        if (p.editions.some(e=>e.id===pair[1])) state.selectedBookEdition=pair[1];
+      } else {
+        if (p.colors.some(c=>c.id===pair[0])) state.selectedColor[k]=pair[0];
+        if (p.storages.some(v=>v.id===pair[1])) state.selectedStorage[k]=pair[1];
+      }
+    }
+    const storeKey='asaxiy.pdp.v2.1';
+    const productKeys=Object.keys(PRODUCTS);
+    function savePreferences() {
+      const {cart,wishlist,compared,userMode,lang}=state;
+      try {
+        localStorage.setItem(storeKey,JSON.stringify({cart,wishlist:[...wishlist],compared:[...compared],
+          userMode,lang,membership,variants:productKeys.map(selection)}));
+      } catch {} // Storage may be disabled.
+    }
+    function loadPreferences() {
+      try {
+        const data=JSON.parse(localStorage.getItem(storeKey));
+        if (!data) return;
+        if (['regular','plus','investor'].includes(data.userMode)) state.userMode=data.userMode;
+        if (['uz','ru'].includes(data.lang)) state.lang=data.lang;
+        const m=data.membership;
+        if ([0,1].includes(m?.plan) && Number.isFinite(m.started))
+          Object.assign(membership,{plan:m.plan,started:m.started,renewal:m.renewal===true});
+        productKeys.forEach((k,n)=>selectVariant(k,data.variants?.[n]));
+        for(const key of ['wishlist','compared']) if(Array.isArray(data[key]))
+          state[key]=new Set(data[key].filter(k=>productKeys.includes(k)||(key==='wishlist'&&compactItems.has(k))));
+        if(Array.isArray(data.cart)) state.cart=data.cart.filter(i=>
+          productKeys.includes(i?.productKey) && Number.isSafeInteger(i.qty) && i.qty>0 &&
+          Number.isFinite(i.price) && typeof i.key==='string' && typeof i.title==='string' &&
+          (!i.img || HOME_CATALOG.some(h=>h.images.includes(i.img))) &&
+          /^[a-z0-9_-]+$/i.test(i.key) && !/[<>]|\\/.test(JSON.stringify(i)));
+      } catch {}
+    }
+    function routeKey() {
+      return state.page+':'+(state.page==='product'?state.productKey:state.page==='detail'?state.catalogId:'');
+    }
+    function syncRoute() {
+      const {page,productKey,catalogId,homeCategory,homeSlide}=state;
+      const route={pdp:true,key:routeKey(),page,productKey,catalogId,homeCategory,homeSlide,variant:selection(productKey)};
+      const prev=history.state;
+      if(prev?.pdp && prev.key!==route.key) {
+        history.replaceState({...prev,y:document.querySelector('.mobile-scroll-area')?.scrollTop ?? window.scrollY},'');
+        history.pushState(route,'');
+      } else history.replaceState({...prev,...route},'');
+    }
+    function restoreRoute(r) {
+      if (!r?.pdp || !productKeys.includes(r.productKey) || (r.page==='detail'&&!compactItems.has(r.catalogId))) return;
+      Object.assign(state,{page:r.page,productKey:r.productKey,catalogId:r.catalogId,
+        homeCategory:r.homeCategory,homeSlide:r.homeSlide,activeThumb:0,catalogOpen:false,
+        mobileCatalogOpen:false,profileMenuOpen:false,lightboxOpen:false,sharePopoverOpen:false});
+      if(r.page==='product') selectVariant(r.productKey,r.variant);
+    }
+    window.addEventListener('popstate',e=>{
+      if(!e.state?.pdp) return;
+      stopAudio();
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.body.style.overflow='';
+      restoreRoute(e.state);
+      renderApp(true);
+      const area=document.querySelector('.mobile-scroll-area') || window;
+      area.scrollTo({top:e.state.y||0,behavior:'instant'});
+    });
+
+    function renderApp(fromHistory = false) {
+      savePreferences();
+      if (fromHistory !== true) syncRoute();
       railObserver.disconnect();
       const savedRails = new Map(Array.from(document.querySelectorAll('.shelf-track'),
         t => [t.id + t.dataset.filter, Math.round(t.scrollLeft / (cardStride(t) || 1))]));
       const mobileScroll = document.querySelector('.mobile-scroll-area')?.scrollTop;
-      const viewKey = state.page + ':' + state.productKey;
+      const viewKey = routeKey();
       const sameView = document.getElementById('app-root').dataset.view===viewKey;
       document.getElementById('app-root').dataset.view=viewKey;
       updateControlBarUI();
@@ -7563,7 +7672,7 @@
           ${renderDetailsAndFeedback()}
         </main>`;
 
-      const mainView = state.page === 'home'
+      const mainView = state.page === 'detail' ? renderCatalogDetail() : state.page === 'home'
         ? renderHomePage()
         : state.page === 'cart'
           ? renderCartPage()
@@ -7757,6 +7866,13 @@
     function openHomeItem(itemId) {
       const item = HOME_CATALOG.find(i => i.id === itemId);
       if (!item) return;
+      if (compactItems.has(item.id)) {
+        state.catalogId=item.id;
+        stopAudio();
+        openSubPage('detail');
+        return;
+      }
+      if(item.pdpKey==='book') selectVariant('book',['hardcover','uz-lat']);
       if (item.color && state.selectedColor[item.pdpKey] !== undefined) {
         state.selectedColor[item.pdpKey] = item.color;
       }
@@ -7809,7 +7925,7 @@
       }
     }
 
-    function addHomeItemToCart(itemId) {
+    function addHomeItemToCart(itemId,silent=false) {
       const item = HOME_CATALOG.find(i => i.id === itemId);
       if (!item || item.outOfStock) return;
       const existing = state.cart.find(c => c.key === item.id);
@@ -7822,7 +7938,7 @@
           productKey: item.pdpKey,
           title: item.title,
           brand: prod.brand ? prod.brand.name : 'Asaxiy',
-          variant: item.id==='home-book-bookmark' ? pl('Xatcho‘p','Закладка') : item.category === 'books' ? 'Qog‘oz · Lotin' : (item.color ? `${item.color}, ${item.storage || ''} GB`.replace(',  GB', '') : 'Rasmiy kafolat'),
+          variant: item.category==='accessories' ? '' : item.id==='home-book-bookmark' ? pl('Xatcho‘p','Закладка') : item.category === 'books' ? 'Qog‘oz · Lotin' : (item.color ? `${item.color}, ${item.storage || ''} GB`.replace(',  GB', '') : 'Rasmiy kafolat'),
           price: item.price,
           oldPrice: item.oldPrice,
           img: item.images[0],
@@ -7830,6 +7946,7 @@
           selected: true,
         });
       }
+      if(silent) return;
       renderApp();
       showToast('Mahsulot savatchaga qo‘shildi');
     }
@@ -7848,6 +7965,20 @@
       state.page = 'product';
       renderApp();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCartLine(idx) {
+      const line=state.cart[idx];
+      if (HOME_CATALOG.some(i=>i.id===line.key)) return openHomeItem(line.key);
+      if (line.bundleId) {
+        const source = {'b-ip-1':'home-magsafe-case','b-ip-2':'home-apple-20w',
+          'b-pd-1':'home-pad7-keyboard','b-pd-2':'home-focus-pen',
+          'b-bk-1':'home-book-xotira','b-bk-2':'home-book-bookmark'}[line.bundleId];
+        if (source) return openHomeItem(source);
+      }
+      if (!line.variantSelection) return showToast(line.title);
+      selectVariant(line.productKey,line.variantSelection);
+      switchProduct(line.productKey);
     }
 
     function openProductFromCart(productKey) {
@@ -8330,6 +8461,7 @@
       else {
         state.cart.push({
           key: pricing.variantKey,
+          variantSelection: selection(prod.id),
           productKey: prod.id,
           digital: pricing.isDigital,
           title: getTitleFor(prod.id),
@@ -8376,18 +8508,18 @@
     }
 
     function addAllWishlistToCart() {
-      const allKeys = ['iphone', 'pad7', 'macbook', 'book'].filter(k => state.wishlist.has(k) && !PRODUCTS[k].outOfStock);
+      const allKeys = [...productKeys,...compactItems.keys()].filter(k => state.wishlist.has(k) && !PRODUCTS[k]?.outOfStock);
       const targets = allKeys.filter(k => {
-        if (state.wishlistFilter === 'electronics') return PRODUCTS[k].category === 'electronics';
-        if (state.wishlistFilter === 'book') return PRODUCTS[k].category === 'book';
-        if (state.wishlistFilter === 'discount') return getPricingFor(k).discountPct > 0;
+        if (state.wishlistFilter === 'electronics') return wishCategory(k) === 'electronics';
+        if (state.wishlistFilter === 'book') return wishCategory(k) === 'book';
+        if (state.wishlistFilter === 'discount') return wishPricing(k).discountPct > 0;
         return true;
       });
       if (targets.length === 0) {
         showToast('Sotuvda bor mahsulot topilmadi');
         return;
       }
-      targets.forEach(k => addProductToCart(k, true));
+      targets.forEach(k => compactItems.has(k) ? addHomeItemToCart(k,true) : addProductToCart(k, true));
       renderApp();
       showToast(`${targets.length} ta mahsulot savatchaga qo‘shildi`);
     }
@@ -9050,6 +9182,8 @@
 
     // Dastlabki render
     window.onload = function () {
+      loadPreferences();
+      restoreRoute(history.state);
       lastCompactMobile = isCompactMobile();
       renderApp();
     };

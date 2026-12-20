@@ -523,17 +523,13 @@
       .sku-action>div>button {min-width:34px}
       .sku-action>div>button:nth-child(2) {min-width:0;padding-inline:0}
     }
-    .format-choice button {height:auto;min-height:52px;padding:8px 6px;flex-direction:column;line-height:1.2;gap:3px;font-size:13px}
-    .format-choice small {font-size:11px;line-height:1;font-weight:650;color:#5b3fd9}
-    .book-library,.book-tools,.book-tools button,#book-room header,#book-room button,.read-tools,.reading-line {display:flex;align-items:center;gap:8px}
-    .book-library,.book-tools button {color:#0055c9;font-weight:650;font-size:13px;min-height:42px}
-    .book-library svg:last-child {margin-left:auto}
-    .book-library {width:100%;padding:0 6px}
-    .library-entry {display:flex;justify-content:flex-end}
-    .library-entry .book-library {width:auto;border-radius:12px;background:white;padding-inline:14px}
+    .format-choice button {height:auto;min-height:66px;padding:10px 6px;flex-direction:column;line-height:1.2;gap:5px;font-size:13px;text-align:center}
+    .format-choice small {font-size:11px;line-height:1;font-weight:650;color:#5b3fd9;margin-top:-1px}
+    .book-tools,.book-tools button,#book-room header,#book-room button,.read-tools,.reading-line {display:flex;align-items:center;gap:8px}
+    .book-tools button {color:#0055c9;font-weight:650;font-size:13px;min-height:42px}
     .book-tools {justify-content:center;flex-wrap:wrap;margin-top:12px}
     .book-tools button {white-space:nowrap;background:white;border:1px solid #dfe6f0;border-radius:22px;box-shadow:0 4px 14px #172d5012;padding:0 12px}
-    .book-tools button:hover,.book-library:hover,#book-room button:not(.book-next):enabled:hover {background:#edf4ff}
+    .book-tools button:hover,#book-room button:not(.book-next):enabled:hover {background:#edf4ff}
     body:has(#book-room[open]) {overflow:hidden}
     #book-room {margin:auto;width:min(510px,94vw);max-height:90dvh;border:0;border-radius:22px;padding:0 20px 20px;color:#142039;background:white;overscroll-behavior:contain}
     #book-room::backdrop {background:#07193485;backdrop-filter:blur(4px)}
@@ -4431,7 +4427,7 @@
 
         return `
           <div class="space-y-4">
-            <!-- 1. Format va narx -->
+            <!-- 1. Format tanlagichi (Ikonka tepada, matn ostida — O‘zb/Rus bir xil) -->
             <div>
               <div class="text-[13.5px] text-[#64748B] mb-2.5">Format: <span class="font-bold text-[#0F172A]">${activeFmt.label}</span></div>
               <div class="format-choice grid grid-cols-3 gap-2" role="group" aria-label="Kitob turi">
@@ -4439,15 +4435,12 @@
                   const active = activeFmt.id === f.id;
                   return `
                     <button type="button" onclick="selectFormat('${f.id}')" aria-pressed="${active}" class="rounded-xl border font-bold inline-flex items-center justify-center transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
-                      <span class="inline-flex items-center gap-1.5">
-                        ${ico(f.icon || 'book', `w-[17px] h-[17px] shrink-0 ${active ? 'text-[#006BFF]' : 'text-[#64748B]'}`)}
-                        <span>${f.label}</span>
-                      </span>
+                      ${ico(f.icon || 'book', `w-5 h-5 shrink-0 ${active ? 'text-[#006BFF]' : 'text-[#64748B]'}`)}
+                      <span>${f.label}</span>
                       ${f.digital && hasPlus() ? `<small>${pl('Bepul','Бесплатно')}</small>` : ''}
                     </button>`;
                 }).join('')}
               </div>
-            <button class="book-library" onclick="openShelf()">${ico('library','w-4 h-4')}${shelfName()}${plArrow()}</button>
             </div>
 
             <!-- 2. Til va yozuv tanlagichi (Narxsiz: Lotin / Kirill / Ruscha / Inglizcha) -->
@@ -6761,7 +6754,6 @@
       return `<section id="home-${key}-section" class="shelf ${mobile ? 'compact' : ''} ${expanded ? 'expanded' : ''}" aria-labelledby="title-${key}">
         <div class="shelf-head">
           <h2 id="title-${key}">${title}</h2>
-          ${key==='books'?`<div class="library-entry"><button aria-label="${shelfName()}" class="book-library" onclick="openShelf()">${ico('library','w-4 h-4')}${mobile?'':shelfName()}</button></div>`:''}
           <div class="shelf-actions">
             <button class="shelf-more" aria-controls="rail-${key}" aria-expanded="${expanded}" onclick="toggleShelf('${key}')">
               ${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (mobile ? (ru ? 'Все' : 'Barchasi') : (ru ? 'Смотреть все' : 'Barchasini ko‘rish'))}

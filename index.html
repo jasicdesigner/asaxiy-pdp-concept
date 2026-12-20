@@ -540,37 +540,43 @@
     .deliv-return:hover {color:#006bff}
     .deliv-return:hover>svg:first-child {color:#006bff}
     .deliv-return:hover>svg:last-child {color:#006bff;transform:translateX(2px)}
-    .inst-term-row {display:flex;align-items:center;gap:6px;position:relative}
-    .inst-term-seg {flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;border-radius:11px;background:#f1f5f9}
-    .inst-term-seg button {height:32px;border-radius:8px;font-size:13px;font-weight:600;color:#475569;transition:all .15s}
-    .inst-term-seg button:hover {color:#0f172a}
-    .inst-term-seg button[aria-pressed=true] {background:#fff;color:#006bff;font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.08)}
-    .inst-info-btn {width:34px;height:34px;border-radius:10px;border:1px solid #e4eaf2;background:#f8fafc;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;transition:all .15s}
-    .inst-info-btn:hover {border-color:#bfdbfe;background:#edf4ff;color:#006bff}
-    .inst-partners {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .inst-partners.single {grid-template-columns:1fr}
-    .inst-tile {position:relative;border-radius:12px;border:1.5px solid #e4eaf2;background:#fff;padding:10px 11px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;transition:border-color .15s,background .15s,box-shadow .15s}
-    .inst-tile:hover {border-color:#cbd5e1}
-    .inst-tile.active {border-color:#006bff;background:#f6faff;box-shadow:0 0 0 1px rgba(0,107,255,.1)}
-    .inst-tile.active.invest {border-color:#007c7c;background:#f2fbf9;box-shadow:0 0 0 1px rgba(0,124,124,.1)}
-    .inst-tile-top {display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:20px}
-    .inst-tile-top img {height:18px;width:auto;max-width:88px;object-fit:contain}
-    .inst-radio {width:16px;height:16px;border-radius:50%;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;flex:none}
-    .inst-tile.active .inst-radio {border-color:#006bff}
-    .inst-tile.active.invest .inst-radio {border-color:#007c7c}
-    .inst-radio i {width:8px;height:8px;border-radius:50%;background:#006bff;display:block}
-    .inst-tile.active.invest .inst-radio i {background:#007c7c}
-    .inst-tile-price {font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#0f172a;line-height:1.2;white-space:nowrap}
-    .inst-tile.active.invest .inst-tile-price {color:#007c7c}
-    .inst-tile-price span {font-size:11.5px;font-weight:500;color:#64748b}
-    .inst-tile-meta {display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:17px}
-    .inst-best {display:inline-flex;align-items:center;padding:1.5px 6px;border-radius:6px;background:#e8f8f5;color:#007c7c;font-size:10.5px;font-weight:700;line-height:1.3;white-space:nowrap}
-    .inst-old-m {font-size:11px;color:#94a3b8;text-decoration:line-through;white-space:nowrap}
-    .inst-ledger {position:relative;border-radius:12px;background:#f7f9fc;border:1px solid #e6ecf4;padding:11px 13px}
-    .inst-ledger-row {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-    .inst-ledger-row+.inst-ledger-row {margin-top:4px}
-    .inst-ledger-inv {margin-top:9px;padding-top:8px;border-top:1px solid #e5ebf3;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;text-align:left;transition:opacity .15s}
-    .inst-ledger-inv:hover {opacity:.85}
+    .inst-hero {position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .inst-hero-kicker {font-size:12.5px;font-weight:600;color:#64748b;line-height:1.25}
+    .inst-hero-val {margin-top:3px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+    .inst-hero-num {font-size:28px;line-height:1.12;font-weight:800;letter-spacing:-.025em;color:#0f172a}
+    .inst-hero-num.invest {color:#007c7c}
+    .inst-hero-unit {font-size:14px;font-weight:550;color:#64748b}
+    .inst-hero-old {font-size:13px;color:#94a3b8;text-decoration:line-through;white-space:nowrap}
+    .inst-hero-total {margin-top:6px;display:flex;align-items:baseline;gap:6px;font-size:13px;color:#64748b}
+    .inst-hero-total b {font-weight:700;color:#334155}
+    .inst-hero-total b.invest {color:#007c7c}
+    .inst-info-btn {width:34px;height:34px;border-radius:999px;background:#f8fafc;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s,color .15s}
+    .inst-info-btn:hover {background:#edf4ff;color:#006bff}
+    .inst-terms {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .inst-terms button {height:36px;border-radius:10px;border:1px solid #e4e8ef;background:#fff;font-size:13px;font-weight:650;color:#334155;transition:all .15s}
+    .inst-terms button:hover {border-color:#cbd5e1;color:#0f172a}
+    .inst-terms button[aria-pressed=true] {border-color:#006bff;background:#edf4ff;color:#006bff;font-weight:750}
+    .inst-sheet {border-radius:12px;border:1px solid #e4e8ef;background:#fff;overflow:hidden}
+    .inst-row {width:100%;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#fff;transition:background .15s}
+    .inst-row+.inst-row {border-top:1px solid #eef2f7}
+    .inst-row:hover {background:#f8fafc}
+    .inst-row.active {background:#f5f9ff}
+    .inst-row.active.invest {background:#f1faf8}
+    .inst-row-left {display:flex;align-items:center;gap:10px;min-width:0}
+    .inst-radio {width:17px;height:17px;border-radius:50%;border:1.8px solid #cbd5e1;display:flex;align-items:center;justify-content:center;flex:none;transition:border-color .15s}
+    .inst-row.active .inst-radio {border-color:#006bff}
+    .inst-row.active.invest .inst-radio {border-color:#007c7c}
+    .inst-radio i {width:9px;height:9px;border-radius:50%;background:#006bff;display:block}
+    .inst-row.active.invest .inst-radio i {background:#007c7c}
+    .inst-row-left img {height:20px;width:auto;max-width:96px;object-fit:contain;flex:none}
+    .inst-row-right {display:flex;align-items:center;gap:7px;flex:none}
+    .inst-best {display:inline-flex;align-items:center;padding:2px 6px;border-radius:6px;background:#e8f8f5;color:#007c7c;font-size:10.5px;font-weight:700;line-height:1.25;white-space:nowrap}
+    .inst-row-price {font-size:13.5px;font-weight:750;color:#0f172a;letter-spacing:-.015em;white-space:nowrap}
+    .inst-row.active.invest .inst-row-price {color:#007c7c}
+    .inst-row-price span {font-size:11.5px;font-weight:500;color:#64748b}
+    .inst-inv-wrap {position:relative}
+    .inst-inv-strip {width:100%;padding:9px 12px;border-radius:12px;background:#f2faf8;border:1px solid #d5eee9;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;text-align:left;transition:background .15s,border-color .15s}
+    .inst-inv-strip:hover {background:#e8f7f4;border-color:#b8e4dc}
     .book-tools,.book-tools button,#book-room header,#book-room button,.read-tools,.reading-line {display:flex;align-items:center;gap:8px}
     .book-tools button {color:#0055c9;font-weight:650;font-size:13px;min-height:42px}
     .book-tools {justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -4785,19 +4791,25 @@
               </div>
             `}
           ` : `
-            <!-- BO‘LIB TO‘LASH REJIMI (Ixcham: gorizontal hamkor taqqoslash + yagona to‘lov jadvali) -->
-            <div class="space-y-3">
-              <!-- 1. Muddat tanlagichi + (i) yordam bitta qatorda -->
-              <div class="inst-term-row">
-                <div class="inst-term-seg" role="group" aria-label="To‘lov muddati">
-                  ${[3, 6, 12].map(m => `
-                    <button type="button" onclick="setInstallmentMonths(${m})" aria-pressed="${offer.months === m}">
-                      ${m} oy
-                    </button>
-                  `).join('')}
+            <!-- BO‘LIB TO‘LASH REJIMI (Apple/Stripe uslubi: Hero oylik narx + muddat chiplari + yagona hamkor ro‘yxati) -->
+            <div class="space-y-3.5">
+              <!-- 1. Hero oylik to‘lov va umumiy qiymat (To‘liq to‘lov narx ierarxiyasiga 1:1 mos) -->
+              <div class="inst-hero">
+                <div class="min-w-0">
+                  <div class="inst-hero-kicker">Oylik to‘lov</div>
+                  <div class="inst-hero-val">
+                    <span class="inst-hero-num ${offer.isInvestorDiscounted ? 'invest' : ''}">${formatPrice(offer.monthly)}</span>
+                    <span class="inst-hero-unit">/ oy</span>
+                    ${offer.isInvestorDiscounted ? `<span class="inst-hero-old">${formatPrice(offer.asaxiyActiveStd.monthly)}</span>` : ''}
+                  </div>
+                  <div class="inst-hero-total">
+                    <span>Umumiy qiymat</span>
+                    <span>·</span>
+                    <b class="${offer.isInvestorDiscounted ? 'invest' : ''}">${formatPrice(offer.total)}</b>
+                  </div>
                 </div>
                 <button type="button" onclick="event.stopPropagation(); toggleInstallHelp()" title="Bo‘lib to‘lash haqida" aria-label="Bo‘lib to‘lash haqida" aria-expanded="${state.installHelpOpen}" class="inst-info-btn">
-                  ${ico('info', 'w-4 h-4')}
+                  ${ico('info', 'w-[18px] h-[18px]')}
                 </button>
                 ${state.installHelpOpen ? `
                   <div onclick="event.stopPropagation()" class="absolute left-0 right-0 top-[calc(100%+6px)] z-30 bg-white rounded-xl border border-[#E4E8EF] shadow-xl p-3.5 text-[12.5px] text-[#475569] leading-relaxed">
@@ -4806,60 +4818,48 @@
                 ` : ''}
               </div>
 
-              <!-- 2. Hamkorlar yonma-yon taqqoslash (2 ustun: Asaxiy | Uzum) -->
-              <div class="inst-partners ${offer.uzumOffer ? '' : 'single'}" role="group" aria-label="Nasiya hamkori">
-                <!-- Asaxiy Nasiya -->
-                <button type="button" onclick="selectInstallmentProvider('asaxiy')" aria-pressed="${offer.providerId === 'asaxiy'}" class="inst-tile ${offer.providerId === 'asaxiy' ? 'active' : ''} ${isInvestor ? 'invest' : ''}">
-                  <div class="inst-tile-top">
-                    ${BRAND_LOGOS.asaxiyNasiya()}
+              <!-- 2. Muddat chiplari (Xotira tanlagichi bilan bir xil toza vizual til) -->
+              <div class="inst-terms" role="group" aria-label="To‘lov muddati">
+                ${[3, 6, 12].map(m => `
+                  <button type="button" onclick="setInstallmentMonths(${m})" aria-pressed="${offer.months === m}">
+                    ${m} oy
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- 3. Yagona hamkorlar ro‘yxati (Stripe/Apple Pay uslubida o‘ngdan tekislangan narxlar) -->
+              <div class="inst-sheet" role="group" aria-label="Nasiya hamkori">
+                <button type="button" onclick="selectInstallmentProvider('asaxiy')" aria-pressed="${offer.providerId === 'asaxiy'}" class="inst-row ${offer.providerId === 'asaxiy' ? 'active' : ''} ${isInvestor ? 'invest' : ''}">
+                  <span class="inst-row-left">
                     <span class="inst-radio">${offer.providerId === 'asaxiy' ? '<i></i>' : ''}</span>
-                  </div>
-                  <div>
-                    <div class="inst-tile-price">${formatPrice(offer.asaxiyActive.monthly)} <span>/ oy</span></div>
-                    ${cheaperProvider === 'asaxiy' || isInvestor ? `
-                      <div class="inst-tile-meta mt-1">
-                        ${cheaperProvider === 'asaxiy' ? '<span class="inst-best">Eng qulay</span>' : '<span></span>'}
-                        ${isInvestor ? `<span class="inst-old-m">${formatPrice(offer.asaxiyActiveStd.monthly)}</span>` : ''}
-                      </div>
-                    ` : ''}
-                  </div>
+                    ${BRAND_LOGOS.asaxiyNasiya()}
+                  </span>
+                  <span class="inst-row-right">
+                    ${cheaperProvider === 'asaxiy' ? '<span class="inst-best">Eng qulay</span>' : ''}
+                    <span class="inst-row-price">${formatPrice(offer.asaxiyActive.monthly)} <span>/ oy</span></span>
+                  </span>
                 </button>
 
-                <!-- Uzum Nasiya (6 va 12 oy uchun) -->
                 ${offer.uzumOffer ? `
-                  <button type="button" onclick="selectInstallmentProvider('uzum')" aria-pressed="${offer.providerId === 'uzum'}" class="inst-tile ${offer.providerId === 'uzum' ? 'active' : ''}">
-                    <div class="inst-tile-top">
-                      ${BRAND_LOGOS.uzumNasiya()}
+                  <button type="button" onclick="selectInstallmentProvider('uzum')" aria-pressed="${offer.providerId === 'uzum'}" class="inst-row ${offer.providerId === 'uzum' ? 'active' : ''}">
+                    <span class="inst-row-left">
                       <span class="inst-radio">${offer.providerId === 'uzum' ? '<i></i>' : ''}</span>
-                    </div>
-                    <div>
-                      <div class="inst-tile-price">${formatPrice(offer.uzumOffer.monthly)} <span>/ oy</span></div>
-                      ${cheaperProvider === 'uzum' || isInvestor ? `
-                        <div class="inst-tile-meta mt-1">
-                          ${cheaperProvider === 'uzum' ? '<span class="inst-best">Eng qulay</span>' : '<span></span>'}
-                        </div>
-                      ` : ''}
-                    </div>
+                      ${BRAND_LOGOS.uzumNasiya()}
+                    </span>
+                    <span class="inst-row-right">
+                      ${cheaperProvider === 'uzum' ? '<span class="inst-best">Eng qulay</span>' : ''}
+                      <span class="inst-row-price">${formatPrice(offer.uzumOffer.monthly)} <span>/ oy</span></span>
+                    </span>
                   </button>
                 ` : ''}
               </div>
 
-              <!-- 3. Yagona to‘lov jadvali (Umumiy qiymat + Oylik to‘lov + Investor qatori) -->
-              <div class="inst-ledger">
-                <div class="inst-ledger-row">
-                  <span class="text-[12.5px] text-[#64748B] font-medium">Umumiy qiymat</span>
-                  <span class="text-[19px] font-extrabold tracking-[-0.015em] whitespace-nowrap ${offer.isInvestorDiscounted ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${formatPrice(offer.total)}</span>
-                </div>
-                <div class="inst-ledger-row text-[12.5px]">
-                  <span class="text-[#64748B]">Oylik to‘lov</span>
-                  <span class="font-semibold text-[#334155] whitespace-nowrap">${formatPrice(offer.monthly)} × ${offer.months} oy</span>
-                </div>
-
-                <!-- Investor imtiyozi (bitta ixcham qator) -->
+              <!-- 4. Investor imtiyozi (To‘liq to‘lovdagi Plus qatoriga geometrik egizak) -->
+              <div class="inst-inv-wrap">
                 ${isInvestor ? `
-                  <button type="button" onclick="event.stopPropagation(); toggleInvestRatePopover()" aria-expanded="${state.investRatePopoverOpen}" class="inst-ledger-inv">
-                    <span class="inline-flex items-center gap-1.5 text-[#0F172A] font-medium min-w-0">
-                      ${HAVASKOR_MEDALLION(15)}
+                  <button type="button" onclick="event.stopPropagation(); toggleInvestRatePopover()" aria-expanded="${state.investRatePopoverOpen}" class="inst-inv-strip">
+                    <span class="inline-flex items-center gap-2 text-[#0F172A] font-medium min-w-0">
+                      ${HAVASKOR_MEDALLION(16)}
                       <span class="truncate"><b class="font-bold text-[#007C7C]">Havaskor</b> · <b class="font-extrabold text-[#007C7C]">−${formatPrice(offer.activeInstallmentSaving)}</b> foyda</span>
                     </span>
                     <span class="text-[#007C7C] flex items-center shrink-0" aria-label="Investor ustama jadvali">
@@ -4893,9 +4893,9 @@
                     </div>
                   ` : ''}
                 ` : `
-                  <button type="button" onclick="event.stopPropagation(); openInvestModal()" class="inst-ledger-inv">
-                    <span class="inline-flex items-center gap-1.5 text-[#475569] font-medium min-w-0">
-                      ${HAVASKOR_MEDALLION(15)}
+                  <button type="button" onclick="event.stopPropagation(); openInvestModal()" class="inst-inv-strip">
+                    <span class="inline-flex items-center gap-2 text-[#475569] font-medium min-w-0">
+                      ${HAVASKOR_MEDALLION(16)}
                       <span class="truncate">Investorlarga: <b class="font-bold text-[#007C7C]">${formatPrice(offer.asaxiyActiveInv.monthly)}/oy</b></span>
                     </span>
                     ${ico('chevronRight', 'w-4 h-4 text-[#007C7C] shrink-0')}
@@ -4903,9 +4903,9 @@
                 `}
               </div>
 
-              <!-- 4. Asosiy harakat tugmasi va kafolat -->
+              <!-- 5. Asosiy harakat tugmasi va kafolat -->
               <div class="space-y-2">
-                <button type="button" onclick="openQuickBuy('installment')" class="w-full h-12 rounded-xl bg-[#F26500] hover:bg-[#DC5A00] active:scale-[0.99] text-white font-bold text-[15px] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]">
+                <button type="button" onclick="openQuickBuy('installment')" class="w-full h-[52px] rounded-xl bg-[#F26500] hover:bg-[#DC5A00] active:scale-[0.99] text-white font-bold text-[15px] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]">
                   Bo‘lib to‘lashga olish
                 </button>
                 <div class="flex items-center justify-center gap-1.5 text-[12px] text-[#64748B]">

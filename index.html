@@ -2172,6 +2172,7 @@
       mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
       send: '<path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/>',
       snowflake: '<path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/><path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/>',
+      rotateCcw: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
     };
 
     function ico(name, cls = 'w-4 h-4', fill = 'none') {
@@ -4878,85 +4879,55 @@
           `}
           </div>
 
-          <!-- Yetkazib berish ma’lumotlari + Shahar/Tuman tanlagichi (Narx bloki soyasidan keyin nafas oluvchi oraliq bilan) -->
-          ${!isDigital ? `
+          <!-- Yetkazib berish vaqti va almashtirish/qaytarish shartlari (Narx bloki soyasidan keyin nafas oluvchi oraliq bilan) -->
+          ${!isDigital ? (() => {
+            const is72h = (prod.deliveryTime || '').includes('72');
+            const tashkentEta = is72h ? pl('72 soat ichida', 'В течение 72 часов') : pl('24 soat ichida', 'В течение 24 часов');
+            const regionsEta = is72h ? pl('5–7 kun ichida', 'В течение 5–7 дней') : pl('3–5 kun ichida', 'В течение 3–5 дней');
+            return `
             <div class="px-2.5 pt-3.5 pb-2.5 sm:px-3 sm:pt-4 sm:pb-3">
-              <div class="relative rounded-[14px] bg-[#F3F6FB] border border-[#E2E9F2] px-3.5 py-3 space-y-2.5">
-                <!-- Hudud tanlagich sarlavhasi -->
-                <div class="relative flex items-center justify-between gap-2 pb-2 border-b border-[#E3EAF3]">
-                  <span class="text-[12.5px] font-medium text-[#64748B] shrink-0">Yetkazib berish</span>
-                  <button type="button" onclick="event.stopPropagation(); toggleDeliveryPicker()" aria-expanded="${state.deliveryPickerOpen}" class="inline-flex items-center gap-1 px-1.5 py-0.5 -mr-1.5 rounded-md hover:bg-white text-[12.5px] font-bold text-[#006BFF] transition-colors min-w-0 max-w-[70%]">
-                    ${ico('mapPin', 'w-3.5 h-3.5 shrink-0')}
-                    <span class="truncate">${deliv.zone.label}</span>
-                    ${ico('chevronDown', `w-3.5 h-3.5 shrink-0 transition-transform ${state.deliveryPickerOpen ? 'rotate-180' : ''}`)}
-                  </button>
-
-                  ${state.deliveryPickerOpen ? `
-                    <div onclick="event.stopPropagation()" class="lb-enter absolute left-0 right-0 top-[calc(100%+8px)] z-30 bg-white rounded-xl border border-[#E4E8EF] shadow-2xl p-1.5 space-y-0.5">
-                      ${DELIVERY_ZONES.map(z => {
-                        const active = z.id === deliv.zone.id;
-                        return `
-                          <button type="button" onclick="selectDeliveryZone('${z.id}')" aria-pressed="${active}" class="w-full px-3 py-2 rounded-lg text-left flex items-center justify-between gap-2 text-[13px] transition-colors ${active ? 'bg-[#EDF4FF] text-[#006BFF] font-bold' : 'text-[#334155] hover:bg-[#F5F7FA]'}">
-                            <span class="truncate">${z.label}</span>
-                            <span class="text-xs ${active ? 'text-[#006BFF]' : 'text-[#64748B]'} shrink-0">${z.courierEta}</span>
-                          </button>`;
-                      }).join('')}
-                    </div>
-                  ` : ''}
-                </div>
-
-                <!-- 2 qatorli ixcham yetkazish jadvali -->
-                <div class="space-y-2">
-                  <!-- Kuryer -->
-                  <div class="flex items-center justify-between gap-2.5">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="w-8 h-8 rounded-lg bg-white border border-[#E2E9F2] text-[#475569] flex items-center justify-center shrink-0">
-                        ${ico('truck', 'w-4 h-4')}
-                      </span>
-                      <div class="min-w-0">
-                        <div class="text-[13px] font-semibold text-[#0F172A] leading-tight">Kuryer</div>
-                        <div class="text-[12px] text-[#64748B] leading-tight mt-0.5">${deliv.courierEta}</div>
+              <div class="rounded-[14px] bg-[#F3F6FB] border border-[#E2E9F2] px-3.5 py-3.5 space-y-3">
+                <!-- Yetkazib berish vaqti -->
+                <div class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-[#E2E9F2] text-[#475569] flex items-center justify-center shrink-0">
+                    ${ico('truck', 'w-[18px] h-[18px]')}
+                  </span>
+                  <div class="min-w-0 flex-1 text-[13px] leading-snug">
+                    <div class="text-[12.5px] font-medium text-[#64748B]">${pl('Yetkazib berish vaqti', 'Время доставки')}</div>
+                    <div class="mt-1 space-y-0.5">
+                      <div class="flex items-baseline justify-between gap-2">
+                        <span class="text-[#475569]">${pl('Toshkent shahri', 'г. Ташкент')}</span>
+                        <span class="font-bold text-[#0F172A] whitespace-nowrap">${tashkentEta}</span>
+                      </div>
+                      <div class="flex items-baseline justify-between gap-2">
+                        <span class="text-[#475569]">${pl('Viloyatlar', 'Регионы')}</span>
+                        <span class="font-bold text-[#0F172A] whitespace-nowrap">${regionsEta}</span>
                       </div>
                     </div>
-                    <div class="text-right shrink-0">
-                      ${deliv.isCourierFree ? `
-                        <div class="text-[13px] font-bold text-[#007C7C] leading-tight">Bepul</div>
-                        ${deliv.regularCourierCost ? `<div class="text-[11px] text-[#94A3B8] line-through leading-tight mt-0.5">${formatPrice(deliv.regularCourierCost)}</div>` : ''}
-                      ` : `
-                        <div class="text-[13px] font-bold text-[#0F172A] leading-tight">${formatPrice(deliv.regularCourierCost)}</div>
-                      `}
-                    </div>
                   </div>
-
-                  <!-- Olib ketish punkti -->
-                  <div class="flex items-center justify-between gap-2.5">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="w-8 h-8 rounded-lg bg-white border border-[#E2E9F2] text-[#475569] flex items-center justify-center shrink-0">
-                        ${ico('mapPin', 'w-4 h-4')}
-                      </span>
-                      <div class="min-w-0">
-                        <div class="text-[13px] font-semibold text-[#0F172A] leading-tight">Olib ketish punkti</div>
-                        <div class="text-[12px] text-[#64748B] leading-tight mt-0.5">${deliv.pickupEta}</div>
-                      </div>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <div class="text-[13px] font-bold text-[#007C7C] leading-tight">Bepul</div>
-                    </div>
-                  </div>
-
-                  ${state.theme === 'newyear' ? `
-                    <div class="pt-2 border-t border-[#E3EAF3] flex items-center justify-between gap-2 text-[12px]">
-                      <span class="inline-flex items-center gap-1.5 font-semibold text-[#0B3C9E]">
-                        ${ico('gift', 'w-3.5 h-3.5 text-[#E11D48] shrink-0')}
-                        <span>Bayram qadoqlash</span>
-                      </span>
-                      <span class="font-bold text-[#007C7C]">Bepul</span>
-                    </div>
-                  ` : ''}
                 </div>
+
+                <!-- Almashtirish va qaytarish shartlari -->
+                <button type="button" onclick="showToast(pl('Mahsulotni 10 kun ichida almashtirish yoki qaytarish mumkin','Товар можно обменять или вернуть в течение 10 дней'))" class="w-full pt-3 border-t border-[#E3EAF3] flex items-center gap-3 text-left group">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-[#E2E9F2] text-[#475569] group-hover:text-[#006BFF] flex items-center justify-center shrink-0 transition-colors">
+                    ${ico('rotateCcw', 'w-[18px] h-[18px]')}
+                  </span>
+                  <span class="flex-1 min-w-0 text-[13px] font-bold text-[#0F172A] group-hover:text-[#006BFF] leading-snug transition-colors">${pl('Almashtirish va qaytarish shartlari', 'Условия обмена и возврата')}</span>
+                  ${ico('chevronRight', 'w-4 h-4 text-[#94A3B8] group-hover:text-[#006BFF] shrink-0 transition-colors')}
+                </button>
+
+                ${state.theme === 'newyear' ? `
+                  <div class="pt-2.5 border-t border-[#E3EAF3] flex items-center justify-between gap-2 text-[12px]">
+                    <span class="inline-flex items-center gap-1.5 font-semibold text-[#0B3C9E]">
+                      ${ico('gift', 'w-3.5 h-3.5 text-[#E11D48] shrink-0')}
+                      <span>Bayram qadoqlash</span>
+                    </span>
+                    <span class="font-bold text-[#007C7C]">Bepul</span>
+                  </div>
+                ` : ''}
               </div>
-            </div>
-          ` : ''}
+            </div>`;
+          })() : ''}
         </aside>`;
     }
 

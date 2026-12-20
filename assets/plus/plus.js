@@ -55,19 +55,15 @@ function orderBenefits(){
 }
 function plusOffer(){
   const b=orderBenefits();
-  if(!b)return '';
+  if(!b || b.installment)return '';
   const active=hasPlus(),inv=state.userMode==='investor',credit=b.books+b.goods;
   const pctLabel=b.books && b.goods ? '2–5%' : (b.books ? '5%' : '2%');
   const title=b.digital && !b.physical
     ? pl('Plus bilan bepul','Бесплатно с Plus')
-    : b.installment
-      ? pl('Plus bilan bepul yetkazish','Бесплатная доставка с Plus')
-      : `${active?'':pl('Plus bilan ','С Plus ')}+${formatPrice(credit)} ${pl('keshbek','кешбэка')}`;
+    : `${active?'':pl('Plus bilan ','С Plus ')}+${formatPrice(credit)} ${pl('keshbek','кешбэка')}`;
   const note=b.digital && !b.physical
     ? pl('Obuna davomida Asaxiy Books ilovasida','В приложении Asaxiy Books по подписке')
-    : b.installment
-      ? (b.investorDiscount ? `Asaxiy Nasiya · −${formatPrice(b.investorDiscount)}` : pl('O‘zbekiston bo‘ylab','По всему Узбекистану'))
-      : `${pctLabel} · ${b.shipping ? pl('Bepul yetkazib berish','Бесплатная доставка') : pl('To‘liq to‘lovda','При полной оплате')}`;
+    : `${pctLabel} · ${b.shipping ? pl('Bepul yetkazib berish','Бесплатная доставка') : pl('To‘liq to‘lovda','При полной оплате')}`;
   return `<button type="button" class="pl-benefit" onclick="openPlus()">
     ${plusBadge(22,true)}<span>${title}<small>${note}</small>${inv?`<small style="color:#006c68;margin-top:4px">${pl('Asaxiy Invest orqali faol','Активно через Asaxiy Invest')}</small>`:''}</span>${plArrow()}</button>`;
 }

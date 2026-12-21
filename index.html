@@ -462,25 +462,32 @@
     .sku-price {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;row-gap:2px;min-width:0;max-width:100%;font-variant-numeric:proportional-nums}
     .sku-price-now {font-size:clamp(15px,7cqi,18px);font-weight:800;line-height:1.2;letter-spacing:-.03em;color:#0f172a;white-space:nowrap;max-width:100%}
     .sku-price del {font-size:clamp(11px,4.6cqi,12px);line-height:1.25;font-weight:500;letter-spacing:-.01em;color:#64748b;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-    /* Kun mahsuloti (Deal of the Day) — #FF006B flash-aksiya aksenti va banner balandlik uyg‘unligi */
+    /* Kun mahsuloti (Deal of the Day) — #FF006B flash-aksiya aksenti va WCAG 2.2 AA */
     .hero-banner-stage {min-height:368px;height:100% !important}
-    .deal-badge {background:#ff006b;color:#fff;box-shadow:0 3px 8px -2px rgba(255,0,107,.35)}
-    .deal-stage {position:relative;height:146px;border-radius:16px;background:#fff;padding:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
-    .deal-stage-badge {position:absolute;top:4px;left:2px;z-index:10;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2}
-    .deal-stage-dots {position:absolute;bottom:4px;right:4px;z-index:10;display:flex;align-items:center;gap:4px}
-    .deal-mob-badge {position:absolute;top:4px;left:4px;z-index:10;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.15}
+    .deal-badge {background:#d9005b;color:#fff;box-shadow:0 3px 8px -2px rgba(217,0,91,.35)}
+    .deal-stage {position:relative;height:146px;border-radius:16px;background:#fff;overflow:hidden}
+    .deal-stage-trigger {width:100%;height:100%;padding:8px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:16px}
+    .deal-stage-trigger:focus-visible,.deal-focus:focus-visible {outline:2px solid #005bd9;outline-offset:2px;border-radius:12px}
+    .deal-stage-badge {position:absolute;top:4px;left:2px;z-index:10;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2;pointer-events:none}
+    .deal-stage-dots {position:absolute;bottom:0;right:0;z-index:20;display:flex;align-items:center;gap:0}
+    .deal-mob-badge {position:absolute;top:4px;left:4px;z-index:10;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.15;pointer-events:none}
     .deal-timer {display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff0f6;color:#c80054;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.01em;border:0;line-height:1.2}
     .deal-timer-sm {padding:3px 8px;font-size:11px;gap:5px}
     .deal-timer::before {content:"";width:6px;height:6px;border-radius:50%;background:#ff006b;flex:none}
-    .deal-dot-active {width:16px;background:#ff006b}
-    .deal-cta {background:#ff006b;color:#fff;font-weight:700;transition:background .16s ease,box-shadow .16s ease,transform .12s ease;box-shadow:0 8px 18px -8px rgba(255,0,107,.5)}
-    .deal-cta:hover {background:#e0005e;box-shadow:0 10px 22px -8px rgba(224,0,94,.58)}
+    .deal-dot-btn {min-width:24px;min-height:24px;padding:0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer}
+    .deal-dot-btn span {display:block;height:6px;width:6px;border-radius:999px;background:#76859b;transition:width .18s ease,background-color .18s ease}
+    .deal-dot-btn[aria-pressed=true] span {width:16px;background:#ff006b}
+    .deal-dot-btn:hover span {background:#475569}
+    .deal-dot-btn[aria-pressed=true]:hover span {background:#d9005b}
+    .deal-dot-btn:focus-visible {outline:2px solid #c80054;outline-offset:1px}
+    .deal-cta {background:#e0005e;color:#fff;font-weight:700;transition:background .16s ease,box-shadow .16s ease,transform .12s ease;box-shadow:0 8px 18px -8px rgba(224,0,94,.48)}
+    .deal-cta:hover {background:#c80054;box-shadow:0 10px 22px -8px rgba(200,0,84,.56)}
     .deal-cta:active {transform:scale(.99)}
     .deal-cta:focus-visible {outline:2px solid #c80054;outline-offset:2px}
     .deal-price-row {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px;min-width:0;max-width:100%;font-variant-numeric:proportional-nums}
     .deal-price-now {font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:#0f172a;white-space:nowrap}
     .deal-price-old {font-size:12.5px;line-height:1.25;font-weight:500;letter-spacing:-.01em;color:#64748b;text-decoration:line-through;white-space:nowrap}
-    .sku-instalment {align-self:flex-start;max-width:100%;border-radius:6px;border:1px solid currentColor;background:#fff;color:var(--brand-orange);font-size:12px;font-weight:650;line-height:16px;padding:2px 7px;margin-top:6px}
+    .sku-instalment {align-self:flex-start;max-width:100%;border-radius:6px;border:1px solid #d9521e;background:#fff;color:#c84414;font-size:12px;font-weight:650;line-height:16px;padding:2px 7px;margin-top:6px}
     @media (hover:hover) and (pointer:fine) {
       [data-home-card]:not(:hover) .sku-tools .sku-compare:not(:focus-visible) {opacity:0;pointer-events:none}
     }
@@ -613,6 +620,13 @@
       .find-options,
       .find-page section {
         border: 1px solid CanvasText !important;
+        box-shadow: none !important;
+      }
+      .deal-timer,
+      .deal-cta,
+      .deal-badge,
+      .deal-dot-btn span {
+        border: 1px solid ButtonText !important;
         box-shadow: none !important;
       }
     }
@@ -6971,54 +6985,56 @@
 
             <!-- O‘ng / Mobil ixcham gorizontal: Kun mahsuloti (Deal of the Day) -->
             ${isMobile ? `
-              <div class="${isNY ? 'bg-white border ny-deal shadow-[0_1px_2px_rgba(15,23,42,0.03)]' : 'surface-card'} rounded-2xl p-3.5 space-y-2.5">
+              <aside aria-labelledby="home-deal-heading" class="${isNY ? 'bg-white border ny-deal shadow-[0_1px_2px_rgba(15,23,42,0.03)]' : 'surface-card'} rounded-2xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0F172A]">
+                  <div class="flex items-center gap-1.5">
+                    <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0F172A]">
                       <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
-                    </span>
-                    <div class="flex items-center gap-1">
+                    </h2>
+                    <div class="flex items-center" role="group" aria-label="${pl('Kun takliflari','Предложения дня')}">
                       ${HOME_DEALS.map((_, idx) => `
-                        <button type="button" onclick="setHomeDeal(${idx})" aria-label="Taklif ${idx + 1}" class="h-1.5 rounded-full transition-all ${state.homeDealIndex === idx ? 'deal-dot-active' : 'w-1.5 bg-[#CBD5E1]'}"></button>
+                        <button type="button" onclick="setHomeDeal(${idx})" aria-label="${pl('Taklif','Предложение')} ${idx + 1}" aria-pressed="${state.homeDealIndex === idx}" class="deal-dot-btn"><span aria-hidden="true"></span></button>
                       `).join('')}
                     </div>
                   </div>
-                  <span id="home-deal-timer" class="deal-timer deal-timer-sm">${formatDealCountdown(state.homeDealSeconds)}</span>
+                  <span id="home-deal-timer" role="timer" aria-live="off" aria-label="${pl('Aksiya tugashigacha qolgan vaqt','До окончания акции')}" class="deal-timer deal-timer-sm">${formatDealCountdown(state.homeDealSeconds)}</span>
                 </div>
 
                 <div class="flex items-center gap-3">
-                  <div onclick="openHomeItem('${deal.id}')" class="relative w-[92px] h-[92px] rounded-xl bg-white p-2 flex items-center justify-center shrink-0 cursor-pointer">
-                    ${dealDisc > 0 ? `<span class="deal-mob-badge deal-badge">−${dealDisc}%</span>` : ''}
-                    <img src="${deal.images[0]}" alt="${deal.title}" class="w-full h-full object-contain mix-blend-multiply" />
-                  </div>
+                  <button type="button" onclick="openHomeItem('${deal.id}')" aria-label="${deal.title}${dealDisc > 0 ? `, −${dealDisc}%` : ''}" class="relative w-[92px] h-[92px] rounded-xl bg-white p-2 flex items-center justify-center shrink-0 deal-focus">
+                    ${dealDisc > 0 ? `<span aria-hidden="true" class="deal-mob-badge deal-badge">−${dealDisc}%</span>` : ''}
+                    <img src="${deal.images[0]}" alt="" class="w-full h-full object-contain mix-blend-multiply" />
+                  </button>
                   <div class="flex-1 min-w-0 space-y-1">
                     <div class="deal-price-row">
                       <span class="text-[16px] font-extrabold text-[#0F172A] leading-tight whitespace-nowrap">${formatPrice(deal.price)}</span>
                       ${deal.oldPrice ? `<del class="text-[11px] font-medium text-[#64748B] whitespace-nowrap"><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(deal.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
                     </div>
-                    <button type="button" onclick="openHomeItem('${deal.id}')" class="block w-full text-left text-[13px] font-normal text-[#152239] line-clamp-1">${deal.title}</button>
+                    <button type="button" onclick="openHomeItem('${deal.id}')" class="block w-full text-left text-[13px] font-normal text-[#152239] line-clamp-1 deal-focus">${deal.title}</button>
                     <div class="flex items-center justify-between gap-2 pt-0.5">
                       <span class="sku-instalment" style="margin-top:0;font-size:10.5px;padding:1.5px 6px">${formatPrice(dealInst.monthly)} × 12 ${pl('oy','мес.')}</span>
-                      <button type="button" onclick="openHomeItem('${deal.id}')" class="h-8 px-3.5 rounded-lg deal-cta text-xs shrink-0">Xarid</button>
+                      <button type="button" onclick="openHomeItem('${deal.id}')" aria-label="${pl('Hoziroq xarid qilish','Купить сейчас')} — ${deal.title}" class="h-9 px-3.5 rounded-lg deal-cta text-xs shrink-0">Xarid</button>
                     </div>
                   </div>
                 </div>
-              </div>
+              </aside>
             ` : `
-              <div class="relative overflow-hidden ${isNY ? 'bg-white border ny-deal shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]' : 'surface-card'} rounded-[24px] p-5 flex flex-col justify-between gap-3 h-full">
+              <aside aria-labelledby="home-deal-heading" class="relative overflow-hidden ${isNY ? 'bg-white border ny-deal shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]' : 'surface-card'} rounded-[24px] p-5 flex flex-col justify-between gap-3 h-full">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-[15px] font-extrabold text-[#0F172A]">
+                  <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-[15px] font-extrabold text-[#0F172A]">
                     <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
-                  </span>
-                  <span id="home-deal-timer" class="deal-timer">${formatDealCountdown(state.homeDealSeconds)}</span>
+                  </h2>
+                  <span id="home-deal-timer" role="timer" aria-live="off" aria-label="${pl('Aksiya tugashigacha qolgan vaqt','До окончания акции')}" class="deal-timer">${formatDealCountdown(state.homeDealSeconds)}</span>
                 </div>
 
-                <div onclick="openHomeItem('${deal.id}')" class="deal-stage group">
-                  ${dealDisc > 0 ? `<span class="deal-stage-badge deal-badge">−${dealDisc}%</span>` : ''}
-                  <img src="${deal.images[0]}" alt="${deal.title}" class="h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
-                  <div class="deal-stage-dots" onclick="event.stopPropagation()">
+                <div class="deal-stage group">
+                  <button type="button" onclick="openHomeItem('${deal.id}')" aria-label="${deal.title}${dealDisc > 0 ? `, −${dealDisc}%` : ''}" class="deal-stage-trigger">
+                    ${dealDisc > 0 ? `<span aria-hidden="true" class="deal-stage-badge deal-badge">−${dealDisc}%</span>` : ''}
+                    <img src="${deal.images[0]}" alt="" class="h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
+                  </button>
+                  <div class="deal-stage-dots" role="group" aria-label="${pl('Kun takliflari','Предложения дня')}">
                     ${HOME_DEALS.map((_, idx) => `
-                      <button type="button" onclick="setHomeDeal(${idx})" aria-label="Taklif ${idx + 1}" class="h-1.5 rounded-full transition-all ${state.homeDealIndex === idx ? 'deal-dot-active' : 'w-1.5 bg-[#CBD5E1]'}"></button>
+                      <button type="button" onclick="setHomeDeal(${idx})" aria-label="${pl('Taklif','Предложение')} ${idx + 1}" aria-pressed="${state.homeDealIndex === idx}" class="deal-dot-btn"><span aria-hidden="true"></span></button>
                     `).join('')}
                   </div>
                 </div>
@@ -7029,15 +7045,15 @@
                     ${deal.oldPrice ? `<del class="deal-price-old"><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(deal.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
                   </div>
                   <span class="sku-instalment">${formatPrice(dealInst.monthly)} × 12 ${pl('oy','мес.')}</span>
-                  <button type="button" onclick="openHomeItem('${deal.id}')" title="${deal.title}" class="mt-2 block w-full text-left text-sm font-normal text-[#152239] hover:text-[#005AD7] line-clamp-1 transition-colors">
+                  <button type="button" onclick="openHomeItem('${deal.id}')" title="${deal.title}" class="mt-2 block w-full text-left text-sm font-normal text-[#152239] hover:text-[#005AD7] line-clamp-1 transition-colors deal-focus">
                     ${deal.title}
                   </button>
                 </div>
 
-                <button type="button" onclick="openHomeItem('${deal.id}')" class="w-full h-11 rounded-xl deal-cta text-sm">
+                <button type="button" onclick="openHomeItem('${deal.id}')" aria-label="${pl('Hoziroq xarid qilish','Купить сейчас')} — ${deal.title}" class="w-full h-11 rounded-xl deal-cta text-sm">
                   Hoziroq xarid qilish
                 </button>
-              </div>
+              </aside>
             `}
           </section>
 

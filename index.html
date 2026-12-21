@@ -507,16 +507,36 @@
     .sku-price {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;row-gap:2px;min-width:0;max-width:100%;font-variant-numeric:proportional-nums}
     .sku-price-now {font-size:clamp(15px,7cqi,18px);font-weight:800;line-height:1.2;letter-spacing:-.03em;color:#0f172a;white-space:nowrap;max-width:100%}
     .sku-price del {font-size:clamp(11px,4.6cqi,12px);line-height:1.25;font-weight:500;letter-spacing:-.01em;color:#64748b;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-    /* Kun mahsuloti (Deal of the Day) — #FF006B flash-aksiya aksenti va WCAG 2.2 AA */
-    .hero-banner-stage {min-height:368px;height:100% !important}
+    /* Kun mahsuloti (Deal of the Day) — #FF006B flash-aksiya aksenti va rasmiy 1014×350 (2000:690) banner nisbati */
+    .hero-row-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
+    @media(min-width:1024px){
+      .hero-row-grid {grid-template-columns:minmax(0,1fr) 292px}
+    }
+    .hero-banner-stage {aspect-ratio:2000/690;width:100%;height:auto}
+    .hero-banner-stage.pl-hero:not(.small),.hero-banner-stage.ny-campaign {min-height:0;height:auto;aspect-ratio:2000/690}
+    .hero-banner-stage.pl-hero:not(.small) {padding-bottom:32px}
+    .hero-banner-mob {aspect-ratio:1400/800;width:100%;height:auto}
+    .hero-banner-mob.ny-campaign.ny-small {min-height:0;height:auto;aspect-ratio:1400/800}
+    .hero-img-slide {padding:0 !important}
+    .hero-img-link {display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+    .hero-img-link img {display:block;width:100%;height:100%;object-fit:cover}
+    .hero-img-link:focus-visible {outline:2px solid #006bff;outline-offset:-2px;border-radius:inherit}
+    .hero-dots {position:absolute;bottom:14px;left:22px;z-index:30;display:flex;align-items:center;gap:6px}
+    .hero-arrows {position:absolute;bottom:12px;right:16px;z-index:30;display:flex;align-items:center;gap:6px}
+    .hero-dots-mob {bottom:10px;left:14px}
+    .hero-arrows-mob {bottom:8px;right:10px}
+    .hero-arrow-btn {border-radius:999px;background:rgba(15,23,42,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .16s ease}
+    .hero-arrow-btn:hover {background:rgba(15,23,42,.52)}
+    .hero-deal-card {padding:16px;gap:8px;height:100%}
+    .hero-deal-card .deal-cta {height:42px}
     .deal-badge {background:#d9005b;color:#fff;box-shadow:0 3px 8px -2px rgba(217,0,91,.35)}
-    .deal-stage {position:relative;height:146px;border-radius:16px;background:#fff;overflow:hidden}
-    .deal-stage-trigger {width:100%;height:100%;padding:8px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:16px}
+    .deal-stage {position:relative;flex:1 1 124px;min-height:108px;max-height:136px;border-radius:16px;background:#fff;overflow:hidden}
+    .deal-stage-trigger {width:100%;height:100%;padding:6px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:16px}
     .deal-stage-trigger:focus-visible,.deal-focus:focus-visible {outline:2px solid #005bd9;outline-offset:2px;border-radius:12px}
     .deal-stage-badge {position:absolute;top:4px;left:2px;z-index:10;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2;pointer-events:none}
     .deal-stage-dots {position:absolute;bottom:0;right:0;z-index:20;display:flex;align-items:center;gap:0}
     .deal-mob-badge {position:absolute;top:4px;left:4px;z-index:10;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.15;pointer-events:none}
-    .deal-timer {display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff0f6;color:#c80054;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.01em;border:0;line-height:1.2}
+    .deal-timer {display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#fff0f6;color:#c80054;font-size:11.5px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.01em;border:0;line-height:1.2}
     .deal-timer-sm {padding:3px 8px;font-size:11px;gap:5px}
     .deal-timer::before {content:"";width:6px;height:6px;border-radius:50%;background:#ff006b;flex:none}
     .deal-dot-btn {min-width:24px;min-height:24px;padding:0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer}
@@ -529,9 +549,9 @@
     .deal-cta:hover {background:#c80054;box-shadow:0 10px 22px -8px rgba(200,0,84,.56)}
     .deal-cta:active {transform:scale(.99)}
     .deal-cta:focus-visible {outline:2px solid #c80054;outline-offset:2px}
-    .deal-price-row {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px;min-width:0;max-width:100%;font-variant-numeric:proportional-nums}
-    .deal-price-now {font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:#0f172a;white-space:nowrap}
-    .deal-price-old {font-size:12.5px;line-height:1.25;font-weight:500;letter-spacing:-.01em;color:#64748b;text-decoration:line-through;white-space:nowrap}
+    .deal-price-row {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;row-gap:2px;min-width:0;max-width:100%;font-variant-numeric:proportional-nums}
+    .deal-price-now {font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:#0f172a;white-space:nowrap}
+    .deal-price-old {font-size:12px;line-height:1.25;font-weight:500;letter-spacing:-.01em;color:#64748b;text-decoration:line-through;white-space:nowrap}
     .sku-instalment {align-self:flex-start;max-width:100%;border-radius:6px;border:1px solid currentColor;background:#fff;color:var(--brand-orange);font-size:12px;font-weight:650;line-height:16px;padding:2px 7px;margin-top:6px}
     aside[aria-labelledby="home-deal-heading"] .sku-instalment {border-color:#d9521e;color:#c84414}
     @media (hover:hover) and (pointer:fine) {
@@ -6932,6 +6952,14 @@
         },
       ] : [
         {
+          imageSlide: true,
+          bg: 'bg-[#253B52]',
+          desktopSrc: state.lang === 'ru' ? 'images/banner-katta-qizlar-desktop-cyrl.jpg' : 'images/banner-katta-qizlar-desktop-uz.jpg',
+          mobileSrc: state.lang === 'ru' ? 'images/banner-katta-qizlar-mobile-cyrl.jpg' : 'images/banner-katta-qizlar-mobile-uz.jpg',
+          alt: pl('Javlon Jovliyev — «Katta qizlar» kitobiga oldindan buyurtma', 'Джавлон Джовлиев — предзаказ книги «Катта қизлар»'),
+          action: "showToast('Javlon Jovliyev — «Katta qizlar» oldindan buyurtma')",
+        },
+        {
           bg: 'from-[#0044B3] via-[#006BFF] to-[#2989FF]',
           tagCls: 'sale-badge',
           tag: 'SUPERNARX · −24%',
@@ -6970,7 +6998,8 @@
         },
       ];
       if (!hasPlus()) slides.push({plus:true, bg:'pl-hero pl-back'+(isMobile?' small':'')});
-      const activeSlide = slides[state.homeSlide % slides.length];
+      const activeIdx = state.homeSlide % slides.length;
+      const activeSlide = slides[activeIdx];
 
       const picks=personalizedItems();
       if(state.homeCategory==='personal' && !picks.length)state.homeCategory='all';
@@ -6983,12 +7012,16 @@
 
       return `
         <main class="${isNY && !isMobile ? "ny-home" : ""} ${isMobile ? 'px-3.5 py-3 space-y-5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-6 space-y-8 pb-16'}">
-          <!-- 1. HERO QATORI: INTERAKTIV BANNER KARUSEL + KUN MAHSULOTI -->
-          <section class="${isMobile ? 'space-y-3.5' : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_328px] gap-5 items-stretch'}">
-            <!-- Chap: 3-slaydli editorial karusel -->
-            <div class="relative ${isMobile ? 'rounded-2xl p-4 pb-10 min-h-[196px]' : 'rounded-[24px] hero-banner-stage px-10 py-8'} ${isNY || activeSlide.plus ? '' : 'bg-gradient-to-br'} ${activeSlide.bg} overflow-hidden flex items-center justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(0,68,179,0.55)]">
-              ${activeSlide.plus ? plusHome() : `
-              <div class="relative z-20 ${activeSlide.campaign ? "ny-copy" : ""} ${isMobile ? 'flex-1 min-w-0 space-y-2' : 'max-w-[460px] space-y-3.5'}">
+          <!-- 1. HERO QATORI: ASAXIY.UZ RASMIY 1014×350 (2000:690) BANNER KARUSEL + KUN MAHSULOTI -->
+          <section class="${isMobile ? 'space-y-3.5' : 'hero-row-grid'}">
+            <!-- Chap: 4-slaydli karusel (Desktop 2000×690 → 1014×350 | Mobil 1400×800 → 7:4) -->
+            <div class="relative ${isMobile ? 'rounded-2xl hero-banner-mob p-4 pb-10' : 'rounded-[22px] hero-banner-stage px-10 py-7'} ${activeSlide.imageSlide ? 'hero-img-slide' : ''} ${isNY || activeSlide.plus || activeSlide.imageSlide ? '' : 'bg-gradient-to-br'} ${activeSlide.bg} overflow-hidden flex items-center justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)]">
+              ${activeSlide.imageSlide ? `
+                <button type="button" onclick="${activeSlide.action}" aria-label="${activeSlide.alt}" class="hero-img-link">
+                  <img src="${isMobile ? activeSlide.mobileSrc : activeSlide.desktopSrc}" alt="${activeSlide.alt}" />
+                </button>
+              ` : activeSlide.plus ? plusHome() : `
+              <div class="relative z-20 ${activeSlide.campaign ? "ny-copy" : ""} ${isMobile ? 'flex-1 min-w-0 space-y-2' : 'max-w-[460px] space-y-3'}">
                 <span class="inline-flex items-center ${isMobile ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'} rounded-full font-extrabold tracking-wide ${activeSlide.tagCls}">
                   ${activeSlide.tag}
                 </span>
@@ -7024,16 +7057,16 @@
               `}
 
               <!-- Pastki boshqaruv: chapda slayd nuqtalari, o‘ngda nafis strelkalar -->
-              <div class="absolute ${isMobile ? 'bottom-3 left-4' : 'bottom-4 left-10'} z-30 flex items-center gap-1.5">
+              <div class="hero-dots ${isMobile ? 'hero-dots-mob' : ''}">
                 ${slides.map((_, idx) => `
-                  <button type="button" onclick="setHomeSlide(${idx})" aria-label="Slayd ${idx + 1}" class="h-1.5 rounded-full transition-all ${state.homeSlide === idx ? 'w-6 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'}"></button>
+                  <button type="button" onclick="setHomeSlide(${idx})" aria-label="Slayd ${idx + 1}" class="h-1.5 rounded-full transition-all ${activeIdx === idx ? 'w-6 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'}"></button>
                 `).join('')}
               </div>
-              <div class="flex absolute ${isMobile ? 'bottom-2.5 right-3' : 'bottom-3.5 right-5'} z-30 items-center gap-1.5">
-                <button type="button" onclick="stepHomeSlide(-1)" aria-label="Avvalgi slayd" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} rounded-full bg-white/18 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition-colors">
+              <div class="hero-arrows ${isMobile ? 'hero-arrows-mob' : ''}">
+                <button type="button" onclick="stepHomeSlide(-1)" aria-label="Avvalgi slayd" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} hero-arrow-btn">
                   ${ico('chevronLeft', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
                 </button>
-                <button type="button" onclick="stepHomeSlide(1)" aria-label="Keyingi slayd" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} rounded-full bg-white/18 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition-colors">
+                <button type="button" onclick="stepHomeSlide(1)" aria-label="Keyingi slayd" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} hero-arrow-btn">
                   ${ico('chevronRight', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
                 </button>
               </div>
@@ -7075,9 +7108,9 @@
                 </div>
               </aside>
             ` : `
-              <aside aria-labelledby="home-deal-heading" class="relative overflow-hidden ${isNY ? 'bg-white border ny-deal shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]' : 'surface-card'} rounded-[24px] p-5 flex flex-col justify-between gap-3 h-full">
+              <aside aria-labelledby="home-deal-heading" class="relative overflow-hidden ${isNY ? 'bg-white border ny-deal shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]' : 'surface-card'} rounded-[22px] hero-deal-card flex flex-col justify-between">
                 <div class="flex items-center justify-between gap-2">
-                  <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-[15px] font-extrabold text-[#0F172A]">
+                  <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-[14.5px] font-extrabold text-[#0F172A]">
                     <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
                   </h2>
                   <span id="home-deal-timer" role="timer" aria-live="off" aria-label="${pl('Aksiya tugashigacha qolgan vaqt','До окончания акции')}" class="deal-timer">${formatDealCountdown(state.homeDealSeconds)}</span>
@@ -7101,12 +7134,12 @@
                     ${deal.oldPrice ? `<del class="deal-price-old"><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(deal.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
                   </div>
                   <span class="sku-instalment">${formatPrice(dealInst.monthly)} × 12 ${pl('oy','мес.')}</span>
-                  <button type="button" onclick="openHomeItem('${deal.id}')" title="${deal.title}" class="mt-2 block w-full text-left text-sm font-normal text-[#152239] hover:text-[#005AD7] line-clamp-1 transition-colors deal-focus">
+                  <button type="button" onclick="openHomeItem('${deal.id}')" title="${deal.title}" class="mt-1.5 block w-full text-left text-[13.5px] font-normal text-[#152239] hover:text-[#005AD7] line-clamp-1 transition-colors deal-focus">
                     ${deal.title}
                   </button>
                 </div>
 
-                <button type="button" onclick="openHomeItem('${deal.id}')" aria-label="${pl('Hoziroq xarid qilish','Купить сейчас')} — ${deal.title}" class="w-full h-11 rounded-xl deal-cta text-sm">
+                <button type="button" onclick="openHomeItem('${deal.id}')" aria-label="${pl('Hoziroq xarid qilish','Купить сейчас')} — ${deal.title}" class="w-full h-[42px] rounded-xl deal-cta text-sm shrink-0">
                   Hoziroq xarid qilish
                 </button>
               </aside>
@@ -8281,7 +8314,8 @@
     }
 
     function stepHomeSlide(delta) {
-      state.homeSlide = (state.homeSlide + delta + 3) % 3;
+      const count = (state.theme === 'newyear' ? 2 : 3) + (hasPlus() ? 0 : 1);
+      state.homeSlide = (state.homeSlide + delta + count) % count;
       renderApp();
     }
 

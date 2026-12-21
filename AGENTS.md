@@ -17,15 +17,21 @@ Quyidagi ichki elementlar **tashqi `border`siz**, aniq tonal fon bilan ishlanadi
 
 > **Ichki ajratuvchi chiziqlar (hairline dividers):** Ramkasiz tonal blok *ichida* ma’lumotni ajratish uchun nozik ichki chiziqlar (`1px solid #E2E8F2` yoki `#DFE6F0`, masalan `Toshkent | Viloyatlar` vertikal chizig‘i va `Almashtirish` tepasidagi chiziq) saqlanib qoladi.
 
-### B. Chiziq (`border`) ALBATTA saqlanishi shart bo‘lgan elementlar (WCAG 1.4.11)
-1. **Sahifa darajasidagi asosiy oq kartalar** (`#F5F7FA` fon ustidagi `Galereya`, `Xususiyatlar`, `Brend kartasi`, `Buy Box`, `Birgalikda foydaliroq`, `Savatcha`, `Sevimlilar`, `Taqqoslash`).
-2. **Oq karta ichidagi oq interaktiv boshqaruv elementlari:**
+### B. Sahifa darajasidagi tashqi oq kartalar — Gibrid Borderless Elevation Tizimi
+Sahifa darajasidagi oq kartalar (`Galereya`, `Xususiyatlar`, `Brend kartasi`, `Buy Box`, `Ovoz bering`, `Birgalikda foydaliroq`, `Mahsulot ta’rifi`, `Sharhlar va savollar`, Bosh sahifadagi `Kun mahsuloti`, `Tezkor kategoriyalar`, tovar kartochkalari, brend tugmalari, `Savatcha`, `Sevimlilar`, `Taqqoslash`, `.visit-item`, `.pl-digital`) **tashqi `1px` chiziqsiz (`border: 0`)** ishlanadi:
+- **Sahifa foni (canvas):** `#F1F4F9` (sof oq `#FFFFFF` kartalar arzon va yorqin monitorlarda ham tiniq ajralib turishi uchun).
+- **Elevation tokenlari:** `.surface-card` (statik bloklar) va `.surface-card-interactive` (bosiladigan kartochkalar, hover holatida mayin ko‘tarilish soyasi) — ko‘p qatlamli nafis soya (`0 1px 2px rgba(15,23,42,0.04), 0 6px 20px -12px rgba(15,23,42,0.08)`).
+- **WCAG 2.2 High Contrast himoyasi:** `@media (forced-colors: active)` rejimida barcha `.surface-card` va `.surface-card-interactive` bloklariga avtomatik `1px solid CanvasText` ramka qaytadi.
+
+### C. Chiziq (`border`) ALBATTA saqlanishi shart bo‘lgan elementlar (WCAG 1.4.11)
+1. **Oq karta ichidagi oq interaktiv boshqaruv elementlari (White-on-White):**
    - Variant chiplari (`256 GB / 512 GB / 1 TB`, `Qog‘oz / Audio / Elektron`, `Lotin / Kirill / Ruscha / Inglizcha`, `3 oy / 6 oy / 12 oy`).
-   - Tanlanadigan mahsulot kartalari (`Birgalikda foydaliroq` ichidagi 3 ta mahsulot kartasi — faol ko‘k `#006BFF` va nofaol kulrang `#E4E8EF` holati aniq ajralib turishi shart).
+   - Tanlanadigan mahsulot kartalari (`Birgalikda foydaliroq` ichidagi 3 ta mahsulot kartasi hamda `Sotuvda bor o‘xshash noutbuklar` ichki kartochkalari — faol ko‘k `#006BFF` va nofaol kulrang `#E4E8EF` holati aniq ajralib turishi shart).
    - Oq ikonka tugmalari (`Taqqoslash`, `Sevimlilar`, `Ulashish`, `Kafolat 1 yil`, `Video sharh`, `Parcha o‘qish`, `Audio parcha`, karusel o‘qlari).
    - Yagona hamkorlar ro‘yxati (`.inst-sheet` — oq fonda oq qatorlar).
    - Matn kiritish maydonlari (`input`, `select`, `textarea`, qidiruv satri) — foydalanuvchi kiritish maydonini aniq ko‘rishi shart.
-3. **Faol (selected / pressed) holatlar:** tanlangan variantlar, faol tablar va fokus halqalari (`focus-visible`).
+2. **Faol (selected / pressed) holatlar:** faol galereya kichik rasmi (`2px solid #006BFF`), tanlangan variantlar, faol tablar va fokus halqalari (`focus-visible`).
+3. **Yopishqoq strukturaviy chegaralar:** sticky `Header` pastki ajratuvchi chizig‘i va `Footer` / mobil pastki panel (`reach-bar`) yuqori ajratuvchi chizig‘i.
 
 ---
 

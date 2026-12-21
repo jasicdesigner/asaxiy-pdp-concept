@@ -456,7 +456,15 @@
     [data-home-card] .sku-tools button {width:34px;height:34px;opacity:1;background:#ffffffed;box-shadow:0 1px 4px #162c4f0b;border:1px solid #e9edf3}
     [data-home-card] .sku-tools button[aria-pressed=false]:not(:hover) {color:#65758c}
     [data-home-card] .sku-tools button[aria-pressed=true] {border-color:transparent;background:#edf5ff}
-    [data-home-card] .sku-tools button[aria-pressed=true]:first-child {background:#fff1f2}
+    [data-home-card] .sku-tools button[aria-pressed=true]:first-child {background:#fff0f6;color:#e0005e}
+    /* Sevimlilar (Wishlist) — Kun mahsuloti aksenti (#E0005E, WCAG AA 4.85:1) bilan uyg‘un palitra */
+    .wish-badge {background:#e0005e;color:#fff}
+    .wish-pill {background:#fff0f6;color:#c80054}
+    .wish-active {color:#e0005e !important}
+    .wish-hover:hover {color:#e0005e}
+    .wish-nav-active {background:#fff0f6;color:#c80054}
+    .wish-btn-active {border-color:rgba(224,0,94,.35);background:#fff0f6;color:#e0005e}
+    .wish-btn-idle:hover {border-color:#e0005e;color:#e0005e}
     .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .sku-body {display:flex;flex-direction:column;flex:1;min-width:0;padding:14px}
     .sku-price {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;row-gap:2px;min-width:0;max-width:100%;font-variant-numeric:proportional-nums}
@@ -4144,10 +4152,10 @@
                   <span>Taqqoslash</span>
                   ${compareCount > 0 ? `<span class="absolute top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#006BFF] text-white text-[10px] font-bold flex items-center justify-center">${compareCount}</span>` : ''}
                 </button>
-                <button onclick="openWishlistPage()" aria-label="Sevimlilar" aria-current="${state.page==='wishlist'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'wishlist' ? 'bg-[#FEF2F2] text-[#E53935] font-semibold' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#E53935] font-medium'} flex flex-col items-center gap-1 text-xs transition-colors">
+                <button onclick="openWishlistPage()" aria-label="Sevimlilar" aria-current="${state.page==='wishlist'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'wishlist' ? 'wish-nav-active font-semibold' : 'hover:bg-[#F5F7FA] text-[#475569] wish-hover font-medium'} flex flex-col items-center gap-1 text-xs transition-colors">
                   ${ico('heart', 'w-[22px] h-[22px]', state.page === 'wishlist' ? 'currentColor' : 'none')}
                   <span>Sevimlilar</span>
-                  ${wishCount > 0 ? `<span class="absolute top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E53935] text-white text-[10px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
+                  ${wishCount > 0 ? `<span class="absolute top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full wish-badge text-[10px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
                 </button>
                 <button onclick="openCartPage()" aria-label="Savatcha" aria-current="${state.page==='cart'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'cart' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF]'} flex flex-col items-center gap-1 text-xs font-semibold transition-colors">
                   ${ico('cart', 'w-[22px] h-[22px]')}
@@ -4412,7 +4420,7 @@
             <button onclick="toggleCompare('${prod.id}')" title="Taqqoslash" aria-label="Taqqoslash" aria-pressed="${isCompared}" class="w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isCompared ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#006BFF] hover:text-[#006BFF]'}">
               ${ico('scale', 'w-[19px] h-[19px]')}
             </button>
-            <button onclick="toggleWishlist('${prod.id}')" title="${isWished ? 'Sevimlilardan olish' : 'Sevimlilarga qo‘shish'}" aria-label="Sevimlilar" aria-pressed="${isWished}" class="w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isWished ? 'border-[#E53935]/40 bg-red-50 text-[#E53935]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#E53935] hover:text-[#E53935]'}">
+            <button onclick="toggleWishlist('${prod.id}')" title="${isWished ? 'Sevimlilardan olish' : 'Sevimlilarga qo‘shish'}" aria-label="Sevimlilar" aria-pressed="${isWished}" class="w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isWished ? 'wish-btn-active' : 'border-[#E4E8EF] bg-white text-[#586577] wish-btn-idle'}">
               ${ico('heart', 'w-[19px] h-[19px]', isWished ? 'currentColor' : 'none')}
             </button>
             <div class="relative">
@@ -5572,7 +5580,7 @@
                               ${item.variant ? `<span class="text-[11px] text-[#64748B]">${item.variant}</span>` : ''}
                             </div>
                             <div class="mt-2.5 flex items-center gap-2">
-                              <button onclick="toggleWishlist('${compactItems.has(item.key) ? item.key : item.productKey || item.key}')" title="Sevimlilar" class="text-[#64748B] hover:text-[#E53935] transition-colors">
+                              <button onclick="toggleWishlist('${compactItems.has(item.key) ? item.key : item.productKey || item.key}')" title="Sevimlilar" class="${wished ? 'wish-active' : 'text-[#64748B] wish-hover'} transition-colors">
                                 ${ico('heart', 'w-4 h-4', wished ? 'currentColor' : 'none')}
                               </button>
                               <button onclick="removeCartItem(${idx})" title="O‘chirish" class="text-[#64748B] hover:text-[#E53935] transition-colors">
@@ -6003,7 +6011,7 @@
                                     : `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-[#F5F7FA] text-[#475569] text-[10px] font-bold">${prod.brand.name}</span>`}
                               </div>
                               <div class="flex items-center gap-1">
-                                <button onclick="toggleWishlist('${k}')" title="${wished ? 'Sevimlilardan olish' : 'Sevimlilarga qo‘shish'}" aria-label="Sevimlilar" class="w-7 h-7 rounded-lg border flex items-center justify-center transition-colors ${wished ? 'border-[#E53935]/35 bg-[#FEF2F2] text-[#E53935]' : 'border-[#E4E8EF] text-[#64748B] hover:border-[#E53935] hover:text-[#E53935]'}">
+                                <button onclick="toggleWishlist('${k}')" title="${wished ? 'Sevimlilardan olish' : 'Sevimlilarga qo‘shish'}" aria-label="Sevimlilar" class="w-7 h-7 rounded-lg border flex items-center justify-center transition-colors ${wished ? 'wish-btn-active' : 'border-[#E4E8EF] text-[#64748B] wish-btn-idle'}">
                                   ${ico('heart', 'w-3.5 h-3.5', wished ? 'currentColor' : 'none')}
                                 </button>
                                 <button onclick="toggleCompare('${k}')" title="Taqqoslashdan olib tashlash" aria-label="Olib tashlash" class="w-7 h-7 rounded-lg border border-[#E4E8EF] text-[#64748B] hover:border-[#E53935] hover:text-[#E53935] flex items-center justify-center transition-colors">
@@ -6288,7 +6296,7 @@
 
               <!-- O‘ng yuqori tezkor tugmalar (Sevimli / Taqqoslash / Narx kuzatuvi) -->
               <div class="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
-                <button onclick="toggleWishlist('${k}')" title="Sevimlilardan olish" aria-label="Sevimlilardan olish" class="w-8 h-8 rounded-xl bg-white/95 border border-[#FECACA] text-[#E53935] hover:bg-[#FEF2F2] flex items-center justify-center shadow-xs transition-colors">
+                <button onclick="toggleWishlist('${k}')" title="Sevimlilardan olish" aria-label="Sevimlilardan olish" class="w-8 h-8 rounded-xl border wish-btn-active flex items-center justify-center shadow-xs transition-colors">
                   ${ico('heart', 'w-4 h-4', 'currentColor')}
                 </button>
                 <button onclick="toggleCompare('${k}')" title="${isCompared ? 'Taqqoslashda' : 'Taqqoslashga qo‘shish'}" aria-label="Taqqoslash" class="w-8 h-8 rounded-xl border flex items-center justify-center shadow-xs transition-colors ${isCompared ? 'bg-[#EDF4FF] border-[#006BFF] text-[#006BFF]' : 'bg-white/95 border-[#E4E8EF] text-[#64748B] hover:border-[#006BFF] hover:text-[#006BFF]'}">
@@ -6387,7 +6395,7 @@
           <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
             <div class="flex items-center gap-3 flex-wrap">
               <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-[-0.02em]">Sevimlilar</h1>
-              ${wishedAll.length > 0 ? `<span class="px-2.5 py-1 rounded-full bg-[#FEF2F2] text-[#E53935] text-xs font-bold">${wishedAll.length} ta mahsulot</span>` : ''}
+              ${wishedAll.length > 0 ? `<span class="px-2.5 py-1 rounded-full wish-pill text-xs font-bold">${wishedAll.length} ta mahsulot</span>` : ''}
             </div>
             ${wishedAll.length > 0 ? `
               <button onclick="clearWishlist()" class="h-9 px-3.5 rounded-xl bg-white border border-[#E4E8EF] hover:border-[#E53935]/40 text-[#64748B] hover:text-[#E53935] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
@@ -6515,7 +6523,7 @@
                           <button onclick="openProductFromCart('${k}')" class="text-left text-xs font-bold text-[#0F172A] hover:text-[#006BFF] line-clamp-2">${getTitleFor(k)}</button>
                           <div class="mt-1 text-xs font-extrabold text-[#0F172A]">${formatPrice(p.price)}</div>
                         </div>
-                        <button onclick="toggleWishlist('${k}')" title="Sevimlilarga qo‘shish" class="w-9 h-9 rounded-xl bg-white border border-[#E4E8EF] hover:border-[#E53935] text-[#64748B] hover:text-[#E53935] flex items-center justify-center shrink-0 transition-colors">
+                        <button onclick="toggleWishlist('${k}')" title="Sevimlilarga qo‘shish" class="w-9 h-9 rounded-xl bg-white border border-[#E4E8EF] text-[#64748B] wish-btn-idle flex items-center justify-center shrink-0 transition-colors">
                           ${ico('heart', 'w-4 h-4')}
                         </button>
                       </div>`;
@@ -6692,7 +6700,7 @@
 
             <!-- Sevimlilar va taqqoslash -->
             <div class="sku-tools absolute ${isMobile ? 'top-2 right-2' : 'top-2.5 right-2.5'} z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
-              <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isWished ? 'text-[#E53935]' : 'text-[#64748B] hover:text-[#E53935]'}">
+              <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isWished ? 'wish-active' : 'text-[#64748B] wish-hover'}">
                 ${ico('heart', isMobile ? 'w-[15px] h-[15px]' : 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
               </button>
               ${!compactItems.has(item.id) ? `
@@ -7542,10 +7550,10 @@
               </span>
               <span>Savatcha</span>
             </button>
-            <button type="button" aria-current="${isWish?'page':'false'}" onclick="openWishlistPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isWish ? 'text-[#E53935]' : 'text-[#64748B]'}">
+            <button type="button" aria-current="${isWish?'page':'false'}" onclick="openWishlistPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isWish ? 'wish-active' : 'text-[#64748B]'}">
               <span class="relative">
                 ${ico('heart', 'w-[21px] h-[21px]', isWish ? 'currentColor' : 'none')}
-                ${wishCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#E53935] text-white text-[9.5px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
+                ${wishCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full wish-badge text-[9.5px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
               </span>
               <span>Sevimlilar</span>
             </button>

@@ -4208,14 +4208,12 @@
         : prod.badge?.type === 'top'
           ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-extrabold tracking-wide">TOP</span>`
           : pricing.discountPct > 0
-            ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg sale-badge text-xs font-extrabold tracking-wide inline-flex items-center gap-1.5"><span>CHEGIRMA · −${pricing.discountPct}%</span></span>`
+            ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg sale-badge text-xs font-extrabold tracking-wide inline-flex items-center"><span>${pl('CHEGIRMA', 'СКИДКА')}</span></span>`
             : '';
 
-      const newBadgeHtml = prod.isNew
-        ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-lg bg-[#EDF4FF] border border-[#006BFF]/20 text-[#006BFF] text-xs font-bold inline-flex items-center gap-1.5">${ico('sparkles', 'w-3.5 h-3.5 text-[#006BFF]')}<span>Yangi mahsulot</span></span>`
-        : prod.category === 'book'
-          ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>Asaxiy Books nashri</span></span>`
-          : '';
+      const newBadgeHtml = prod.category === 'book'
+        ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>Asaxiy Books nashri</span></span>`
+        : '';
 
       const thumbsHtml = Array.from({ length: count }, (_, idx) => `
         <button onclick="setActiveThumb(${idx})" aria-label="Rasm ${idx + 1}" aria-pressed="${state.activeThumb === idx}" class="${isMobile ? 'w-14 h-14 rounded-xl p-1' : 'w-[76px] h-[76px] rounded-2xl p-1.5'} aspect-square bg-white flex items-center justify-center shrink-0 transition-all ${state.activeThumb === idx ? 'border-2 border-[#006BFF] shadow-[0_6px_16px_-8px_rgba(0,107,255,0.45)]' : 'border border-[#E4E8EF] hover:border-[#CBD5E1] shadow-[0_1px_4px_rgba(15,23,42,0.04)]'}">

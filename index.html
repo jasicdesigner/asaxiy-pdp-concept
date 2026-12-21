@@ -456,9 +456,11 @@
     [data-home-card] .sku-tools button[aria-pressed=false]:not(:hover) {color:#65758c}
     [data-home-card] .sku-tools button[aria-pressed=true] {border-color:transparent;background:#edf5ff}
     [data-home-card] .sku-tools button[aria-pressed=true]:first-child {background:#fff1f2}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .sku-body {display:flex;flex-direction:column;flex:1;min-width:0;padding:14px}
-    .sku-price {font-size:clamp(16px,8.4cqi,20px);font-weight:800;line-height:1.2;letter-spacing:-.035em;color:#0f172a;font-variant-numeric:tabular-nums}
-    .sku-price del,.sku-price .no-sale {display:block;height:17px;margin-top:2px;font-size:12px;line-height:17px;font-weight:500;letter-spacing:0;color:#68758a}
+    .sku-price {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;row-gap:2px;min-width:0;max-width:100%;font-variant-numeric:proportional-nums}
+    .sku-price-now {font-size:clamp(15px,7cqi,18px);font-weight:800;line-height:1.2;letter-spacing:-.03em;color:#0f172a;white-space:nowrap;max-width:100%}
+    .sku-price del {font-size:clamp(11px,4.6cqi,12px);line-height:1.25;font-weight:500;letter-spacing:-.01em;color:#64748b;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
     .sku-instalment {align-self:flex-start;max-width:100%;border-radius:6px;border:1px solid currentColor;background:#fff;color:var(--brand-orange);font-size:12px;font-weight:650;line-height:16px;padding:2px 7px;margin-top:6px}
     @media (hover:hover) and (pointer:fine) {
       [data-home-card]:not(:hover) .sku-tools .sku-compare:not(:focus-visible) {opacity:0;pointer-events:none}
@@ -496,7 +498,8 @@
     @container (max-width:186px) {
       .sku-body {padding:10px}
       [data-home-card] .sku-title {font-size:13px}
-      .sku-price {font-size:clamp(13px,10cqi,16px)}
+      .sku-price {column-gap:5px}
+      .sku-price-now {font-size:clamp(13.5px,8.6cqi,15.5px)}
       .sku-price del,.sku-rating,.sku-benefit .pl-note {font-size:11px}
       .sku-instalment {font-size:clamp(10px,7cqi,12px);padding:2px 4px;letter-spacing:-.03em}
       .sku-action>button {font-size:12px}
@@ -6681,8 +6684,8 @@
 
           <div class="sku-body">
             <div class="sku-price">
-              ${formatPrice(item.price)}
-              ${item.oldPrice?`<del>${formatPrice(item.oldPrice)}</del>`:'<span class="no-sale" aria-hidden="true"></span>'}
+              <span class="sku-price-now">${formatPrice(item.price)}</span>
+              ${item.oldPrice ? `<del><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(item.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
             </div>
             ${item.outOfStock?`<span class="sku-instalment unavailable" aria-hidden="true"></span>`:
               `<span class="sku-instalment">${formatPrice(inst12.monthly)} × 12 ${pl('oy','мес.')}</span>`}

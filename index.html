@@ -218,37 +218,15 @@
     .ny-small .ny-copy p {font-size:15px}
     .ny-small .ny-copy button {height:36px}
     .ny-small::after {content:"";position:absolute;inset:85% 0 0;background:linear-gradient(transparent,#061634aa)}
-    @keyframes nySnowFall {
-      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
-      10% { opacity: var(--flake-op, 0.55); }
-      50% { transform: translate3d(var(--flake-drift, 14px), 48vh, 0) rotate(180deg); }
-      90% { opacity: var(--flake-op, 0.55); }
-      100% { transform: translate3d(calc(var(--flake-drift, 14px) * -0.5), 108vh, 0) rotate(360deg); opacity: 0; }
-    }
     @keyframes nyTwinkle {
       0%, 100% { opacity: 0.45; transform: scale(0.92); }
       50% { opacity: 1; transform: scale(1.12); }
-    }
-    .ny-snow-layer {
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 25;
-    }
-    .ny-flake {
-      position: absolute;
-      top: -24px;
-      left: var(--flake-x, 50%);
-      width: var(--flake-sz, 10px);
-      height: var(--flake-sz, 10px);
-      color: var(--flake-color, rgba(147, 197, 253, 0.85));
-      will-change: transform, opacity;
-      animation: nySnowFall var(--flake-dur, 14s) linear var(--flake-delay, 0s) infinite;
     }
     .ny-twinkle {
       animation: nyTwinkle 3.2s ease-in-out infinite;
     }
     @media (prefers-reduced-motion: reduce) {
-      .ny-flake, .ny-twinkle { animation: none !important; opacity: 0.35; }
+      .ny-twinkle { animation: none !important; opacity: 0.35; }
     }
 
     .shelf [hidden] {display:none}
@@ -3961,36 +3939,6 @@
         </div>`;
     }
 
-    function renderSnowfallLayer(scoped = false) {
-      if (state.theme !== 'newyear') return '';
-      const flakes = [
-        { x: 4,  sz: 10, dur: 15, delay: -2,  drift: 16,  op: 0.48, color: 'rgba(147,197,253,0.85)' },
-        { x: 11, sz: 7,  dur: 19, delay: -8,  drift: -12, op: 0.40, color: 'rgba(191,219,254,0.9)' },
-        { x: 18, sz: 12, dur: 17, delay: -4,  drift: 20,  op: 0.42, color: 'rgba(147,197,253,0.8)' },
-        { x: 26, sz: 8,  dur: 14, delay: -11, drift: -15, op: 0.45, color: 'rgba(251,191,36,0.55)' },
-        { x: 34, sz: 9,  dur: 21, delay: -6,  drift: 14,  op: 0.36, color: 'rgba(147,197,253,0.85)' },
-        { x: 43, sz: 11, dur: 16, delay: -13, drift: -18, op: 0.40, color: 'rgba(186,230,253,0.9)' },
-        { x: 52, sz: 8,  dur: 18, delay: -3,  drift: 12,  op: 0.42, color: 'rgba(147,197,253,0.85)' },
-        { x: 61, sz: 13, dur: 20, delay: -9,  drift: -14, op: 0.38, color: 'rgba(191,219,254,0.85)' },
-        { x: 69, sz: 9,  dur: 15, delay: -5,  drift: 18,  op: 0.46, color: 'rgba(251,191,36,0.52)' },
-        { x: 77, sz: 11, dur: 17, delay: -14, drift: -16, op: 0.42, color: 'rgba(147,197,253,0.85)' },
-        { x: 85, sz: 8,  dur: 19, delay: -7,  drift: 15,  op: 0.40, color: 'rgba(186,230,253,0.9)' },
-        { x: 93, sz: 12, dur: 16, delay: -1,  drift: -12, op: 0.46, color: 'rgba(147,197,253,0.85)' },
-        { x: 15, sz: 7,  dur: 22, delay: -15, drift: 10,  op: 0.35, color: 'rgba(191,219,254,0.85)' },
-        { x: 38, sz: 10, dur: 18, delay: -10, drift: -10, op: 0.38, color: 'rgba(147,197,253,0.85)' },
-        { x: 65, sz: 7,  dur: 21, delay: -16, drift: 12,  op: 0.36, color: 'rgba(186,230,253,0.85)' },
-        { x: 89, sz: 9,  dur: 15, delay: -12, drift: -14, op: 0.42, color: 'rgba(251,191,36,0.48)' },
-      ];
-      return `
-        <div id="ny-snow-layer" aria-hidden="true" class="ny-snow-layer ${scoped ? 'absolute inset-0 rounded-[40px]' : 'fixed inset-0'}">
-          ${flakes.map(f => `
-            <span class="ny-flake" style="--flake-x:${f.x}%;--flake-sz:${f.sz}px;--flake-dur:${f.dur}s;--flake-delay:${f.delay}s;--flake-drift:${f.drift}px;--flake-op:${f.op};--flake-color:${f.color};">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
-            </span>
-          `).join('')}
-        </div>`;
-    }
-
     function renderHeader() {
       const isMobile = isCompactMobile();
       const simulatedMobile = isSimulatedMobile();
@@ -4010,7 +3958,7 @@
               ${isNY ? `
                 <button type="button" onclick="openHomePage(); setHomeCategory('discount', true)" class="inline-flex items-center gap-2 text-[#0B3C9E] hover:text-[#006BFF] font-semibold whitespace-nowrap transition-colors">
                   <span class="w-5 h-5 rounded-full bg-white border border-[#BFDBFE] text-[#006BFF] flex items-center justify-center shrink-0">
-                    ${ico('snowflake', 'w-3 h-3')}
+                    ${ico('gift', 'w-3 h-3')}
                   </span>
                   <span>Yangi yil aksiyasi — sovg‘alarga −24% gacha</span>
                 </button>
@@ -4260,7 +4208,7 @@
         : prod.badge?.type === 'top'
           ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-extrabold tracking-wide">TOP</span>`
           : pricing.discountPct > 0
-            ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg sale-badge text-xs font-extrabold tracking-wide inline-flex items-center gap-1.5">${state.theme === 'newyear' ? ico('snowflake', 'w-3.5 h-3.5') : ''}<span>CHEGIRMA · −${pricing.discountPct}%</span></span>`
+            ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg sale-badge text-xs font-extrabold tracking-wide inline-flex items-center gap-1.5"><span>CHEGIRMA · −${pricing.discountPct}%</span></span>`
             : '';
 
       const newBadgeHtml = prod.isNew
@@ -4949,16 +4897,6 @@
                 <span>${pl('Almashtirish va qaytarish shartlari', 'Условия обмена и возврата')}</span>
                 ${ico('chevronRight', 'w-4 h-4')}
               </button>
-
-              ${state.theme === 'newyear' ? `
-                <div class="pt-2 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[12px]">
-                  <span class="inline-flex items-center gap-1.5 font-semibold text-[#0B3C9E]">
-                    ${ico('gift', 'w-3.5 h-3.5 text-[#E11D48] shrink-0')}
-                    <span>Bayram qadoqlash</span>
-                  </span>
-                  <span class="font-bold text-[#007C7C]">Bepul</span>
-                </div>
-              ` : ''}
             </div>`;
           })() : ''}
         </aside>`;
@@ -6977,7 +6915,6 @@
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0F172A]">
-                      ${isNY ? ico('snowflake', 'w-3.5 h-3.5 text-[#006BFF]') : ''}
                       <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
                     </span>
                     <div class="flex items-center gap-1">
@@ -7011,7 +6948,6 @@
               <div class="relative overflow-hidden bg-white rounded-[24px] border ${isNY ? 'ny-deal' : 'border-[#E4E8EF]'} p-5 flex flex-col justify-between gap-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]">
                 <div class="flex items-center justify-between gap-2">
                   <span class="inline-flex items-center gap-1.5 text-[15px] font-extrabold text-[#0F172A]">
-                    ${isNY ? ico('snowflake', 'w-4 h-4 text-[#006BFF]') : ''}
                     <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
                   </span>
                   <span id="home-deal-timer" class="px-2.5 py-1 rounded-lg ${isNY ? 'bg-[#FFF1F2] text-[#BE123C]' : 'bg-[#FFF4EB] text-[#C2410C]'} text-xs font-extrabold tracking-wide">${formatDealCountdown(state.homeDealSeconds)}</span>
@@ -8020,7 +7956,6 @@
         wrapper.className = `w-full py-2 flex justify-center ${state.theme === 'newyear' ? 'bg-[#DCE8F8]' : 'bg-[#E2E8F0]'} min-h-[calc(100vh-48px)]`;
         root.innerHTML = `
           <div class="mobile-viewport-shell">
-            ${renderSnowfallLayer(true)}
             ${renderIphoneStatusBar()}
             <div class="mobile-scroll-area" onscroll="updateMobileShellScrollUI(this)">
               ${renderHeader()}
@@ -8033,10 +7968,10 @@
       } else if (isMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
-        root.innerHTML = `${renderSnowfallLayer(false)}${renderHeader()}${mainView}${renderSiteFooter()}${mobileDock(prod,pricing)}${renderMobileCatalogDrawer()}`;
+        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${mobileDock(prod,pricing)}${renderMobileCatalogDrawer()}`;
       } else {
         wrapper.className = 'w-full min-h-screen overflow-x-clip';
-        root.innerHTML = `${renderSnowfallLayer(false)}${renderHeader()}${mainView}${renderSiteFooter()}`;
+        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}`;
         if (state.page === 'product') renderStickyBar();
         else stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
       }

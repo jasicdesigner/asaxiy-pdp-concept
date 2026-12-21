@@ -466,7 +466,7 @@
       [data-home-card]:not(:hover) .sku-tools .sku-compare:not(:focus-visible) {opacity:0;pointer-events:none}
     }
     .sku-instalment.unavailable {visibility:hidden;min-height:22px}
-    [data-home-card] .sku-title {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;width:100%;margin-top:7px;font-size:14px;font-weight:650;line-height:1.32;height:2.64em;color:#152239}
+    [data-home-card] .sku-title {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;width:100%;margin-top:7px;font-size:14px;font-weight:400;line-height:1.32;height:2.64em;color:#152239}
     [data-home-card] .sku-title:hover {color:#005ad7}
     .sku-rating {display:flex;align-items:center;gap:5px;min-height:18px;margin:5px 0 0;font-size:12px;color:#637186}
     .sku-rating b {color:#26354b}
@@ -7031,11 +7031,11 @@
                 const active = state.homeCategory === cat.id;
                 const isNyAccent = isNY && cat.accent;
                 return `
-                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="w-[82px] shrink-0 rounded-2xl p-2 flex flex-col items-center text-center gap-1.5 transition-all ${active ? 'border border-[#006BFF] bg-[#EDF4FF]/80' : isNyAccent ? 'border ny-gifts' : cat.accent ? 'tn-orange' : 'surface-card-interactive'}">
+                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="w-[82px] shrink-0 rounded-2xl p-2 flex flex-col items-center text-center gap-1.5 transition-all ${active ? 'border border-[#006BFF] bg-[#EDF4FF]/80' : isNyAccent ? 'border ny-gifts' : 'surface-card-interactive'}">
                     <span class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center">
                       <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply" />
                     </span>
-                    <span class="text-[11px] font-bold leading-tight line-clamp-1 w-full ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : cat.accent ? 'text-[#F8703F]' : 'text-[#0F172A]'}">${isNyAccent ? 'Sovg‘alar' : cat.label}</span>
+                    <span class="text-[11px] font-bold leading-tight line-clamp-1 w-full ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : 'text-[#0F172A]'}">${isNyAccent ? 'Sovg‘alar' : cat.label}</span>
                   </button>`;
               }).join('')}
             </section>
@@ -7045,13 +7045,13 @@
                 const active = state.homeCategory === cat.id;
                 const isNyAccent = isNY && cat.accent;
                 return `
-                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="group rounded-2xl p-3 flex items-center gap-3 text-left transition-all ${active ? 'border border-[#006BFF] bg-[#EDF4FF]/80 shadow-sm' : isNyAccent ? 'border ny-gifts' : cat.accent ? 'tn-orange tn-orange-hover' : 'surface-card-interactive'}">
+                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="group rounded-2xl p-3 flex items-center gap-3 text-left transition-all ${active ? 'border border-[#006BFF] bg-[#EDF4FF]/80 shadow-sm' : isNyAccent ? 'border ny-gifts' : 'surface-card-interactive'}">
                     <span class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
                       <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105" />
                     </span>
                     <span class="min-w-0">
-                      <span class="block text-[13.5px] font-bold ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : cat.accent ? 'text-[#F8703F]' : 'text-[#0F172A]'} truncate">${isNyAccent ? 'Sovg‘alar' : cat.label}</span>
-                      <span class="block text-xs ${isNyAccent ? 'text-[#E11D48] font-bold' : cat.accent ? 'text-[#F8703F] font-bold' : 'text-[#64748B]'}">${cat.count}</span>
+                      <span class="block text-[13.5px] font-bold ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : 'text-[#0F172A]'} truncate">${isNyAccent ? 'Sovg‘alar' : cat.label}</span>
+                      <span class="block text-xs ${isNyAccent ? 'text-[#E11D48] font-bold' : 'text-[#64748B]'}">${cat.count}</span>
                     </span>
                   </button>`;
               }).join('')}
@@ -7059,25 +7059,7 @@
           `}
 
           ${recentStrip()}
-          ${renderShelf('popular', state.homeCategory==='personal'?pl('Sizga mos mahsulotlar','Подборка для вас'):'Ommabop tovarlar', filteredCatalog, `
-            <div class="shelf-tabs no-scrollbar" role="group" aria-label="Kategoriya filtri">
-                  ${[
-                      { id: 'all',         label: 'Barchasi' },
-                      ...(picks.length?[{id:'personal',label:pl('Siz uchun','Для вас')}]:[]),
-                      { id: 'smartphones', label: 'Smartfonlar' },
-                      { id: 'tablets',     label: 'Planshetlar' },
-                      { id: 'laptops',     label: 'Noutbuklar' },
-                      { id: 'books',       label: 'Kitoblar' },
-                      { id: 'accessories', label: 'Aksessuarlar' },
-                      { id: 'discount',    label: 'Chegirmalar' },
-                    ].map(tab => {
-                      const active = state.homeCategory === tab.id;
-                      return `
-                        <button type="button" onclick="setHomeCategory('${tab.id}')" aria-pressed="${active}" class="h-9 px-3.5 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all ${active ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A]'}">
-                          ${tab.label}
-                        </button>`;
-                    }).join('')}
-            </div>`)}
+          ${renderShelf('popular', state.homeCategory==='personal'?pl('Sizga mos mahsulotlar','Подборка для вас'):'Ommabop tovarlar', filteredCatalog)}
 
           <!-- 4. ASAXIY INVEST BANNERI (Oddiy / Investor rejimiga moslashadi) -->
           <section class="rounded-2xl ${isInvestor ? 'tn-teal' : 'surface-card'} ${isMobile ? 'p-4 space-y-3' : 'rounded-[24px] p-7 flex items-center justify-between gap-5'}">

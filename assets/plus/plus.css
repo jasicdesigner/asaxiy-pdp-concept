@@ -1,8 +1,8 @@
 .pl-badge,.pl-star{display:inline-block;vertical-align:middle;width:auto;flex:none;max-width:none}
 .pl-avatar{outline:2px solid white;position:relative;margin-inline:3px}
 .pl-avatar::before{content:"";position:absolute;inset:-4.5px;border-radius:50%;padding:2.5px;background:linear-gradient(125deg,#006bff 8%,#8b46f6 52%,#f42478 94%);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
-.pl-profile-pill{border-color:#e2dcfe;background:#faf8ff}
-.pl-profile-pill:hover{border-color:#c9bdfc;background:#f5f2ff}
+.pl-profile-pill{border:0;background:#f4f1ff}
+.pl-profile-pill:hover{background:#ece6ff}
 .pl-accent{color:#5b3fd9}
 .pl-status-tag{margin-left:auto;font-size:11px;font-weight:650;white-space:nowrap}
 .pl-util-link{display:inline-flex;align-items:center;gap:5px;color:#5b3fd9;font-weight:600;white-space:nowrap;transition:opacity .15s}
@@ -29,8 +29,8 @@
 .pl-hero.small .pl-copy button{min-height:37px;font-size:12px;padding:0 12px;margin-top:14px;gap:6px}
 .pl-benefit,.pl-row{display:flex;align-items:center;gap:10px;text-align:left}
 .pl-row>svg{margin-left:auto;flex:none}
-.pl-benefit{width:100%;gap:8px;border-radius:12px;background:#f7f6fc;padding:9px 12px;color:#2b235a;border:1px solid #ece9fa;font-size:13px;font-weight:650;line-height:1.25;transition:background .15s,border-color .15s}
-.pl-benefit:hover{border-color:#d8d0fa;background:#f1eeff}
+.pl-benefit{width:100%;gap:8px;border-radius:12px;background:#f4f1ff;padding:9.5px 12px;color:#2b235a;border:0;font-size:13px;font-weight:650;line-height:1.25;transition:background .15s}
+.pl-benefit:hover{background:#ece6ff}
 .pl-benefit-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl-benefit-pct{font-style:normal;font-size:11.5px;font-weight:700;color:#5b3fd9;background:#ede9fe;padding:2px 6px;border-radius:6px;flex:none}
 .pl-benefit>svg{color:#8b7ec8;flex:none;margin-left:2px}

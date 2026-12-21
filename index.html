@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="fonts/asaxiy-sans/web_woff2/asaxiy-sans.css" />
 
   <link rel="stylesheet" href="assets/market.css" />
-  <link rel="stylesheet" href="assets/plus/plus.css?v=5" />
+  <link rel="stylesheet" href="assets/plus/plus.css?v=6" />
   <script src="assets/plus/plus.js?v=26"></script>
 
   <style>
@@ -503,7 +503,7 @@
     }
     .format-choice button {height:auto;min-height:66px;padding:10px 6px;flex-direction:column;line-height:1.2;gap:5px;font-size:13px;text-align:center}
     .format-choice small {font-size:11px;line-height:1;font-weight:650;color:#5b3fd9;margin-top:-1px}
-    .deliv-tray {border-radius:13px;background:#f5f7fb;border:1px solid #e4eaf3;padding:13px 14px;display:flex;flex-direction:column;gap:11px}
+    .deliv-tray {border-radius:13px;background:#f3f6fa;border:0;padding:13px 14px;display:flex;flex-direction:column;gap:11px}
     .deliv-eyebrow {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#334155;line-height:1.25}
     .deliv-eyebrow svg {color:#475569;flex:none}
     .deliv-split {margin-top:11px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
@@ -553,8 +553,17 @@
     .inst-row.active.invest .inst-row-price {color:#007c7c}
     .inst-row-price span {font-size:11.5px;font-weight:500;color:#64748b}
     .inst-inv-wrap {position:relative}
-    .inst-inv-strip {width:100%;padding:10.5px 13px;border-radius:12px;background:#f2faf8;border:1px solid #d5eee9;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;text-align:left;transition:background .15s,border-color .15s}
-    .inst-inv-strip:hover {background:#e8f7f4;border-color:#b8e4dc}
+    .inst-inv-strip {width:100%;padding:10.5px 13px;border-radius:12px;background:#edf8f6;border:0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;text-align:left;transition:background .15s}
+    .inst-inv-strip:hover {background:#e1f4f0}
+    /* Tonal yuzalar tizimi (AGENTS.md: Yoki fon, yoki chiziq — ikkalasi birga emas) */
+    .tn-neutral {background:#f3f6fa;border:0}
+    .tn-neutral-hover:hover {background:#eaf0f8}
+    .tn-blue {background:#eaf3ff;border:0}
+    .tn-blue-hover:hover {background:#dcebff}
+    .tn-teal {background:#edf8f6;border:0}
+    .tn-teal-hover:hover {background:#e1f4f0}
+    .tn-orange {background:#fff1e6;border:0}
+    .tn-orange-hover:hover {background:#ffe3cc}
     .book-tools,.book-tools button,#book-room header,#book-room button,.read-tools,.reading-line {display:flex;align-items:center;gap:8px}
     .book-tools button {color:#0055c9;font-weight:650;font-size:13px;min-height:42px}
     .book-tools {justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -927,21 +936,21 @@
   <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden flex-col bg-white select-none" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="h-14 sm:h-16 px-3 sm:px-5 border-b border-[#E4E8EF] bg-white/95 backdrop-blur-md flex items-center justify-between gap-3 shrink-0 z-20">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span id="lightbox-counter" class="px-2.5 py-1 rounded-lg bg-[#F5F7FA] border border-[#E4E8EF] text-xs font-bold text-[#0F172A] shrink-0">1 / 3</span>
+        <span id="lightbox-counter" class="px-2.5 py-1 rounded-lg tn-neutral text-xs font-bold text-[#0F172A] shrink-0">1 / 3</span>
         <div class="min-w-0 hidden sm:block">
           <h3 id="lightbox-title" class="font-bold text-sm text-[#0F172A] truncate">Ko‘rish</h3>
           <div id="lightbox-subtitle" class="text-[11px] text-[#64748B] truncate"></div>
         </div>
       </div>
 
-      <div id="lightbox-mode-tabs" class="flex items-center p-0.5 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF] text-xs font-semibold shrink-0"></div>
+      <div id="lightbox-mode-tabs" class="flex items-center p-0.5 rounded-xl tn-neutral text-xs font-semibold shrink-0"></div>
 
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="lb-btn-grid" onclick="toggleLightboxGrid()" title="Barcha rasmlar (Setka)" aria-label="Barcha rasmlar" class="w-9 h-9 rounded-xl border border-[#E4E8EF] hover:border-[#006BFF] text-[#586577] hover:text-[#006BFF] flex items-center justify-center transition-colors">
           <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         </button>
 
-        <button onclick="closeLightbox()" title="Yopish (Esc)" aria-label="Yopish" class="w-9 h-9 rounded-xl bg-[#F5F7FA] hover:bg-slate-200 border border-[#E4E8EF] text-[#0F172A] flex items-center justify-center transition-colors">
+        <button onclick="closeLightbox()" title="Yopish (Esc)" aria-label="Yopish" class="w-9 h-9 rounded-xl tn-neutral tn-neutral-hover text-[#0F172A] flex items-center justify-center transition-colors">
           <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -4086,7 +4095,7 @@
 
               <!-- Profil tugmasi + Dropdown menyu -->
               <div class="relative">
-                <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="Profil" aria-expanded="${state.profileMenuOpen}" class="${isMobile ? 'h-9 px-1.5' : 'h-12 pl-2.5 pr-3.5'} rounded-xl border ${isInvestor ? 'border-[#C7E8E5] bg-[#F0FAF9]/80 hover:border-[#08C4B6]' : hasPlus() ? 'pl-profile-pill' : 'border-[#E4E8EF] bg-[#F8FAFC] hover:border-[#006BFF]/40'} flex items-center gap-2 transition-all">
+                <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="Profil" aria-expanded="${state.profileMenuOpen}" class="${isMobile ? 'h-9 px-1.5' : 'h-12 pl-2.5 pr-3.5'} rounded-xl ${isInvestor ? 'tn-teal tn-teal-hover' : hasPlus() ? 'pl-profile-pill' : 'tn-neutral tn-neutral-hover'} flex items-center gap-2 transition-all">
                   <span class="${hasPlus()?'pl-avatar':''} ${isMobile ? 'w-6 h-6 text-xs' : 'w-8 h-8 text-sm'} rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white font-bold flex items-center justify-center shrink-0">J</span>
                   ${!isMobile ? `
                     <div class="text-left leading-tight">
@@ -4101,7 +4110,7 @@
 
                 ${state.profileMenuOpen ? `
                   <div onclick="event.stopPropagation()" class="lb-enter absolute right-0 top-[calc(100%+8px)] z-50 w-60 bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-2">
-                    <div class="px-3 py-2.5 rounded-xl ${isInvestor ? 'bg-[#F0FAF9] border border-[#C7E8E5]' : 'bg-[#F8FAFC]'} mb-1.5">
+                    <div class="px-3 py-2.5 rounded-xl ${isInvestor ? 'tn-teal' : 'tn-neutral'} mb-1.5">
                       <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
                         <span>Jasur</span>
                         ${isInvestor ? HAVASKOR_MEDALLION(15) : ''}
@@ -4212,7 +4221,7 @@
             : '';
 
       const newBadgeHtml = prod.category === 'book'
-        ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>Asaxiy Books nashri</span></span>`
+        ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full tn-teal text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>Asaxiy Books nashri</span></span>`
         : '';
 
       const thumbsHtml = Array.from({ length: count }, (_, idx) => `
@@ -4325,7 +4334,7 @@
       const isCompared = state.compared.has(prod.id);
       return `
         <div class="flex items-center justify-between gap-2">
-          <button onclick="copyArtikul('${skuInfo.artikul}')" title="Artikulni nusxalash" class="h-9 px-3 rounded-xl bg-[#F5F7FA] hover:bg-[#EDF4FF] border border-[#E4E8EF] hover:border-[#006BFF]/40 text-[13px] text-[#64748B] inline-flex items-center gap-1.5 transition-colors group">
+          <button onclick="copyArtikul('${skuInfo.artikul}')" title="Artikulni nusxalash" class="h-9 px-3 rounded-xl tn-neutral tn-neutral-hover text-[13px] text-[#64748B] inline-flex items-center gap-1.5 transition-colors group">
             <span>Artikul:</span>
             <span class="font-bold text-[#0F172A] group-hover:text-[#006BFF]">${skuInfo.artikul}</span>
             ${ico(state.artikulCopied ? 'check' : 'copy', `w-4 h-4 ${state.artikulCopied ? 'text-[#007C7C]' : 'text-[#006BFF] group-hover:scale-105 transition-transform'}`)}
@@ -4374,7 +4383,7 @@
                   </div>
                   <div class="mt-4 pt-3 border-t border-[#F1F5F9]">
                     <div class="text-[11px] font-medium text-[#64748B] text-center mb-2">Havolani ulashish</div>
-                    <div class="flex items-center gap-1.5 h-10 pl-3 pr-1.5 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF]">
+                    <div class="flex items-center gap-1.5 h-10 pl-3 pr-1.5 rounded-xl tn-neutral">
                       <span class="text-xs font-medium text-[#334155] truncate flex-1 select-all">${shareUrl}</span>
                       <button onclick="copyShareLink()" title="Havolani nusxalash" aria-label="Havolani nusxalash" class="w-7 h-7 rounded-lg hover:bg-white flex items-center justify-center transition-colors shrink-0 ${state.shareLinkCopied ? 'text-[#007C7C]' : 'text-[#006BFF]'}">
                         ${ico(state.shareLinkCopied ? 'check' : 'copy', 'w-4 h-4')}
@@ -4498,7 +4507,7 @@
     function renderBrandCard(prod, compact = false) {
       return `
         <button onclick="showToast('${prod.brand.name} brendi mahsulotlari sahifasi')" class="w-full bg-white rounded-2xl border border-[#E4E8EF] hover:border-[#006BFF]/50 ${compact ? 'px-4 py-3' : 'p-4'} flex items-center gap-3.5 text-left transition-colors group">
-          <div class="${compact ? 'w-10 h-10 text-base' : 'w-12 h-12 text-lg'} rounded-xl bg-[#F5F7FA] border border-[#E4E8EF] flex items-center justify-center font-extrabold text-[#0F172A] shrink-0">${prod.brand.emblem}</div>
+          <div class="${compact ? 'w-10 h-10 text-base' : 'w-12 h-12 text-lg'} rounded-xl tn-neutral flex items-center justify-center font-extrabold text-[#0F172A] shrink-0">${prod.brand.emblem}</div>
           <div class="flex-1 min-w-0">
             <div class="${compact ? 'text-sm' : 'text-[15px]'} font-bold text-[#0F172A] group-hover:text-[#006BFF] transition-colors">${prod.brand.name}</div>
             <div class="${compact ? 'text-xs' : 'text-[13px]'} text-[#64748B] truncate">${prod.brand.subtitle}</div>
@@ -4591,7 +4600,7 @@
           <aside class="min-w-0 bg-white rounded-2xl border border-[#E6EAF0] shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 space-y-4">
             <!-- 1. Holat beyji va Narx/Kelish kuzatuvi qo‘ng‘iroqchasi -->
             <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] text-[13px] font-bold">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full tn-neutral text-[#475569] text-[13px] font-bold">
                 <span class="w-2 h-2 rounded-full bg-[#64748B]"></span>
                 <span>Vaqtincha sotuvda yo‘q</span>
               </span>
@@ -4609,10 +4618,10 @@
 
             <!-- 3. Asosiy tiklash harakati: 1-qadamli «Sotuvga chiqqanda xabar berish» -->
             ${isAlertActive ? `
-              <div class="rounded-2xl bg-[#F0FAF9] border border-[#C7E8E5] p-4 space-y-2.5">
+              <div class="rounded-2xl tn-teal p-4 space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <div class="flex items-center gap-2.5 text-[#007C7C]">
-                    <span class="w-8 h-8 rounded-xl bg-white border border-[#C7E8E5] flex items-center justify-center shrink-0">
+                    <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center shrink-0">
                       ${ico('check', 'w-4 h-4')}
                     </span>
                     <div>
@@ -4627,7 +4636,7 @@
                 <p class="text-xs text-[#334155] leading-relaxed">Mahsulot omborimizga kelishi bilan birinchilardan bo‘lib SMS xabar yuboramiz.</p>
               </div>
             ` : `
-              <form onsubmit="submitRestockAlert(event, '${prod.id}')" class="rounded-2xl bg-[#F8FAFC] border border-[#E4E8EF] p-4 space-y-3">
+              <form onsubmit="submitRestockAlert(event, '${prod.id}')" class="rounded-2xl tn-neutral p-4 space-y-3">
                 <label for="restock-phone-input" class="block text-[13.5px] font-bold text-[#0F172A]">Sotuvga chiqqanda xabar oling</label>
                 <input id="restock-phone-input" type="tel" required value="${state.restockPhone}" oninput="state.restockPhone = this.value" placeholder="+998 90 123 45 67" class="w-full h-11 px-3.5 rounded-xl bg-white border border-[#E4E8EF] focus:border-[#006BFF] focus:ring-2 focus:ring-[#006BFF]/10 focus:outline-none text-sm font-medium text-[#0F172A]" />
                 <button type="submit" class="w-full h-12 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-sm">
@@ -4639,7 +4648,7 @@
             `}
 
             <!-- 4. Ikkinchi darajali konversiya yo‘li: sotuvda bor muqobillar -->
-            <button type="button" onclick="scrollToAlternatives()" class="w-full h-12 rounded-xl bg-[#F0F6FF] hover:bg-[#E2EEFF] text-[#006BFF] font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+            <button type="button" onclick="scrollToAlternatives()" class="w-full h-12 rounded-xl tn-blue tn-blue-hover text-[#006BFF] font-bold text-sm flex items-center justify-center gap-2 transition-colors">
               <span>Sotuvda bor o‘xshash mahsulotlar</span>
               ${ico('arrowRight', 'w-4 h-4')}
             </button>
@@ -4701,7 +4710,7 @@
 
             ${isDigital ? `
               <!-- Raqamli kitob uchun narx yonida aniq kirish sharti -->
-              <div class="rounded-xl bg-[#F4F8FF] border border-[#DCEAFE] px-3.5 py-3 flex items-start gap-2.5 text-[13px]">
+              <div class="rounded-xl tn-blue px-3.5 py-3 flex items-start gap-2.5 text-[13px]">
                 ${ico('zap', 'w-[18px] h-[18px] text-[#006BFF] mt-0.5 shrink-0')}
                 <div>
                   <div class="font-bold text-[#0F172A]">To‘lovdan so‘ng darhol ochiladi</div>
@@ -4719,7 +4728,7 @@
                   ${ico(state.selectedFormat === 'audio' ? 'headphones' : 'book', 'w-5 h-5')}
                   <span>${digitalCtaLabel}</span>
                 </button>
-                <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-12 rounded-xl bg-[#EFF6FF] hover:bg-[#E2EEFF] border border-[#DCEBFF] hover:border-[#BFD9FF] active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] flex items-center justify-center gap-2 transition-all">
+                <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-12 rounded-xl tn-blue tn-blue-hover active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] flex items-center justify-center gap-2 transition-all">
                   ${ico('cart', 'w-[19px] h-[19px]')}
                   <span>${cartItem ? `Savatchada (${cartItem.qty} ta) · O‘tish` : 'Savatchaga qo‘shish'}</span>
                 </button>
@@ -4730,7 +4739,7 @@
                   ${ico('cart', 'w-5 h-5')}
                   <span>${cartItem ? `Savatchada (${cartItem.qty} ta) · O‘tish` : 'Savatchaga qo‘shish'}</span>
                 </button>
-                <button type="button" onclick="openQuickBuy('cash')" class="w-full h-12 rounded-xl bg-[#EFF6FF] hover:bg-[#E2EEFF] border border-[#DCEBFF] hover:border-[#BFD9FF] active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] transition-all">
+                <button type="button" onclick="openQuickBuy('cash')" class="w-full h-12 rounded-xl tn-blue tn-blue-hover active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] transition-all">
                   Hoziroq xarid qilish
                 </button>
               </div>
@@ -4967,7 +4976,7 @@
                 <h2 class="text-lg sm:text-[22px] font-extrabold text-[#0F172A] tracking-[-0.015em]">Sotuvda bor o‘xshash noutbuklar</h2>
                 <p class="mt-1 text-sm text-[#64748B]">Kutishni xohlamasangiz, yaqin byudjetdagi hozir mavjud Apple MacBook modellarini ko‘ring</p>
               </div>
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-[13px] font-bold">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full tn-teal text-[#007C7C] text-[13px] font-bold">
                 <span class="w-2 h-2 rounded-full bg-[#007C7C]"></span>
                 <span>Hozir sotuvda bor</span>
               </span>
@@ -5067,7 +5076,7 @@
         <div class="group rounded-2xl border border-[#006BFF]/30 bg-white overflow-hidden flex flex-col">
           <div class="relative h-[188px] bg-white px-4 pt-10 pb-4 flex items-center justify-center border-b border-[#F1F5F9]">
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#006BFF] text-white text-[11px] font-bold tracking-wide">Asosiy mahsulot</span>
-            <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#EDF4FF] border border-[#006BFF]/25 text-[#006BFF] flex items-center justify-center" title="Asosiy mahsulot to‘plamga kiritilgan">
+            <span class="absolute top-3 right-3 w-7 h-7 rounded-full tn-blue text-[#006BFF] flex items-center justify-center" title="Asosiy mahsulot to‘plamga kiritilgan">
               ${ico('check', 'w-4 h-4')}
             </span>
             <div class="w-[146px] h-[146px] flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-[1.04]">
@@ -5111,10 +5120,10 @@
               const checked = !!state.bundleChecked[b.id];
               const discPrice = Math.round(b.price * 0.9);
               const connectorCls = checked
-                ? 'bg-[#EDF4FF] border-[#BFDBFE] text-[#006BFF]'
-                : 'bg-[#F8FAFC] border-[#E4E8EF] text-[#94A3B8]';
+                ? 'tn-blue text-[#006BFF]'
+                : 'tn-neutral text-[#94A3B8]';
               const physicalPill = pricing.isDigital
-                ? `<span class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F8FAFC] border border-[#E4E8EF] text-[11px] font-semibold text-[#475569]">${ico('truck', 'w-3.5 h-3.5')}<span>Kuryer yetkazib beradi</span></span>`
+                ? `<span class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md tn-neutral text-[11px] font-semibold text-[#475569]">${ico('truck', 'w-3.5 h-3.5')}<span>Kuryer yetkazib beradi</span></span>`
                 : '';
 
               if (isMobile) {
@@ -5152,7 +5161,7 @@
 
               return `
                 <div class="hidden lg:flex items-center justify-center">
-                  <span class="w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${connectorCls}" aria-hidden="true">
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center transition-colors ${connectorCls}" aria-hidden="true">
                     ${ico('plus', 'w-4 h-4')}
                   </span>
                 </div>
@@ -5195,16 +5204,16 @@
             <!-- "=" bog‘lovchi -->
             ${!isMobile ? `
               <div class="hidden lg:flex items-center justify-center">
-                <span class="w-8 h-8 rounded-full bg-[#F8FAFC] border border-[#E4E8EF] text-[#64748B] text-sm font-extrabold flex items-center justify-center" aria-hidden="true">=</span>
+                <span class="w-8 h-8 rounded-full tn-neutral text-[#64748B] text-sm font-extrabold flex items-center justify-center" aria-hidden="true">=</span>
               </div>
             ` : ''}
 
             <!-- To‘plam yakuni (Barcha hisob-kitob faqat shu yerda — takrorlanishsiz) -->
-            <div class="${!isMobile ? 'sm:col-span-3 lg:col-span-1' : ''} rounded-2xl bg-[#F8FAFC] border border-[#E4E8EF] p-5 flex flex-col justify-between gap-4">
+            <div class="${!isMobile ? 'sm:col-span-3 lg:col-span-1' : ''} rounded-2xl tn-neutral p-5 flex flex-col justify-between gap-4">
               <div class="space-y-3.5">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[15px] font-bold text-[#0F172A]">To‘plam yakuni</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#E4E8EF] text-xs font-semibold text-[#475569]">${totalItems} ta mahsulot</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white text-xs font-semibold text-[#475569]">${totalItems} ta mahsulot</span>
                 </div>
 
                 <!-- Narx tarkibi -->
@@ -5338,7 +5347,7 @@
               prod.reviews.length > 0 ? `
                 <div class="space-y-3.5">
                   ${prod.reviews.map(r => `
-                    <article class="p-4 sm:p-5 rounded-xl border border-[#E4E8EF] bg-[#F8FAFC]/50">
+                    <article class="p-4 sm:p-5 rounded-xl tn-neutral">
                       <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
                           <span class="font-bold text-[15px] text-[#0F172A]">${r.author}</span>
@@ -5355,7 +5364,7 @@
                 </div>
               ` : `
                 <div class="py-10 text-center">
-                  <div class="w-12 h-12 rounded-2xl bg-[#F5F7FA] border border-[#E4E8EF] text-[#64748B] flex items-center justify-center mx-auto mb-3">${ico('star', 'w-6 h-6')}</div>
+                  <div class="w-12 h-12 rounded-2xl tn-neutral text-[#64748B] flex items-center justify-center mx-auto mb-3">${ico('star', 'w-6 h-6')}</div>
                   <div class="text-base font-bold text-[#0F172A]">Hozircha sharhlar yo‘q</div>
                   <p class="text-sm text-[#64748B] mt-1">Ushbu yangi mahsulot haqida birinchi bo‘lib o‘z fikringizni qoldiring.</p>
                 </div>
@@ -5370,7 +5379,7 @@
                     </div>
                     <p class="text-[15px] font-medium text-[#0F172A]">${q.q}</p>
                     ${q.a ? `
-                      <div class="p-3.5 rounded-xl bg-[#F5F7FA] border border-[#E4E8EF] text-sm text-[#475569] leading-relaxed">
+                      <div class="p-3.5 rounded-xl tn-neutral text-sm text-[#475569] leading-relaxed">
                         <span class="font-bold text-[#006BFF]">Asaxiy mutaxassisi: </span>${q.a}
                       </div>
                     ` : ''}
@@ -5430,7 +5439,7 @@
 
           ${state.cart.length === 0 ? `
             <div class="bg-white rounded-2xl border border-[#E4E8EF] py-16 px-6 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-[#F5F7FA] border border-[#E4E8EF] text-[#64748B] flex items-center justify-center mx-auto mb-4">
+              <div class="w-16 h-16 rounded-2xl tn-neutral text-[#64748B] flex items-center justify-center mx-auto mb-4">
                 ${ico('cart', 'w-8 h-8')}
               </div>
               <h2 class="text-lg font-extrabold text-[#0F172A]">Savatchangiz hozircha bo‘sh</h2>
@@ -5450,7 +5459,7 @@
               </button>
               <button onclick="setCartTab('installment')" ${digitalOnly?'disabled style="opacity:.45"':''} class="h-11 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${state.cartTab === 'installment' ? 'bg-[#F5F7FA] text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
                 <span>Bo‘lib to‘lash</span>
-                ${isInvestor ? `<span class="px-2 py-0.5 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-[10px] font-bold">Investor chegirmasi</span>` : ''}
+                ${isInvestor ? `<span class="px-2 py-0.5 rounded-full tn-teal text-[#007C7C] text-[10px] font-bold">Investor chegirmasi</span>` : ''}
               </button>
             </div>
 
@@ -5510,7 +5519,7 @@
                             ${item.oldPrice ? `<div class="text-xs text-[#94A3B8] line-through">${formatPrice(item.oldPrice * item.qty)}</div>` : ''}
                             <div class="text-base font-extrabold text-[#0F172A]">${formatPrice(item.price * item.qty)}</div>
                             ${state.cartTab === 'installment' ? `
-                              <div class="mt-1 inline-block px-2 py-0.5 rounded-md border ${isInvestor ? 'border-[#C7E8E5] bg-[#F0FAF9] text-[#007C7C]' : 'border-amber-200 bg-amber-50 text-amber-700'} text-[11px] font-semibold">
+                              <div class="mt-1 inline-block px-2 py-0.5 rounded-md ${isInvestor ? 'tn-teal text-[#007C7C]' : 'tn-orange text-[#C2410C]'} text-[11px] font-semibold">
                                 ${formatPrice(calcAsaxiyInstallment(item.price * item.qty, state.cartMonths, isInvestor).monthly)} × ${state.cartMonths} oy
                               </div>
                             ` : ''}
@@ -5563,7 +5572,7 @@
                   </div>
                   ${plusOffer()}
                   ${isInvestor && state.cartTab === 'installment' && totals.finalSum > 0 ? `
-                    <div class="p-2.5 rounded-xl bg-[#F0FAF9] border border-[#C7E8E5] space-y-1 text-[#007C7C]">
+                    <div class="p-2.5 rounded-xl tn-teal space-y-1 text-[#007C7C]">
                       <div class="flex items-center gap-1.5 font-bold">${HAVASKOR_MEDALLION(14)} Investorga chegirma narx!</div>
                       <div class="text-[11px] text-[#475569]">Oylik: <b class="text-[#007C7C]">${formatPrice(cartAsaxiy.monthly)}</b> <span class="line-through text-slate-400">${formatPrice(cartAsaxiyStd.monthly)}</span></div>
                     </div>
@@ -5638,7 +5647,7 @@
               html: `
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="font-extrabold text-[#0F172A]">${formatPrice(p.price)}</span>
-                  ${isBest ? `<span class="px-2 py-0.5 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-[10px] font-bold">Eng qulay</span>` : ''}
+                  ${isBest ? `<span class="px-2 py-0.5 rounded-full tn-teal text-[#007C7C] text-[10px] font-bold">Eng qulay</span>` : ''}
                 </div>`,
             };
           }),
@@ -5841,7 +5850,7 @@
           ${comparedAll.length === 0 ? `
             <!-- Bo‘sh holat (Savatcha bilan bir xil toza tuzilma) -->
             <div class="bg-white rounded-2xl border border-[#E4E8EF] py-16 px-6 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-[#F5F7FA] border border-[#E4E8EF] text-[#64748B] flex items-center justify-center mx-auto mb-4">
+              <div class="w-16 h-16 rounded-2xl tn-neutral text-[#64748B] flex items-center justify-center mx-auto mb-4">
                 ${ico('scale', 'w-8 h-8')}
               </div>
               <h2 class="text-lg font-extrabold text-[#0F172A]">Taqqoslash ro‘yxati hozircha bo‘sh</h2>
@@ -5922,7 +5931,7 @@
                                 ${p.discountPct > 0
                                   ? `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full sale-badge text-[10px] font-extrabold">${isMobile ? `−${p.discountPct}%` : `CHEGIRMA · −${p.discountPct}%`}</span>`
                                   : isBestPrice
-                                    ? `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C] text-[10px] font-extrabold">Eng qulay narx</span>`
+                                    ? `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full tn-teal text-[#007C7C] text-[10px] font-extrabold">Eng qulay narx</span>`
                                     : `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-[#F5F7FA] text-[#475569] text-[10px] font-bold">${prod.brand.name}</span>`}
                               </div>
                               <div class="flex items-center gap-1">
@@ -5971,7 +5980,7 @@
 
                             <div class="flex items-center gap-1.5">
                               ${prod.outOfStock ? `
-                                <button onclick="toggleRestockAlert('${k}')" class="flex-1 h-9 rounded-xl ${state.restockAlerts.has(k) ? 'bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C]' : 'bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#334155]'} font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
+                                <button onclick="toggleRestockAlert('${k}')" class="flex-1 h-9 rounded-xl ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'tn-neutral tn-neutral-hover text-[#334155]'} font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
                                   ${ico(state.restockAlerts.has(k) ? 'check' : 'bell', 'w-3.5 h-3.5')}
                                   <span>${state.restockAlerts.has(k) ? 'Xabarnoma yoqildi' : 'Sotuvda yo‘q · Xabar'}</span>
                                 </button>
@@ -5980,7 +5989,7 @@
                                   ${ico('cart', 'w-3.5 h-3.5')}
                                   <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
                                 </button>
-                                <button onclick="openQuickBuyFor('${k}', 'installment')" title="Bo‘lib to‘lashga olish" class="h-9 px-2.5 rounded-xl bg-[#FFF4EB] hover:bg-[#FFE6D2] border border-[#FED7B3] text-[#C2410C] font-bold text-[11px] transition-colors shrink-0">
+                                <button onclick="openQuickBuyFor('${k}', 'installment')" title="Bo‘lib to‘lashga olish" class="h-9 px-2.5 rounded-xl tn-orange tn-orange-hover text-[#C2410C] font-bold text-[11px] transition-colors shrink-0">
                                   Nasiya
                                 </button>
                               `}
@@ -6037,7 +6046,7 @@
                 <div class="text-xs font-bold text-[#0F172A] mb-2.5">Taqqoslashga yana qo‘shish</div>
                 <div class="space-y-2">
                   ${addableKeys.map(k => `
-                    <button onclick="toggleCompare('${k}')" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E4E8EF] flex items-center justify-between gap-2.5 text-left">
+                    <button onclick="toggleCompare('${k}')" class="w-full p-2.5 rounded-xl tn-neutral tn-neutral-hover flex items-center justify-between gap-2.5 text-left">
                       <div class="flex items-center gap-2.5 min-w-0">
                         <span class="w-10 h-10 rounded-lg bg-white border border-[#EEF2F6] p-1 flex items-center justify-center shrink-0">${renderProductSVG(k, 0, true)}</span>
                         <div class="min-w-0">
@@ -6176,7 +6185,7 @@
                     ${formatPrice(inst12.monthly)}/oy · 12 oy
                   </div>
                   ${hasPlus() && p.cashback ? `
-                    <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F0FAF9] border border-[#C7E8E5] text-[10px] font-bold text-[#007C7C]">
+                    <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md tn-teal text-[10px] font-bold text-[#007C7C]">
                       ${plusBadge(14,true)}
                       <span>+${formatNum(p.cashback)} ${pl('keshbek','кешбэка')}</span>
                     </div>
@@ -6184,7 +6193,7 @@
                 </div>
                 <div class="space-y-1.5">
                   ${prod.outOfStock ? `
-                    <button onclick="toggleRestockAlert('${k}')" class="w-full h-10 rounded-xl ${state.restockAlerts.has(k) ? 'bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C]' : 'bg-[#006BFF] hover:bg-[#0052CC] text-white'} font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
+                    <button onclick="toggleRestockAlert('${k}')" class="w-full h-10 rounded-xl ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'bg-[#006BFF] hover:bg-[#0052CC] text-white'} font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
                       ${ico(state.restockAlerts.has(k) ? 'check' : 'bell', 'w-4 h-4')}
                       <span>${state.restockAlerts.has(k) ? 'Xabarnoma yoqildi' : 'Kelganda xabar berish'}</span>
                     </button>
@@ -6193,7 +6202,7 @@
                       ${ico('cart', 'w-4 h-4')}
                       <span>${cartItem ? `Savatchada (${cartItem.qty}) · O‘tish` : 'Savatchaga qo‘shish'}</span>
                     </button>
-                    <button onclick="openQuickBuyFor('${k}', 'installment')" class="w-full h-9 rounded-xl bg-[#FFF4EB] hover:bg-[#FFE6D2] border border-[#FED7B3] text-[#C2410C] font-bold text-xs transition-colors">
+                    <button onclick="openQuickBuyFor('${k}', 'installment')" class="w-full h-9 rounded-xl tn-orange tn-orange-hover text-[#C2410C] font-bold text-xs transition-colors">
                       Bo‘lib to‘lashga olish
                     </button>
                   `}
@@ -6262,7 +6271,7 @@
                       ${formatPrice(inst12.monthly)}/oy · 12 oy
                     </span>
                     ${hasPlus() && p.cashback ? `
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F0FAF9] border border-[#C7E8E5] text-[10px] font-bold text-[#007C7C]">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md tn-teal text-[10px] font-bold text-[#007C7C]">
                         ${plusBadge(14,true)}
                         +${formatPrice(p.cashback)}
                       </span>
@@ -6272,7 +6281,7 @@
 
                 <div class="flex items-center gap-2">
                   ${prod.outOfStock ? `
-                    <button onclick="toggleRestockAlert('${k}')" class="flex-1 h-10 rounded-xl ${state.restockAlerts.has(k) ? 'bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C]' : 'bg-[#006BFF] hover:bg-[#0052CC] text-white'} font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
+                    <button onclick="toggleRestockAlert('${k}')" class="flex-1 h-10 rounded-xl ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'bg-[#006BFF] hover:bg-[#0052CC] text-white'} font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
                       ${ico(state.restockAlerts.has(k) ? 'check' : 'bell', 'w-4 h-4')}
                       <span>${state.restockAlerts.has(k) ? 'Xabarnoma yoqildi' : 'Kelganda xabar berish'}</span>
                     </button>
@@ -6281,7 +6290,7 @@
                       ${ico('cart', 'w-4 h-4')}
                       <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
                     </button>
-                    <button onclick="openQuickBuyFor('${k}', 'installment')" class="h-10 px-3 rounded-xl bg-[#FFF4EB] hover:bg-[#FFE6D2] border border-[#FED7B3] text-[#C2410C] font-bold text-xs transition-colors shrink-0">
+                    <button onclick="openQuickBuyFor('${k}', 'installment')" class="h-10 px-3 rounded-xl tn-orange tn-orange-hover text-[#C2410C] font-bold text-xs transition-colors shrink-0">
                       Nasiya
                     </button>
                   `}
@@ -6323,7 +6332,7 @@
           ${wishedAll.length === 0 ? `
             <!-- Bo‘sh holat (Savatcha bilan bir xil toza tuzilma) -->
             <div class="bg-white rounded-2xl border border-[#E4E8EF] py-16 px-6 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-[#F5F7FA] border border-[#E4E8EF] text-[#64748B] flex items-center justify-center mx-auto mb-4">
+              <div class="w-16 h-16 rounded-2xl tn-neutral text-[#64748B] flex items-center justify-center mx-auto mb-4">
                 ${ico('heart', 'w-8 h-8')}
               </div>
               <h2 class="text-lg font-extrabold text-[#0F172A]">Sevimlilar ro‘yxati bo‘sh</h2>
@@ -6380,7 +6389,7 @@
                   </button>
                 ` : ''}
                 ${discCount > 0 ? `
-                  <button onclick="setWishlistFilter('discount')" class="h-8 px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-all ${state.wishlistFilter === 'discount' ? 'bg-[#F26500] text-white' : 'bg-[#FFF4EB] border border-[#FED7B3] text-[#C2410C] hover:bg-[#FFE6D2]'}">
+                  <button onclick="setWishlistFilter('discount')" class="h-8 px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-all ${state.wishlistFilter === 'discount' ? 'bg-[#F26500] text-white' : 'tn-orange tn-orange-hover text-[#C2410C]'}">
                     <span>Chegirmadagilar (${discCount})</span>
                   </button>
                 ` : ''}
@@ -6430,7 +6439,7 @@
                   ${unwishedKeys.map(k => {
                     const p = getPricingFor(k);
                     return `
-                      <div class="p-3.5 rounded-xl border border-[#E4E8EF] bg-[#F8FAFC] flex items-center gap-3">
+                      <div class="p-3.5 rounded-xl tn-neutral flex items-center gap-3">
                         <button onclick="openProductFromCart('${k}')" class="w-16 h-16 rounded-xl bg-white border border-[#EEF2F6] p-1.5 flex items-center justify-center shrink-0">
                           ${renderProductSVG(k, 0, true)}
                         </button>
@@ -6464,7 +6473,7 @@
 
       document.getElementById('sticky-bar-content').innerHTML = `
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 aspect-square rounded-lg bg-[#F8FAFC] border border-[#E4E8EF] p-1 flex items-center justify-center shrink-0">
+          <div class="w-11 h-11 aspect-square rounded-lg tn-neutral p-1 flex items-center justify-center shrink-0">
             ${renderProductSVG(state.productKey, 0, true)}
           </div>
           <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="text-[15px] font-bold text-[#0F172A] hover:text-[#006BFF] truncate transition-colors">${getTitle()}</button>
@@ -6475,7 +6484,7 @@
               <div class="text-xs font-bold text-[#64748B]">Sotuvda yo‘q</div>
               <div class="text-[15px] font-extrabold text-[#64748B]">${formatPrice(pricing.price)}</div>
             </div>
-            <button onclick="toggleRestockAlert('${prod.id}')" class="px-5 h-11 rounded-xl ${state.restockAlerts.has(prod.id) ? 'bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C]' : 'bg-[#006BFF] hover:bg-[#0052CC] text-white'} font-bold text-sm inline-flex items-center gap-2 transition-colors">
+            <button onclick="toggleRestockAlert('${prod.id}')" class="px-5 h-11 rounded-xl ${state.restockAlerts.has(prod.id) ? 'tn-teal text-[#007C7C]' : 'bg-[#006BFF] hover:bg-[#0052CC] text-white'} font-bold text-sm inline-flex items-center gap-2 transition-colors">
               ${ico(state.restockAlerts.has(prod.id) ? 'check' : 'bell', 'w-[18px] h-[18px]')}
               <span>${state.restockAlerts.has(prod.id) ? 'Xabarnoma yoqildi' : 'Sotuvga chiqqanda xabar berish'}</span>
             </button>
@@ -6525,7 +6534,7 @@
               <div class="text-[11px] font-bold text-[#64748B] leading-tight">Sotuvda yo‘q</div>
               <div class="text-sm font-extrabold text-[#64748B] truncate">${formatPrice(pricing.price)}</div>
             </div>
-            <button onclick="toggleRestockAlert('${prod.id}')" class="flex-1 h-11 rounded-xl ${state.restockAlerts.has(prod.id) ? 'bg-[#F0FAF9] border border-[#C7E8E5] text-[#007C7C]' : 'bg-[#006BFF] text-white'} font-bold text-xs flex items-center justify-center gap-1.5 px-3">
+            <button onclick="toggleRestockAlert('${prod.id}')" class="flex-1 h-11 rounded-xl ${state.restockAlerts.has(prod.id) ? 'tn-teal text-[#007C7C]' : 'bg-[#006BFF] text-white'} font-bold text-xs flex items-center justify-center gap-1.5 px-3">
               ${ico(state.restockAlerts.has(prod.id) ? 'check' : 'bell', 'w-4 h-4')}
               <span class="truncate">${state.restockAlerts.has(prod.id) ? 'Xabarnoma yoqildi' : 'Kelganda xabar berish'}</span>
             </button>
@@ -6653,12 +6662,12 @@
             ${hasPlus()? `<div class="sku-benefit">${item.outOfStock?'':`<div class="pl-note">${plusBadge(14,true)}<span>+${formatNum(cashback)} ${pl('keshbek','кешбэка')}</span></div>`}</div>`:''}
             <div class="sku-action">
               ${item.outOfStock ? `
-                <button type="button" onclick="toggleRestockAlert('${item.pdpKey}')" class="w-full ${isMobile ? 'h-9 text-xs' : 'h-10 text-[13px]'} rounded-xl border font-bold flex items-center justify-center gap-1.5 transition-all ${isAlertActive ? 'bg-[#F0FAF9] border-[#C7E8E5] text-[#007C7C]' : 'bg-[#F8FAFC] hover:bg-[#EDF4FF] border-[#E4E8EF] hover:border-[#006BFF]/40 text-[#334155] hover:text-[#006BFF]'}">
+                <button type="button" onclick="toggleRestockAlert('${item.pdpKey}')" class="w-full ${isMobile ? 'h-9 text-xs' : 'h-10 text-[13px]'} rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all ${isAlertActive ? 'tn-teal text-[#007C7C]' : 'tn-neutral tn-neutral-hover text-[#334155] hover:text-[#006BFF]'}">
                   ${ico(isAlertActive ? 'check' : 'bell', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
                   <span class="truncate">${isAlertActive ? 'Yoqildi' : 'Xabar berish'}</span>
                 </button>
               ` : cartItem ? `
-                <div class="${isMobile ? 'h-9' : 'h-10'} rounded-xl bg-[#EDF4FF] border border-[#BFDBFE] flex items-center justify-between px-1">
+                <div class="${isMobile ? 'h-9' : 'h-10'} rounded-xl tn-blue flex items-center justify-between px-1">
                   <button type="button" onclick="stepHomeItemQty('${item.id}', -1)" aria-label="Kamaytirish" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-lg hover:bg-white text-[#006BFF] font-bold flex items-center justify-center transition-colors">
                     ${ico('minus', 'w-3.5 h-3.5')}
                   </button>
@@ -7039,7 +7048,7 @@
           <!-- 4. ASAXIY INVEST BANNERI (Oddiy / Investor rejimiga moslashadi) -->
           <section class="rounded-2xl border ${isInvestor ? 'bg-[#F0FAF8] border-[#B8E5DF]' : 'bg-white border-[#E4E8EF]'} ${isMobile ? 'p-4 space-y-3' : 'rounded-[24px] p-7 flex items-center justify-between gap-5'}">
             <div class="flex items-start ${isMobile ? 'gap-3' : 'items-center gap-4'}">
-              <div class="${isMobile ? 'w-10 h-10 rounded-xl' : 'w-12 h-12 rounded-2xl'} bg-[#E4F7F4] border border-[#B8E5DF] flex items-center justify-center shrink-0">
+              <div class="${isMobile ? 'w-10 h-10 rounded-xl' : 'w-12 h-12 rounded-2xl'} tn-teal flex items-center justify-center shrink-0">
                 ${HAVASKOR_MEDALLION(isMobile ? 22 : 28)}
               </div>
               <div class="min-w-0">
@@ -7254,9 +7263,9 @@
                 <div class="space-y-2">
                   <div class="text-[15px] font-extrabold text-[#0F172A] mb-2.5">Yetkazib berish va do‘konlar</div>
                   ${storeActions.map(a => `
-                    <button type="button" onclick="showToast('${a.label}')" class="w-full h-12 px-3.5 rounded-xl bg-[#F2F5FA] active:bg-[#EAF2FF] border border-[#E6ECF4] flex items-center justify-between gap-2.5 text-left">
+                    <button type="button" onclick="showToast('${a.label}')" class="w-full h-12 px-3.5 rounded-xl tn-neutral active:bg-[#EAF2FF] flex items-center justify-between gap-2.5 text-left">
                       <span class="inline-flex items-center gap-2.5 text-[13.5px] font-bold text-[#0F172A]">
-                        <span class="w-8 h-8 rounded-lg bg-white border border-[#E2E8F0] text-[#006BFF] flex items-center justify-center shrink-0">${ico(a.icon, 'w-4 h-4')}</span>
+                        <span class="w-8 h-8 rounded-lg bg-white text-[#006BFF] flex items-center justify-center shrink-0">${ico(a.icon, 'w-4 h-4')}</span>
                         <span>${a.label}</span>
                       </span>
                       ${ico('chevronRight', 'w-4 h-4 text-[#64748B] shrink-0')}
@@ -7363,7 +7372,7 @@
                     <h3 class="text-[18px] font-extrabold text-[#0F172A] tracking-[-0.015em] mb-3.5">Yetkazib berish va do‘konlar</h3>
                     <div class="space-y-2.5">
                       ${storeActions.map(a => `
-                        <button type="button" onclick="showToast('${a.label}')" class="group w-full h-[52px] px-4 rounded-[14px] bg-[#F2F5FA] hover:bg-[#EAF2FF] border border-[#E6ECF4] hover:border-[#BFD7FF] flex items-center justify-between gap-3 text-left transition-all">
+                        <button type="button" onclick="showToast('${a.label}')" class="group w-full h-[52px] px-4 rounded-[14px] tn-neutral tn-blue-hover flex items-center justify-between gap-3 text-left transition-all">
                           <span class="inline-flex items-center gap-3 min-w-0">
                             <span class="w-9 h-9 rounded-xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)] text-[#1E293B] group-hover:text-[#006BFF] flex items-center justify-center shrink-0 transition-colors">
                               ${ico(a.icon, 'w-[19px] h-[19px]')}
@@ -7422,7 +7431,7 @@
                 <h3 class="${isMobile ? 'text-[15px]' : 'text-[18px]'} font-extrabold text-[#0F172A] tracking-[-0.015em]">To‘lov turlari</h3>
                 <div class="${isMobile ? 'grid grid-cols-3 gap-2.5' : 'grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-3.5'}">
                   ${paymentLogos.map(pay => `
-                    <div class="${isMobile ? 'h-12 px-2.5 rounded-xl' : 'h-[60px] px-4 rounded-[14px]'} bg-[#F2F5FA] hover:bg-white border border-[#E6ECF4] hover:border-[#CBD7E6] hover:shadow-[0_6px_16px_-8px_rgba(15,23,42,0.14)] flex items-center justify-center transition-all" title="${pay.name}">
+                    <div class="${isMobile ? 'h-12 px-2.5 rounded-xl' : 'h-[60px] px-4 rounded-[14px]'} tn-neutral hover:bg-white hover:shadow-[0_6px_16px_-8px_rgba(15,23,42,0.14)] flex items-center justify-center transition-all" title="${pay.name}">
                       <img src="${pay.src}" alt="${pay.name}" loading="lazy" class="${pay.cls} w-auto max-w-full object-contain select-none" />
                     </div>
                   `).join('')}
@@ -7541,7 +7550,7 @@
                   </div>
                 `).join('')}
 
-                <div class="rounded-2xl bg-[#F4F8FF] border border-[#DCEAFE] p-3.5 flex items-center gap-3">
+                <div class="rounded-2xl tn-blue p-3.5 flex items-center gap-3">
                   <div class="w-16 h-16 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
                     ${renderProductSVG(activeCat.promo.prod, 0, true)}
                   </div>
@@ -9611,7 +9620,7 @@
             <span class="text-slate-300">·</span>
             <span class="text-xs text-[#64748B]">${pricing.variantLabel}</span>
             ${hasPlus() && !pricing.isDigital ? `
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0FAF9] border border-[#C7E8E5] text-[11px] font-bold text-[#007C7C]">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full tn-teal text-[11px] font-bold text-[#007C7C]">
                 ${plusBadge(14,true)} +${formatPrice(pricing.cashback)} keshbek
               </span>
             ` : ''}

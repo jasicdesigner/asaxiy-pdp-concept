@@ -1,0 +1,35 @@
+# Asaxiy.uz Konsept — UI/UX Dizayn Tizimi Qoidalari
+
+## 1. Yuzalar va Chiziqlar Qoidasi: «Yoki Fon, Yoki Chiziq — Ikkalasi Birga Emas»
+
+Oq karta (`#FFFFFF`) ichida joylashgan va o‘zining alohida tusli foniga ega ichki elementlarga qo‘shimcha `1px` tashqi chiziq (`border`) qo‘yilmaydi. Ikkalasini birga ishlatish «ramka ichida ramka» (double framing) vizual shovqinini keltirib chiqaradi.
+
+### A. Chiziqsiz (Borderless Tonal) bo‘lishi shart bo‘lgan ichki bloklar
+Quyidagi ichki elementlar **tashqi `border`siz**, aniq tonal fon bilan ishlanadi (barcha ekranlarda tiniq ko‘rinishi uchun fon `#FFFFFF` dan kamida 4–6% farq qilishi kerak):
+
+| Element turi | Tonal fon (Normal) | Hover fon | Misollar |
+|---|---|---|---|
+| Neytral info / metama’lumot chiplari va kartalari | `#F3F6FA` | `#EAF0F8` | `Artikul` chipi, `Yetkazib berish` bloki (`.deliv-tray`), `To‘plam yakuni`, sharh/javob qutilari, bo‘sh holat ikonka qutilari, brend emblem qutisi, footer foydali havolalar va to‘lov kartochkalari |
+| Ikkilamchi ko‘k tugmalar va raqamli kirish bloklari | `#EAF3FF` | `#DCEBFF` | `Hoziroq xarid qilish`, raqamli kitob eslatma bloki, savatcha soni stepper (`− 1 ta +`) |
+| Asaxiy Plus qatorlari | `#F4F1FF` | `#ECE6FF` | Buy Box’dagi `Plus bilan +... keshbek` qatori (`.pl-benefit`) |
+| Asaxiy Invest / foyda / status chiplari | `#EDF8F6` | `#E1F4F0` | `Investorlarga / Havaskor` qatori (`.inst-inv-strip`), `Asaxiy Books nashri`, `Eng qulay`, `Investor chegirmasi`, `Xabarnoma yoqildi` holati |
+| Muddatli to‘lov ikkilamchi apelsin tugmalari | `#FFF1E6` | `#FFE3CC` | Sevimlilar / Taqqoslashdagi `Nasiya` tugmalari va chegirma filtri |
+
+> **Ichki ajratuvchi chiziqlar (hairline dividers):** Ramkasiz tonal blok *ichida* ma’lumotni ajratish uchun nozik ichki chiziqlar (`1px solid #E2E8F2` yoki `#DFE6F0`, masalan `Toshkent | Viloyatlar` vertikal chizig‘i va `Almashtirish` tepasidagi chiziq) saqlanib qoladi.
+
+### B. Chiziq (`border`) ALBATTA saqlanishi shart bo‘lgan elementlar (WCAG 1.4.11)
+1. **Sahifa darajasidagi asosiy oq kartalar** (`#F5F7FA` fon ustidagi `Galereya`, `Xususiyatlar`, `Brend kartasi`, `Buy Box`, `Birgalikda foydaliroq`, `Savatcha`, `Sevimlilar`, `Taqqoslash`).
+2. **Oq karta ichidagi oq interaktiv boshqaruv elementlari:**
+   - Variant chiplari (`256 GB / 512 GB / 1 TB`, `Qog‘oz / Audio / Elektron`, `Lotin / Kirill / Ruscha / Inglizcha`, `3 oy / 6 oy / 12 oy`).
+   - Tanlanadigan mahsulot kartalari (`Birgalikda foydaliroq` ichidagi 3 ta mahsulot kartasi — faol ko‘k `#006BFF` va nofaol kulrang `#E4E8EF` holati aniq ajralib turishi shart).
+   - Oq ikonka tugmalari (`Taqqoslash`, `Sevimlilar`, `Ulashish`, `Kafolat 1 yil`, `Video sharh`, `Parcha o‘qish`, `Audio parcha`, karusel o‘qlari).
+   - Yagona hamkorlar ro‘yxati (`.inst-sheet` — oq fonda oq qatorlar).
+   - Matn kiritish maydonlari (`input`, `select`, `textarea`, qidiruv satri) — foydalanuvchi kiritish maydonini aniq ko‘rishi shart.
+3. **Faol (selected / pressed) holatlar:** tanlangan variantlar, faol tablar va fokus halqalari (`focus-visible`).
+
+---
+
+## 2. Loyiha Texnik Qoidalari
+- `index.html` va `asaxiy_uz_universal_pdp_asaxiy_invest (1) (1).html` har doim 100% bir xil (sinxron) saqlanadi.
+- `assets/market.css` oldindan kompilyatsiya qilingan statik CSS — unda yo‘q yangi Tailwind arbitrary klasslarini ishlatmang; kerak bo‘lsa `<style>` ichida yoki `assets/plus/plus.css` da aniq semantik CSS klass yozing va `?v=N` kesh versiyasini oshiring.
+- Interfeys doim ikki tilda (`O‘zb` va `Рус`) to‘liq mos ishlaydi.

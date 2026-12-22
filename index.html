@@ -1699,7 +1699,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.55</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.56</span>
       </div>
 
       <div class="demo-controls">
@@ -8091,14 +8091,7 @@
       if (active) tabs.scrollLeft = active.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - active.offsetWidth)/2;
     }
 
-    function renderHomePage() {
-      const isMobile = isCompactMobile();
-      const isInvestor = state.userMode === 'investor';
-      const isNY = state.theme === 'newyear';
-      const deal = HOME_DEALS[state.homeDealIndex] || HOME_DEALS[0];
-      const dealDisc = deal.oldPrice ? Math.round((1 - deal.price / deal.oldPrice) * 100) : 0;
-      const dealInst = calcAsaxiyInstallment(deal.price, 12, isInvestor);
-
+    function getHomeHeroSlides(isMobile, isNY) {
       const slides = isNY ? [
         {
           campaign: true,
@@ -8175,26 +8168,17 @@
         },
       ];
       if (!hasPlus()) slides.push({plus:true, bg:'pl-hero pl-back'+(isMobile?' small':'')});
-      const activeIdx = state.homeSlide % slides.length;
+      return slides;
+    }
+
+    function renderHomeHeroBanner() {
+      const isMobile = isCompactMobile();
+      const isNY = state.theme === 'newyear';
+      const slides = getHomeHeroSlides(isMobile, isNY);
+      const activeIdx = ((state.homeSlide % slides.length) + slides.length) % slides.length;
       const activeSlide = slides[activeIdx];
-
-      const picks=personalizedItems();
-      if(state.homeCategory==='personal' && !picks.length)state.homeCategory='all';
-      const filteredCatalog = state.homeCategory==='personal'?picks:HOME_CATALOG.filter(it => {
-        if (state.homeCategory === 'all') return true;
-        if (state.homeCategory === 'discount') return !!it.oldPrice;
-        if (state.homeCategory === 'appliances_tv') return it.category === 'appliances' || it.category === 'tv';
-        return it.category === state.homeCategory;
-      });
-      const booksShelf = HOME_CATALOG.filter(it => it.category === 'books');
-      const appliancesShelf = HOME_CATALOG.filter(it => it.category === 'appliances' || it.category === 'tv');
-
       return `
-        <main class="${isNY && !isMobile ? "ny-home" : ""} ${isMobile ? 'px-3.5 py-3 space-y-5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-6 space-y-8 pb-16'}">
-          <!-- 1. HERO QATORI: ASAXIY.UZ RASMIY 1014×350 (2000:690) BANNER KARUSEL + KUN MAHSULOTI -->
-          <section class="${isMobile ? 'space-y-3.5' : 'hero-row-grid'}">
-            <!-- Chap: 4-slaydli karusel (Desktop 2000×690 → 1014×350 | Mobil 1400×800 → 7:4) -->
-            <div class="relative ${isMobile ? 'rounded-2xl hero-banner-mob p-4 pb-10' : 'rounded-[22px] hero-banner-stage px-10 py-7'} ${activeSlide.imageSlide ? 'hero-img-slide' : ''} ${isNY || activeSlide.plus || activeSlide.imageSlide ? '' : 'bg-gradient-to-br'} ${activeSlide.bg} overflow-hidden flex items-center justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)]">
+            <div id="home-hero-banner" class="relative ${isMobile ? 'rounded-2xl hero-banner-mob p-4 pb-10' : 'rounded-[22px] hero-banner-stage px-10 py-7'} ${activeSlide.imageSlide ? 'hero-img-slide' : ''} ${isNY || activeSlide.plus || activeSlide.imageSlide ? '' : 'bg-gradient-to-br'} ${activeSlide.bg} overflow-hidden flex items-center justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)]">
               ${activeSlide.imageSlide ? `
                 <button type="button" onclick="${activeSlide.action}" aria-label="${activeSlide.alt}" class="hero-img-link">
                   <img src="${isMobile ? activeSlide.mobileSrc : activeSlide.desktopSrc}" alt="${activeSlide.alt}" />
@@ -8249,11 +8233,18 @@
                   ${ico('chevronRight', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
                 </button>
               </div>
-            </div>
+            </div>`;
+    }
 
-            <!-- O‘ng / Mobil ixcham gorizontal: Kun mahsuloti (Deal of the Day) -->
-            ${isMobile ? `
-              <aside aria-labelledby="home-deal-heading" class="${isNY ? 'bg-white border ny-deal shadow-[0_1px_2px_rgba(15,23,42,0.03)]' : 'surface-card'} rounded-2xl p-3.5 space-y-2.5">
+    function renderHomeDealCard() {
+      const isMobile = isCompactMobile();
+      const isInvestor = state.userMode === 'investor';
+      const isNY = state.theme === 'newyear';
+      const deal = HOME_DEALS[state.homeDealIndex] || HOME_DEALS[0];
+      const dealDisc = deal.oldPrice ? Math.round((1 - deal.price / deal.oldPrice) * 100) : 0;
+      const dealInst = calcAsaxiyInstallment(deal.price, 12, isInvestor);
+      return isMobile ? `
+              <aside id="home-deal-card" aria-labelledby="home-deal-heading" class="${isNY ? 'bg-white border ny-deal shadow-[0_1px_2px_rgba(15,23,42,0.03)]' : 'surface-card'} rounded-2xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
                     <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0F172A]">
@@ -8287,7 +8278,7 @@
                 </div>
               </aside>
             ` : `
-              <aside aria-labelledby="home-deal-heading" class="relative overflow-hidden ${isNY ? 'bg-white border ny-deal shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]' : 'surface-card'} rounded-[22px] hero-deal-card flex flex-col justify-between">
+              <aside id="home-deal-card" aria-labelledby="home-deal-heading" class="relative overflow-hidden ${isNY ? 'bg-white border ny-deal shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]' : 'surface-card'} rounded-[22px] hero-deal-card flex flex-col justify-between">
                 <div class="flex items-center justify-between gap-2">
                   <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-[14.5px] font-extrabold text-[#0F172A]">
                     <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
@@ -8322,7 +8313,31 @@
                   Hoziroq xarid qilish
                 </button>
               </aside>
-            `}
+            `;
+    }
+
+    function renderHomePage() {
+      const isMobile = isCompactMobile();
+      const isInvestor = state.userMode === 'investor';
+      const isNY = state.theme === 'newyear';
+
+      const picks=personalizedItems();
+      if(state.homeCategory==='personal' && !picks.length)state.homeCategory='all';
+      const filteredCatalog = state.homeCategory==='personal'?picks:HOME_CATALOG.filter(it => {
+        if (state.homeCategory === 'all') return true;
+        if (state.homeCategory === 'discount') return !!it.oldPrice;
+        if (state.homeCategory === 'appliances_tv') return it.category === 'appliances' || it.category === 'tv';
+        return it.category === state.homeCategory;
+      });
+      const booksShelf = HOME_CATALOG.filter(it => it.category === 'books');
+      const appliancesShelf = HOME_CATALOG.filter(it => it.category === 'appliances' || it.category === 'tv');
+
+      return `
+        <main class="${isNY && !isMobile ? "ny-home" : ""} ${isMobile ? 'px-3.5 py-3 space-y-5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-6 space-y-8 pb-16'}">
+          <!-- 1. HERO QATORI: ASAXIY.UZ RASMIY 1014×350 (2000:690) BANNER KARUSEL + KUN MAHSULOTI -->
+          <section class="${isMobile ? 'space-y-3.5' : 'hero-row-grid'}">
+            ${renderHomeHeroBanner()}
+            ${renderHomeDealCard()}
           </section>
 
           <!-- 2. TEZKOR KATEGORIYALAR (Mobil: silliq gorizontal svayp | Desktop: 6 ustunli bento) -->
@@ -9731,20 +9746,34 @@
       }
     }
 
+    function patchHomeHeroBanner() {
+      const cur = document.getElementById('home-hero-banner');
+      if (!cur) return renderApp();
+      cur.outerHTML = renderHomeHeroBanner();
+      const next = document.getElementById('home-hero-banner');
+      if (next) applyLanguageToElement(next);
+      syncRoute();
+    }
+
     function setHomeSlide(idx) {
-      state.homeSlide = (idx + 3) % 3;
-      renderApp();
+      const count = getHomeHeroSlides(isCompactMobile(), state.theme === 'newyear').length;
+      state.homeSlide = ((idx % count) + count) % count;
+      patchHomeHeroBanner();
     }
 
     function stepHomeSlide(delta) {
-      const count = (state.theme === 'newyear' ? 2 : 3) + (hasPlus() ? 0 : 1);
-      state.homeSlide = (state.homeSlide + delta + count) % count;
-      renderApp();
+      const count = getHomeHeroSlides(isCompactMobile(), state.theme === 'newyear').length;
+      state.homeSlide = ((state.homeSlide + delta) % count + count) % count;
+      patchHomeHeroBanner();
     }
 
     function setHomeDeal(idx) {
       state.homeDealIndex = idx;
-      renderApp();
+      const cur = document.getElementById('home-deal-card');
+      if (!cur) return renderApp();
+      cur.outerHTML = renderHomeDealCard();
+      const next = document.getElementById('home-deal-card');
+      if (next) applyLanguageToElement(next);
     }
 
     function previewHomeCardImage(source, itemId, idx) {

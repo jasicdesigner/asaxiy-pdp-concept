@@ -1411,7 +1411,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.47</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.48</span>
       </div>
 
       <div class="demo-controls">
@@ -8495,7 +8495,7 @@
           <div class="relative bg-white rounded-xl flex items-center justify-center overflow-hidden" style="height:${isMobile ? '250px' : '380px'}">
             ${discountPct > 0 ? `<span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full sale-badge text-xs font-extrabold">−${discountPct}%</span>` : i.isBookSet ? `<span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">${pl('TO‘PLAM', 'НАБОР')}</span>` : ''}
             ${i.category === 'books' ? `<span class="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full tn-teal text-[#007C7C] text-[11px] font-bold">${i.isBookSet ? pl('Kitob to‘plami', 'Набор книг') : 'Asaxiy Books'}</span>` : ''}
-            <img src="${imgs[activeIdx]}" alt="${i.title}" class="w-[88%] h-[88%] object-contain mix-blend-multiply" />
+            <img src="${imgs[activeIdx]}" alt="${i.title}" style="max-width:88%;max-height:88%;width:auto;height:auto" class="object-contain mix-blend-multiply" />
           </div>
           ${imgs.length > 1 ? `
             <div class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-0.5">

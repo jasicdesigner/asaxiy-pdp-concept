@@ -583,11 +583,6 @@
     .ny-deal {background:linear-gradient(#fff8e8,white 24%);border-color:#e7d5b4}
     .ny-theme #home-deal-timer {background:#0d2854;color:#ffe5ae;font-variant-numeric:tabular-nums}
     .ny-theme #home-deal-timer::before {background:#ffe5ae}
-    .ny-gifts {background:#08214c;border-color:#e8c682}
-    .ny-gifts:hover {background:#123970}
-    .ny-gifts>span:first-child {background:url(images/winter.webp) 81% center/cover}
-    .ny-gifts img {display:none}
-    .ny-gifts span {color:#ffdf9d}
     .ny-secondary {background-image:linear-gradient(100deg,#041738 25%,#09295a99),url(images/winter.webp);background-size:cover;background-position:center}
     @container (max-width:760px) {
       .ny-campaign .ny-copy {max-width:55%}
@@ -617,6 +612,71 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .ny-twinkle { animation: none !important; opacity: 0.35; }
+    }
+
+    /* Home category shortcuts — one material and light direction across the set. */
+    .quick-categories {
+      display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;
+      container:quick / inline-size;
+    }
+    .quick-category {
+      --wash:#e9f3ff;--light:#c7dfff;--shadow:41 99 186;--art:36%;
+      display:flex;align-items:center;justify-content:space-between;gap:4px;
+      text-align:left;min-width:0;min-height:96px;padding:10px 12px 10px 17px;
+      border-radius:18px;color:#101e36;font-size:14px;line-height:1.25;font-weight:700;
+      background:radial-gradient(ellipse 68% 118% at 88% 108%,var(--light),transparent 96%),
+        linear-gradient(118deg,#fff 2%,var(--wash) 72%);
+      box-shadow:0 2px 6px -4px rgb(var(--shadow) / .14);
+    }
+    .quick-category[data-art=tablets] {--wash:#f2ecff;--light:#e2d1ff;--shadow:111 64 176;--art:40%}
+    .quick-category[data-art=laptops] {--wash:#e4f7ff;--light:#bceaff;--shadow:22 108 159;--art:44%}
+    .quick-category[data-art=appliances_tv] {--wash:#e6f8f4;--light:#c1ebdf;--shadow:28 114 109;--art:41%}
+    .quick-category[data-art=books] {--wash:#fff4e5;--light:#ffe2b8;--shadow:154 87 39;--art:39%}
+    .quick-category[data-art=discount] {--wash:#ffede5;--light:#ffcdb7;--shadow:207 78 12;--art:35%}
+    .quick-category[data-art=gifts] {--wash:#e9f2ff;--light:#c3daff;--shadow:36 76 144}
+    .quick-category img {
+      width:var(--art);height:74px;object-fit:contain;flex:none;
+      filter:drop-shadow(0 7px 5px rgb(var(--shadow) / .19));
+    }
+    .quick-category[aria-pressed=true] {box-shadow:inset 0 0 0 2px #006bff;color:#004fbc}
+    .quick-category:focus-visible {outline:3px solid #005ddd;outline-offset:3px}
+    @media (hover:hover) {
+      .quick-category:hover {color:#0054cb;box-shadow:0 6px 16px -6px rgb(var(--shadow) / .26)}
+      .quick-category:hover[aria-pressed=true] {box-shadow:inset 0 0 0 2px #006bff,0 6px 16px -6px rgb(var(--shadow) / .26)}
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .quick-category {transition:box-shadow .2s,color .2s}
+      .quick-category img {transition:transform .24s cubic-bezier(.2,.65,.32,1)}
+      @media (hover:hover) {
+        .quick-category:hover img {transform:translateY(-3px) scale(1.055)}
+      }
+      .quick-category:active img {transform:scale(.96)}
+    }
+    @container quick (max-width:1270px) {
+      .quick-category {padding-inline:12px 9px;font-size:13.5px;min-height:88px}
+      .quick-category img {height:68px}
+    }
+    @container quick (max-width:1200px) {
+      .quick-category {
+        flex-direction:column-reverse;justify-content:center;gap:9px;padding:12px 3px;
+        text-align:center;font-size:13px;min-height:0;border-radius:16px;
+        background:radial-gradient(ellipse 80% 70% at 65% 25%,var(--light),transparent 97%),
+          linear-gradient(165deg,var(--wash),#fff 110%);
+      }
+      .quick-category img {width:calc(var(--art) * 2);height:64px}
+    }
+    .quick-categories.compact {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    @container quick (max-width:740px) {
+      .quick-category {font-size:12px;gap:7px;padding:10px 2px;border-radius:14px}
+      .quick-category img {height:56px}
+    }
+    @container quick (max-width:332px) {
+      .quick-category {font-size:11px}
+      .quick-category img {height:49px}
+    }
+    @media (forced-colors:active) {
+      .quick-category {border:1px solid ButtonText}
+      .quick-category[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-4px}
     }
 
     .shelf [hidden] {display:none}
@@ -1795,7 +1855,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.63</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.64</span>
       </div>
 
       <div class="demo-controls">
@@ -4147,14 +4207,13 @@
       HOME_CATALOG.find(i => i.id === 'cat-bookset-2026') || HOME_CATALOG.find(i => i.id === 'home-book-hayot'),
     ];
 
-    const catCount = fn => `${HOME_CATALOG.filter(fn).length} ta`;
     const HOME_QUICK_CATS = [
-      { id: 'smartphones',   label: 'Smartfonlar',   count: catCount(i => i.category === 'smartphones'), img: 'images/catalog/cat-samsung-s26-ultra-0.webp' },
-      { id: 'tablets',       label: 'Planshetlar',   count: catCount(i => i.category === 'tablets'),     img: 'images/catalog/cat-ipad-pro-13-m5-0.webp' },
-      { id: 'laptops',       label: 'Noutbuklar',    count: catCount(i => i.category === 'laptops'),     img: 'images/macbook-starlight-0.webp' },
-      { id: 'appliances_tv', label: 'Maishiy va TV', count: catCount(i => i.category === 'appliances' || i.category === 'tv'), img: 'images/catalog/cat-dyson-v12-0.webp' },
-      { id: 'books',         label: 'Asaxiy Books',  count: catCount(i => i.category === 'books'),       img: 'images/catalog/cat-bookset-2026-0.webp' },
-      { id: 'discount',      label: 'Super narx',    count: '−42%', img: 'images/catalog/cat-airpods-pro-3-0.webp', accent: true },
+      { id: 'smartphones', label: 'Smartfonlar' },
+      { id: 'tablets', label: 'Planshetlar' },
+      { id: 'laptops', label: 'Noutbuklar' },
+      { id: 'appliances_tv', label: 'Maishiy va TV' },
+      { id: 'books', label: 'Asaxiy Books' },
+      { id: 'discount', label: 'Super narx' },
     ];
 
     // -------------------------------------------------------------------------
@@ -8083,7 +8142,7 @@
         ${filters}
         ${key==='popular'&&state.homeCategory==='personal'?`<button class="why-picks" onclick="showPersonal(true)">${pl('Ko‘rgan mahsulotlaringiz asosida · Boshqarish','По вашим просмотрам · Настроить')}</button>`:''}
         <div class="shelf-body">
-          <div class="shelf-track" tabindex="0" role="group" aria-labelledby="title-${key}" id="rail-${key}" data-filter="${filters ? state.homeCategory : ''}">
+          <div class="shelf-track" tabindex="0" role="group" aria-labelledby="title-${key}" id="rail-${key}" data-filter="${key === 'popular' ? state.homeCategory : ''}">
             ${items.map(renderHomeProductCard).join('')}
           </div>
         </div>
@@ -8380,6 +8439,10 @@
       const isInvestor = state.userMode === 'investor';
       const isNY = state.theme === 'newyear';
 
+      const categories = HOME_QUICK_CATS.map(({id, label}) =>
+        isNY && id === 'discount' ? {id, label:'Sovg‘alar', art:'gifts'} : {id, label, art:id}
+      );
+      const selectedCategory = categories.find(cat => cat.id === state.homeCategory);
       const picks=personalizedItems();
       if(state.homeCategory==='personal' && !picks.length)state.homeCategory='all';
       const filteredCatalog = state.homeCategory==='personal'?picks:HOME_CATALOG.filter(it => {
@@ -8399,42 +8462,20 @@
             ${renderHomeDealCard()}
           </section>
 
-          <!-- 2. TEZKOR KATEGORIYALAR (Mobil: silliq gorizontal svayp | Desktop: 6 ustunli bento) -->
-          ${isMobile ? `
-            <section class="-mx-3.5 px-3.5 flex items-stretch gap-2 overflow-x-auto no-scrollbar mob-scroll-fade">
-              ${HOME_QUICK_CATS.map(cat => {
-                const active = state.homeCategory === cat.id;
-                const isNyAccent = isNY && cat.accent;
-                return `
-                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="min-w-[88px] w-[88px] shrink-0 rounded-2xl px-1.5 py-2 flex flex-col items-center text-center gap-1.5 transition-all ${active ? 'border border-[#006BFF] bg-[#EDF4FF]/80' : isNyAccent ? 'border ny-gifts' : 'surface-card-interactive'}">
-                    <span class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center">
-                      <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply" />
-                    </span>
-                    <span class="text-[11px] font-bold leading-tight whitespace-nowrap w-full truncate ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : 'text-[#0F172A]'}">${isNyAccent ? 'Sovg‘alar' : cat.label}</span>
-                  </button>`;
-              }).join('')}
-            </section>
-          ` : `
-            <section class="grid grid-cols-3 lg:grid-cols-6 gap-3">
-              ${HOME_QUICK_CATS.map(cat => {
-                const active = state.homeCategory === cat.id;
-                const isNyAccent = isNY && cat.accent;
-                return `
-                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="group rounded-2xl p-3 flex items-center gap-3 text-left transition-all ${active ? 'border border-[#006BFF] bg-[#EDF4FF]/80 shadow-sm' : isNyAccent ? 'border ny-gifts' : 'surface-card-interactive'}">
-                    <span class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
-                      <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105" />
-                    </span>
-                    <span class="min-w-0">
-                      <span class="block text-[13.5px] font-bold ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : 'text-[#0F172A]'} truncate">${isNyAccent ? 'Sovg‘alar' : cat.label}</span>
-                      <span class="block text-xs ${isNyAccent ? 'text-[#E11D48] font-bold' : 'text-[#64748B]'}">${cat.count}</span>
-                    </span>
-                  </button>`;
-              }).join('')}
-            </section>
-          `}
+          <section class="quick-categories${isMobile ? ' compact' : ''}" aria-label="Bo‘limlar">
+            ${categories.map(({id, label, art}) => {
+              const active = state.homeCategory === id;
+              return `<button type="button" class="quick-category" data-art="${art}"
+                onclick="setHomeCategory('${active ? 'all' : id}', true)"
+                aria-pressed="${active}" aria-controls="home-popular-section">
+                <span>${label}</span>
+                <img src="images/categories/${art}.webp" width="240" height="240" alt="" />
+              </button>`;
+            }).join('')}
+          </section>
 
           ${recentStrip()}
-          ${renderShelf('popular', state.homeCategory==='personal'?pl('Sizga mos mahsulotlar','Подборка для вас'):'Ommabop tovarlar', filteredCatalog)}
+          ${renderShelf('popular', state.homeCategory==='personal'?pl('Sizga mos mahsulotlar','Подборка для вас'):(selectedCategory?.label || 'Ommabop tovarlar'), filteredCatalog)}
 
           <!-- 4. ASAXIY INVEST BANNERI (Oddiy / Investor rejimiga moslashadi) -->
           <section class="rounded-2xl ${isInvestor ? 'tn-teal' : 'surface-card'} ${isMobile ? 'p-4 space-y-3' : 'rounded-[24px] p-7 flex items-center justify-between gap-5'}">
@@ -9818,7 +9859,12 @@
       renderApp();
       if (scrollToShelf) {
         setTimeout(() => {
-          document.getElementById('home-popular-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const shelf = document.getElementById('home-popular-section');
+          if (!shelf) return;
+          const heading = shelf.querySelector('h2');
+          heading.tabIndex = -1;
+          heading.focus({preventScroll:true});
+          shelf.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start'});
         }, 40);
       }
     }

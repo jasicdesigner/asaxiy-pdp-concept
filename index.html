@@ -283,20 +283,19 @@
 
     /* Skroll paytida yuqorida qoladigan asosiy logo qatori: chiziqsiz mayin soya */
     #site-sticky-header.is-stuck {
-      border-bottom-color: transparent;
       box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.16);
     }
-    /* Ixcham header yordamchi va kategoriya qatorlari (above-the-fold optimizatsiya, WCAG 2.5.8 >= 24px) */
-    .hdr-util-row {min-height:30px;font-size:12.5px}
-    .hdr-main-row {height:60px}
+    /* Ixcham header yordamchi va kategoriya qatorlari (WB/Ozon balandligiga yaqin 120px, WCAG 2.5.8 >= 24px) */
+    .hdr-util-row {height:24px;min-height:24px;font-size:12px}
+    .hdr-main-row {height:66px}
     .hdr-util-row :is(a,button):not(.hdr-lang-btn):not(.hdr-util-social),.hdr-util-mob :is(a,button):not(.hdr-lang-btn) {min-height:24px}
-    .hdr-util-mob {min-height:32px;font-size:11.5px}
+    .hdr-util-mob {min-height:30px;font-size:11.5px}
     .hdr-util-social {width:24px;height:24px}
     /* Til almashtirgich (Apple / Ozon / Yandex ghost-to-capsule standarti, WCAG AAA 9.9:1) */
     .hdr-lang-btn {
       position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
-      min-width:104px;min-height:28px;padding:0 9px;border-radius:999px;white-space:nowrap;
-      font-size:12.5px;line-height:1.2;font-weight:600;color:#334155;background:transparent;
+      min-width:100px;min-height:24px;padding:0 8px;border-radius:999px;white-space:nowrap;
+      font-size:12px;line-height:1.2;font-weight:600;color:#334155;background:transparent;
       transition:background-color .16s ease,color .16s ease;
     }
     .hdr-lang-btn>.ui-icon {width:15px;height:15px;flex:none;color:#64748B;transition:color .16s ease}
@@ -505,11 +504,11 @@
       .ny-strip .hdr-util-row>button>span:last-child {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
     }
     @media (forced-colors:active){.hdr-lang-btn,.hdr-profile-btn,.hdr-act-btn {border:1px solid ButtonText}}
-    .hdr-cat-row {height:42px}
-    .hdr-cat-btn {height:34px;padding:0 12px;font-size:14px;line-height:1.2}
+    .hdr-cat-row {height:30px;padding-bottom:4px}
+    .hdr-cat-btn {height:26px;padding:0 10px;font-size:13.5px;line-height:1.2}
     .hdr-cat-row > .hdr-cat-btn:first-child:not(.ny-sale) {padding-left:0}
     .hdr-cat-row > .hdr-cat-btn:last-child {padding-right:0}
-    .hdr-cat-icon {width:21px;height:21px}
+    .hdr-cat-icon {width:19px;height:19px}
     .hdr-cat-super-ico {color:var(--brand-orange,#F8703F)}
 
     /* Asaxiy Invest (i) ma'lumot oynasi: faqat bosilganda ochiladi */
@@ -744,14 +743,14 @@
       .demo-row button {min-height:34px;padding-inline:10px}
       .demo-row .demo-brand {font-size:10px;flex-direction:column;align-items:start;gap:1px}
     }
-    /* Desktop sticky mahsulot skrol paneli: asosiy 60px (+1px chegara) logo paneliga 0px yopishib turadi */
-    #desktop-sticky-bar {top:109px}
+    /* Desktop sticky mahsulot skrol paneli: asosiy 66px logo paneliga 0px yopishib turadi */
+    #desktop-sticky-bar {top:114px}
     /* Konsept panelini yashirish / ko‘rsatish rejimi (yagona suzuvchi tugma) */
     body.proto-hidden #prototype-bar {display:none}
     body.proto-hidden #site-sticky-header {top:0 !important}
-    body.proto-hidden #desktop-sticky-bar {top:61px !important}
-    body.proto-hidden #mega-catalog-panel {min-height:calc(100vh - 61px) !important;max-height:calc(100vh - 61px) !important}
-    body.proto-hidden .pdp-sticky-col {top:77px !important}
+    body.proto-hidden #desktop-sticky-bar {top:66px !important}
+    body.proto-hidden #mega-catalog-panel {min-height:calc(100vh - 66px) !important;max-height:calc(100vh - 66px) !important}
+    body.proto-hidden .pdp-sticky-col {top:82px !important}
     body.proto-hidden .mobile-viewport-shell {height:min(844px,calc(100vh - 32px))}
     #prototype-toggle-btn {
       position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
@@ -1902,7 +1901,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.83</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.84</span>
       </div>
 
       <div class="demo-controls">
@@ -5346,7 +5345,7 @@
         `}
 
         <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
-        <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white border-b border-transparent transition-shadow duration-200">
+        <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white transition-shadow duration-200">
           <div class="${isMobile ? 'px-3.5 pt-1.5 pb-1.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 hdr-main-row'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
             <div class="flex items-center gap-3.5 shrink-0">
@@ -11698,7 +11697,7 @@
     function updateStickyScrollUI() {
       const stickyHeader = document.getElementById('site-sticky-header');
       if (stickyHeader && !isSimulatedMobile()) {
-        stickyHeader.classList.toggle('is-stuck', window.scrollY > 72);
+        stickyHeader.classList.toggle('is-stuck', window.scrollY > 56);
       }
       const bar = document.getElementById('desktop-sticky-bar');
       if (!bar) return;

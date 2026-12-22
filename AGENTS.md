@@ -39,3 +39,9 @@ Sahifa darajasidagi oq kartalar (`Galereya`, `Xususiyatlar`, `Brend kartasi`, `B
 - `index.html` va `asaxiy_uz_universal_pdp_asaxiy_invest (1) (1).html` har doim 100% bir xil (sinxron) saqlanadi.
 - `assets/market.css` oldindan kompilyatsiya qilingan statik CSS — unda yo‘q yangi Tailwind arbitrary klasslarini ishlatmang; kerak bo‘lsa `<style>` ichida yoki `assets/plus/plus.css` da aniq semantik CSS klass yozing va `?v=N` kesh versiyasini oshiring.
 - Interfeys doim ikki tilda (`O‘zb` va `Рус`) to‘liq mos ishlaydi.
+
+## 3. Asaxiy UI ikonkalari
+
+- Har qanday yangi interfeys ikonkasi uchun avval [ikonka qo‘llanmasi](assets/icons/README.md) va [tasdiqlangan namunalar](docs/Asaxiy-UI-Icons.svg) bilan tanishing. Mavjud belgi mos kelsa, uni `ico()` yoki `featureIcon()` orqali qayta ishlating.
+- Yangi geometriya faqat `assets/icons/asaxiy-icons.js` ichida yaratiladi. 24×24, yumaloq uch va tutashuvlar, 1.8 birlik kontur, 12–16 px ko‘rinishda 1.95 birlik saqlanadi. Har bir nom uchun o‘zbekcha va ruscha yorliq kiriting. Rasmiy logolar, ijtimoiy tarmoq va to‘lov tizimlari belgilari alohida saqlanadi.
+- O‘zgarishdan keyin `python3 assets/icons/build.py`, so‘ng `python3 assets/icons/build.py --check` ni ishlating. Katalog va haqiqiy sahifada kichik o‘lcham, optik vazn va tanlangan holatni tekshiring. Manba, yangilangan HTML, SVG jadval va ZIP bir versiyada saqlanadi.

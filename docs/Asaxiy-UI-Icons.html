@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asaxiy · Interfeys ikonkalari</title>
+<link rel="stylesheet" href="../fonts/asaxiy-sans/web_woff2/asaxiy-sans.css">
+<script src="../assets/icons/asaxiy-icons.js?v=7b491569bb"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f9;color:#101a30;font:14px/1.4 "Asaxiy Sans",system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #e2e8f0}
+.wrap{max-width:1330px;padding:0 30px;margin:auto}
+.row,.actions,button,a,.segments{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between;flex-wrap:wrap}
+header .row{height:76px}
+.brand{height:32px;width:124px;object-fit:contain}
+.brand-text{padding-left:18px;margin-left:8px;border-left:1px solid #dde4ee;font-weight:600}
+button,input,a{font:inherit;color:inherit}
+button,a{border:0;background:none;cursor:pointer;text-decoration:none;font-weight:600;justify-content:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #006bff;outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;background:#fff;color:#005dd5}
+.primary{background:#006bff;color:white}
+.btn:hover{background:#e0edff}.primary:hover{background:#0054cc}
+.hero{margin:36px 0 26px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.2}
+p{color:#526179;margin-top:7px}
+h2{font-size:21px;letter-spacing:-.02em}
+.ui-icon{width:19px;height:19px;flex:none}
+.search{display:flex;align-items:center;gap:10px;background:white;padding:0 14px;border-radius:12px;color:#63718b;flex:1;min-width:200px;height:44px}
+input{min-width:0;flex:1;border:none;background:none;color:#101a30;height:32px}
+input:focus-visible{outline:none}.search:focus-within{box-shadow:0 0 0 2px #006bff}
+.segments{background:#e3e9f2;padding:4px;gap:3px;border-radius:12px;color:#45536c}
+.segments button{border-radius:9px;height:36px;padding:0 13px;font-size:13px}
+.segments [aria-pressed=true]{background:white;color:#005ccc;box-shadow:0 1px 4px #12274d12}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:start;gap:24px;margin-bottom:54px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(113px,1fr));gap:10px;margin-top:18px}
+.item{position:relative;flex-direction:column;text-align:center;min-height:108px;background:white;border-radius:14px;gap:15px;padding:14px 4px 12px;font-size:12px;font-weight:500;color:#172234}
+.item:hover{background:#eaf3ff}
+.item[aria-pressed=true]{box-shadow:inset 0 0 0 2px #006bff;color:#005bd7}
+.item svg{width:28px;height:28px}
+.item.solid svg{color:#006bff}
+aside{position:sticky;top:20px;background:#fff;box-shadow:0 1px 2px #0f172a0a,0 6px 20px -12px #0f172a14;border-radius:20px;padding:20px}
+#stage{border-radius:14px;height:160px;display:grid;place-items:center;background:#eaf3ff;position:relative;margin-bottom:16px}
+#stage:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#006bff10 1px,transparent 1px),linear-gradient(#006bff10 1px,transparent 1px);background-size:16px 16px;background-position:center;mask-image:radial-gradient(ellipse,black,transparent)}
+#stage svg{position:relative;width:78px;height:78px}
+code{font:12px ui-monospace,monospace;color:#51617c}
+#scale{display:flex;gap:6px;justify-content:space-between;margin:18px 0}
+#scale div{display:grid;justify-items:center;grid-template-rows:34px auto;align-items:center;color:#64748b;font-size:11px}
+dl{margin:16px 0 22px}
+dl div{display:flex;justify-content:space-between;margin:8px 0;gap:8px;font-size:13px}
+dt{color:#5b6b82}dd{margin:0;font-weight:600}
+aside .btn{width:100%;margin-top:8px}
+aside button.btn{background:#eaf3ff}
+
+#status{color:#0056c9;text-align:center}
+#status:not(:empty){padding-top:8px}
+#empty{grid-column:1/-1;margin-top:32px}
+@media(max-width:960px){.wrap{padding:0 16px}.layout{grid-template-columns:minmax(0,1fr) 280px;gap:14px}.hero{margin:24px 0}.search{flex-basis:100%}}
+@media(max-width:700px){
+header .row{height:60px}.brand-text{display:none}.brand{width:100px}
+.hero{gap:16px}.hero .actions{width:100%}.hero .btn{flex:1;font-size:13px;padding:0 9px}
+.layout{display:block;margin-bottom:175px}aside{position:fixed;top:auto;bottom:0;left:0;right:0;border-radius:18px 18px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -5px 25px #0e21451a;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+#stage{position:absolute;top:12px;left:16px;width:48px;height:48px;border-radius:10px}
+#stage svg{width:29px;height:29px}#info{grid-column:1/-1;padding-left:60px;min-height:48px}h2{font-size:17px}
+#scale,dl{display:none}aside .btn{margin:0;padding:0 6px;font-size:13px}
+#status{grid-column:1/-1}#status:empty{display:none}
+#grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:7px}.item{min-height:92px;font-size:11px;gap:10px}
+.segments{width:100%}.segments button{flex:1;padding:0 5px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<a href="../"><img class="brand" src="../images/asaxiy-logo.svg" alt="Asaxiy"><span class="brand-text" data-t="Dizayn tizimi|Дизайн-система"></span></a>
+<button id="lang" class="btn" lang="ru">Русский</button>
+</div></header>
+<main class="wrap">
+<div class="row hero">
+<div><h1 data-t="Interfeys ikonkalari|Иконки интерфейса"></h1><p id="counts"></p></div>
+<div class="actions"><a class="btn" href="Asaxiy-UI-Icons.svg"><span data-t="SVG jadval|Лист SVG"></span></a>
+<a class="btn primary" href="../assets/icons/Asaxiy-UI-Icons.zip" download><span data-t="ZIP yuklash|Скачать ZIP"></span></a></div>
+</div>
+<div class="layout">
+<section>
+<div class="row">
+<label class="search"><input id="query" type="search" autocomplete="off"></label>
+<div class="segments" role="group"><button data-kind="all" data-t="Barchasi|Все"></button><button data-kind="outline" data-t="Konturli|Контурные"></button><button data-kind="solid" data-t="To‘ldirilgan|Сплошные"></button></div>
+</div>
+<div id="grid"></div>
+</section>
+<aside>
+<div id="stage"></div>
+<div id="info"><h2 id="name"></h2><code id="id"></code></div>
+<div id="scale"></div>
+<dl id="spec"></dl>
+<a class="btn primary" id="save"><span data-t="SVG yuklash|Скачать SVG"></span></a>
+<button id="copy" class="btn"><span data-t="Nusxa olish|Копировать"></span></button>
+<div id="status" role="status"></div>
+</aside>
+</div></main>
+<script>
+const {outline,solid,labels,metrics,svg,ico}=AsaxiyIcons;
+const $=id=>document.getElementById(id);
+const all=['outline','solid'].flatMap(kind=>Object.keys(AsaxiyIcons[kind]).map(name=>({kind,name})));
+let lang=0, filter='all', chosen=all.find(x=>x.name==='cart'), vector;
+const t=(u,r)=>lang?r:u;
+const plain=s=>s.toLowerCase().replace(/['‘’ʻʼ -]/g,'');
+const filters=document.querySelectorAll('[data-kind]');
+function show(item){
+  chosen=item;
+  const {name,kind}=item, filled=kind==='solid';
+  vector=svg(name,filled);
+  $('stage').innerHTML=vector;
+  $('name').textContent=labels[name][lang];
+  $('id').textContent=kind+'/'+name+'.svg';
+  $('scale').innerHTML=[12,16,18,20,24,32].map(n=>'<div>'+svg(name,filled,n)+n+'</div>').join('');
+  const specs=[[t('Asosiy o‘lcham','Размер'),metrics.grid+' × '+metrics.grid+' px'],
+    [t('Rang','Цвет'),filled?metrics.brand:metrics.ink],
+    [t('Chiziq','Линия'),filled?t('Kontursiz','Без обводки'):metrics.stroke+' px'],
+    filled?[t('To‘ldirish','Заливка'),'evenodd']:[t('12–16 px da','При 12–16 px'),metrics.smallStroke+' px']];
+  $('spec').innerHTML=specs.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+  $('save').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(vector);
+  $('save').download=name+'-'+kind+'.svg';
+  $('status').textContent='';
+  for(const b of $('grid').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.id===kind+'/'+name);
+}
+function render(){
+  const q=plain($('query').value);
+  const items=all.filter(i=>(filter==='all'||filter===i.kind)&&[i.name,...labels[i.name]].some(s=>plain(s).includes(q)));
+  filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===filter));
+  $('grid').replaceChildren();
+  for(const item of items){
+    const {name,kind}=item;
+    const b=document.createElement('button');
+    b.className='item '+kind;
+    b.dataset.id=kind+'/'+name;
+    b.setAttribute('aria-label',labels[name][lang]+', '+(kind==='solid'?t('to‘ldirilgan','сплошная'):t('konturli','контурная')));
+    b.innerHTML=svg(name,kind==='solid').trim()+'<span></span>';
+    b.firstChild.setAttribute('aria-hidden','true');
+    b.querySelector('span').textContent=labels[name][lang];
+    b.onclick=()=>show(item);
+    $('grid').append(b);
+  }
+  if(!items.length)$('grid').innerHTML='<p id="empty">'+t('Ikonka topilmadi. Boshqa nom bilan qidiring.','Ничего не найдено. Измените запрос.')+'</p>';
+  document.querySelector('aside').style.display=items.length?'':'none';
+  if(items.length)show(items.includes(chosen)?chosen:items[0]);
+}
+function localize(){
+  document.documentElement.lang=lang?'ru':'uz';
+  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=x.dataset.t.split('|')[lang]);
+  document.title='Asaxiy · '+document.querySelector('h1').textContent;
+  $('lang').textContent=t('Русский','O‘zbekcha');
+  $('lang').lang=lang?'uz':'ru';
+  $('query').placeholder=t('Nom bo‘yicha qidirish','Поиск по названию');
+  $('query').setAttribute('aria-label',$('query').placeholder);
+  document.querySelector('.segments').setAttribute('aria-label',t('Ikonka turi','Тип иконки'));
+  $('counts').textContent=Object.keys(outline).length+t(' ta konturli',' контурных')+'  ·  '+Object.keys(solid).length+t(' ta to‘ldirilgan',' сплошных')+'  ·  24 × 24 px';
+  render();
+}
+$('query').before(Object.assign(document.createElement('span'),{innerHTML:ico('search')}));
+$('copy').insertAdjacentHTML('afterbegin',ico('copy'));
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(vector);$('status').textContent=t('SVG kodi nusxalandi','Код SVG скопирован')}
+  catch{$('status').textContent=t('Nusxa olishga ruxsat yo‘q. SVG faylini yuklang.','Нет доступа к буферу. Скачайте файл SVG.')}
+};
+filters.forEach(b=>b.onclick=()=>{filter=b.dataset.kind;render()});
+$('lang').onclick=()=>{lang=1-lang;localize()};
+$('query').oninput=render;
+localize();
+</script>
+</body></html>

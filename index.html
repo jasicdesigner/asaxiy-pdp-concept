@@ -1769,9 +1769,12 @@
     .feature-tile.compact .feature-symbol {width:24px;height:24px}
     .profile-actions>button {min-height:40px;gap:10px;font-size:13px}
     .profile-actions>button>.ui-icon {width:19px;height:19px}
-    .profile-actions>button>.ui-icon:not([data-icon=gem]),.account-link>.ui-icon:first-child {color:#253041}
-    .profile-actions>button:is(:hover,:focus-visible),.account-link:is(:hover,:focus-visible) {color:#006BFF;background:#EAF3FF}
-    .profile-actions>button:is(:hover,:focus-visible)>.ui-icon:not([data-icon=gem]),.account-link:is(:hover,:focus-visible)>.ui-icon:first-child {color:inherit}
+    .profile-actions>button:not(.acct-logout-btn)>.ui-icon:not([data-icon=gem]):not([data-icon=logOut]),.account-link>.ui-icon:first-child {color:#253041}
+    .profile-actions>button:not(.acct-logout-btn):not(.hdr-profile-head-btn):is(:hover,:focus-visible),.account-link:is(:hover,:focus-visible) {color:#006BFF;background:#EAF3FF}
+    .profile-actions>button:not(.acct-logout-btn):not(.hdr-profile-head-btn):is(:hover,:focus-visible)>.ui-icon:not([data-icon=gem]):not([data-icon=logOut]),.account-link:is(:hover,:focus-visible)>.ui-icon:first-child {color:inherit}
+    .profile-actions>.acct-logout-btn,.acct-logout-btn>.ui-icon {color:#E0005E}
+    .profile-actions>.acct-logout-btn:is(:hover,:focus-visible) {color:#C80054;background:#FFF0F6}
+    .profile-actions>.acct-logout-btn:is(:hover,:focus-visible)>.ui-icon {color:#C80054}
     [data-thumb-nav] .ui-icon {width:23px;height:23px}
     [data-thumb-nav] button {min-height:48px}
     [data-home-card] .sku-tools .ui-icon {width:18px;height:18px}
@@ -1791,7 +1794,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.57</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.58</span>
       </div>
 
       <div class="demo-controls">

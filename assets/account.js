@@ -197,10 +197,10 @@
 
         <div class="space-y-0.5">
           <button type="button" onclick="openAccountModal('topup')" class="hdr-pm-item">
-            <span class="hdr-pm-item-left">${ico('plus', 'w-[18px] h-[18px]')}<span>${pl('Hisobni to‘ldirish', 'Пополнить баланс')}</span></span>
+            <span class="hdr-pm-item-left">${ico('plusCircle', 'w-[18px] h-[18px]')}<span>${pl('Hisobni to‘ldirish', 'Пополнить баланс')}</span></span>
           </button>
           <button type="button" onclick="openAccountModal('coupon')" class="hdr-pm-item">
-            <span class="hdr-pm-item-left">${ico('tagPercent', 'w-[18px] h-[18px]')}<span>${pl('Kuponni faollashtirish', 'Активировать купон')}</span></span>
+            <span class="hdr-pm-item-left">${ico('ticket', 'w-[18px] h-[18px]')}<span>${pl('Kuponni faollashtirish', 'Активировать купон')}</span></span>
           </button>
         </div>
 

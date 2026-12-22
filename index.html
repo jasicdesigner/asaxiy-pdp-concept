@@ -614,7 +614,7 @@
       .ny-twinkle { animation: none !important; opacity: 0.35; }
     }
 
-    /* Tezkor kategoriyalar — ixcham oq borderless-elevation kartalar + havodor kobalt gradient ikonkalar */
+    /* Tezkor kategoriyalar — ixcham oq borderless-elevation kartalar + Asaxiy frosted-glass duotone ikonkalar */
     .quick-categories {
       display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;
       container:quick / inline-size;
@@ -631,7 +631,6 @@
     }
     .quick-category img {
       width:44px;height:44px;flex:none;object-fit:contain;
-      filter:drop-shadow(0 3px 8px rgba(0,82,217,.08));
       pointer-events:none;user-select:none;
     }
     .quick-category[aria-pressed=true] {
@@ -646,9 +645,9 @@
       }
     }
     @media (prefers-reduced-motion:no-preference) {
-      .quick-category img {transition:transform .24s cubic-bezier(.22,1,.36,1),filter .24s ease}
+      .quick-category img {transition:transform .24s cubic-bezier(.22,1,.36,1)}
       @media (hover:hover) {
-        .quick-category:hover img {transform:translateY(-2px) scale(1.07);filter:drop-shadow(0 6px 12px rgba(0,107,255,.16))}
+        .quick-category:hover img {transform:translateY(-2px) scale(1.08)}
       }
       .quick-category:active {transform:scale(.98)}
     }
@@ -1851,7 +1850,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.67</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.68</span>
       </div>
 
       <div class="demo-controls">
@@ -8464,7 +8463,7 @@
               return `<button type="button" class="quick-category" data-art="${art}"
                 onclick="setHomeCategory('${active ? 'all' : id}', true)"
                 aria-pressed="${active}" aria-controls="home-popular-section">
-                <img src="images/categories/${art}.webp?v=4" width="44" height="44" alt="" />
+                <img src="images/categories/${art}.svg?v=6" width="44" height="44" alt="" />
                 <span>${label}</span>
               </button>`;
             }).join('')}

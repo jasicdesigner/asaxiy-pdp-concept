@@ -614,62 +614,65 @@
       .ny-twinkle { animation: none !important; opacity: 0.35; }
     }
 
-    /* Sculpted category symbols. Keep the light local to each tile. */
+    /* Tezkor kategoriyalar — ixcham oq borderless-elevation kartalar + zamonaviy 3D ikonkalar */
     .quick-categories {
       display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;
       container:quick / inline-size;
     }
     .quick-category {
-      --glow:0 107 255;--base:#040919;--rim:#327dff;--symbol:98px;
-      position:relative;isolation:isolate;display:flex;flex-direction:column-reverse;
-      align-items:center;justify-content:center;gap:9px;min-width:0;
-      padding:14px 4px 16px;border-radius:22px;text-align:center;
-      color:#f4f8ff;font-size:14px;line-height:1.25;font-weight:650;
-      background:radial-gradient(ellipse 72% 85% at 36% 30%,rgb(var(--glow) / .20),transparent 78%),
-        linear-gradient(135deg,rgb(var(--glow) / .11),transparent 48%),var(--base);
-      box-shadow:0 4px 10px -6px rgb(2 16 42 / .38);
+      position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+      gap:12px;min-width:0;height:68px;padding:10px 14px;border-radius:18px;text-align:left;
+      background:#ffffff;border:0;color:#0f172a;font-size:13.5px;line-height:1.22;font-weight:650;
+      box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px -12px rgba(15,23,42,.08);
+      transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background-color .16s ease,color .16s ease;
     }
-    .quick-category[data-art=discount] {--glow:248 112 63;--base:#130d12;--rim:#f8703f}
+    .quick-category span {
+      min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
     .quick-category img {
-      width:var(--symbol);height:var(--symbol);max-width:100%;object-fit:contain;
-      filter:contrast(1.13) brightness(1.06);mix-blend-mode:screen;
+      width:44px;height:44px;flex:none;object-fit:contain;
+      filter:drop-shadow(0 4px 8px rgba(15,23,42,.10));
+      pointer-events:none;user-select:none;
     }
-    .quick-category::before {
-      content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-      background:radial-gradient(ellipse 62% 65% at 47% 38%,rgb(var(--glow) / .26),transparent);
-      opacity:0;z-index:-1;
+    .quick-category[aria-pressed=true] {
+      background:#edf4ff;color:#006bff;
+      box-shadow:inset 0 0 0 1.5px #006bff,0 4px 14px -8px rgba(0,107,255,.28);
     }
-    .quick-category[aria-pressed=true] {box-shadow:inset 0 0 0 3px var(--rim)}
-    .quick-category[aria-pressed=true]::before {opacity:1}
-    .quick-category:focus-visible {outline:3px solid #0059d6;outline-offset:3px}
+    .quick-category:focus-visible {outline:2px solid #006bff;outline-offset:2px}
     @media (hover:hover) {
-      .quick-category:hover::before {opacity:.8}
+      .quick-category:hover {
+        transform:translateY(-2px);color:#006bff;
+        box-shadow:0 4px 12px -4px rgba(15,23,42,.08),0 14px 28px -16px rgba(15,23,42,.16);
+      }
     }
     @media (prefers-reduced-motion:no-preference) {
-      .quick-category::before {transition:opacity .2s}
-      .quick-category img {transition:transform .24s cubic-bezier(.2,.65,.32,1)}
+      .quick-category img {transition:transform .24s cubic-bezier(.22,1,.36,1)}
       @media (hover:hover) {
-        .quick-category:hover img {transform:translateY(-2px) scale(1.055)}
+        .quick-category:hover img {transform:translateY(-2px) scale(1.08)}
       }
-      .quick-category:active img {transform:scale(.96)}
+      .quick-category:active {transform:scale(.98)}
     }
-    @container quick (max-width:1190px) {
-      .quick-category {--symbol:82px;font-size:13.5px;border-radius:19px;padding:13px 3px 14px}
+    @media (prefers-reduced-motion:reduce) {
+      .quick-category,.quick-category img {transition:none !important}
     }
-    @container quick (max-width:900px) {
-      .quick-category {--symbol:68px;font-size:12px;gap:7px;border-radius:16px}
+    @container quick (max-width:1160px) {
+      .quick-categories {grid-template-columns:repeat(3,minmax(0,1fr))}
     }
-    .quick-categories.compact {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-    @container quick (max-width:420px) {
-      .quick-category {--symbol:61px;font-size:12px;gap:6px;padding:11px 2px 12px}
+    .quick-categories.compact {
+      display:flex;align-items:stretch;gap:8px;overflow-x:auto;
+      margin-inline:-14px;padding:2px 14px 4px;
     }
-    @container quick (max-width:332px) {
-      .quick-category {--symbol:54px;font-size:11px;border-radius:14px}
+    .quick-categories.compact .quick-category {
+      flex:none;width:92px;min-width:92px;height:auto;
+      flex-direction:column;justify-content:center;gap:6px;
+      padding:9px 6px 8px;border-radius:16px;text-align:center;
+      font-size:11.5px;font-weight:650;
     }
+    .quick-categories.compact .quick-category img {width:40px;height:40px}
+    .quick-categories.compact .quick-category span {width:100%}
     @media (forced-colors:active) {
       .quick-category {border:1px solid ButtonText}
-      .quick-category img {mix-blend-mode:normal}
-      .quick-category[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-4px}
+      .quick-category[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-3px}
     }
 
     .shelf [hidden] {display:none}
@@ -1848,7 +1851,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.65</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.66</span>
       </div>
 
       <div class="demo-controls">
@@ -8455,14 +8458,14 @@
             ${renderHomeDealCard()}
           </section>
 
-          <section class="quick-categories${isMobile ? ' compact' : ''}" aria-label="Bo‘limlar">
+          <section class="quick-categories${isMobile ? ' compact no-scrollbar mob-scroll-fade' : ''}" aria-label="Bo‘limlar">
             ${categories.map(({id, label, art}) => {
               const active = state.homeCategory === id;
               return `<button type="button" class="quick-category" data-art="${art}"
                 onclick="setHomeCategory('${active ? 'all' : id}', true)"
                 aria-pressed="${active}" aria-controls="home-popular-section">
+                <img src="images/categories/${art}.webp?v=3" width="44" height="44" alt="" />
                 <span>${label}</span>
-                <img src="images/categories/${art}.webp?v=2" width="300" height="300" alt="" />
               </button>`;
             }).join('')}
           </section>

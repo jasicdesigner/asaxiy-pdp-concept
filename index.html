@@ -471,7 +471,7 @@
     .shelf.compact .shelf-head {gap:8px;margin-bottom:8px}
     .shelf.compact h2 {font-size:18px}
     .shelf.compact .shelf-more {margin-left:auto;font-size:12px}
-    .shelf.compact .shelf-track {grid-auto-columns:max(148px,44%)}
+    .shelf.compact .shelf-track {grid-auto-columns:max(154px,46.5%)}
     .shelf.compact .shelf-tabs {margin-bottom:10px}
     @media(min-width:1200px){
       .shelf:not(.compact):has(.shelf-tabs) {display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;align-items:center}
@@ -784,9 +784,54 @@
     .sku-action .sku-cart:hover {background:#d6e9ff}
     .sku-action button {transition:background-color .16s}
     .sku-action button:active {transform:scale(.98)}
-    [data-home-card][data-size=small] .sku-tools {gap:2px;right:4px;top:4px}
-    [data-home-card][data-size=small] .sku-tools button {width:38px;height:38px}
-    [data-home-card][data-size=small] [data-home-image] {width:78%;height:78%}
+    [data-home-card][data-size=small] .sku-stage-mob {aspect-ratio:1/.86;padding:10px 10px 4px}
+    [data-home-card][data-size=small] .sku-tools {gap:0;right:6px;top:6px}
+    [data-home-card][data-size=small] .sku-tools button,
+    .sku-ghost-heart {
+      width:32px !important;
+      height:32px !important;
+      padding:0;
+      border-radius:999px;
+      background:transparent !important;
+      border:0 !important;
+      box-shadow:none !important;
+      backdrop-filter:none !important;
+      -webkit-backdrop-filter:none !important;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:transform .14s cubic-bezier(.22,1,.36,1),color .15s ease;
+    }
+    [data-home-card][data-size=small] .sku-tools button {position:relative}
+    .sku-ghost-heart {position:absolute;top:6px;right:6px;z-index:10}
+    [data-home-card][data-size=small] .sku-tools button::after,
+    .sku-ghost-heart::after {content:'';position:absolute;inset:-6px}
+    [data-home-card][data-size=small] .sku-tools button:active,
+    .sku-ghost-heart:active {transform:scale(.84)}
+    [data-home-card][data-size=small] .sku-tools button:focus-visible,
+    .sku-ghost-heart:focus-visible {outline:2px solid #006BFF;outline-offset:1px}
+    [data-home-card][data-size=small] .sku-tools button .ui-icon,
+    .sku-ghost-heart .ui-icon {width:20px;height:20px;filter:drop-shadow(0 1px 2px rgba(255,255,255,.92))}
+    [data-home-card][data-size=small] .sku-tools button[aria-pressed=false] {color:#64748B}
+    [data-home-card][data-size=small] .sku-tools button[aria-pressed=true]:first-child,
+    .sku-ghost-heart.wish-active {color:#E0005E !important}
+    [data-home-card][data-size=small] [data-home-image] {width:86%;height:86%}
+    [data-home-card][data-size=small] .sku-body {padding:6px 10px 10px}
+    [data-home-card][data-size=small] .sku-price {column-gap:5px;row-gap:1px}
+    [data-home-card][data-size=small] .sku-price-now {font-size:15px;line-height:1.16;letter-spacing:-.025em}
+    [data-home-card][data-size=small] .sku-price del {font-size:11px;line-height:1.2}
+    [data-home-card][data-size=small] .sku-instalment {font-size:10.5px;line-height:14px;padding:2px 6px;margin-top:4px;border-radius:6px;letter-spacing:-.02em}
+    .sku-oos-note {display:block;margin-top:6px;font-size:11.5px;font-weight:500;line-height:20px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    [data-home-card][data-size=small] .sku-oos-note {margin-top:4px;font-size:10.5px;line-height:20px}
+    [data-home-card][data-size=small] .sku-title {font-size:12.5px;line-height:1.3;height:2.6em;margin-top:5px}
+    [data-home-card][data-size=small] .sku-rating {font-size:11.5px;margin-top:4px;min-height:16px}
+    [data-home-card][data-size=small] .sku-benefit .pl-note {font-size:10.5px;line-height:14px;margin-top:3px}
+    [data-home-card][data-size=small] .sku-action {padding-top:8px;gap:6px}
+    [data-home-card][data-size=small] .sku-action>button,
+    [data-home-card][data-size=small] .sku-action>div {min-height:38px;height:38px;border-radius:10px;font-size:12.5px}
+    [data-home-card][data-size=small] .sku-action .sku-cart {flex:0 0 38px}
+    [data-home-card][data-size=small] .sku-action .sku-cart .ui-icon {width:18px;height:18px}
+    [data-home-card][data-size=small] .sku-action>div>button {min-width:30px;min-height:34px;height:34px}
     @container (max-width:150px) {
       .sku-action .sku-buy {padding-inline:1px}
     }
@@ -1320,7 +1365,6 @@
       .visit-strip h2 {font-size:17px}
       .visit-item {width:215px}
       #viewport-wrapper:has([data-thumb-nav], [data-product-dock], .reach-bar) {padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-      [data-home-card] button[onclick^="toggleWishlist"] {width:42px;height:42px}
     }
     @media(max-width:360px){[data-thumb-nav] button {font-size:10px}.reach-bar b {font-size:12px}}
     @media(prefers-reduced-motion:reduce){.visit-item,.shelf-track,[data-thumb-nav] button {scroll-behavior:auto;transition:none}}
@@ -1364,7 +1408,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.43</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.44</span>
       </div>
 
       <div class="demo-controls">
@@ -6909,38 +6953,35 @@
         if (isMobile) {
           return `
             <article class="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col min-w-0">
-              <div class="relative aspect-square bg-white border-b border-[#F1F5F9] p-2.5 flex items-center justify-center overflow-hidden">
-                ${p.discountPct > 0 ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full sale-badge text-[10px] font-extrabold">−${p.discountPct}%</span>` : prod.outOfStock ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-[#475569] text-white text-[10px] font-bold">Yo‘q</span>` : ''}
-                <div class="absolute top-1.5 right-1.5 z-10 flex flex-col gap-1">
-                  <button onclick="toggleWishlist('${k}')" aria-label="Sevimlilardan olish" class="w-8 h-8 rounded-full border wish-btn-active flex items-center justify-center shadow-xs">
-                    ${ico('heart', 'w-4 h-4', 'currentColor')}
-                  </button>
-                  <button onclick="toggleCompare('${k}')" aria-label="Taqqoslash" class="w-8 h-8 rounded-full border flex items-center justify-center shadow-xs ${isCompared ? 'bg-[#EDF4FF] border-[#006BFF] text-[#006BFF]' : 'bg-white/95 border-[#E4E8EF] text-[#64748B]'}">
-                    ${ico('scale', 'w-3.5 h-3.5')}
-                  </button>
-                </div>
-                <button onclick="openProductFromCart('${k}')" class="w-[82%] h-[82%] flex items-center justify-center">
+              <div class="relative bg-white flex items-center justify-center overflow-hidden" style="aspect-ratio:1/.86;padding:10px 10px 4px">
+                ${p.discountPct > 0 ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full sale-badge text-[10px] font-extrabold">−${p.discountPct}%</span>` : prod.outOfStock ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-[#64748B] text-white text-[10px] font-bold">Yo‘q</span>` : ''}
+                <button onclick="toggleWishlist('${k}')" aria-label="Sevimlilardan olish" aria-pressed="true" class="sku-ghost-heart wish-active absolute top-1.5 right-1.5 z-10">
+                  ${ico('heart', 'w-5 h-5', 'currentColor')}
+                </button>
+                <button onclick="openProductFromCart('${k}')" class="w-[84%] h-[84%] flex items-center justify-center">
                   ${renderProductSVG(k, 0, true)}
                 </button>
               </div>
-              <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
+              <div class="px-2.5 pt-1.5 pb-2.5 flex-1 flex flex-col justify-between gap-2">
                 <div>
                   <div class="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5">
-                    <span class="text-[14.5px] font-extrabold text-[#0F172A] tracking-[-0.02em] whitespace-nowrap">${formatPrice(p.price)}</span>
-                    ${p.oldPrice ? `<del class="text-[10.5px] text-[#64748B] whitespace-nowrap">${formatNum(p.oldPrice)}</del>` : ''}
+                    <span class="text-[15px] font-extrabold text-[#0F172A] tracking-[-0.025em] leading-tight whitespace-nowrap">${formatPrice(p.price)}</span>
+                    ${p.oldPrice ? `<del class="text-[11px] text-[#64748B] whitespace-nowrap">${formatNum(p.oldPrice)}</del>` : ''}
                   </div>
-                  ${!prod.outOfStock ? `<span class="sku-instalment" style="font-size:10px;padding:1.5px 5px;margin-top:4px">${formatPrice(inst12.monthly)} × 12</span>` : ''}
-                  <button onclick="openProductFromCart('${k}')" class="mt-1.5 block w-full text-left text-[12.5px] font-normal text-[#152239] leading-[1.32] line-clamp-2 min-h-[2.64em]">
+                  ${prod.outOfStock
+                    ? `<span class="sku-oos-note">${pl('Yangi partiya kutilmoqda', 'Ожидается поставка')}</span>`
+                    : `<span class="sku-instalment" style="font-size:10.5px;line-height:14px;padding:2px 6px;margin-top:4px;border-radius:6px">${formatPrice(inst12.monthly)} × 12 ${pl('oy','мес.')}</span>`}
+                  <button onclick="openProductFromCart('${k}')" class="mt-1.5 block w-full text-left text-[12.5px] font-normal text-[#152239] leading-[1.3] line-clamp-2 min-h-[2.6em]">
                     ${getTitleFor(k)}
                   </button>
                 </div>
                 ${prod.outOfStock ? `
-                  <button onclick="toggleRestockAlert('${k}')" class="w-full h-9 rounded-xl ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'tn-neutral text-[#334155]'} font-bold text-xs inline-flex items-center justify-center gap-1.5">
+                  <button onclick="toggleRestockAlert('${k}')" class="w-full h-[38px] rounded-[10px] ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'tn-neutral text-[#334155]'} font-bold text-[12.5px] inline-flex items-center justify-center gap-1.5">
                     ${ico(state.restockAlerts.has(k) ? 'check' : 'bell', 'w-3.5 h-3.5')}
                     <span>${state.restockAlerts.has(k) ? pl('Yoqildi', 'Включено') : pl('Xabar olish', 'Сообщить')}</span>
                   </button>
                 ` : `
-                  <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="w-full h-9 rounded-xl bg-[#006BFF] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5">
+                  <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="w-full h-[38px] rounded-[10px] bg-[#006BFF] text-white font-bold text-[12.5px] inline-flex items-center justify-center gap-1.5">
                     ${ico('cart', 'w-3.5 h-3.5')}
                     <span>${cartItem ? pl(`Savatda (${cartItem.qty})`, `В корзине (${cartItem.qty})`) : pl('Savatchaga', 'В корзину')}</span>
                   </button>
@@ -7351,28 +7392,29 @@
       const hasMultiImgs = item.images.length > 1;
 
       // Top-left: maksimal 1 ta aniq ma’noli beyj
+      const mobPill = isMobile ? 'px-2 py-0.5 rounded-full text-[10px]' : 'px-2 py-0.5 rounded-lg text-[11px]';
       const topBadgeHtml = item.outOfStock
-        ? `<span class="px-2 py-0.5 rounded-lg bg-[#64748B] text-white text-[11px] font-bold">Sotuvda yo‘q</span>`
+        ? `<span class="${mobPill} bg-[#64748B] text-white font-bold">Sotuvda yo‘q</span>`
         : discountPct > 0
-          ? `<span class="px-2 py-0.5 rounded-lg sale-badge sku-discount text-[11px] font-extrabold shadow-[0_4px_10px_-4px_rgba(242,101,0,0.45)]">−${discountPct}%</span>`
+          ? `<span class="${mobPill} sale-badge sku-discount font-extrabold shadow-[0_4px_10px_-4px_rgba(242,101,0,0.45)]">−${discountPct}%</span>`
           : item.badge?.type === 'top'
-            ? `<span class="px-2 py-0.5 rounded-lg bg-[#0F172A] text-white text-[11px] font-extrabold">TOP</span>`
+            ? `<span class="${mobPill} bg-[#0F172A] text-white font-extrabold">TOP</span>`
             : item.badge?.type === 'new'
-              ? `<span class="px-2 py-0.5 rounded-lg bg-[#006BFF] text-white text-[11px] font-bold">Yangi</span>`
+              ? `<span class="${mobPill} bg-[#006BFF] text-white font-bold">Yangi</span>`
               : '';
 
       return `
         <article data-home-card="${item.id}" data-size="${isMobile ? 'small' : 'wide'}" class="group surface-card-interactive rounded-2xl flex flex-col overflow-hidden">
-          <!-- 1. Sof oq rasm sahnasi + Hover-galereya -->
-          <div class="relative aspect-square bg-white border-b border-[#F1F5F9] ${isMobile ? 'p-2.5' : 'p-4'} flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage(this, '${item.id}', 0)">
+          <!-- 1. Sof oq rasm sahnasi (Mobil: chiziqsiz yaxlit oq sahna + ghost yurakcha; Desktop: hover galereya) -->
+          <div class="relative ${isMobile ? 'sku-stage-mob' : 'aspect-square border-b border-[#F1F5F9] p-4'} bg-white flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage(this, '${item.id}', 0)">
             ${topBadgeHtml ? `<div class="absolute ${isMobile ? 'top-2 left-2' : 'top-2.5 left-2.5'} z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
 
-            <!-- Sevimlilar va taqqoslash -->
-            <div class="sku-tools absolute ${isMobile ? 'top-2 right-2' : 'top-2.5 right-2.5'} z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
-              <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isWished ? 'wish-active' : 'text-[#64748B] wish-hover'}">
-                ${ico('heart', isMobile ? 'w-[15px] h-[15px]' : 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
+            <!-- Sevimlilar (Mobil: toza ghost ikonka; Desktop: Sevimlilar + hover Taqqoslash) -->
+            <div class="sku-tools absolute ${isMobile ? 'top-1.5 right-1.5' : 'top-2.5 right-2.5'} z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
+              <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? '' : 'w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm'} flex items-center justify-center transition-all ${isWished ? 'wish-active' : 'text-[#64748B] wish-hover'}">
+                ${ico('heart', isMobile ? 'w-5 h-5' : 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
               </button>
-              ${!compactItems.has(item.id) ? `
+              ${!isMobile && !compactItems.has(item.id) ? `
                 <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="sku-compare w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
                   ${ico('scale', 'w-[16px] h-[16px]')}
                 </button>
@@ -7398,7 +7440,7 @@
               <span class="sku-price-now">${formatPrice(item.price)}</span>
               ${item.oldPrice ? `<del><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(item.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
             </div>
-            ${item.outOfStock?`<span class="sku-instalment unavailable" aria-hidden="true"></span>`:
+            ${item.outOfStock?`<span class="sku-oos-note">${pl('Yangi partiya kutilmoqda', 'Ожидается поставка')}</span>`:
               `<span class="sku-instalment">${formatPrice(inst12.monthly)} × 12 ${pl('oy','мес.')}</span>`}
             <button type="button" onclick="openHomeItem('${item.id}')" title="${item.title}" class="sku-title">${item.title}</button>
             <div class="sku-rating">

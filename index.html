@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=7" />
   <script src="assets/icons/asaxiy-icons.js?v=7b491569bb"></script>
-  <script src="assets/plus/plus.js?v=27"></script>
+  <script src="assets/plus/plus.js?v=28"></script>
 
   <style>
     html, body, button, input, select, textarea {
@@ -46,12 +46,22 @@
     .wave-bar { transform-origin: center; animation: wavePulse 0.9s ease-in-out infinite; }
     .wave-paused .wave-bar { animation-play-state: paused; transform: scaleY(0.35); }
 
-    /* iPhone 18 Pro (6.3″ · 402×874 CSS px) real smartfon ramkasi */
+    /* iPhone 18 Pro (6.3″ · 402×874 CSS px) real smartfon ramkasi — vertikal va gorizontal markazda */
+    .mobile-stage-wrap {
+      min-height: calc(100vh - 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px;
+    }
+    body.proto-hidden .mobile-stage-wrap {
+      min-height: 100vh;
+    }
     .mobile-viewport-shell {
       width: 402px;
       max-width: calc(100vw - 24px);
-      height: min(874px, calc(100vh - 68px));
-      margin: 10px auto;
+      height: min(844px, calc(100vh - 80px));
+      margin: 0;
       border-radius: 52px;
       border: 11px solid #111827;
       background: #F1F4F9;
@@ -60,6 +70,80 @@
       position: relative;
       display: flex;
       flex-direction: column;
+    }
+    @keyframes simSheetUp {
+      from { opacity: 0; transform: translate3d(0, 22px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    #mobile-overlay-host {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 40px;
+    }
+    #mobile-overlay-host .sim-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 61;
+      background: rgba(9, 27, 58, 0.52);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      pointer-events: auto;
+    }
+    #mobile-overlay-host dialog[open] {
+      position: absolute !important;
+      inset: auto 0 0 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: calc(100% - 54px) !important;
+      border-radius: 24px 24px 0 0 !important;
+      border: 0 !important;
+      z-index: 62 !important;
+      pointer-events: auto !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      box-shadow: 0 -14px 40px -10px rgba(15, 23, 42, 0.35) !important;
+      animation: simSheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #mobile-overlay-host #plus-dialog .pl-back { padding: 20px 16px; min-height: 136px; }
+    #mobile-overlay-host #plus-dialog .pl-back h2 { font-size: 21px; max-width: 74%; margin-top: 12px; }
+    #mobile-overlay-host #plus-dialog .pl-content { padding: 6px 16px 20px; }
+    #mobile-overlay-host #invest-modal { padding: 18px 16px 22px !important; }
+    #mobile-overlay-host #quickbuy-modal { font-size: 13.5px; }
+    #mobile-overlay-host #quickbuy-modal :is(.co-body, header, footer) { padding-inline: 14px; }
+    #mobile-overlay-host #book-room { padding: 0 16px 20px; }
+    #mobile-overlay-host #personal-panel { padding: 0 16px 20px; }
+    #mobile-overlay-host > div.fixed {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 65 !important;
+      pointer-events: auto !important;
+      padding: 56px 12px 14px !important;
+      align-items: flex-end !important;
+    }
+    #mobile-overlay-host > div.fixed > div {
+      max-height: 100% !important;
+      overflow-y: auto !important;
+      border-radius: 20px !important;
+    }
+    #mobile-overlay-host #lightbox-modal {
+      padding: 48px 0 0 !important;
+      align-items: stretch !important;
+    }
+    #mobile-overlay-host #toast-container {
+      position: absolute !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 84px !important;
+      top: auto !important;
+      z-index: 70 !important;
+      align-items: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mobile-overlay-host dialog[open] { animation: none; }
     }
     .mobile-scroll-area {
       flex: 1;
@@ -409,7 +493,7 @@
     body.proto-hidden #desktop-sticky-bar {top:74px !important}
     body.proto-hidden #mega-catalog-panel {min-height:calc(100vh - 74px) !important;max-height:calc(100vh - 74px) !important}
     body.proto-hidden .pdp-sticky-col {top:90px !important}
-    body.proto-hidden .mobile-viewport-shell {height:min(874px,calc(100vh - 20px))}
+    body.proto-hidden .mobile-viewport-shell {height:min(844px,calc(100vh - 32px))}
     #prototype-toggle-btn {
       position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
       height:38px;padding:0 14px;border-radius:999px;background:rgba(15,23,42,.88);
@@ -986,7 +1070,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.40</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.41</span>
       </div>
 
       <div class="demo-controls">
@@ -7982,7 +8066,7 @@
           ${action('library',shelfName(),'openShelf()')}
           ${action('scale',pl('Taqqoslash','Сравнение'),'openComparePage()')}
           <button class="account-link" onclick="showPersonal(true)">${ico('history','w-5 h-5')}${viewedLabel()}${plArrow()}</button>`}`;
-      if(!dialog.open)dialog.showModal();
+      if(!dialog.open)presentDialog(dialog);
       dialog.scrollTop=0;
     }
     function mobileBack(){
@@ -8065,8 +8149,65 @@
       area.scrollTo({top:e.state.y||0,behavior:'instant'});
     });
 
+    const OVERLAY_IDS = ['quickbuy-modal', 'pricewatch-modal', 'plus-dialog', 'invest-modal', 'question-modal', 'review-modal', 'excerpt-modal', 'personal-panel', 'book-room', 'lightbox-modal', 'toast-container'];
+    const DIALOG_IDS = ['quickbuy-modal', 'plus-dialog', 'invest-modal', 'personal-panel', 'book-room'];
+
+    function syncSimBackdrop() {
+      const host = document.getElementById('mobile-overlay-host');
+      if (!host) return;
+      const openDialogs = DIALOG_IDS.map(id => document.getElementById(id)).filter(d => d && d.open);
+      let bd = host.querySelector('.sim-backdrop');
+      if (openDialogs.length > 0) {
+        if (!bd) {
+          bd = document.createElement('div');
+          bd.className = 'sim-backdrop';
+          bd.setAttribute('aria-hidden', 'true');
+          bd.onclick = () => {
+            const top = DIALOG_IDS.map(id => document.getElementById(id)).filter(d => d && d.open).pop();
+            if (top) top.close();
+          };
+          host.prepend(bd);
+        }
+      } else if (bd) {
+        bd.remove();
+      }
+    }
+
+    function presentDialog(dialog) {
+      if (!dialog) return;
+      if (isSimulatedMobile()) {
+        const host = document.getElementById('mobile-overlay-host');
+        if (host && dialog.parentElement !== host) host.appendChild(dialog);
+        if (!dialog.open) dialog.show();
+        syncSimBackdrop();
+      } else {
+        if (dialog.parentElement !== document.body) document.body.appendChild(dialog);
+        if (!dialog.open) dialog.showModal();
+      }
+    }
+
+    function stashOverlaysBeforeRender() {
+      const host = document.getElementById('mobile-overlay-host');
+      if (!host) return;
+      OVERLAY_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.parentElement === host) document.body.appendChild(el);
+      });
+    }
+
+    function mountOverlaysAfterRender(simulatedMobile) {
+      const target = simulatedMobile ? document.getElementById('mobile-overlay-host') : document.body;
+      if (!target) return;
+      OVERLAY_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.parentElement !== target) target.appendChild(el);
+      });
+      if (simulatedMobile) syncSimBackdrop();
+    }
+
     let previousView='';
     function renderApp(fromHistory = false) {
+      stashOverlaysBeforeRender();
       const viewStamp=routeKey()+(state.page==='product'?selection(state.productKey).join(':'):'');
       if(viewStamp!==previousView)recordVisit();
       previousView=viewStamp;
@@ -8145,7 +8286,7 @@
 
       if (simulatedMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
-        wrapper.className = `w-full py-2 flex justify-center ${state.theme === 'newyear' ? 'bg-[#DCE8F8]' : 'bg-[#E2E8F0]'} min-h-[calc(100vh-48px)]`;
+        wrapper.className = `w-full mobile-stage-wrap ${state.theme === 'newyear' ? 'bg-[#DCE8F8]' : 'bg-[#E2E8F0]'}`;
         root.innerHTML = `
           <div class="mobile-viewport-shell">
             ${renderIphoneStatusBar()}
@@ -8156,6 +8297,7 @@
             </div>
             ${mobileDock(prod,pricing)}
             ${renderMobileCatalogDrawer()}
+            <div id="mobile-overlay-host"></div>
           </div>`;
       } else if (isMobile) {
         stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
@@ -8167,6 +8309,8 @@
         if (state.page === 'product') renderStickyBar();
         else stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
       }
+
+      mountOverlaysAfterRender(simulatedMobile);
 
       if (state.lightboxOpen) renderLightbox();
       applyGlobalLanguage();
@@ -8210,6 +8354,7 @@
     }
 
     function switchViewport(vp) {
+      DIALOG_IDS.forEach(id => { const d = document.getElementById(id); if (d && d.open) d.close(); });
       state.viewport = vp;
       state.catalogOpen = false;
       state.mobileCatalogOpen = false;
@@ -9267,7 +9412,7 @@
     function showBookRoom(html){
       const dialog=bookDialog();
       dialog.innerHTML=`<header><b>Asaxiy Books</b><button aria-label="${pl('Yopish','Закрыть')}" onclick="bookDialog().close()">${ico('x','w-5 h-5')}</button></header>${html}`;
-      if(!dialog.open)dialog.showModal();
+      if(!dialog.open)presentDialog(dialog);
       dialog.scrollTop=0;
       dialog.querySelector('h2')?.focus({preventScroll:true});
     }
@@ -9412,7 +9557,7 @@
         payment:physical&&mode==='installment'?provider:'card',months,point:'1',phone:'',name:'',address:''};
       orderDialog().classList.toggle('narrow',isCompactMobile());
       drawOrder();
-      orderDialog().showModal();
+      presentDialog(orderDialog());
     }
     function orderQuote(c){
       const subtotal=c.lines.reduce((sum,i)=>sum+i.price*i.qty,0);
@@ -9678,7 +9823,7 @@
         </ul>
         <a href="https://asaxiyinvest.com/${language}/investment" target="_blank" rel="noopener" class="mt-5 flex min-h-12 w-full items-center justify-center rounded-xl bg-[#007C7C] px-4 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-[#006363] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007C7C]">Sarmoya kiritishni boshlang</a>`;
       applyLanguageToElement(dialog);
-      dialog.showModal();
+      presentDialog(dialog);
     }
 
     // -------------------------------------------------------------------------
@@ -9918,8 +10063,12 @@
       }
     });
 
-    // Klaviatura boshqaruvi (Lightbox va Popoverlar)
+    // Klaviatura boshqaruvi (Lightbox, Sim-Mobile modallar va Popoverlar)
     document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && isSimulatedMobile()) {
+        const openDlg = DIALOG_IDS.map(id => document.getElementById(id)).filter(d => d && d.open).pop();
+        if (openDlg) { e.preventDefault(); openDlg.close(); return; }
+      }
       if(profileDialog().open||bookDialog().open||orderDialog().open)return;
       if (e.key === 'Escape') {
         if (state.lightboxOpen) {
@@ -10027,6 +10176,10 @@
 
     // Dastlabki render
     window.onload = function () {
+      DIALOG_IDS.forEach(id => {
+        const d = document.getElementById(id);
+        if (d) d.addEventListener('close', syncSimBackdrop);
+      });
       loadPreferences();
       try {
         if (sessionStorage.getItem('asaxiy_proto_hidden') === '1') togglePrototypeBar(true, true);

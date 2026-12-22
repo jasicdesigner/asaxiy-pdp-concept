@@ -142,7 +142,7 @@ function openPlus(view='account',focus){
   }
   dialog.classList.toggle('compact',isCompactMobile());
   dialog.innerHTML=`<header class="pl-back">${plusArt}${close}${plusBadge(24)}<h2 id="plus-title">${title}</h2><p>${sub}</p></header><div class="pl-content">${body}</div>`;
-  if(!dialog.open)dialog.showModal();
+  if(!dialog.open){if(typeof presentDialog==='function')presentDialog(dialog);else dialog.showModal();}
   if(focus===undefined)dialog.scrollTop=0;
   (focus==='switch'?dialog.querySelector('[role=switch]'):typeof focus==='number'?dialog.querySelectorAll('.pl-plans button')[focus]:dialog.querySelector('.pl-close'))?.focus({preventScroll:true});
 }

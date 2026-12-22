@@ -506,11 +506,11 @@
       .ny-strip .hdr-util-row>button>span:last-child {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
     }
     @media (forced-colors:active){.hdr-lang-btn,.hdr-profile-btn,.hdr-act-btn {border:1px solid ButtonText}}
-    .hdr-cat-row {height:32px;padding-bottom:4px}
-    .hdr-cat-btn {height:28px;padding:0 10px;font-size:13.5px;line-height:1.2}
+    .hdr-cat-row {height:40px;padding-top:2px;padding-bottom:6px}
+    .hdr-cat-btn {height:32px;padding:0 10px;font-size:13.5px;line-height:1.2}
     .hdr-cat-row > .hdr-cat-btn:first-child:not(.ny-sale) {padding-left:0}
     .hdr-cat-row > .hdr-cat-btn:last-child {padding-right:0}
-    .hdr-cat-icon {width:19px;height:19px}
+    .hdr-cat-icon {width:20px;height:20px}
     .hdr-cat-super-ico {color:var(--brand-orange,#F8703F)}
 
     /* Asaxiy Invest (i) ma'lumot oynasi: faqat bosilganda ochiladi */
@@ -1903,7 +1903,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.85</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.86</span>
       </div>
 
       <div class="demo-controls">
@@ -11699,7 +11699,7 @@
     function updateStickyScrollUI() {
       const stickyHeader = document.getElementById('site-sticky-header');
       if (stickyHeader && !isSimulatedMobile()) {
-        stickyHeader.classList.toggle('is-stuck', window.scrollY > 64);
+        stickyHeader.classList.toggle('is-stuck', window.scrollY > 72);
       }
       const bar = document.getElementById('desktop-sticky-bar');
       if (!bar) return;

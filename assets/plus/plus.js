@@ -80,12 +80,12 @@ function plusDigitalCard(){
 function plusRow(icon,title,sub,action=''){
   const tag=!action?'div':action.startsWith('https:')||action.startsWith('tel:')?'a':'button';
   const attr=tag==='a'?`href="${action}" target="_blank" rel="noopener"`:tag==='button'?`onclick="${action}"`:'';
-  return `<${tag} class="pl-row" ${attr}><i>${ico(icon,'w-5 h-5')}</i><span>${title}<small>${sub}</small></span>${action?plArrow():''}</${tag}>`;
+  return `<${tag} class="pl-row" ${attr}><i>${featureIcon(icon)}</i><span>${title}<small>${sub}</small></span>${action?plArrow():''}</${tag}>`;
 }
 function plusBenefits(){
   const active=hasPlus();
   return plusRow('truck',pl('Bepul yetkazib berish','Бесплатная доставка'),pl('O‘zbekiston bo‘ylab, buyurtma soni cheklanmagan','По Узбекистану без ограничения числа заказов'))+
-    plusRow('coins',pl('5% gacha keshbek','До 5% кешбэка'),pl('Kitoblarga 5%, boshqa tovarlarga 2%','5% за книги, 2% за остальные товары'))+
+    plusRow('wallet',pl('5% gacha keshbek','До 5% кешбэка'),pl('Kitoblarga 5%, boshqa tovarlarga 2%','5% за книги, 2% за остальные товары'))+
     plusRow('headphones','Asaxiy Books',pl('Ilovada elektron va audiokitoblar','Электронные и аудиокниги в приложении'),active?"openPlus('books')":"")+
     plusRow('phone',pl('Ustuvor yordam','Приоритетная поддержка'),'+998 71 200 01 05',active?'tel:+998712000105':'');
 }

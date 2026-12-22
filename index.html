@@ -14,7 +14,7 @@
 
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=7" />
-  <script src="assets/plus/plus.js?v=26"></script>
+  <script src="assets/plus/plus.js?v=27"></script>
 
   <style>
     html, body, button, input, select, textarea {
@@ -858,6 +858,28 @@
       .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) article>div:first-child {width:44%;align-self:center;border:0}
       .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) article>div:last-child {min-width:0;padding:20px}
     }
+    /* Functional outlines inherit the control state. Feature marks sit on one tonal surface. */
+    .ui-icon {flex:none;pointer-events:none;vertical-align:middle}
+    .ui-icon.inline-arrow {display:inline-block;width:16px;height:16px}
+    .feature-tile {display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:#EAF3FF;color:#006BFF}
+    .feature-symbol {width:24px;height:24px}
+    .feature-tile .feature-symbol {width:29px;height:29px}
+    .feature-tile.compact {width:40px;height:40px;border-radius:12px}
+    .feature-tile.compact .feature-symbol {width:24px;height:24px}
+    .profile-actions>button {min-height:40px;gap:10px;font-size:13px}
+    .profile-actions>button>.ui-icon {width:19px;height:19px}
+    .profile-actions>button>.ui-icon:not([data-icon=gem]),.account-link>.ui-icon:first-child {color:#253041}
+    .profile-actions>button:is(:hover,:focus-visible),.account-link:is(:hover,:focus-visible) {color:#006BFF;background:#EAF3FF}
+    .profile-actions>button:is(:hover,:focus-visible)>.ui-icon:not([data-icon=gem]),.account-link:is(:hover,:focus-visible)>.ui-icon:first-child {color:inherit}
+    [data-thumb-nav] .ui-icon {width:23px;height:23px}
+    [data-thumb-nav] button {min-height:48px}
+    [data-home-card] .sku-tools .ui-icon {width:18px;height:18px}
+    [data-home-card] .sku-tools button {position:relative}
+    @media(pointer:coarse){
+      [data-home-card] .sku-tools {gap:6px}
+      [data-home-card] .sku-tools button {width:38px;height:38px}
+      [data-home-card] .sku-tools button::after {content:'';position:absolute;inset:-4px}
+    }
   </style>
 </head>
 <body class="bg-[#F1F4F9] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -874,19 +896,19 @@
       <!-- 1. Sahifa va Mahsulot tanlagich -->
       <div role="group" aria-label="Sahifa" class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
         <button id="btn-page-home" onclick="openHomePage()" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+          <span data-ui-mark="home" class="w-3.5 h-3.5 shrink-0"></span>
           <span>Bosh sahifa</span>
         </button>
         <button id="btn-prod-iphone" onclick="switchProduct('iphone')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          <span data-ui-mark="smartphone" class="w-3.5 h-3.5 shrink-0"></span>
           <span>iPhone 18 Pro</span>
         </button>
         <button id="btn-prod-book" onclick="switchProduct('book')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 2 1 3 3 0 0 1 2-1h5.5A2.5 2.5 0 0 1 22 5.5v13A2.5 2.5 0 0 1 19.5 21H14a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4.5A2.5 2.5 0 0 1 2 18.5v-13Z"/><path d="M12 4v17"/></svg>
+          <span data-ui-mark="book" class="w-3.5 h-3.5 shrink-0"></span>
           <span>Kitob</span>
         </button>
         <button id="btn-prod-macbook" onclick="switchProduct('macbook')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+          <span data-ui-mark="laptop" class="w-3.5 h-3.5 shrink-0"></span>
           <span>Sotuvda yo‘q</span>
         </button>
       </div>
@@ -901,11 +923,11 @@
       <!-- 3. Ekran rejimi -->
       <div role="group" aria-label="Qurilma" class="hidden md:flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
         <button id="btn-view-desktop" onclick="switchViewport('desktop')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span data-ui-mark="desktop" class="w-3.5 h-3.5 shrink-0"></span>
           <span>Desktop</span>
         </button>
         <button id="btn-view-mobile" onclick="switchViewport('mobile')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          <span data-ui-mark="smartphone" class="w-3.5 h-3.5 shrink-0"></span>
           <span>Mobil</span>
         </button>
       </div>
@@ -916,7 +938,7 @@
           <span>Standart</span>
         </button>
         <button id="btn-theme-newyear" onclick="switchTheme('newyear')" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/><path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/></svg>
+          <span data-ui-mark="snowflake" class="w-3.5 h-3.5 shrink-0"></span>
           <span>Yangi yil</span>
         </button>
       </div>
@@ -925,7 +947,7 @@
 
   <!-- Konsept panelini yashirish / ko‘rsatish yagona suzuvchi tugmasi -->
   <button id="prototype-toggle-btn" type="button" onclick="togglePrototypeBar()" aria-controls="prototype-bar" aria-expanded="true" aria-label="Konsept panelini yashirish">
-    <svg class="w-3.5 h-3.5 text-[#60A5FA] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    <span data-ui-mark="chevronUp" class="w-3.5 h-3.5 text-[#60A5FA] shrink-0"></span>
     <span id="prototype-toggle-label">Panelni yashirish</span>
   </button>
 
@@ -954,7 +976,7 @@
   <div id="pricewatch-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl border border-[#E4E8EF] w-full max-w-md p-6 relative shadow-2xl">
       <button onclick="closeModal('pricewatch-modal')" aria-label="Yopish" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span data-ui-mark="x" class="w-4 h-4"></span>
       </button>
       <span class="text-[11px] font-bold uppercase tracking-wider text-[#006BFF]">Narx kuzatuvi</span>
       <h3 class="font-bold text-lg text-[#0F172A] mt-1">Narxi tushganda xabar beramiz</h3>
@@ -976,7 +998,7 @@
   <dialog id="invest-modal" aria-labelledby="invest-modal-title" class="m-auto w-[calc(100%_-_2rem)] max-w-[28rem] max-h-[calc(100dvh_-_2rem)] overflow-y-auto rounded-3xl border border-[#E4E8EF] bg-white p-5 text-[#0F172A] shadow-2xl backdrop:bg-slate-900/60 backdrop:backdrop-blur-[3px] sm:p-7">
     <form method="dialog">
       <button type="submit" autofocus aria-label="Yopish" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-[#475569] transition-colors hover:bg-[#F1F5F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007C7C]">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span data-ui-mark="x" class="w-4 h-4"></span>
       </button>
     </form>
     <div id="invest-modal-content"></div>
@@ -988,7 +1010,7 @@
   <div id="question-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl border border-[#E4E8EF] w-full max-w-md p-6 relative shadow-2xl">
       <button onclick="closeModal('question-modal')" aria-label="Yopish" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span data-ui-mark="x" class="w-4 h-4"></span>
       </button>
       <h3 class="font-bold text-lg text-[#0F172A]">Savol berish</h3>
       <p class="text-xs text-[#64748B] mt-1">Mahsulot haqida bilmoqchi bo‘lgan savolingizni yozing, mutaxassislarimiz javob berishadi.</p>
@@ -1012,7 +1034,7 @@
   <div id="review-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl border border-[#E4E8EF] w-full max-w-md p-6 relative shadow-2xl">
       <button onclick="closeModal('review-modal')" aria-label="Yopish" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span data-ui-mark="x" class="w-4 h-4"></span>
       </button>
       <h3 class="font-bold text-lg text-[#0F172A]">Sharh qoldirish</h3>
       <p class="text-xs text-[#64748B] mt-1">Mahsulot haqidagi taassurotlaringiz bilan o‘rtoqlashing — bu boshqa xaridorlarga yordam beradi.</p>
@@ -1050,7 +1072,7 @@
             <button onclick="changeExcerptFont(1)" class="px-2.5 py-1 text-xs font-semibold hover:bg-slate-100 rounded-md">A+</button>
           </div>
           <button onclick="closeModal('excerpt-modal')" aria-label="Yopish" class="w-8 h-8 rounded-lg hover:bg-slate-200 flex items-center justify-center text-slate-600">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <span data-ui-mark="x" class="w-4 h-4"></span>
           </button>
         </div>
       </div>
@@ -1086,11 +1108,11 @@
 
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="lb-btn-grid" onclick="toggleLightboxGrid()" title="Barcha rasmlar (Setka)" aria-label="Barcha rasmlar" class="w-9 h-9 rounded-xl border border-[#E4E8EF] hover:border-[#006BFF] text-[#586577] hover:text-[#006BFF] flex items-center justify-center transition-colors">
-          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-ui-mark="grid" class="w-[18px] h-[18px]"></span>
         </button>
 
         <button onclick="closeLightbox()" title="Yopish (Esc)" aria-label="Yopish" class="w-9 h-9 rounded-xl tn-neutral tn-neutral-hover text-[#0F172A] flex items-center justify-center transition-colors">
-          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <span data-ui-mark="x" class="w-[18px] h-[18px]"></span>
         </button>
       </div>
     </div>
@@ -1100,13 +1122,13 @@
 
       <div class="flex-1 relative min-w-0 min-h-0 flex items-center justify-center overflow-hidden">
         <button id="lb-prev" onclick="lightboxNav(-1)" title="Avvalgi rasm (←)" aria-label="Avvalgi rasm" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-md flex items-center justify-center transition-all">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span data-ui-mark="chevronLeft" class="w-5 h-5"></span>
         </button>
 
         <div id="lightbox-body" class="w-full h-full flex items-center justify-center overflow-hidden"></div>
 
         <button id="lb-next" onclick="lightboxNav(1)" title="Keyingi rasm (→)" aria-label="Keyingi rasm" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-md flex items-center justify-center transition-all">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          <span data-ui-mark="chevronRight" class="w-5 h-5"></span>
         </button>
       </div>
     </div>
@@ -2278,89 +2300,127 @@
       </svg>`;
 
     // Yagona Asaxiy chiziqli SVG ikonlar tizimi (stroke-width="1.7")
+    // Asaxiy UI • 24-unit grid. Live, rounded outlines; compound solid paths use evenodd.
+    const ring = (x,y,r) => `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+    const boxPath = (x,y,w,h,r) => `M${x+r} ${y}h${w-2*r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}h${2*r-w}q${-r} 0 ${-r} ${-r}v${2*r-h}q0 ${-r} ${r} ${-r}Z`;
+    const lens = ring(10.45,10.45,7.65)+'M16.05 16.05l5.05 5.05';
+    const gridTiles = boxPath(3,3,7,7,2.25)+boxPath(14,3,7,7,2.25)+boxPath(3,14,7,7,2.25)+boxPath(14,14,7,7,2.25);
+    const cardFace = boxPath(2.2,4.5,19.6,15,3.4);
+    const pinOuter = 'M12 21.6C10.6 21.6 4.3 14.2 4.3 9.9a7.7 7.7 0 1 1 15.4 0c0 4.3-6.3 11.7-7.7 11.7Z';
+    const shieldOuter = 'M12 2.2 20.3 5v5.8c0 5.4-3.7 8.9-8.3 11-4.6-2.1-8.3-5.6-8.3-11V5Z';
+    const handset = 'M6.3 2.7c.9-.4 1.8-.1 2.2.8l1.6 3.8c.3.8.2 1.5-.5 2.1L8 10.8a14.1 14.1 0 0 0 5.2 5.2l1.4-1.6c.6-.7 1.3-.8 2.1-.5l3.8 1.6c.9.4 1.2 1.3.8 2.2-1.2 2.7-2.9 4.4-6.4 3.2A20.4 20.4 0 0 1 3.1 9.1C1.9 5.6 3.6 3.9 6.3 2.7Z';
     const ICONS = {
-      menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
-      search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-      package: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/>',
-      heart: '<path d="M20.8 8.6c0 4.3-8.8 9.9-8.8 9.9S3.2 12.9 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/>',
-      cart: '<path d="M3 4h2l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
-      scale: '<path d="M12 3v18M5 21h14M4 6h16M6 6l-3.5 7.5h7L6 6Zm12 0-3.5 7.5h7L18 6Z"/>',
-      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"/>',
-      copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
-      play: '<polygon points="6 4 20 12 6 20 6 4"/>',
-      pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
-      maximize: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
-      book: '<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 2 1 3 3 0 0 1 2-1h5.5A2.5 2.5 0 0 1 22 5.5v13A2.5 2.5 0 0 1 19.5 21H14a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4.5A2.5 2.5 0 0 1 2 18.5v-13Z"/><path d="M12 4v17"/>',
-      headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5Z"/>',
-      shieldCheck: '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
-      bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>',
-      coins: '<ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3M3 10v4c0 1.7 2.7 3 6 3M15 6v2"/><ellipse cx="16" cy="12" rx="5" ry="3"/><path d="M11 12v4c0 1.7 2.2 3 5 3s5-1.3 5-3v-4M11 16v3c0 1.7 2.2 3 5 3s5-1.3 5-3v-3"/>',
-      truck: '<path d="M2 5h12v12H2zM14 9h4l4 4v4h-8"/><circle cx="6.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/>',
-      info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/>',
-      gem: '<path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20M12 21 8.5 9 12 3l3.5 6L12 21Z"/>',
-      zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
-      mapPin: '<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/>',
-      check: '<path d="m5 12 4.5 4.5L19 7"/>',
-      chevronDown: '<path d="m6 9 6 6 6-6"/>',
-      chevronUp: '<path d="m18 15-6-6-6 6"/>',
-      chevronRight: '<path d="m9 18 6-6-6-6"/>',
-      arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-      plus: '<path d="M5 12h14M12 5v14"/>',
-      minus: '<path d="M5 12h14"/>',
-      x: '<path d="M18 6 6 18M6 6l12 12"/>',
-      thumbUp: '<path d="M7 10v10M14 5l-1 5h6a2 2 0 0 1 2 2.4l-1.2 6A2 2 0 0 1 17.8 20H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3l5-7a2 2 0 0 1 2 2Z"/>',
-      star: '<polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/>',
-      sparkles: '<path d="m12 3 1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3Z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>',
-      smartphone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
-      plug: '<path d="M12 22v-5M9 7V2M15 7V2M6 7h12v4a6 6 0 0 1-12 0V7Z"/>',
-      keyboard: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/>',
-      pen: '<path d="m17 3 4 4L8 20H4v-4L17 3Z"/><path d="m14 6 4 4"/>',
-      bookmark: '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/>',
-      percent: '<line x1="19" y1="5" x2="5" y2="19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
-      messageSquare: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/>',
-      zoomIn: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>',
-      zoomOut: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>',
-      grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-      list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
-      eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
-      chevronLeft: ' <path d="m15 18-6-6 6-6"/>',
-      arrowLeft: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
-      trash: '<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
-      camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.2"/>',
-      creditCard: '<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/>',
-      globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
-      library: '<path d="M4 19V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14M10 19V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14M16 19 19 5l2 .5-3 13.5"/>',
-      laptop: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
-      tv: '<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/>',
-      appliance: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 9h16M8 6h.01M12 6h.01"/><circle cx="12" cy="15" r="3.2"/>',
-      tagPercent: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".7" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".7" fill="currentColor"/>',
-      user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
-      tablet: '<rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/>',
-      phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>',
-      wind: '<path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h8a2 2 0 1 1-2 2"/>',
-      gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
-      baby: '<circle cx="12" cy="8" r="4"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="10.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="13.5" cy="7.5" r=".5" fill="currentColor"/>',
-      heartPulse: '<path d="M19.5 12.5 12 20l-7.5-7.5a5 5 0 0 1 7.5-6.6 5 5 0 0 1 7.5 6.6Z"/><path d="M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17"/>',
-      dumbbell: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 8.5v7M20.5 8.5v7M6.5 12h11"/>',
-      car: '<path d="M5 11l2-5h10l2 5M3 11h18v6H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-      home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>',
-      utensils: '<path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 5-4 5"/>',
-      sofa: '<path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 11a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3h10v-3a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v6H2v-6ZM4 17v2M20 17v2"/>',
-      shirt: '<path d="m8 3 4 2 4-2 5 4-2.5 3.5L16 9v12H8V9l-2.5 1.5L3 7l5-4Z"/>',
-      ruler: '<path d="M16 3 3 16l5 5L21 8l-5-5ZM7.5 11.5l2 2M10.5 8.5l2 2M13.5 5.5l2 2"/>',
-      wrench: '<path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L3 18l3 3 5.9-5.9a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.8-2.8 2.4-2.8Z"/>',
-      coffee: '<path d="M17 8h1.5a3 3 0 0 1 0 6H17M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8ZM6 2v3M10 2v3M14 2v3"/>',
-      store: '<path d="M3 9 4.5 4h15L21 9M3 9a3 3 0 0 0 6 0M9 9a3 3 0 0 0 6 0M15 9a3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-5h4v5"/>',
-      mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-      send: '<path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/>',
-      snowflake: '<path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/><path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/>',
-      rotateCcw: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+      // Wayfinding & controls
+      menu:'M3 5.4h18M3 12h13.5M3 18.6h18',
+      search:lens, zoomIn:lens+'M7.3 10.45h6.3m-3.15-3.15v6.3', zoomOut:lens+'M7.3 10.45h6.3',
+      home:'M3 10.6q0-1.6 1.3-2.65l6-4.8q1.7-1.3 3.4 0l6 4.8q1.3 1.05 1.3 2.65v7.2q0 3.2-3.2 3.2h-3v-5a2.8 2.8 0 0 0-5.6 0v5h-3Q3 21 3 17.8Z',
+      grid:gridTiles, list:'M3 5.5h1M8 5.5h13M3 12h1M8 12h13M3 18.5h1M8 18.5h13',
+      user:ring(12,7.15,4.45)+'M3.8 21.3a8.2 7.2 0 0 1 16.4 0',
+      globe:ring(12,12,9.5)+'M2.5 12h19M12 2.5c-5.6 4-5.6 15 0 19 5.6-4 5.6-15 0-19Z',
+      chevronDown:'M5.7 9 12 15.3 18.3 9', chevronUp:'M5.7 15 12 8.7 18.3 15',
+      chevronLeft:'M15 5.7 8.7 12l6.3 6.3', chevronRight:'M9 5.7l6.3 6.3L9 18.3',
+      arrowRight:'M3 12h17.5m-7-7 7 7-7 7', arrowLeft:'M21 12H3.5m7-7-7 7 7 7',
+      plus:'M4.5 12h15M12 4.5v15', minus:'M4.5 12h15', x:'M5.5 5.5l13 13m0-13-13 13',
+      check:'M3.6 12.3 9 17.7 20.4 6.3',
+      info:ring(12,12,9.5)+'M12 11v5.6M12 7.4v.2',
+      rotateCcw:'M3.2 4.4v5.1h5.1M3.3 9.3a9.1 9.1 0 1 1 .5 6.8',
+      history:'M3 4.5v5h5M3.2 9.2a9.2 9.2 0 1 1 .3 6.6M12 7v5l3.5 2',
+      // Commerce
+      cart:'M1.8 3.5h1.7q1.3 0 1.6 1.45L7 14q.4 2 2.6 2h7.9q1.9 0 2.4-1.8l1.65-6.1q.35-1.4-1.2-1.4H5.5M10 10.7h5.5'+ring(9.1,20.2,1.05)+ring(18.15,20.2,1.05),
+      heart:'M12 21C10.6 21 2.2 14.6 2.2 8.65A5.55 5.55 0 0 1 12 5a5.55 5.55 0 0 1 9.8 3.65C21.8 14.6 13.4 21 12 21Z',
+      scale:'M12 2.3v18.5m-4.5 0h9M4.9 6.1l14.2-1.2M4.9 6.1l-3.2 7.5a3.2 3.2 0 0 0 6.4 0ZM19.1 4.9l-3.2 7.5a3.2 3.2 0 0 0 6.4 0ZM1.7 13.6h6.4m7.8-1.2h6.4',
+      package:'M10.9 2.65q1.1-.55 2.2 0l7 3.55q1 .5 1 1.7v8.25q0 1.15-1.1 1.7l-7 3.55q-1 .5-2 0l-7-3.55q-1.1-.55-1.1-1.7V7.9q0-1.2 1-1.7ZM3.4 6.9l8.6 4.4 8.6-4.4M12 11.3v10M7.6 4.5l8.9 4.55v3.4',
+      truck:'M2 16.5V6.5q0-2 2-2h10v12.9H8.5M14 8h3.7l4 5v4.4h-1.5m-4.8 0H14M3 8.5h5'+ring(6.1,17.4,2.4)+ring(17.8,17.4,2.4),
+      shieldCheck:shieldOuter+'M8.3 11.6l2.5 2.5 5-5',
+      creditCard:cardFace+'M2.4 9.3h19.2M6.1 15h4.2',
+      wallet:'M19.5 8V6.7Q19.5 4 16.8 4H6Q2.5 4 2.5 7.5v9Q2.5 20 6 20h10.8q2.7 0 2.7-2.7V16M3 6.8h15'+boxPath(13,10,8.6,6,2.7)+'M16.4 13h.1',
+      receipt:'M4.5 21.5v-19l2.5 1.4 2.5-1.4L12 3.9l2.5-1.4L17 3.9l2.5-1.4v19L17 20l-2.5 1.5L12 20l-2.5 1.5L7 20ZM8.5 8h7m-7 4h4m-4 4h7',
+      calendar:boxPath(3,4.5,18,16.5,3)+'M7.8 2.3v4.4m8.4-4.4v4.4M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.4h.1m3.9 0h.1',
+      coins:ring(15.7,15.3,5.8)+'M12 4.2c-5.7-3-10 1.1-10 4.3v6.4q0 3 5.1 3.6M2 8.2q1 2.4 5.7 2.4M2 12q1.3 2 4.7 2M15.7 13v4.6',
+      percent:'M4.5 19.5l15-15'+ring(6.4,6.4,2.9)+ring(17.6,17.6,2.9),
+      tagPercent:'M3 5q0-2 2-2h7.5l8.3 8.3a2.2 2.2 0 0 1 0 3.1l-6.4 6.4a2.2 2.2 0 0 1-3.1 0L3 12.5ZM7 7h.1M9.2 14.3l7-2.4M11 10h.25M14 16.2h.25',
+      gift:boxPath(2.5,8,19,4.8,1.4)+'M4.1 13v5.5q0 2.5 2.5 2.5h10.8q2.5 0 2.5-2.5V13M12 21V8C12 .5 4.2 1.6 6 6q.8 2 6 2c0-7.5 7.8-6.4 6-2q-.8 2-6 2',
+      mapPin:pinOuter+ring(12,9.9,2.85),
+      store:'M4 12.5v6Q4 21 6.5 21H17.5Q20 21 20 18.5v-6M2 9l2.2-5q.45-1 1.8-1h12q1.35 0 1.8 1L22 9a3.33 3.33 0 0 1-6.66 0 3.34 3.34 0 0 1-6.68 0A3.33 3.33 0 0 1 2 9ZM9.5 21v-5.7h5V21',
+      gem:'M2 9 6.4 3.8h11.2L22 9 12 21ZM2 9h20M10 4 8 9l4 12 4-12-2-5',
+      zap:'M14.5 2 4.2 13.5h6.4L9.5 22l10.3-11.5h-6.4Z',
+      // Communication, feedback and media
+      share:ring(5,12,2.85)+ring(18.6,5.1,2.85)+ring(18.6,18.9,2.85)+'M7.6 10.7l8.4-4.3M7.6 13.3l8.4 4.3',
+      copy:boxPath(8.2,8.2,13,13,2.8)+'M4.8 15.2q-2 0-2-2.5V5.6q0-2.8 2.8-2.8h7.1q2.5 0 2.5 2',
+      trash:'M3.2 6h17.6m-15.4 0 .9 13q.2 2.3 2.6 2.3h6.2q2.4 0 2.6-2.3l.9-13M9 6V4q0-1.5 1.5-1.5h3Q15 2.5 15 4v2m-5 4 .35 7m3.65-7-.35 7',
+      phone:handset, mail:cardFace+'M3.1 6.3l7.2 5.55q1.7 1.3 3.4 0l7.2-5.55',
+      send:'M3.4 10.4 20 3q1.6-.7.95 1.1l-6.3 16.05q-.6 1.5-1.4.05l-3.05-6.4-6.8-2q-1.7-.55 0-1.4ZM10.2 13.8l5-5',
+      messageSquare:'M8 19.8 2.6 21l1.5-5A9.4 9 0 0 1 12 2.9a9.6 8.9 0 1 1-4 16.9ZM8 11.8h.15m3.8 0h.15m3.8 0h.15',
+      bell:'M5.4 10a6.6 6.6 0 0 1 13.2 0c0 3.4 2 4.4 2 6q0 1.8-2.6 1.8H6Q3.4 17.8 3.4 16c0-1.6 2-2.6 2-6M12 3.4V2m-2.3 18.5q2.3 2.4 4.6 0',
+      thumbUp:boxPath(2.3,10,5,11,1.45)+'M7.3 11 12 3q.6-1 1.7-.5 2.2 1.1 1.3 4.2l-.8 2.6h5q3 0 2.3 3l-1.7 6.4q-.6 2.3-3 2.3h-5.2q-1.6 0-4.3-1.6',
+      star:'M11.1 3a1 1 0 0 1 1.8 0l2.55 5.2 5.65.85a1 1 0 0 1 .55 1.7l-4.1 4.05.96 5.55a1 1 0 0 1-1.46 1.04L12 18.7l-5.05 2.69a1 1 0 0 1-1.46-1.04l.96-5.55-4.1-4.05a1 1 0 0 1 .55-1.7l5.65-.85Z',
+      sparkles:'M10.2 4.1Q11.5 11.8 18 13q-6.5 1.2-7.8 8.7Q8.9 14.2 2.4 13q6.5-1.2 7.8-8.9ZM18.4 2v6.2m-3.1-3.1h6.2',
+      eye:'M2 12q3.6-7.1 10-7.1T22 12q-3.6 7.1-10 7.1T2 12Z'+ring(12,12,3.15),
+      book:'M12 6Q8.6 3.3 2.5 4.3v15q5.8-1.2 9.5 1.1 3.7-2.3 9.5-1.1v-15Q15.4 3.3 12 6Zm0 0v14.4',
+      library:'M3 3v18M7 6v15m4-17v17m4.2-16.5L21 21',
+      bookmark:'M5.1 5.6q0-3 3-3h7.8q3 0 3 3v15.8L12 17l-6.9 4.4Z',
+      headphones:'M3 15.4V12a9 9 0 0 1 18 0v3.4'+boxPath(3,12,5.3,8.7,2.4)+boxPath(15.7,12,5.3,8.7,2.4),
+      play:'M6.5 5.1q0-2.1 1.85-1.05l11.1 6.9q1.75 1.05 0 2.1l-11.1 6.9Q6.5 21 6.5 18.9Z',
+      pause:boxPath(5,4,4.2,16,1.4)+boxPath(14.8,4,4.2,16,1.4),
+      maximize:'M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4',
+      camera:'M2.2 10Q2.2 7 5 7h2l1.6-3h6.8L17 7h2q2.8 0 2.8 3v7.5q0 3-3 3H5.2q-3 0-3-3Z'+ring(12,13.3,3.65),
+      pen:'M3.1 21l1-5 12.6-12.6q1.5-1.5 3 0l1 1q1.5 1.5 0 3L8.1 20ZM14 6l4 4',
+      // Catalog
+      smartphone:boxPath(5.3,2,13.4,20,3.25)+'M10.5 5h3m-2.8 13.9h2.6',
+      tablet:boxPath(3.8,2.5,16.4,19,2.75)+'M10.2 18.5h3.6',
+      desktop:boxPath(2,3.4,20,14.2,2.7)+'M12 17.6v3.2M7.5 21h9',
+      laptop:'M4 16V6.6Q4 4 6.6 4h10.8Q20 4 20 6.6V16M2 16h20v.9q0 3-3 3H5q-3 0-3-3Z',
+      tv:boxPath(2,4,20,14.5,2.4)+'M7 18.5l-2 2.4m12-2.4 2 2.4',
+      keyboard:boxPath(1.8,5,20.4,14,2.75)+'M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12.3h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8.3 15.6h7.4',
+      appliance:boxPath(4,2,16,20,2.6)+ring(12,13.6,5.1)+'M7.8 5.5h.1m3.1 0h.1',
+      wind:'M3 8h9a2.7 2.7 0 1 0-2.7-2.7M2 12h16.5a3 3 0 1 0-3-3M5 16h7a2.8 2.8 0 1 1-2.8 2.8',
+      plug:'M8.5 2.5v5.2m7-5.2v5.2M5 8h14M6.7 8v4a5.3 5.3 0 0 0 10.6 0V8M12 17.3v4.2',
+      baby:'M3.3 10a8.9 8.9 0 0 1 17.4 0q3.1 2 0 4.4a9 9 0 0 1-17.4 0q-3.1-2.4 0-4.4ZM13 3q-4 4 1 4M8.3 11.4v1m7.4-1v1M10 16q2 2 4 0',
+      heartPulse:'M3.6 14.4C-1.8 5.8 7.4-.8 12 5.6c4.6-6.4 13.8.2 8.4 8.8M6.7 17.2 12 21.5l5.3-4.3M6 12.5h3l1.8-4.2 2.5 7 1.5-2.8H18',
+      dumbbell:'M2 10v4m20-4v4M8 12h8'+boxPath(4.3,5,3.7,14,1.7)+boxPath(16,5,3.7,14,1.7),
+      car:'M4 10 6 5.5Q6.6 4 8.5 4h7q1.9 0 2.5 1.5l2 4M3.6 17v3m16.8-3v3M6 13.6h1.6m8.8 0H18'+boxPath(2.4,10,19.2,7.6,2.6),
+      utensils:'M3 2.8v6a3.5 3.5 0 0 0 7 0v-6M6.5 3v18M19.4 21V2.8q-5.5 3-5.5 11h5.5',
+      sofa:'M4.4 10V7.5Q4.4 4 8 4h8q3.6 0 3.6 3.5V10M5 19v2m14-2v2M2 12.2a2.4 2.4 0 0 1 4.8 0v2.1h10.4v-2.1a2.4 2.4 0 0 1 4.8 0v4.2q0 2.6-2.6 2.6H4.6Q2 19 2 16.4Z',
+      shirt:'M8.3 3a3.7 3.7 0 0 0 7.4 0L22 6.3l-2.1 5.4-2.6-1V21H6.7V10.7l-2.6 1L2 6.3Z',
+      ruler:'M2 15.9 15.9 2 22 8.1 8.1 22ZM6 12l2.5 2.5M9.4 8.6l1.7 1.7M13 5l2.5 2.5',
+      wrench:'M13.6 14 7 20.6A2.6 2.6 0 0 1 3.4 17l6.6-6.6a6.3 6.3 0 0 1 7.8-7.6l-4.1 4.1 3.4 3.4 4.1-4.1a6.3 6.3 0 0 1-7.6 7.8Z',
+      coffee:'M3 8h14v6a7 7 0 0 1-14 0Zm14 1h1.6a3.1 3.1 0 0 1 0 6.2H17M6 2.5v2m4-2v2m4-2v2',
+      snowflake:'M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.8 3-2.8m-6 17 3-2.8 3 2.8M3 10.4l4-1.3-.9-4M21 13.6l-4 1.3.9 4M3 13.6l4 1.3-.9 4M21 10.4l-4-1.3.9-4'
     };
 
-    function ico(name, cls = 'w-4 h-4', fill = 'none') {
-      const body = ICONS[name] || '';
-      return `<svg class="${cls} shrink-0" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    const SOLID_ICONS = {
+      home:ICONS.home, grid:gridTiles, heart:ICONS.heart, star:ICONS.star,
+      play:ICONS.play, pause:ICONS.pause, phone:handset,
+      cart:'M2 2.8h1.8q1.9 0 2.3 2l.2 1h14q2.1 0 1.6 2l-1.75 6.6q-.6 2.2-3 2.2H9.4q-2.6 0-3.1-2.4L4.2 5.3q-.1-.6-.7-.6H2a.95.95 0 0 1 0-1.9Z'+boxPath(9.2,9.6,7.4,1.9,.95)+ring(9.1,20,1.85)+ring(18,20,1.85),
+      user:ring(12,7,5.1)+'M3 20q.4-6.3 9-6.3t9 6.3q0 1.5-1.5 1.5h-15Q3 21.5 3 20Z',
+      mapPin:pinOuter+ring(12,9.9,3.05),
+      shieldCheck:shieldOuter+'M7 11.7l1.6-1.6 2.3 2.3 4.8-4.8 1.6 1.6-6.4 6.4Z',
+      creditCard:boxPath(1.5,4,21,16,3.8)+boxPath(1.5,8,21,2,0)+boxPath(5.1,14,5.3,1.9,.95),
+      wallet:'M20.6 8H16a5 5 0 0 0 0 10h4.35Q20 21 16.5 21H6Q2 21 2 17V7q0-4 4-4h10.5q4.1 0 4.1 5Z'+boxPath(5.3,7,1.7,10,.85)+boxPath(13,10,9,6,2.7)+ring(16.5,13,1.25),
+      gift:'M2 7q0-4.8 4.8-4.8H11v5.1C7 3.4 3.3 7.8 7.2 11H2ZM22 7q0-4.8-4.8-4.8H13v5.1c4-3.9 7.7.5 3.8 3.7H22ZM2 13h6.4l-2 2a.9.9 0 0 0 1.3 1.3l3.3-3.2v8.7H6.8Q2 21.8 2 17ZM22 13h-6.4l2 2a.9.9 0 0 1-1.3 1.3L13 13.1v8.7h4.2Q22 21.8 22 17ZM10.9 11Q6.3 11 7.8 8.5q1.6-1.4 3.1 2.5ZM13.1 11q4.6 0 3.1-2.5-1.6-1.4-3.1 2.5Z',
+      store:'M2 9l2-4.9Q4.7 2.5 6.5 2.5h11q1.8 0 2.5 1.6L22 9q0 5-5 2l-1.6-1.4q-3.4 4.3-6.8 0L7 11Q2 14 2 9ZM4 13.9q2.8.4 4.5-1.5 3.5 2.9 7 0 1.7 1.9 4.5 1.5v5q0 2.6-2.6 2.6h-3.2V16H9.8v5.5H6.6Q4 21.5 4 18.9Z',
+      truck:'M1.5 6q0-2.5 2.5-2.5h9v12.9H9.7a4 4 0 0 0-7.75 0H1.5ZM15 7h3.2q1 0 1.5.9l2.5 4v4.5h-.6q-1.7-4.6-6.6-2.1ZM16.6 9v3h3.6l-2-3Z'+boxPath(4.2,7,5.9,1.8,.9)+ring(5.85,17.9,2.55)+ring(17.85,17.9,2.55),
+      headphones:'M2 12a10 10 0 0 1 20 0v5.2q0 4.3-4.3 4.3h-.4q-2.6 0-2.6-2.6v-5q0-2.6 2.6-2.6h2.4a7.75 7.75 0 0 0-15.4 0h2.4q2.6 0 2.6 2.6v5q0 2.6-2.6 2.6h-.4Q2 21.5 2 17.2Z',
+      library:'M2.5 3h3v18h-3ZM7.3 6h2.4v15H7.3ZM11.5 3h2.4v18h-2.4ZM15 5l2.8-.8 4.6 16.2-2.8.8Z',
+      smartphone:boxPath(5,1.8,14,20.4,3.2)+boxPath(9.4,18.1,5.2,1.7,.85)
+    };
+    function ico(name, cls = 'w-4 h-4', fill = 'none', solid = false) {
+      const isSolid = !!SOLID_ICONS[name] && (solid || fill !== 'none' || name === 'play' || name === 'pause');
+      const path = isSolid ? SOLID_ICONS[name] : ICONS[name];
+      if (!path) return '';
+      const small = /\bw-(?:3|4|\[1[2-6]px\])(?:\.5)?(?:\s|$)/.test(cls);
+      const paint = isSolid
+        ? `fill="${fill === 'none' ? 'currentColor' : fill}" stroke="none" fill-rule="evenodd"`
+        : `fill="none" stroke="currentColor" stroke-width="${small ? 1.95 : 1.8}" stroke-linecap="round" stroke-linejoin="round"`;
+      return `<svg class="ui-icon ${cls} shrink-0" data-icon="${name}" viewBox="0 0 24 24" ${paint} aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
     }
+    function featureIcon(name) {
+      return ico(name,'feature-symbol','none',true);
+    }
+
+    document.querySelectorAll('[data-ui-mark]').forEach(slot => {
+      slot.outerHTML = ico(slot.dataset.uiMark,slot.className);
+    });
 
     // -------------------------------------------------------------------------
     // 2. MAHSULOTLAR BAZASI (3 TA TURLI KATEGORIYA)
@@ -4225,7 +4285,7 @@
                   ${wishCount > 0 ? `<span class="absolute top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full wish-badge text-[10px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
                 </button>
                 <button onclick="openCartPage()" aria-label="Savatcha" aria-current="${state.page==='cart'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'cart' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF]'} flex flex-col items-center gap-1 text-xs font-semibold transition-colors">
-                  ${ico('cart', 'w-[22px] h-[22px]')}
+                  ${ico('cart', 'w-[22px] h-[22px]', 'none', state.page==='cart')}
                   <span>Savatcha</span>
                   ${cartCount > 0 ? `<span class="absolute top-0.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#006BFF] text-white text-[10px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
                 </button>
@@ -4252,7 +4312,7 @@
                 </button>
 
                 ${state.profileMenuOpen ? `
-                  <div onclick="event.stopPropagation()" class="lb-enter absolute right-0 top-[calc(100%+8px)] z-50 w-60 bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-2">
+                  <div onclick="event.stopPropagation()" class="profile-actions lb-enter absolute right-0 top-[calc(100%+8px)] z-50 w-60 bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-2">
                     <div class="px-3 py-2.5 rounded-xl ${isInvestor ? 'tn-teal' : 'tn-neutral'} mb-1.5">
                       <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
                         <span>Jasur</span>
@@ -4261,7 +4321,7 @@
                       <div class="text-[11px] ${isInvestor ? 'text-[#007C7C] font-semibold' : hasPlus() ? 'pl-accent font-semibold' : 'text-[#64748B]'} mt-0.5">${isInvestor ? pl('Investor · Plus faol','Инвестор · Plus активен') : hasPlus() ? pl('Asaxiy Plus faol','Asaxiy Plus активен') : pl('Shaxsiy kabinet','Личный кабинет')}</div>
                     </div>
                     <button onclick="openPlus()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
-                      ${plusBadge(16, true)}<span>Asaxiy Plus</span>
+                      ${plusBadge(19, true)}<span>Asaxiy Plus</span>
                       <span class="pl-status-tag ${isInvestor ? 'text-[#007C7C]' : 'pl-accent'}">${isInvestor ? pl('Bepul','Бесплатно') : hasPlus() ? pl('Faol','Активен') : pl('Ulanish','Подключить')}</span>
                     </button>
                     <button onclick="openInvestModal(); state.profileMenuOpen=false;" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
@@ -4270,12 +4330,12 @@
                     <button onclick="showToast('Mening buyurtmalarim va trek'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('package', 'w-4 h-4 text-[#64748B]')}<span>Buyurtmalarim (Trek)</span>
                     </button>
-                    <button class="view-account" onclick="showPersonal(true)">${ico('eye')}${viewedLabel()}</button>
+                    <button class="view-account" onclick="showPersonal(true)">${ico('history','w-5 h-5')}${viewedLabel()}</button>
                     <button onclick="openShelf()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('library', 'w-4 h-4 text-[#64748B]')}<span>Kutubxonam</span>
                     </button>
                     <button onclick="showToast('Muddatli to‘lov jadvali va to‘lovlar'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
-                      ${ico('creditCard', 'w-4 h-4 text-[#64748B]')}<span>To‘lovlarim</span>
+                      ${ico('receipt', 'w-5 h-5')}<span>To‘lovlarim</span>
                     </button>
                   </div>
                 ` : ''}
@@ -7273,22 +7333,22 @@
       const isMobile = isCompactMobile();
       const pillars = [
         {
-          iconSrc: 'assets/footer-icons/market.svg',
+          icon: 'store',
           title: 'Endi bozorga borishga hojat yo‘q',
           sub: 'Bizda qulay narxlar va uyga yetkazib berish mavjud',
         },
         {
-          iconSrc: 'assets/footer-icons/fast-delivery.svg',
+          icon: 'truck',
           title: 'Tez yetkazib berish',
           sub: 'Bizning xizmatimiz sizni ajablantiradi',
         },
         {
-          iconSrc: 'assets/footer-icons/card.svg',
+          icon: 'creditCard',
           title: 'Bo‘lib to‘lash',
           sub: 'Shartlar va muddatlar mahsulot sahifasida',
         },
         {
-          iconSrc: 'assets/footer-icons/return.svg',
+          icon: 'shieldCheck',
           title: 'Asaxiy kafolati',
           sub: 'Ishonchli sifat va nosozlik yuzaga kelganda yordam.',
         },
@@ -7380,9 +7440,7 @@
               <div class="bg-white ${isMobile ? 'rounded-2xl divide-y divide-[#EEF2F6]' : 'rounded-[20px] px-9 py-8 grid grid-cols-2 lg:grid-cols-[1.18fr_0.94fr_0.92fr_0.96fr] gap-7 shadow-[0_12px_36px_-8px_rgba(255,255,255,0.22),0_20px_48px_-20px_rgba(3,30,85,0.24)]'}">
                 ${pillars.map(p => `
                   <div class="${isMobile ? 'p-3.5 flex items-center gap-3.5' : 'flex items-center gap-4'}">
-                    <span class="${isMobile ? 'w-11 h-9' : 'w-[54px] h-[44px]'} flex items-center justify-center shrink-0">
-                      <img src="${p.iconSrc}" alt="" loading="lazy" class="max-w-full max-h-full object-contain select-none" />
-                    </span>
+                    <span class="feature-tile ${isMobile?'compact':''}">${featureIcon(p.icon)}</span>
                     <div class="min-w-0">
                       <div class="${isMobile ? 'text-[13.5px]' : 'text-[15.5px]'} font-bold text-[#0F172A] leading-snug tracking-[-0.01em]">${p.title}</div>
                       <p class="${isMobile ? 'text-[12px]' : 'text-[13.5px]'} text-[#64748B] leading-[1.45] mt-1">${p.sub}</p>
@@ -7616,16 +7674,16 @@
         <nav data-thumb-nav aria-label="${pl('Mobil navigatsiya','Мобильная навигация')}" class="${posCls} bg-white/96 backdrop-blur-md border-t border-[#E6EAF0] px-1 pt-1.5 pb-2 shadow-[0_-6px_20px_-14px_rgba(15,23,42,0.16)]">
           <div class="grid grid-cols-5">
             <button type="button" aria-current="${isHome?'page':'false'}" onclick="openHomePage()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isHome ? 'text-[#006BFF]' : 'text-[#64748B]'}">
-              ${ico('home', 'w-[21px] h-[21px]')}
+              ${ico('home', 'w-[21px] h-[21px]', 'none', isHome)}
               <span>Asosiy</span>
             </button>
             <button type="button" aria-current="${isCat?'page':'false'}" onclick="openMobileCatalog()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCat ? 'text-[#006BFF]' : 'text-[#64748B]'}">
-              ${ico('grid', 'w-[21px] h-[21px]')}
+              ${ico('grid', 'w-[21px] h-[21px]', 'none', isCat)}
               <span>Katalog</span>
             </button>
             <button type="button" aria-current="${isCart?'page':'false'}" onclick="openCartPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCart ? 'text-[#006BFF]' : 'text-[#64748B]'}">
               <span class="relative">
-                ${ico('cart', 'w-[21px] h-[21px]')}
+                ${ico('cart', 'w-[21px] h-[21px]', 'none', isCart)}
                 ${cartCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
               </span>
               <span>Savatcha</span>
@@ -7695,7 +7753,7 @@
                   <div class="flex-1 min-w-0">
                     <div class="text-xs font-extrabold text-[#0F172A] truncate">${activeCat.promo.title}</div>
                     <p class="text-[11px] text-[#64748B] line-clamp-2 mt-0.5">${activeCat.promo.desc}</p>
-                    <button type="button" onclick="selectMobileCatalogProduct('${activeCat.promo.prod}')" class="mt-1.5 text-xs font-bold text-[#006BFF]">Ko‘rish →</button>
+                    <button type="button" onclick="selectMobileCatalogProduct('${activeCat.promo.prod}')" class="mt-1.5 text-xs font-bold text-[#006BFF]">Ko‘rish ${ico('arrowRight','inline-arrow')}</button>
                   </div>
                 </div>
               </div>
@@ -7796,7 +7854,7 @@
       const saved = state.wishlist.has(i.id);
       const qty = state.cart.find(c => c.key === i.id)?.qty;
       return `<main style="max-width:1040px;margin:auto;padding:20px 16px">
-        <button class="text-[#006BFF] font-semibold mb-4" onclick="openHomePage()">← ${pl('Bosh sahifa','Главная')}</button>
+        <button class="text-[#006BFF] font-semibold mb-4" onclick="openHomePage()">${ico('arrowLeft','inline-arrow')} ${pl('Bosh sahifa','Главная')}</button>
         <div class="bg-white rounded-2xl grid gap-5 p-5" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:center">
           <img src="${i.images[0]}" alt="${i.title}" class="w-full object-contain" style="height:min(40vh,380px)">
           <section class="space-y-4">
@@ -7924,18 +7982,18 @@
       if(state.profileMenuOpen){state.profileMenuOpen=false;renderApp()}
       const dialog=profileDialog();
       dialog.classList.toggle('small',isCompactMobile());
-      const action=(icon,label,fn)=>`<button class="account-link" onclick="profileDialog().close();${fn}">${ico(icon,'w-5 h-5')}${label}${plArrow()}</button>`;
+      const action=(icon,label,fn)=>`<button class="account-link" onclick="profileDialog().close();${fn}">${icon==='plus'?plusBadge(20,true):ico(icon,'w-5 h-5')}${label}${plArrow()}</button>`;
       dialog.innerHTML=`<header><h2 id="personal-title">${historyView?viewedLabel():pl('Kabinet','Кабинет')}</h2>
         <button aria-label="${pl('Yopish','Закрыть')}" onclick="profileDialog().close()">${ico('x','w-5 h-5')}</button></header>
         ${historyView?`<p>${pl('Oxirgi 10 ta mahsulot shu brauzerda saqlanadi. Tavsiyalar so‘nggi 5 ta mahsulotga asoslanadi. O‘chirsangiz, tarix ham tozalanadi.','В этом браузере сохраняются последние 10 товаров. Рекомендации основаны на последних пяти. Отключение очистит историю.')}</p>
           <label><input type="checkbox" ${visits.enabled?'checked':''} onchange="changeHistory('toggle')">${pl('Tarix va tavsiyalar','История и рекомендации')}</label>
           ${visits.list.length?`<button class="visit-clear" onclick="changeHistory('clear')">${pl('Tarixni tozalash','Очистить историю')}</button>${visitCards()}`:`<p>${pl('Ko‘rish tarixi bo‘sh','История пуста')}</p>`}`:
         `<strong>Jasur · ${hasPlus()?'Plus · '+plInfo():pl('Oddiy xaridor','Покупатель')}</strong>
-          ${action('user','Asaxiy Plus','openPlus()')}
+          ${action('plus','Asaxiy Plus','openPlus()')}
           ${action('gem','Asaxiy Invest','openInvestModal()')}
           ${action('library',shelfName(),'openShelf()')}
           ${action('scale',pl('Taqqoslash','Сравнение'),'openComparePage()')}
-          <button class="account-link" onclick="showPersonal(true)">${ico('eye','w-5 h-5')}${viewedLabel()}${plArrow()}</button>`}`;
+          <button class="account-link" onclick="showPersonal(true)">${ico('history','w-5 h-5')}${viewedLabel()}${plArrow()}</button>`}`;
       if(!dialog.open)dialog.showModal();
       dialog.scrollTop=0;
     }
@@ -8840,7 +8898,7 @@
       const filtered=category!=='all'||sale||stock;
       const recommended=HOME_CATALOG.filter(i=>!i.outOfStock).sort(sorts.popular).slice(0,4);
       return `<main class="find-page ${isCompactMobile()?'narrow':''}">
-        <button class="find-home" onclick="openHomePage()">← ${pl('Bosh sahifa','Главная')}</button>
+        <button class="find-home" onclick="openHomePage()">${ico('arrowLeft','inline-arrow')} ${pl('Bosh sahifa','Главная')}</button>
         <h1>${query?'«'+safeQuery(query)+'»':pl('Katalog','Каталог')}</h1>
         ${hits[0]?.corrected?`<p>${pl('Aniq moslik yo‘q. Yaqin natijalar ko‘rsatildi.','Точных совпадений нет. Показаны похожие товары.')}</p>`:''}
         <div class="find-cats">${Object.entries(searchCategories).map(([id,name])=>{
@@ -9590,14 +9648,14 @@
             </div>
           </li>
           <li class="flex items-center gap-3 py-3.5">
-            <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF8F7] text-[#007C7C]">${ico('truck', 'h-5 w-5')}</span>
+            <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF8F7] text-[#007C7C]">${featureIcon('truck')}</span>
             <div>
               <p class="text-[15px] font-bold leading-snug">Bepul yetkazib berish</p>
               <p class="mt-0.5 text-sm leading-snug text-[#475569]">Jismoniy mahsulotlar uchun</p>
             </div>
           </li>
           <li class="flex items-center gap-3 py-3.5">
-            <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF8F7] text-[#007C7C]">${ico('percent', 'h-5 w-5')}</span>
+            <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF8F7] text-[#007C7C]">${ico('calendar', 'h-5 w-5')}</span>
             <div>
               <p class="text-[15px] font-bold leading-snug">Imtiyozli bo‘lib to‘lash</p>
               <p class="mt-0.5 text-sm leading-snug text-[#475569]">3, 6 yoki 12 oyga pasaytirilgan ustama</p>

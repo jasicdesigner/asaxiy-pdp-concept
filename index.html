@@ -14,6 +14,7 @@
 
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=7" />
+  <link rel="stylesheet" href="assets/account.css?v=1" />
   <script src="assets/icons/asaxiy-icons.js?v=689d7b621e"></script>
   <script src="assets/plus/plus.js?v=28"></script>
   <script src="assets/catalog-extra.js?v=1"></script>
@@ -1794,7 +1795,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.58</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.59</span>
       </div>
 
       <div class="demo-controls">
@@ -5311,47 +5312,7 @@
                     <span class="hdr-act-label">${state.isLoggedIn ? state.userName : pl('Kirish','Войти')}</span>
                   </button>
 
-                  ${state.isLoggedIn ? `
-                    <div onclick="event.stopPropagation()" class="hdr-profile-hover-menu profile-actions w-60 bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-2">
-                      <button type="button" onclick="openAccountPage('overview')" class="hdr-profile-head-btn ${isInvestor ? 'tn-teal is-investor' : 'tn-neutral'}">
-                        <span class="min-w-0">
-                          <span class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
-                            <span class="truncate">${state.userName}</span>
-                            ${isInvestor ? HAVASKOR_MEDALLION(15) : ''}
-                          </span>
-                          <span class="block text-[11px] ${isInvestor ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'} mt-0.5 truncate">${isInvestor ? pl('Investor · Havaskor','Инвестор · Любитель') : (state.restockPhone || '+998 90 123 45 67')}</span>
-                        </span>
-                        ${ico('chevronRight', 'w-4 h-4 text-[#64748B] shrink-0')}
-                      </button>
-                      <button type="button" onclick="openPlus()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
-                        ${plusBadge(19, true)}<span>Asaxiy Plus</span>
-                        <span class="pl-status-tag ${isInvestor ? 'text-[#007C7C]' : 'pl-accent'}">${isInvestor ? pl('Bepul','Бесплатно') : hasPlus() ? pl('Faol','Активен') : pl('Ulanish','Подключить')}</span>
-                      </button>
-                      <button type="button" onclick="openAccountPage('orders')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
-                        ${ico('package', 'w-[18px] h-[18px] text-[#64748B]')}<span>${pl('Buyurtmalarim (Trek)','Мои заказы (Трек)')}</span>
-                      </button>
-                      <button type="button" class="view-account" onclick="showPersonal(true)">${ico('history','w-[18px] h-[18px]')}${viewedLabel()}</button>
-                      <button type="button" onclick="openShelf()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
-                        ${ico('library', 'w-[18px] h-[18px] text-[#64748B]')}<span>${pl('Kutubxonam','Моя библиотека')}</span>
-                      </button>
-                      <button type="button" onclick="openAccountPage('payments')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
-                        ${ico('receipt', 'w-[18px] h-[18px] text-[#64748B]')}<span>${pl('To‘lovlarim','Мои платежи')}</span>
-                      </button>
-                      <div class="my-1.5 border-t border-[#EEF2F6]"></div>
-                      <button type="button" onclick="logoutAccount()" class="acct-logout-btn">
-                        ${ico('logOut', 'w-[18px] h-[18px]')}<span>${pl('Chiqish','Выйти')}</span>
-                      </button>
-                    </div>
-                  ` : `
-                    <div onclick="event.stopPropagation()" class="hdr-profile-hover-menu hdr-login-pop bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-4">
-                      <div class="text-sm font-bold text-[#0F172A]">${pl('Akkauntga kirish','Войти в аккаунт')}</div>
-                      <p class="text-[11.5px] text-[#64748B] mt-1 leading-relaxed">${pl('Buyurtmalar va bonuslarni boshqarish uchun kiring','Войдите, чтобы управлять заказами и бонусами')}</p>
-                      <form onsubmit="event.preventDefault(); loginAccount();" class="mt-3 space-y-2.5">
-                        <input type="tel" value="${state.restockPhone || '+998 90 123 45 67'}" aria-label="${pl('Telefon raqami','Номер телефона')}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-xs font-medium text-[#0F172A]" />
-                        <button type="submit" class="w-full h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-xs font-bold transition-colors">${pl('Kirish','Войти')}</button>
-                      </form>
-                    </div>
-                  `}
+                  ${typeof renderProfileHoverMenu === 'function' ? renderProfileHoverMenu() : ''}
                 ` : `
                   <button type="button" onclick="event.stopPropagation(); handleProfileTrigger()" aria-label="${state.isLoggedIn ? state.userName : pl('Kirish','Войти')}" aria-current="${state.page==='account'?'page':'false'}" class="hdr-profile-btn is-mobile ${state.isLoggedIn ? (isInvestor ? 'is-investor' : hasPlus() ? 'is-plus' : '') : ''}">
                     ${state.isLoggedIn
@@ -9746,323 +9707,6 @@
       state.accountTab = tab;
       renderApp();
     }
-    function saveAccountProfile(e) {
-      e.preventDefault();
-      const nameVal = document.getElementById('acct-inp-name')?.value?.trim();
-      const phoneVal = document.getElementById('acct-inp-phone')?.value?.trim();
-      const emailVal = document.getElementById('acct-inp-email')?.value?.trim();
-      const addrVal = document.getElementById('acct-inp-addr')?.value?.trim();
-      if (nameVal) state.userName = nameVal;
-      if (phoneVal) state.restockPhone = phoneVal;
-      if (emailVal) state.userEmail = emailVal;
-      if (addrVal) state.userAddress = addrVal;
-      renderApp();
-      showToast(pl('Shaxsiy ma’lumotlar saqlandi', 'Личные данные сохранены'));
-    }
-
-    function renderAccountPage() {
-      const isMobile = isCompactMobile();
-      const isInvestor = state.userMode === 'investor';
-      const tab = state.accountTab || 'overview';
-      const wishCount = state.wishlist.size;
-      const viewedCount = visits.list.length;
-      const phone = state.restockPhone || '+998 90 123 45 67';
-      const defaultAddrUz = 'Toshkent sh., Chilonzor tumani, 7-mavze, 18-uy';
-      const displayAddress = state.userAddress === defaultAddrUz
-        ? pl(defaultAddrUz, 'г. Ташкент, Чиланзарский район, 7-квартал, дом 18')
-        : state.userAddress;
-
-      const navItems = [
-        { id: 'overview', icon: 'user', label: pl('Asosiy', 'Обзор') },
-        { id: 'orders', icon: 'package', label: pl('Buyurtmalarim', 'Мои заказы'), badge: '2' },
-        { id: 'payments', icon: 'receipt', label: pl('To‘lovlarim', 'Мои платежи') },
-        { id: 'profile', icon: 'pen', label: pl('Shaxsiy ma’lumotlar', 'Личные данные') },
-      ];
-
-      const overviewPanel = `
-        <div class="space-y-5">
-          <!-- KPI kartochkalar -->
-          <div class="acct-kpi-grid">
-            <button type="button" onclick="setAccountTab('orders')" class="surface-card-interactive rounded-2xl p-4 text-left flex flex-col gap-2">
-              <span class="w-10 h-10 rounded-xl tn-blue text-[#006BFF] flex items-center justify-center">${ico('package', 'w-5 h-5')}</span>
-              <div>
-                <div class="text-xl font-extrabold text-[#0F172A] leading-tight">2</div>
-                <div class="text-xs text-[#64748B] mt-0.5">${pl('Buyurtmalarim', 'Мои заказы')}</div>
-              </div>
-            </button>
-            <button type="button" onclick="openWishlistPage()" class="surface-card-interactive rounded-2xl p-4 text-left flex flex-col gap-2">
-              <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#FFF0F6;color:#E0005E">${ico('heart', 'w-5 h-5')}</span>
-              <div>
-                <div class="text-xl font-extrabold text-[#0F172A] leading-tight">${wishCount}</div>
-                <div class="text-xs text-[#64748B] mt-0.5">${pl('Sevimlilar', 'Избранное')}</div>
-              </div>
-            </button>
-            <button type="button" onclick="openShelf()" class="surface-card-interactive rounded-2xl p-4 text-left flex flex-col gap-2">
-              <span class="w-10 h-10 rounded-xl tn-neutral text-[#0F172A] flex items-center justify-center">${ico('library', 'w-5 h-5')}</span>
-              <div>
-                <div class="text-xl font-extrabold text-[#0F172A] leading-tight">2</div>
-                <div class="text-xs text-[#64748B] mt-0.5">${pl('Kutubxonam', 'Моя библиотека')}</div>
-              </div>
-            </button>
-            <button type="button" onclick="openPlus()" class="surface-card-interactive rounded-2xl p-4 text-left flex flex-col gap-2">
-              <span class="w-10 h-10 rounded-xl tn-plus flex items-center justify-center">${plusBadge(22, true)}</span>
-              <div>
-                <div class="text-sm font-extrabold ${isInvestor ? 'text-[#007C7C]' : hasPlus() ? 'pl-accent' : 'text-[#0F172A]'} leading-tight pt-1">${isInvestor ? pl('Bepul (Investor)', 'Бесплатно') : hasPlus() ? pl('Faol', 'Активен') : pl('Ulanish', 'Подключить')}</div>
-                <div class="text-xs text-[#64748B] mt-0.5">Asaxiy Plus</div>
-              </div>
-            </button>
-          </div>
-
-          <!-- Faol buyurtma treki -->
-          <section class="surface-card rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between gap-3 flex-wrap">
-              <div>
-                <div class="text-xs font-semibold text-[#64748B]">${pl('Faol buyurtma', 'Активный заказ')} · #ASX-84921</div>
-                <h2 class="text-base font-extrabold text-[#0F172A] mt-0.5">${pl('Kuryer yetkazib bermoqda · Ertaga 14:00–18:00', 'Курьер в пути · Завтра 14:00–18:00')}</h2>
-              </div>
-              <span class="px-3 py-1 rounded-full tn-teal text-xs font-bold text-[#007C7C]">${pl('Yo‘lda', 'В пути')}</span>
-            </div>
-            <div class="acct-step-bar" aria-hidden="true">
-              <span class="acct-step-pill is-done"></span>
-              <span class="acct-step-pill is-now"></span>
-              <span class="acct-step-pill"></span>
-            </div>
-            <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl tn-neutral flex-wrap">
-              <div class="flex items-center gap-3 min-w-0">
-                <img src="images/iphone-burgundy-0.webp" alt="Apple iPhone 18 Pro" class="w-12 h-12 rounded-xl bg-white p-1 object-contain shrink-0" />
-                <div class="min-w-0">
-                  <div class="text-sm font-bold text-[#0F172A] truncate">Apple iPhone 18 Pro 256 GB Burgundy</div>
-                  <div class="text-xs text-[#64748B] mt-0.5">1 ${pl('dona', 'шт.')} · ${formatPrice(20209000)}</div>
-                </div>
-              </div>
-              <button type="button" onclick="setAccountTab('orders')" class="h-9 px-4 rounded-xl tn-blue tn-blue-hover text-xs font-bold text-[#006BFF] shrink-0 transition-colors">
-                ${pl('Batafsil', 'Подробнее')}
-              </button>
-            </div>
-          </section>
-
-          <!-- Shaxsiy ma’lumotlar va manzil qisqacha -->
-          <section class="surface-card rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between gap-3">
-              <h2 class="text-base font-extrabold text-[#0F172A]">${pl('Shaxsiy ma’lumotlar va manzil', 'Личные данные и адрес')}</h2>
-              <button type="button" onclick="setAccountTab('profile')" class="text-xs font-bold text-[#006BFF] hover:underline">${pl('Tahrirlash', 'Изменить')}</button>
-            </div>
-            <div class="acct-info-grid">
-              <div class="p-3.5 rounded-xl tn-neutral">
-                <div class="text-[11px] font-semibold text-[#64748B]">${pl('Ism va telefon', 'Имя и телефон')}</div>
-                <div class="text-sm font-bold text-[#0F172A] mt-1">${state.userName}</div>
-                <div class="text-xs text-[#475569] mt-0.5">${phone}</div>
-              </div>
-              <div class="p-3.5 rounded-xl tn-neutral">
-                <div class="text-[11px] font-semibold text-[#64748B]">${pl('Asosiy yetkazib berish manzili', 'Основной адрес доставки')}</div>
-                <div class="text-sm font-bold text-[#0F172A] mt-1">${state.selectedCity}</div>
-                <div class="text-xs text-[#475569] mt-0.5">${displayAddress}</div>
-              </div>
-            </div>
-          </section>
-        </div>`;
-
-      const ordersPanel = `
-        <div class="space-y-4">
-          <div class="surface-card rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between gap-3 flex-wrap">
-              <div>
-                <div class="text-sm font-extrabold text-[#0F172A]">${pl('Buyurtma', 'Заказ')} #ASX-84921</div>
-                <div class="text-xs text-[#64748B] mt-0.5">${pl('21-dekabr · Kuryer orqali yetkazish', '21 декабря · Курьерская доставка')}</div>
-              </div>
-              <span class="px-3 py-1 rounded-full tn-teal text-xs font-bold text-[#007C7C]">${pl('Kuryerda · Yo‘lda', 'У курьера · В пути')}</span>
-            </div>
-            <div class="acct-step-bar">
-              <span class="acct-step-pill is-done"></span>
-              <span class="acct-step-pill is-now"></span>
-              <span class="acct-step-pill"></span>
-            </div>
-            <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl tn-neutral flex-wrap">
-              <div class="flex items-center gap-3 min-w-0">
-                <img src="images/iphone-burgundy-0.webp" alt="Apple iPhone 18 Pro" class="w-14 h-14 rounded-xl bg-white p-1.5 object-contain shrink-0" />
-                <div class="min-w-0">
-                  <div class="text-sm font-bold text-[#0F172A]">Apple iPhone 18 Pro 256 GB Burgundy</div>
-                  <div class="text-xs text-[#64748B] mt-0.5">${formatPrice(20209000)} · ${pl('To‘langan', 'Оплачено')}</div>
-                </div>
-              </div>
-              <button type="button" onclick="switchProduct('iphone')" class="h-9 px-4 rounded-xl tn-blue tn-blue-hover text-xs font-bold text-[#006BFF] shrink-0 transition-colors">
-                ${pl('Mahsulotni ochish', 'Открыть товар')}
-              </button>
-            </div>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between gap-3 flex-wrap">
-              <div>
-                <div class="text-sm font-extrabold text-[#0F172A]">${pl('Buyurtma', 'Заказ')} #ASX-81304</div>
-                <div class="text-xs text-[#64748B] mt-0.5">${pl('14-dekabr · Olib ketish punkti', '14 декабря · Пункт выдачи')}</div>
-              </div>
-              <span class="px-3 py-1 rounded-full tn-neutral text-xs font-bold text-[#475569]">${pl('Yetkazib berildi', 'Доставлен')}</span>
-            </div>
-            <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl tn-neutral flex-wrap">
-              <div class="flex items-center gap-3 min-w-0">
-                <img src="images/book-hayot-0.webp" alt="Hayot qadri" class="w-14 h-14 rounded-xl bg-white p-1.5 object-contain shrink-0" />
-                <div class="min-w-0">
-                  <div class="text-sm font-bold text-[#0F172A]">${pl('Nikolas Sparks: Hayot qadri (Asaxiy Books)', 'Николас Спаркс: Спеши любить (Asaxiy Books)')}</div>
-                  <div class="text-xs text-[#64748B] mt-0.5">${formatPrice(69000)} · ${pl('Qog‘oz kitob', 'Бумажная книга')}</div>
-                </div>
-              </div>
-              <button type="button" onclick="switchProduct('book')" class="h-9 px-4 rounded-xl tn-blue tn-blue-hover text-xs font-bold text-[#006BFF] shrink-0 transition-colors">
-                ${pl('Qayta xarid qilish', 'Купить снова')}
-              </button>
-            </div>
-          </div>
-        </div>`;
-
-      const paymentsPanel = `
-        <div class="space-y-4">
-          <section class="surface-card rounded-2xl p-5 space-y-4">
-            <h2 class="text-base font-extrabold text-[#0F172A]">${pl('Bog‘langan bank kartalari', 'Привязанные банковские карты')}</h2>
-            <div class="acct-info-grid">
-              <div class="p-4 rounded-xl tn-neutral flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#006BFF]">${ico('creditCard', 'w-5 h-5')}</span>
-                  <div>
-                    <div class="text-sm font-bold text-[#0F172A]">Uzcard •••• 4821</div>
-                    <div class="text-xs text-[#007C7C] font-semibold mt-0.5">${pl('Asosiy karta', 'Основная карта')}</div>
-                  </div>
-                </div>
-                <span class="text-xs font-semibold text-[#64748B]">09/28</span>
-              </div>
-              <div class="p-4 rounded-xl tn-neutral flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#475569]">${ico('creditCard', 'w-5 h-5')}</span>
-                  <div>
-                    <div class="text-sm font-bold text-[#0F172A]">Humo •••• 9104</div>
-                    <div class="text-xs text-[#64748B] mt-0.5">${pl('Qo‘shimcha karta', 'Дополнительная')}</div>
-                  </div>
-                </div>
-                <span class="text-xs font-semibold text-[#64748B]">04/29</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="surface-card rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between gap-3 flex-wrap">
-              <h2 class="text-base font-extrabold text-[#0F172A]">${pl('Muddatli to‘lov jadvali (Asaxiy Nasiya)', 'График рассрочки (Asaxiy Nasiya)')}</h2>
-              <span class="px-3 py-1 rounded-full tn-teal text-xs font-bold text-[#007C7C]">${pl('Qarzdorlik yo‘q', 'Нет задолженности')}</span>
-            </div>
-            <div class="p-4 rounded-xl tn-neutral flex items-center justify-between gap-4 flex-wrap">
-              <div>
-                <div class="text-xs text-[#64748B]">${pl('Mavjud nasiya limiti', 'Доступный лимит рассрочки')}</div>
-                <div class="text-xl font-extrabold text-[#0F172A] mt-0.5">${formatPrice(30000000)}</div>
-              </div>
-              <button type="button" onclick="openHomePage()" class="h-10 px-4 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-xs font-bold transition-colors">
-                ${pl('Katalogni ko‘rish', 'Перейти в каталог')}
-              </button>
-            </div>
-          </section>
-        </div>`;
-
-      const profilePanel = `
-        <section class="surface-card rounded-2xl p-5">
-          <h2 class="text-base font-extrabold text-[#0F172A] mb-4">${pl('Shaxsiy ma’lumotlarni tahrirlash', 'Редактирование личных данных')}</h2>
-          <form onsubmit="saveAccountProfile(event)" class="space-y-4">
-            <div class="acct-info-grid">
-              <label class="block space-y-1.5">
-                <span class="text-xs font-semibold text-[#475569]">${pl('Ism', 'Имя')}</span>
-                <input id="acct-inp-name" type="text" required value="${state.userName}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm text-[#0F172A]" />
-              </label>
-              <label class="block space-y-1.5">
-                <span class="text-xs font-semibold text-[#475569]">${pl('Telefon raqami', 'Номер телефона')}</span>
-                <input id="acct-inp-phone" type="tel" required value="${phone}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm text-[#0F172A]" />
-              </label>
-              <label class="block space-y-1.5">
-                <span class="text-xs font-semibold text-[#475569]">Email</span>
-                <input id="acct-inp-email" type="email" value="${state.userEmail}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm text-[#0F172A]" />
-              </label>
-              <label class="block space-y-1.5">
-                <span class="text-xs font-semibold text-[#475569]">${pl('Yetkazib berish manzili', 'Адрес доставки')}</span>
-                <input id="acct-inp-addr" type="text" value="${state.userAddress}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm text-[#0F172A]" />
-              </label>
-            </div>
-            <div class="pt-1 flex items-center justify-end gap-2.5">
-              <button type="submit" class="h-11 px-6 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold transition-colors">
-                ${pl('Saqlash', 'Сохранить')}
-              </button>
-            </div>
-          </form>
-        </section>`;
-
-      const activePanel = tab === 'orders' ? ordersPanel : tab === 'payments' ? paymentsPanel : tab === 'profile' ? profilePanel : overviewPanel;
-
-      return `
-        <main class="${isMobile ? 'px-3.5 py-3 pb-6 space-y-4' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-6 pb-16 space-y-5'}">
-          <div class="flex items-center justify-between gap-3 flex-wrap">
-            <div>
-              <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#64748B] mb-1">
-                <button type="button" onclick="openHomePage()" class="hover:text-[#006BFF]">${pl('Bosh sahifa', 'Главная')}</button>
-                <span aria-hidden="true">/</span>
-                <span class="text-[#0F172A] font-semibold">${pl('Shaxsiy kabinet', 'Личный кабинет')}</span>
-              </nav>
-              <h1 class="${isMobile ? 'text-xl' : 'text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">
-                ${pl(`Salom, ${state.userName}!`, `Здравствуйте, ${state.userName}!`)}
-              </h1>
-            </div>
-            <button type="button" onclick="openHomePage()" class="h-10 px-4 rounded-xl tn-blue tn-blue-hover text-xs font-bold text-[#006BFF] inline-flex items-center gap-1.5 transition-colors">
-              ${ico('arrowLeft', 'w-4 h-4')}
-              <span>${pl('Xaridga qaytish', 'К покупкам')}</span>
-            </button>
-          </div>
-
-          <div class="acct-layout">
-            <!-- Chap profil paneli -->
-            <aside class="surface-card rounded-2xl p-4 space-y-3">
-              <div class="flex items-center gap-3 p-3 rounded-xl ${isInvestor ? 'tn-teal' : 'tn-neutral'}">
-                <span class="${hasPlus() ? 'pl-avatar' : ''} w-11 h-11 rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white font-extrabold text-base flex items-center justify-center shrink-0">${state.userName.charAt(0).toUpperCase()}</span>
-                <div class="min-w-0">
-                  <div class="text-sm font-extrabold text-[#0F172A] flex items-center gap-1.5">
-                    <span class="truncate">${state.userName}</span>
-                    ${isInvestor ? HAVASKOR_MEDALLION(15) : ''}
-                  </div>
-                  <div class="text-xs ${isInvestor ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'} truncate mt-0.5">${phone}</div>
-                </div>
-              </div>
-
-              <nav aria-label="${pl('Kabinet bo‘limlari', 'Разделы кабинета')}" class="space-y-1">
-                ${navItems.map(n => `
-                  <button type="button" onclick="setAccountTab('${n.id}')" aria-current="${tab === n.id ? 'page' : 'false'}" class="acct-nav-btn ${tab === n.id ? 'is-active' : ''}">
-                    <span class="inline-flex items-center gap-2.5">${ico(n.icon, 'w-[18px] h-[18px]')}<span>${n.label}</span></span>
-                    ${n.badge ? `<span class="px-2 py-0.5 rounded-full bg-[#EAF3FF] text-[#006BFF] text-[11px] font-bold">${n.badge}</span>` : ''}
-                  </button>
-                `).join('')}
-              </nav>
-
-              <div class="border-t border-[#EEF2F6] pt-2 space-y-1">
-                <button type="button" onclick="openPlus()" class="acct-nav-btn">
-                  <span class="inline-flex items-center gap-2.5">${plusBadge(18, true)}<span>Asaxiy Plus</span></span>
-                  <span class="text-[11px] font-bold ${isInvestor ? 'text-[#007C7C]' : 'pl-accent'}">${isInvestor ? pl('Bepul','Бесплатно') : hasPlus() ? pl('Faol','Активен') : pl('Ulanish','Подключить')}</span>
-                </button>
-                <button type="button" onclick="openShelf()" class="acct-nav-btn">
-                  <span class="inline-flex items-center gap-2.5">${ico('library', 'w-[18px] h-[18px]')}<span>${pl('Kutubxonam', 'Моя библиотека')}</span></span>
-                </button>
-                <button type="button" onclick="showPersonal(true)" class="acct-nav-btn">
-                  <span class="inline-flex items-center gap-2.5">${ico('history', 'w-[18px] h-[18px]')}<span>${viewedLabel()}</span></span>
-                  ${viewedCount > 0 ? `<span class="text-xs text-[#64748B] font-semibold">${viewedCount}</span>` : ''}
-                </button>
-              </div>
-
-              <div class="border-t border-[#EEF2F6] pt-2">
-                <button type="button" onclick="logoutAccount()" class="acct-logout-btn">
-                  ${ico('logOut', 'w-[18px] h-[18px]')}
-                  <span>${pl('Chiqish', 'Выйти')}</span>
-                </button>
-              </div>
-            </aside>
-
-            <!-- O‘ng asosiy kontent -->
-            <div class="min-w-0">
-              ${activePanel}
-            </div>
-          </div>
-        </main>`;
-    }
-
     function setCompareCategory(cat) { state.compareCategory = cat; renderApp(); }
     function toggleCompareDiffOnly() { state.compareDiffOnly = !state.compareDiffOnly; renderApp(); }
     function clearCompare() {
@@ -11975,6 +11619,7 @@
       }
       if(profileDialog().open||bookDialog().open||orderDialog().open)return;
       if (e.key === 'Escape') {
+        if (window.ACCOUNT_STATE?.modal) { closeAccountModal(); return; }
         if (state.lightboxOpen) {
           if (state.lightboxZoom) setLightboxZoom(false);
           else if (state.lightboxMode === 'grid') setLightboxMode('photo');
@@ -12100,5 +11745,6 @@
       renderApp();
     };
   </script>
+  <script src="assets/account.js?v=1"></script>
 </body>
 </html>

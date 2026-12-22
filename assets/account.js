@@ -1,0 +1,1359 @@
+// ============================================================================
+// Asaxiy.uz — Shaxsiy kabinet va Hover Profil Menyusi moduli (10 bo‘lim)
+// Ikki tilda (O‘zb / Рус), WCAG 2.2 AA va Mobil optimizatsiya bilan
+// ============================================================================
+(() => {
+  'use strict';
+
+  const ACCOUNT_STATE = {
+    fullName: 'Jasur O‘rolov',
+    firstName: 'Jasur',
+    userId: 'A116998',
+    passport: '—',
+    birthDate: '21-09-1991',
+    gender: 'Erkak',
+    email: '—',
+    phone: '+998 97 480 64 77',
+    addressUz: 'Asaxiy Books Kamolon; Toshkent sh., Shayxontohur tumani, 1-Oqoltin ko‘chasi, 34',
+    addressRu: 'Asaxiy Books Kamolon; г. Ташкент, Шайхонтохурский район, 1-й проезд Околтин, 34',
+    balance: 52480,
+    points: 2040,
+    tier: 'BRONZA',
+    tierLeftPct: 20,
+    totalSpent: 2200230,
+    plusBilling: 'monthly',
+    ordersFilter: 'all',
+    expandedOrderId: null,
+    libTab: 'paper',
+    libQuery: '',
+    libView: 'shelf',
+    libHideRead: false,
+    payTab: 'card',
+    reviewsTab: 'mine',
+    myReviews: [],
+    elyurtActive: false,
+    modal: null, // 'topup' | 'coupon' | 'edit' | null
+    searchTags: ['molxona', 'iphone 18 pro'],
+    books: [
+      { id: 'lib-1', tab: 'paper', title: 'Jeyms Klir: Atom odatlar', pages: 300, read: 0, img: 'images/catalog/cat-book-atom-odatlar-0.webp', prodId: 'cat-book-atom-odatlar' },
+      { id: 'lib-2', tab: 'paper', title: 'Nikolas Sparks: Hayot qadri', pages: 240, read: 96, img: 'images/book-hayot-0.webp', pdpKey: 'book' },
+      { id: 'lib-3', tab: 'paper', title: 'Daron Ajemo‘g‘li: Mamlakatlar tanazzuli sabablari', pages: 544, read: 136, img: 'images/catalog/cat-book-mamlakatlar-0.webp', prodId: 'cat-book-mamlakatlar' },
+      { id: 'lib-4', tab: 'paper', title: 'Ibratli hikoyalar va imlo qoidalari', pages: 224, read: 224, img: 'images/catalog/cat-book-ibratli-imlo-0.webp', prodId: 'cat-book-ibratli-imlo' },
+      { id: 'lib-5', tab: 'paper', title: 'Asaxiy Books 2026 to‘plami', pages: 1288, read: 0, img: 'images/catalog/cat-bookset-2026-0.webp', prodId: 'cat-bookset-2026' },
+      { id: 'lib-6', tab: 'ebook', title: 'Harvard Business Review 3 tomlik', pages: 640, read: 160, img: 'images/catalog/cat-bookset-hbr-3-0.webp', prodId: 'cat-bookset-hbr-3' },
+      { id: 'lib-7', tab: 'ebook', title: 'Nikolas Sparks: Hayot qadri (Elektron)', pages: 240, read: 192, img: 'images/book-hayot-0.webp', pdpKey: 'book' },
+      { id: 'lib-8', tab: 'ebook', title: 'Bolalar uchun 10 ta kitob to‘plami', pages: 480, read: 0, img: 'images/catalog/cat-bookset-kids-10-0.webp', prodId: 'cat-bookset-kids-10' },
+    ],
+    orders: [
+      {
+        id: 'B118402',
+        status: 'active',
+        statusUz: 'Yo‘lda · Kuryerda',
+        statusRu: 'В пути · У курьера',
+        dateUz: '21 dekabr 2026 soat 14:15',
+        dateRu: '21 декабря 2026 в 14:15',
+        etaUz: 'Yetib keladi 23 dekabr 2026',
+        etaRu: 'Доставка 23 декабря 2026',
+        itemTitle: 'Apple iPhone 18 Pro 256 GB Burgundy',
+        itemImg: 'images/iphone-burgundy-0.webp',
+        qty: 1,
+        total: 20209000,
+        pdpKey: 'iphone',
+      },
+      {
+        id: 'B1161617',
+        status: 'canceled',
+        statusUz: 'Bekor qilindi',
+        statusRu: 'Отменён',
+        dateUz: '11 noyabr 2026 soat 17:42',
+        dateRu: '11 ноября 2026 в 17:42',
+        etaUz: 'Yetib keladi 14 noyabr 2026',
+        etaRu: 'Доставка 14 ноября 2026',
+        itemTitle: 'Jeyms Klir: Atom odatlar (Asaxiy Books)',
+        itemImg: 'images/catalog/cat-book-atom-odatlar-0.webp',
+        qty: 1,
+        total: 69000,
+        prodId: 'cat-book-atom-odatlar',
+      },
+      {
+        id: 'B1138795',
+        status: 'delivered',
+        statusUz: 'Yetkazib berildi',
+        statusRu: 'Доставлен',
+        dateUz: '16 oktabr 2026 soat 13:04',
+        dateRu: '16 октября 2026 в 13:04',
+        etaUz: 'Yetib keladi 19 oktabr 2026',
+        etaRu: 'Доставка 19 октября 2026',
+        itemTitle: 'HONOR X9e Pro 8/256GB Reddish Brown smartfoni',
+        itemImg: 'images/catalog/cat-honor-x9e-pro-0.webp',
+        qty: 1,
+        total: 4299000,
+        prodId: 'cat-honor-x9e-pro',
+      },
+    ],
+    payments: {
+      card: [
+        { id: 1, check: 'B745508', date: '19-06-2025 · 21:35:55', card: '986008******2065', amount: 166500, ok: true },
+        { id: 2, check: 'B745508', date: '19-06-2025 · 21:29:48', card: '—', amount: 174000, ok: false },
+        { id: 3, check: 'A116998', date: '30-09-2023 · 18:04:40', card: '—', amount: 1000, ok: false },
+      ],
+      account: [
+        { id: 1, check: 'BAL-4092', date: '12-11-2026 · 11:20:10', card: 'Shaxsiy balans', amount: 52480, ok: true },
+      ],
+      systems: [
+        { id: 1, check: 'PAYME-991', date: '16-10-2026 · 13:05:12', card: 'Payme', amount: 4299000, ok: true },
+      ],
+      cashback: [
+        { id: 1, check: 'CB-8812', date: '19-10-2026 · 15:10:00', card: 'Asaxiy Plus 2%', amount: 85980, ok: true },
+      ],
+      books: [
+        { id: 1, check: 'AB-2204', date: '03-10-2026 · 19:42:08', card: 'Asaxiy Books', amount: 69000, ok: true },
+      ],
+    },
+    installments: [
+      { id: 1, act: 'M16420', date: '09.12.2022', total: 644670, saldo: 0, left: 0, done: true },
+      { id: 2, act: 'M16420', date: '24.10.2022', total: 1555560, saldo: 0, left: 0, done: true },
+    ],
+    chat: [
+      { type: 'date', text: '21.09.2026' },
+      { type: 'bot', time: '09:30', textUz: 'Tug‘ilgan kuningiz bilan tabriklaymiz! Sizga sog‘lik, baxt, omad va barcha ishlaringizda muvaffaqiyatlar tilaymiz!', textRu: 'С днём рождения! Желаем здоровья, счастья, удачи и успехов во всех начинаниях!' },
+      { type: 'date', text: '16.10.2026' },
+      { type: 'bot', time: '14:47', textUz: 'Buyurtmangiz punktda! ID: B1138795 · Punkt: Asaxiy Books Kamolon · Ish vaqti: 09:00–22:00 · Tel: +998 71 200 01 05', textRu: 'Ваш заказ в пункте выдачи! ID: B1138795 · Пункт: Asaxiy Books Kamolon · Время работы: 09:00–22:00 · Тел: +998 71 200 01 05' },
+      { type: 'bot', time: '15:51', textUz: 'B1138795 raqamli buyurtmangiz cheki soliq.uz tizimida ro‘yxatdan o‘tkazildi.', textRu: 'Фискальный чек по заказу B1138795 зарегистрирован в soliq.uz.' },
+      { type: 'date', text: '11.11.2026' },
+      { type: 'me', time: '17:43', textUz: 'B1161617 buyurtmasini bekor qildim. Sabab: noto‘g‘ri mahsulot tanladim.', textRu: 'Отменил заказ B1161617. Причина: выбрал другой товар.' },
+    ],
+  };
+
+  window.ACCOUNT_STATE = ACCOUNT_STATE;
+
+  function esc(str) {
+    return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function closeHoverMenuFocus() {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  }
+
+  // --------------------------------------------------------------------------
+  // 1. HEADER HOVER PROFIL MENYUSI (Screenshot 1 asosida + Borderless Tonal)
+  // --------------------------------------------------------------------------
+  window.renderProfileHoverMenu = function renderProfileHoverMenu() {
+    const isInvestor = state.userMode === 'investor';
+    if (!state.isLoggedIn) {
+      return `
+        <div onclick="event.stopPropagation()" class="hdr-profile-hover-menu hdr-login-pop bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-4">
+          <div class="text-sm font-bold text-[#0F172A]">${pl('Akkauntga kirish', 'Войти в аккаунт')}</div>
+          <p class="text-[11.5px] text-[#64748B] mt-1 leading-relaxed">${pl('Buyurtmalar va bonuslarni boshqarish uchun kiring', 'Войдите, чтобы управлять заказами и бонусами')}</p>
+          <form onsubmit="event.preventDefault(); loginAccount();" class="mt-3 space-y-2.5">
+            <input type="tel" value="${esc(ACCOUNT_STATE.phone)}" aria-label="${pl('Telefon raqami', 'Номер телефона')}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-xs font-medium text-[#0F172A]" />
+            <button type="submit" class="w-full h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-xs font-bold transition-colors">${pl('Kirish', 'Войти')}</button>
+          </form>
+        </div>`;
+    }
+
+    const items = [
+      { icon: 'user', label: pl('Shaxsiy ma’lumotlar', 'Личные данные'), fn: "openAccountPage('overview')" },
+      { icon: 'package', label: pl('Mening buyurtmalarim', 'Мои заказы'), fn: "openAccountPage('orders')" },
+      { icon: 'truck', label: pl('Buyurtma holati', 'Статус заказа'), fn: "openAccountOrdersFilter('active')" },
+      { icon: 'wallet', label: pl('Buyurtmani to‘lash', 'Оплатить заказ'), fn: "openAccountPage('payments')" },
+      { icon: 'creditCard', label: pl('Muddatli to‘lovlar', 'Рассрочка'), fn: "openAccountPage('installments')" },
+      { icon: 'library', label: pl('Kutubxonam', 'Моя библиотека'), fn: "openAccountPage('library')" },
+    ];
+
+    return `
+      <div onclick="event.stopPropagation()" class="hdr-profile-hover-menu hdr-profile-menu-card">
+        <button type="button" onclick="openAccountPage('overview')" class="hdr-pm-head ${isInvestor ? 'is-investor' : ''}">
+          <span class="min-w-0">
+            <span class="text-[13.5px] font-extrabold text-[#0F172A] flex items-center gap-1.5">
+              <span class="truncate">${esc(ACCOUNT_STATE.fullName)}</span>
+              ${isInvestor ? HAVASKOR_MEDALLION(15) : ''}
+            </span>
+            <span class="block text-[11.5px] font-medium text-[#64748B] mt-0.5">ID: ${esc(ACCOUNT_STATE.userId)}</span>
+          </span>
+          ${ico('chevronRight', 'w-4 h-4 text-[#64748B] shrink-0')}
+        </button>
+
+        <div class="hdr-pm-fin">
+          <button type="button" onclick="openAccountModal('topup')" class="hdr-pm-fin-card">
+            <span class="hdr-pm-fin-lbl">${pl('Balans', 'Баланс')}</span>
+            <span class="hdr-pm-fin-val">${formatPrice(ACCOUNT_STATE.balance)}</span>
+          </button>
+          <button type="button" onclick="openAccountPage('overview')" class="hdr-pm-fin-card">
+            <span class="hdr-pm-fin-lbl">${pl('Ball', 'Баллы')}</span>
+            <span class="hdr-pm-fin-val">${formatPrice(ACCOUNT_STATE.points)}</span>
+          </button>
+        </div>
+
+        <div class="space-y-0.5">
+          ${items.map(it => `
+            <button type="button" onclick="${it.fn}" class="hdr-pm-item">
+              <span class="hdr-pm-item-left">${ico(it.icon, 'w-[18px] h-[18px]')}<span class="truncate">${it.label}</span></span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="hdr-pm-div"></div>
+
+        <div class="space-y-0.5">
+          <button type="button" onclick="openAccountModal('topup')" class="hdr-pm-item">
+            <span class="hdr-pm-item-left">${ico('plus', 'w-[18px] h-[18px]')}<span>${pl('Hisobni to‘ldirish', 'Пополнить баланс')}</span></span>
+          </button>
+          <button type="button" onclick="openAccountModal('coupon')" class="hdr-pm-item">
+            <span class="hdr-pm-item-left">${ico('tagPercent', 'w-[18px] h-[18px]')}<span>${pl('Kuponni faollashtirish', 'Активировать купон')}</span></span>
+          </button>
+        </div>
+
+        <div class="hdr-pm-div"></div>
+
+        <button type="button" onclick="logoutAccount()" class="acct-logout-btn">
+          ${ico('logOut', 'w-[18px] h-[18px]')}
+          <span>${pl('Chiqish', 'Выйти')}</span>
+        </button>
+      </div>`;
+  };
+
+  // --------------------------------------------------------------------------
+  // 2. INTERAKTIV HARAKATLAR
+  // --------------------------------------------------------------------------
+  window.openAccountOrdersFilter = function openAccountOrdersFilter(filter) {
+    ACCOUNT_STATE.ordersFilter = filter;
+    openAccountPage('orders');
+  };
+
+  window.openAccountModal = function openAccountModal(kind) {
+    closeHoverMenuFocus();
+    ACCOUNT_STATE.modal = kind;
+    if (state.page !== 'account') {
+      state.accountTab = 'overview';
+      state.page = 'account';
+    }
+    state.profileMenuOpen = false;
+    renderApp();
+  };
+
+  window.closeAccountModal = function closeAccountModal() {
+    ACCOUNT_STATE.modal = null;
+    renderApp();
+  };
+
+  window.acctTopupSubmit = function acctTopupSubmit(amount) {
+    const val = Number(amount || document.getElementById('acct-topup-input')?.value || 0);
+    if (!val || val < 1000) return showToast(pl('Kamida 1 000 so‘m kiriting', 'Введите минимум 1 000 сум'));
+    ACCOUNT_STATE.balance += val;
+    ACCOUNT_STATE.payments.account.unshift({
+      id: ACCOUNT_STATE.payments.account.length + 1,
+      check: 'TOP-' + String(Math.floor(1000 + Math.random() * 9000)),
+      date: pl('Bugun · Hozir', 'Сегодня · Сейчас'),
+      card: pl('Shaxsiy balans', 'Личный баланс'),
+      amount: val,
+      ok: true,
+    });
+    ACCOUNT_STATE.modal = null;
+    renderApp();
+    showToast(pl(`Balans ${formatPrice(val)} ga to‘ldirildi`, `Баланс пополнен на ${formatPrice(val)}`));
+  };
+
+  window.acctCouponSubmit = function acctCouponSubmit(e) {
+    e.preventDefault();
+    const code = (document.getElementById('acct-coupon-input')?.value || '').trim().toUpperCase();
+    if (!code) return showToast(pl('Kupon kodini kiriting', 'Введите код купона'));
+    ACCOUNT_STATE.points += 5000;
+    ACCOUNT_STATE.modal = null;
+    renderApp();
+    showToast(pl(`Kupon «${code}» faollashtirildi: +5 000 ball`, `Купон «${code}» активирован: +5 000 баллов`));
+  };
+
+  window.acctEditSubmit = function acctEditSubmit(e) {
+    e.preventDefault();
+    const full = document.getElementById('acct-edit-name')?.value?.trim();
+    const phone = document.getElementById('acct-edit-phone')?.value?.trim();
+    const email = document.getElementById('acct-edit-email')?.value?.trim();
+    const birth = document.getElementById('acct-edit-birth')?.value?.trim();
+    const addr = document.getElementById('acct-edit-addr')?.value?.trim();
+    if (full) {
+      ACCOUNT_STATE.fullName = full;
+      ACCOUNT_STATE.firstName = full.split(/\s+/)[0] || full;
+      state.userName = ACCOUNT_STATE.firstName;
+    }
+    if (phone) { ACCOUNT_STATE.phone = phone; state.restockPhone = phone; }
+    if (email) ACCOUNT_STATE.email = email;
+    if (birth) ACCOUNT_STATE.birthDate = birth;
+    if (addr) { ACCOUNT_STATE.addressUz = addr; ACCOUNT_STATE.addressRu = addr; }
+    ACCOUNT_STATE.modal = null;
+    renderApp();
+    showToast(pl('Profil ma’lumotlari saqlandi', 'Данные профиля сохранены'));
+  };
+
+  window.acctSetPlusBilling = function acctSetPlusBilling(mode) {
+    ACCOUNT_STATE.plusBilling = mode;
+    renderApp();
+  };
+
+  window.acctSubmitElYurt = function acctSubmitElYurt(e) {
+    e.preventDefault();
+    const pass = (document.getElementById('acct-ey-passport')?.value || '').trim().toUpperCase();
+    if (pass.length < 7) {
+      showToast(pl('Pasport seriyasini kiriting (masalan: AD1234567)', 'Введите серию паспорта (например: AD1234567)'));
+      return;
+    }
+    ACCOUNT_STATE.passport = pass;
+    ACCOUNT_STATE.elyurtActive = true;
+    renderApp();
+    showToast(pl('“El-yurt ishonchi” arizasi tasdiqlandi!', 'Статус «Эл-юрт ишончи» активирован!'));
+  };
+
+  window.acctSetOrdersFilter = function acctSetOrdersFilter(f) {
+    ACCOUNT_STATE.ordersFilter = f;
+    renderApp();
+  };
+
+  window.acctToggleOrder = function acctToggleOrder(id) {
+    ACCOUNT_STATE.expandedOrderId = ACCOUNT_STATE.expandedOrderId === id ? null : id;
+    renderApp();
+  };
+
+  window.acctSetLib = function acctSetLib(patch) {
+    Object.assign(ACCOUNT_STATE, patch);
+    renderApp();
+  };
+
+  window.acctBumpBookProgress = function acctBumpBookProgress(bookId) {
+    const b = ACCOUNT_STATE.books.find(x => x.id === bookId);
+    if (!b) return;
+    const step = Math.max(20, Math.round(b.pages * 0.25));
+    b.read = b.read >= b.pages ? 0 : Math.min(b.pages, b.read + step);
+    renderApp();
+    showToast(pl(`O‘qish jarayoni yangilandi: ${Math.round((b.read / b.pages) * 100)}%`, `Прогресс чтения обновлён: ${Math.round((b.read / b.pages) * 100)}%`));
+  };
+
+  window.acctRemoveSearchTag = function acctRemoveSearchTag(tag) {
+    ACCOUNT_STATE.searchTags = ACCOUNT_STATE.searchTags.filter(t => t !== tag);
+    renderApp();
+  };
+
+  window.acctClearSearchTags = function acctClearSearchTags() {
+    ACCOUNT_STATE.searchTags = [];
+    renderApp();
+    showToast(pl('Qidiruv tarixi tozalandi', 'История поиска очищена'));
+  };
+
+  window.acctSetPayTab = function acctSetPayTab(t) {
+    ACCOUNT_STATE.payTab = t;
+    renderApp();
+  };
+
+  window.acctSetReviewsTab = function acctSetReviewsTab(t) {
+    ACCOUNT_STATE.reviewsTab = t;
+    renderApp();
+  };
+
+  window.acctSubmitQuickReview = function acctSubmitQuickReview(title, stars) {
+    ACCOUNT_STATE.myReviews.unshift({
+      title,
+      stars,
+      date: pl('Bugun', 'Сегодня'),
+      text: pl('Sifatli mahsulot va tezkor yetkazib berish uchun rahmat!', 'Спасибо за качественный товар и быструю доставку!'),
+    });
+    ACCOUNT_STATE.reviewsTab = 'mine';
+    renderApp();
+    showToast(pl('Sharhingiz qo‘shildi!', 'Ваш отзыв опубликован!'));
+  };
+
+  window.acctSendChat = function acctSendChat(presetText) {
+    const inp = document.getElementById('acct-chat-input');
+    const text = (presetText || inp?.value || '').trim();
+    if (!text) return;
+    const now = new Date();
+    const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    ACCOUNT_STATE.chat.push({ type: 'me', time: hhmm, textUz: text, textRu: text });
+    ACCOUNT_STATE.chat.push({
+      type: 'bot',
+      time: hhmm,
+      textUz: 'Murojaatingiz qabul qilindi! Asaxiy qo‘llab-quvvatlash operatori 2 daqiqa ichida javob beradi. Shoshilinch holatda: +998 71 200 01 05.',
+      textRu: 'Ваш запрос принят! Оператор поддержки Asaxiy ответит в течение 2 минут. Горячая линия: +998 71 200 01 05.',
+    });
+    renderApp();
+    requestAnimationFrame(() => {
+      const box = document.getElementById('acct-chat-scroll');
+      if (box) box.scrollTop = box.scrollHeight;
+    });
+  };
+
+  // --------------------------------------------------------------------------
+  // 3. 10 TA BO‘LIMLI SHAXSIY KABINET SAHIFASI
+  // --------------------------------------------------------------------------
+  function renderOverviewTab() {
+    const isInvestor = state.userMode === 'investor';
+    const addr = state.lang === 'ru' ? ACCOUNT_STATE.addressRu : ACCOUNT_STATE.addressUz;
+    const cashbackVal = isInvestor ? formatPrice(85980) : hasPlus() ? formatPrice(48500) : pl('0.00 so‘m', '0.00 сум');
+    const tierName = isInvestor ? pl('INVESTOR · HAVASKOR', 'ИНВЕСТОР · ЛЮБИТЕЛЬ') : ACCOUNT_STATE.tier;
+
+    return `
+      <div class="acct-head">
+        <div>
+          <h1 class="acct-h1">${pl('Mening ma’lumotlarim', 'Мои данные')}</h1>
+          <p class="acct-sub">${pl('Profilingiz va akkauntingizni boshqaring', 'Управляйте вашим профилем и аккаунтом')}</p>
+        </div>
+        <button type="button" onclick="openAccountModal('edit')" class="h-11 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors">
+          ${ico('pen', 'w-4 h-4')}
+          <span>${pl('Profilni tahrirlash', 'Редактировать профиль')}</span>
+        </button>
+      </div>
+
+      <!-- Asosiy profil kartasi -->
+      <section class="surface-card acct-profile-card">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="acct-avatar-lg ${hasPlus() ? 'pl-avatar' : ''}">${esc(ACCOUNT_STATE.firstName.charAt(0).toUpperCase())}</div>
+          <div class="min-w-0">
+            <div class="text-base font-extrabold text-[#0F172A] flex items-center gap-1.5 flex-wrap">
+              <span>${esc(ACCOUNT_STATE.fullName)}</span>
+              ${isInvestor ? HAVASKOR_MEDALLION(16) : ''}
+              ${ACCOUNT_STATE.elyurtActive ? `<span class="acct-badge is-ok">${pl('El-yurt ishonchi', 'Эл-юрт ишончи')}</span>` : ''}
+            </div>
+            <div class="text-xs font-semibold text-[#64748B] mt-0.5">ID: ${esc(ACCOUNT_STATE.userId)}</div>
+            <div class="mt-2.5 space-y-1 text-xs text-[#475569]">
+              <div class="flex items-center gap-2">${ico('mail', 'w-3.5 h-3.5 text-[#64748B]')}<span>${esc(ACCOUNT_STATE.email)}</span></div>
+              <div class="flex items-center gap-2">${ico('phone', 'w-3.5 h-3.5 text-[#64748B]')}<span>${esc(ACCOUNT_STATE.phone)}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4 min-w-0">
+          <div class="acct-meta-grid">
+            <div>
+              <div class="acct-meta-lbl">${pl('Pasport seriyasi', 'Серия паспорта')}</div>
+              <div class="acct-meta-val">${esc(ACCOUNT_STATE.passport)}</div>
+            </div>
+            <div>
+              <div class="acct-meta-lbl">${pl('Tug‘ilgan kun', 'Дата рождения')}</div>
+              <div class="acct-meta-val">${esc(ACCOUNT_STATE.birthDate)}</div>
+            </div>
+            <div>
+              <div class="acct-meta-lbl">${pl('Jins', 'Пол')}</div>
+              <div class="acct-meta-val">${pl(ACCOUNT_STATE.gender, 'Мужской')}</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[#F1F5F9]">
+            <div class="acct-meta-lbl">${pl('Manzil', 'Адрес')}</div>
+            <div class="acct-meta-val">${esc(addr)}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento qator: Balans / Bonus / Manzillar + Maqom -->
+      <div class="acct-bento">
+        <div class="acct-mini-grid">
+          <div class="surface-card acct-mini-card">
+            <div class="flex items-start gap-3">
+              <span class="acct-ico-tile">${ico('wallet', 'w-5 h-5')}</span>
+              <div class="min-w-0">
+                <div class="text-xs text-[#64748B]">${pl('Balans', 'Баланс')}</div>
+                <div class="text-lg font-extrabold text-[#0F172A] mt-0.5 tabular-nums">${formatPrice(ACCOUNT_STATE.balance)}</div>
+              </div>
+            </div>
+            <button type="button" onclick="openAccountModal('topup')" class="acct-link-inline">
+              <span>${pl('Hisobni to‘ldirish', 'Пополнить баланс')}</span>
+              ${ico('arrowRight', 'w-3.5 h-3.5')}
+            </button>
+          </div>
+
+          <div class="surface-card acct-mini-card">
+            <div class="flex items-start gap-3">
+              <span class="acct-ico-tile">${ico('gift', 'w-5 h-5')}</span>
+              <div class="min-w-0">
+                <div class="text-xs text-[#64748B]">${pl('Mening bonus ballarim', 'Мои бонусные баллы')}</div>
+                <div class="text-lg font-extrabold text-[#0F172A] mt-0.5 tabular-nums">${formatNum(ACCOUNT_STATE.points)}</div>
+              </div>
+            </div>
+            <button type="button" onclick="openAccountModal('coupon')" class="acct-link-inline">
+              <span>${pl('Kuponni faollashtirish', 'Активировать купон')}</span>
+              ${ico('arrowRight', 'w-3.5 h-3.5')}
+            </button>
+          </div>
+
+          <div class="surface-card acct-mini-card">
+            <div class="flex items-start gap-3">
+              <span class="acct-ico-tile">${ico('mapPin', 'w-5 h-5')}</span>
+              <div class="min-w-0">
+                <div class="text-xs text-[#64748B]">${pl('Mening manzillarim', 'Мои адреса')}</div>
+                <div class="text-lg font-extrabold text-[#0F172A] mt-0.5">1 ${pl('ta manzil', 'адрес')}</div>
+              </div>
+            </div>
+            <button type="button" onclick="openAccountModal('edit')" class="acct-link-inline">
+              <span>${pl('Barchasini ko‘rish', 'Посмотреть все')}</span>
+              ${ico('arrowRight', 'w-3.5 h-3.5')}
+            </button>
+          </div>
+
+          <div class="surface-card acct-mini-card">
+            <div class="flex items-start gap-3">
+              <span class="acct-ico-tile is-pink">${ico('heart', 'w-5 h-5')}</span>
+              <div class="min-w-0">
+                <div class="text-xs text-[#64748B]">${pl('Sevimlilar', 'Избранное')}</div>
+                <div class="text-lg font-extrabold text-[#0F172A] mt-0.5 tabular-nums">${state.wishlist.size} ${pl('ta tovar', 'товаров')}</div>
+              </div>
+            </div>
+            <button type="button" onclick="openWishlistPage()" class="acct-link-inline">
+              <span>${pl('Ro‘yxatni ochish', 'Открыть список')}</span>
+              ${ico('arrowRight', 'w-3.5 h-3.5')}
+            </button>
+          </div>
+        </div>
+
+        <!-- Maqom kartasi (BRONZA) -->
+        <section class="surface-card acct-tier-card">
+          <div class="acct-tier-top">
+            <span class="acct-tier-medal">${ico('shieldCheck', 'w-6 h-6')}</span>
+            <div>
+              <div class="text-base font-extrabold text-[#B47034] tracking-tight">${tierName}</div>
+              <div class="text-xs text-[#64748B]">${pl('Sizning maqom', 'Ваш статус')}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-bold text-[#0F172A]">
+            <span>${pl('Keyingi darajagacha qoldi:', 'До следующего уровня:')}</span>
+            <span>${ACCOUNT_STATE.tierLeftPct}%</span>
+          </div>
+          <div class="acct-tier-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="${pl('Sodiqlik darajasi', 'Уровень лояльности')}">
+            <div class="acct-tier-fill" style="width: 80%"></div>
+            <div class="acct-tier-dots" aria-hidden="true">
+              <span class="acct-tier-dot is-lit">★</span>
+              <span class="acct-tier-dot is-lit">★</span>
+              <span class="acct-tier-dot is-lit">★</span>
+              <span class="acct-tier-dot is-lit">★</span>
+              <span class="acct-tier-dot">★</span>
+            </div>
+          </div>
+
+          <div class="acct-tier-row">
+            <span class="text-[#64748B]">${pl('Keshbek', 'Кешбэк')}</span>
+            <span class="font-bold text-[#0F172A] tabular-nums">${cashbackVal}</span>
+          </div>
+          <div class="acct-tier-row">
+            <span class="text-[#64748B]">${pl('Umumiy qiymat', 'Общая сумма')}</span>
+            <span class="font-bold text-[#0F172A] tabular-nums">${formatPrice(ACCOUNT_STATE.totalSpent)}</span>
+          </div>
+          <div class="acct-tier-row">
+            <span class="text-[#64748B]">${pl('Jami buyurtmalar', 'Всего заказов')}</span>
+            <span class="font-bold text-[#0F172A] tabular-nums">${ACCOUNT_STATE.orders.length}</span>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderPlusTab() {
+    const yearly = ACCOUNT_STATE.plusBilling === 'yearly';
+    const plusActive = hasPlus();
+    const priceMain = yearly ? formatPrice(299000) : formatPrice(29900);
+    const priceSub = yearly ? pl('/ yil (oyiga 24 900 so‘m)', '/ год (24 900 сум в мес.)') : pl('/ oy', '/ мес.');
+    const freePerks = [
+      pl('Mahsulotlarning keng assortimenti', 'Широкий ассортимент товаров'),
+      pl('Hamyonbop va raqobatbardosh narxlar', 'Доступные и конкурентные цены'),
+      pl('O‘zbekiston bo‘ylab standart yetkazib berish', 'Стандартная доставка по Узбекистану'),
+      pl('«Super narx» aksiyalari va chegirmalar', 'Акции «Суперцена» и временные скидки'),
+      pl('Mijozlarni qo‘llab-quvvatlash xizmati', 'Служба поддержки клиентов'),
+    ];
+    const plusPerks = [
+      pl('O‘zbekiston bo‘ylab barcha buyurtmalarni uyga bepul yetkazib berish', 'Бесплатная доставка всех заказов по Узбекистану'),
+      pl('Asaxiy Books ilovasida elektron kitoblarni bepul o‘qish imkoniyati', 'Бесплатное чтение электронных книг в Asaxiy Books'),
+      pl('Asaxiy Books ilovasida audiokitoblarni cheksiz va bepul tinglash', 'Безлимитное прослушивание аудиокниг в Asaxiy Books'),
+      pl('Xaridlardan 5% gacha keshbek (kitoblarga 5%, boshqa tovarlarga 2%)', 'Кешбэк до 5% с покупок (5% на книги, 2% на остальные товары)'),
+      pl('Bonus dasturi va maxsus yopiq takliflar', 'Бонусная программа и персональные предложения'),
+    ];
+
+    return `
+      <section class="surface-card rounded-[22px] p-6 sm:p-8">
+        <div class="text-center max-w-xl mx-auto">
+          <h1 class="acct-h1">${pl('Asaxiy Plus narxlari', 'Тарифы Asaxiy Plus')}</h1>
+          <p class="acct-sub mt-2">${pl('Obuna bilan har kuni qulaylik va foydani his eting. Maxsus imkoniyatlar yordamida ehtiyojlaringizni osongina hal qiling va vaqtingizni tejang.', 'Ощутите выгоду и комфорт каждый день с подпиской Asaxiy Plus.')}</p>
+
+          <div class="mt-5 flex justify-center">
+            <div class="acct-seg" role="tablist" aria-label="${pl('To‘lov davri', 'Период оплаты')}">
+              <button type="button" role="tab" aria-selected="${!yearly}" onclick="acctSetPlusBilling('monthly')" class="acct-seg-btn ${!yearly ? 'is-active' : ''}">
+                ${pl('Oylik', 'Ежемесячно')}
+              </button>
+              <button type="button" role="tab" aria-selected="${yearly}" onclick="acctSetPlusBilling('yearly')" class="acct-seg-btn ${yearly ? 'is-active' : ''}">
+                <span>${pl('Yillik', 'Годовой')}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold text-white" style="background:#E0005E">−17%</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="acct-plus-grid">
+          <div class="acct-plan-free">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-lg font-extrabold text-[#0F172A]">${pl('Bepul tarif', 'Бесплатный тариф')}</span>
+                ${!plusActive ? `<span class="acct-badge is-ok">${pl('Faol', 'Активен')}</span>` : ''}
+              </div>
+              <div class="acct-plan-price text-[#0F172A] mt-3">${formatPrice(0)}</div>
+              <p class="text-xs text-[#64748B] mt-2 leading-relaxed">${pl('Asosiy xizmatlar va qulayliklar bilan tanishing, unumli xaridlarni boshlang.', 'Познакомьтесь с основными сервисами и начните выгодные покупки.')}</p>
+              <ul class="mt-5 space-y-2.5 text-[13px] text-[#334155]">
+                ${freePerks.map(p => `<li class="flex items-start gap-2.5">${ico('check', 'w-4 h-4 text-[#006BFF] mt-0.5')}<span>${p}</span></li>`).join('')}
+              </ul>
+            </div>
+            <button type="button" ${!plusActive ? 'disabled' : `onclick="switchUserMode('regular')"`} class="w-full h-11 rounded-xl tn-neutral text-xs font-bold text-[#475569]">
+              ${!plusActive ? pl('Joriy tarifingiz', 'Ваш текущий тариф') : pl('Bepul tarifga o‘tish', 'Перейти на бесплатный')}
+            </button>
+          </div>
+
+          <div class="acct-plan-plus">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-lg font-extrabold inline-flex items-center gap-2">${plusBadge(22, true)}<span>Asaxiy Plus</span></span>
+                <span class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold">${plusActive ? pl('Faol', 'Активен') : pl('Foydali', 'Выгодно')}</span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-2 flex-wrap">
+                <span class="acct-plan-price">${priceMain}</span>
+                <span class="text-xs text-white/80 font-semibold">${priceSub}</span>
+              </div>
+              <p class="text-xs text-white/85 mt-2 leading-relaxed">${pl('Sizning qulayligingiz uchun premium xizmatlar va foydali imkoniyatlar jamlanmasi.', 'Премиальные сервисы и максимальная выгода при каждом заказе.')}</p>
+              <ul class="mt-5 space-y-2.5 text-[13px] text-white/95">
+                ${plusPerks.map(p => `<li class="flex items-start gap-2.5">${ico('check', 'w-4 h-4 text-white mt-0.5')}<span>${p}</span></li>`).join('')}
+              </ul>
+            </div>
+            <button type="button" onclick="${plusActive ? 'openPlus()' : "switchUserMode('plus')"}" class="w-full h-11 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#0F172A] text-sm font-extrabold transition-colors">
+              ${plusActive ? pl('Obunani boshqarish', 'Управлять подпиской') : pl('Asaxiy Plus’ga ulanish', 'Подключить Asaxiy Plus')}
+            </button>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function renderElYurtTab() {
+    return `
+      <div class="acct-head">
+        <div>
+          <h1 class="acct-h1">${pl('“El-yurt ishonchi” statusini qo‘lga kiritish', 'Получить статус «Эл-юрт ишончи»')}</h1>
+          <p class="acct-sub">${pl('27 yoshgacha bo‘lgan yoshlar uchun maxsus bepul chegirma dasturi', 'Специальная бесплатная программа скидок для молодёжи до 27 лет')}</p>
+        </div>
+      </div>
+
+      <div class="acct-elyurt-grid">
+        <div class="space-y-4">
+          <section class="acct-elyurt-hero">
+            <div class="max-w-md">
+              <span class="acct-badge is-ok mb-2">${ico('shieldCheck', 'w-3.5 h-3.5 mr-1')} ${pl('Bepul · 27 yoshgacha', 'Бесплатно · до 27 лет')}</span>
+              <h2 class="text-2xl font-extrabold text-[#0F172A] leading-tight">${pl('El-yurt ishonchi', 'Эл-юрт ишончи')}</h2>
+              <p class="text-xs sm:text-sm text-[#334155] mt-2 leading-relaxed">
+                ${pl('Yoshlar yurtimizning kelajagidir. Asaxiy yoshlarni qo‘llab-quvvatlash uchun kitob va gadjetlarga maxsus chegirmalar taqdim etadi.', 'Молодёжь — будущее нашей страны. Asaxiy дарит специальные скидки на книги и гаджеты для поддержки молодёжи.')}
+              </p>
+              <div class="acct-elyurt-pills">
+                <div class="acct-elyurt-pill is-blue">${pl('Kitoblarda 10%–15% chegirma', 'На книги скидка 10%–15%')}</div>
+                <div class="acct-elyurt-pill is-green">${pl('Gadjetlarda 2%–17% chegirma', 'На гаджеты скидка 2%–17%')}</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="surface-card rounded-[20px] p-5 space-y-3 text-[13.5px] text-[#334155] leading-relaxed">
+            <p class="font-bold text-[#0F172A]">${pl('Dastur ishtirokchisiga aylanish tartibi', 'Как стать участником программы')}</p>
+            <p>${pl('Asaxiy’da ro‘yxatdan o‘tib, pasport ma’lumotlaringizni kiriting va “El-yurt ishonchi” statusini bepul faollashtiring.', 'Зарегистрируйтесь на Asaxiy, введите паспортные данные и бесплатно активируйте статус «Эл-юрт ишончи».')}</p>
+            <p>${pl('Status tasdiqlangandan so‘ng ism-familiyangiz yonida maxsus nishon paydo bo‘ladi va mahsulotni savatchaga qo‘shganda chegirma narxi avtomatik qo‘llanadi.', 'После подтверждения рядом с вашим именем появится значок, а скидка будет автоматически применяться в корзине.')}</p>
+          </section>
+        </div>
+
+        <section class="surface-card rounded-[20px] p-5">
+          ${ACCOUNT_STATE.elyurtActive ? `
+            <div class="p-4 rounded-2xl tn-teal text-center space-y-2">
+              <div class="w-12 h-12 rounded-2xl bg-white text-[#007C7C] mx-auto flex items-center justify-center">${ico('shieldCheck', 'w-6 h-6')}</div>
+              <div class="text-sm font-extrabold text-[#0F172A]">${pl('Status faollashtirildi!', 'Статус активирован!')}</div>
+              <div class="text-xs text-[#007C7C] font-semibold">${pl('Pasport', 'Паспорт')}: ${esc(ACCOUNT_STATE.passport)}</div>
+            </div>
+          ` : `
+            <form onsubmit="acctSubmitElYurt(event)" class="space-y-3.5">
+              <label class="block space-y-1.5">
+                <span class="text-xs font-semibold text-[#475569]">${pl('Pasport seriyasi', 'Серия паспорта')}</span>
+                <input id="acct-ey-passport" type="text" placeholder="AD1234567" value="${ACCOUNT_STATE.passport === '—' ? '' : esc(ACCOUNT_STATE.passport)}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm text-[#0F172A]" />
+              </label>
+              <label class="block space-y-1.5">
+                <span class="text-xs font-semibold text-[#475569]">${pl('Tug‘ilgan kun', 'Дата рождения')}</span>
+                <input type="text" value="${esc(ACCOUNT_STATE.birthDate.replace(/-/g, '.'))}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm text-[#0F172A]" />
+              </label>
+              <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold transition-colors">
+                ${pl('Statusni olish', 'Получить статус')}
+              </button>
+            </form>
+          `}
+        </section>
+      </div>`;
+  }
+
+  function renderOrdersTab() {
+    const filter = ACCOUNT_STATE.ordersFilter;
+    const list = filter === 'active'
+      ? ACCOUNT_STATE.orders.filter(o => o.status === 'active')
+      : ACCOUNT_STATE.orders;
+    const addr = state.lang === 'ru' ? ACCOUNT_STATE.addressRu : ACCOUNT_STATE.addressUz;
+
+    return `
+      <div class="acct-head">
+        <div>
+          <h1 class="acct-h1">${pl('Mening buyurtmalarim', 'Мои заказы')}</h1>
+          <p class="acct-sub">${pl('Buyurtmalar holati va yetkazib berish treki', 'Статус заказов и отслеживание доставки')}</p>
+        </div>
+        <div class="acct-seg" role="tablist">
+          <button type="button" role="tab" aria-selected="${filter === 'active'}" onclick="acctSetOrdersFilter('active')" class="acct-seg-btn ${filter === 'active' ? 'is-active' : ''}">
+            ${pl('Faol', 'Активные')} (${ACCOUNT_STATE.orders.filter(o => o.status === 'active').length})
+          </button>
+          <button type="button" role="tab" aria-selected="${filter === 'all'}" onclick="acctSetOrdersFilter('all')" class="acct-seg-btn ${filter === 'all' ? 'is-active' : ''}">
+            ${pl('Barchasi', 'Все')} (${ACCOUNT_STATE.orders.length})
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        ${list.map(o => {
+          const badgeCls = o.status === 'active' ? 'is-blue' : o.status === 'delivered' ? 'is-ok' : 'is-err';
+          const expanded = ACCOUNT_STATE.expandedOrderId === o.id;
+          const openFn = o.pdpKey ? `switchProduct('${o.pdpKey}')` : `openCatalogItem('${o.prodId}')`;
+          return `
+            <article class="surface-card rounded-[20px] p-5 space-y-4">
+              <div class="flex items-start justify-between gap-3 flex-wrap">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sm font-extrabold text-[#0F172A]">${pl('Buyurtma raqami:', 'Номер заказа:')} ${o.id}</span>
+                    <span class="acct-badge ${badgeCls}">${pl(o.statusUz, o.statusRu)}</span>
+                    <button type="button" onclick="acctToggleOrder('${o.id}')" class="h-7 px-3 rounded-full tn-blue tn-blue-hover text-[11.5px] font-bold text-[#006BFF] inline-flex items-center gap-1 transition-colors">
+                      ${ico('eye', 'w-3.5 h-3.5')}
+                      <span>${expanded ? pl('Yopish', 'Скрыть') : pl('Ko‘rish', 'Смотреть')}</span>
+                    </button>
+                  </div>
+                  <div class="text-xs text-[#64748B] mt-1">${pl(o.dateUz, o.dateRu)}</div>
+                </div>
+                <div class="text-xs font-bold text-[#0F172A]">${pl(o.etaUz, o.etaRu)}</div>
+              </div>
+
+              ${o.status === 'active' ? `
+                <div class="acct-step-bar" aria-hidden="true">
+                  <span class="acct-step-pill is-done"></span>
+                  <span class="acct-step-pill is-now"></span>
+                  <span class="acct-step-pill"></span>
+                </div>
+              ` : ''}
+
+              <button type="button" onclick="${openFn}" class="w-full p-3 rounded-2xl tn-neutral tn-neutral-hover flex items-center gap-3.5 text-left transition-colors">
+                <img src="${o.itemImg}" alt="${esc(o.itemTitle)}" class="w-14 h-14 rounded-xl bg-white p-1.5 object-contain mix-blend-multiply shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-bold text-[#0F172A] truncate">${esc(o.itemTitle)}</div>
+                  <div class="text-xs text-[#64748B] mt-0.5">${o.qty} ${pl('mahsulot', 'товар')}</div>
+                </div>
+                ${ico('chevronRight', 'w-4 h-4 text-[#64748B] shrink-0')}
+              </button>
+
+              ${expanded ? `
+                <div class="p-3.5 rounded-2xl tn-blue text-xs text-[#1E3A8A] space-y-1">
+                  <div class="font-bold">${pl('Buyurtma tafsilotlari', 'Детали заказа')}</div>
+                  <div>${pl('To‘lov usuli: Karta orqali (Uzcard) · Fiskal chek soliq.uz da mavjud', 'Способ оплаты: Картой (Uzcard) · Фискальный чек доступен в soliq.uz')}</div>
+                </div>
+              ` : ''}
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
+                <div>
+                  <div class="font-bold text-[#0F172A]">${pl('Qabul qilish punkti', 'Пункт выдачи')}</div>
+                  <div class="text-[#475569] mt-0.5 leading-relaxed">${esc(addr)}</div>
+                </div>
+                <div class="flex items-start justify-between sm:justify-end gap-4">
+                  <div>
+                    <div class="font-bold text-[#0F172A]">${pl('Ish vaqti', 'Время работы')}</div>
+                    <div class="text-[#475569] mt-0.5">${pl('Dushanba–Yakshanba · 09:00–20:00', 'Пн–Вс · 09:00–20:00')}</div>
+                  </div>
+                  <button type="button" onclick="showToast('${pl('Asaxiy Books Kamolon xaritada ochildi', 'Пункт Asaxiy Books Kamolon открыт на карте')}')" class="h-8 px-3 rounded-lg tn-blue tn-blue-hover text-[11.5px] font-bold text-[#006BFF] shrink-0">
+                    ${pl('Xaritada', 'На карте')}
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
+                <span class="text-xs font-bold text-[#64748B]">${pl('Umumiy qiymat', 'Итого')}</span>
+                <span class="text-base font-extrabold text-[#0F172A] tabular-nums">${formatPrice(o.total)}</span>
+              </div>
+            </article>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function renderLibraryTab() {
+    const q = (ACCOUNT_STATE.libQuery || '').trim().toLowerCase();
+    const paperCount = ACCOUNT_STATE.books.filter(b => b.tab === 'paper').length;
+    const ebookCount = ACCOUNT_STATE.books.filter(b => b.tab === 'ebook').length;
+    const filtered = ACCOUNT_STATE.books.filter(b => {
+      if (ACCOUNT_STATE.libTab !== 'custom' && b.tab !== ACCOUNT_STATE.libTab) return false;
+      if (ACCOUNT_STATE.libTab === 'custom') return false;
+      if (ACCOUNT_STATE.libHideRead && b.read >= b.pages) return false;
+      if (q && !b.title.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    return `
+      <section class="surface-card rounded-[22px] p-5 sm:p-6 space-y-5">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <h1 class="acct-h1">${pl('Kutubxonam', 'Моя библиотека')}</h1>
+            <p class="acct-sub">${pl('Xarid qilgan barcha kitoblaringiz bir javonda', 'Все ваши купленные книги на одной полке')}</p>
+          </div>
+          <button type="button" onclick="openShelf()" class="h-10 px-4 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-xs font-bold inline-flex items-center gap-2 transition-colors">
+            ${ico('book', 'w-4 h-4')}
+            <span>${pl('Elektron o‘qish xonasi', 'Читальный зал')}</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap" role="tablist">
+          <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.libTab === 'paper'}" onclick="acctSetLib({libTab:'paper'})" class="h-9 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 ${ACCOUNT_STATE.libTab === 'paper' ? 'tn-blue text-[#006BFF]' : 'tn-neutral text-[#475569]'}">
+            <span>${pl('Qog‘oz kitoblar', 'Бумажные книги')}</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-white text-[10.5px]">${paperCount}</span>
+          </button>
+          <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.libTab === 'ebook'}" onclick="acctSetLib({libTab:'ebook'})" class="h-9 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 ${ACCOUNT_STATE.libTab === 'ebook' ? 'tn-blue text-[#006BFF]' : 'tn-neutral text-[#475569]'}">
+            <span>${pl('Elektron kitoblar', 'Электронные книги')}</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-white text-[10.5px]">${ebookCount}</span>
+          </button>
+          <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.libTab === 'custom'}" onclick="acctSetLib({libTab:'custom'})" class="h-9 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 ${ACCOUNT_STATE.libTab === 'custom' ? 'tn-blue text-[#006BFF]' : 'tn-neutral text-[#475569]'}">
+            <span>${pl('O‘zim qo‘shganlar', 'Добавленные вручную')}</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-white text-[10.5px]">0</span>
+          </button>
+        </div>
+
+        <div class="acct-lib-toolbar">
+          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <input type="search" value="${esc(ACCOUNT_STATE.libQuery)}" oninput="acctSetLib({libQuery:this.value})" placeholder="${pl('Kutubxonadan kitob qidirish...', 'Поиск книги в библиотеке...')}" aria-label="${pl('Kutubxonadan kitob qidirish', 'Поиск книги в библиотеке')}" class="w-full h-10 px-3.5 rounded-xl bg-white border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-xs text-[#0F172A]" />
+          </div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#334155] cursor-pointer">
+              <input type="checkbox" ${ACCOUNT_STATE.libHideRead ? 'checked' : ''} onchange="acctSetLib({libHideRead:this.checked})" />
+              <span>${pl('O‘qilganlarni yashirish', 'Скрыть прочитанные')}</span>
+            </label>
+            <div class="acct-seg">
+              <button type="button" onclick="acctSetLib({libView:'shelf'})" class="acct-seg-btn ${ACCOUNT_STATE.libView === 'shelf' ? 'is-active' : ''}" style="min-height:30px;padding:0 11px;font-size:12px">${pl('Javonlar', 'Полки')}</button>
+              <button type="button" onclick="acctSetLib({libView:'list'})" class="acct-seg-btn ${ACCOUNT_STATE.libView === 'list' ? 'is-active' : ''}" style="min-height:30px;padding:0 11px;font-size:12px">${pl('Ro‘yxat', 'Список')}</button>
+            </div>
+          </div>
+        </div>
+
+        ${filtered.length ? (ACCOUNT_STATE.libView === 'shelf' ? `
+          <div>
+            <div class="text-xs font-bold text-[#64748B] mb-3">${pl('Topilgan kitoblar:', 'Найдено книг:')} ${filtered.length}</div>
+            <div class="acct-lib-shelf">
+              ${filtered.map(b => {
+                const pct = Math.round((b.read / b.pages) * 100);
+                const openFn = b.pdpKey ? `switchProduct('${b.pdpKey}')` : `openCatalogItem('${b.prodId}')`;
+                return `
+                  <article class="acct-book-tile">
+                    <button type="button" onclick="${openFn}" class="acct-book-cover">
+                      <img src="${b.img}" alt="${esc(b.title)}" class="w-full h-full object-contain" />
+                      <span class="acct-book-pct ${pct >= 100 ? 'is-done' : ''}">${pct}%</span>
+                    </button>
+                    <div class="acct-book-title">${esc(b.title)}</div>
+                    <button type="button" onclick="acctBumpBookProgress('${b.id}')" class="h-8 px-2.5 rounded-lg tn-blue tn-blue-hover text-[11px] font-bold text-[#006BFF] transition-colors">
+                      ${pl('Sahifani belgilash', 'Отметить страницу')}
+                    </button>
+                    <div class="text-[10.5px] text-[#64748B] tabular-nums">${b.pages} ${pl(`sahifadan ${b.read} tasi`, `стр., прочитано ${b.read}`)}</div>
+                  </article>`;
+              }).join('')}
+            </div>
+            <div class="acct-shelf-plank" aria-hidden="true"></div>
+          </div>
+        ` : `
+          <div class="space-y-2.5">
+            ${filtered.map(b => {
+              const pct = Math.round((b.read / b.pages) * 100);
+              return `
+                <div class="p-3 rounded-2xl tn-neutral flex items-center justify-between gap-3 flex-wrap">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="${b.img}" alt="${esc(b.title)}" class="w-11 h-14 rounded-lg bg-white p-1 object-contain shrink-0" />
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-[#0F172A] truncate">${esc(b.title)}</div>
+                      <div class="text-xs text-[#64748B]">${b.pages} ${pl(`sahifadan ${b.read} tasi (${pct}%)`, `стр., прочитано ${b.read} (${pct}%)`)}</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="acctBumpBookProgress('${b.id}')" class="h-9 px-3.5 rounded-xl tn-blue tn-blue-hover text-xs font-bold text-[#006BFF]">
+                    ${pl('Sahifani belgilash', 'Отметить страницу')}
+                  </button>
+                </div>`;
+            }).join('')}
+          </div>
+        `) : `
+          <div class="p-8 rounded-2xl tn-neutral text-center space-y-2">
+            <div class="text-sm font-bold text-[#0F172A]">${pl('Bu bo‘limda hozircha kitoblar yo‘q', 'В этом разделе пока нет книг')}</div>
+            <p class="text-xs text-[#64748B]">${pl('Asaxiy Books katalogidan yangi kitoblarni tanlang.', 'Выберите новые книги в каталоге Asaxiy Books.')}</p>
+          </div>
+        `}
+      </section>`;
+  }
+
+  function renderRecommendationsTab() {
+    const recItems = HOME_CATALOG.filter(it => it.category === 'books' || it.id === 'home-iphone-burgundy').slice(0, 4);
+    return `
+      <section class="surface-card rounded-[22px] p-5 sm:p-6 space-y-6">
+        <div>
+          <h1 class="acct-h1">${pl('Siz uchun tavsiyalar', 'Рекомендации для вас')}</h1>
+          <p class="acct-sub">${pl('So‘nggi qidiruvlaringiz asosida kerakli mahsulotlarni toping', 'Подбираем нужные товары на основе ваших недавних поисков')}</p>
+        </div>
+
+        <div class="pt-4 border-t border-[#F1F5F9] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold text-[#0F172A]">${pl('Qidiruv tarixi', 'История поиска')}</h2>
+            ${ACCOUNT_STATE.searchTags.length ? `<button type="button" onclick="acctClearSearchTags()" class="text-xs font-bold text-[#006BFF] hover:underline">${pl('Tarixni tozalash', 'Очистить историю')}</button>` : ''}
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            ${ACCOUNT_STATE.searchTags.length ? ACCOUNT_STATE.searchTags.map(t => `
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full tn-neutral text-xs font-semibold text-[#0F172A]">
+                <button type="button" onclick="runSearch('${esc(t)}')">${esc(t)}</button>
+                <button type="button" onclick="acctRemoveSearchTag('${esc(t)}')" aria-label="${pl('O‘chirish', 'Удалить')} ${esc(t)}" class="text-[#64748B] hover:text-[#E0005E]">×</button>
+              </span>
+            `).join('') : `<span class="text-xs text-[#64748B]">${pl('Qidiruv tarixi bo‘sh', 'История поиска пуста')}</span>`}
+          </div>
+          <p class="text-[11.5px] text-[#64748B]">${pl('Oxirgi 90 kun uchun 50 tagacha qidiruv saqlanadi. Tarix tozalansa, unga asoslangan tavsiyalar ham yangilanadi.', 'Хранится до 50 запросов за последние 90 дней.')}</p>
+        </div>
+
+        <div class="p-4 rounded-2xl tn-neutral space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="text-sm font-extrabold text-[#0F172A]">${pl('Tanlashga yordam beramiz', 'Поможем с выбором')}</h2>
+            <span class="acct-badge is-blue">${pl('AI maslahati', 'Совет ИИ')}</span>
+          </div>
+          <p class="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+            ${pl('Siz kitoblar va zamonaviy gadjetlarga qiziqasiz. Asaxiy Books bo‘limida yangi bestsellerlar hamda 12 oygacha muddatli to‘lov imkoniyati mavjud.', 'Вы интересуетесь книгами и современными гаджетами. В разделе Asaxiy Books доступны новинки и бестселлеры с доставкой.')}
+          </p>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="runSearch('',{category:'books'},false)" class="h-8 px-3.5 rounded-xl tn-blue tn-blue-hover text-xs font-bold text-[#006BFF]">${pl('Asaxiy Books kitoblari', 'Книги Asaxiy Books')}</button>
+            <button type="button" onclick="runSearch('',{category:'smartphones'},false)" class="h-8 px-3.5 rounded-xl tn-blue tn-blue-hover text-xs font-bold text-[#006BFF]">${pl('Smartfonlar', 'Смартфоны')}</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-extrabold text-[#0F172A] mb-3">${pl('Qidiruvlaringizga mos', 'Подходит под ваши запросы')}</h2>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${recItems.map(renderHomeProductCard).join('')}
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function renderPaymentsTab() {
+    const isMobile = isCompactMobile();
+    const tabs = [
+      { id: 'card', label: pl('Karta orqali', 'Картой') },
+      { id: 'account', label: pl('Shaxsiy hisob orqali', 'С личного счёта') },
+      { id: 'systems', label: pl('To‘lov tizimlari orqali', 'Платёжные системы') },
+      { id: 'cashback', label: pl('Keshbeklar', 'Кешбэк') },
+      { id: 'books', label: 'AsaxiyBooks' },
+    ];
+    const rows = ACCOUNT_STATE.payments[ACCOUNT_STATE.payTab] || [];
+
+    return `
+      <section class="surface-card rounded-[22px] p-5 sm:p-6 space-y-5">
+        <h1 class="acct-h1">${pl('Mening to‘lovlarim', 'Мои платежи')}</h1>
+
+        <div class="acct-mob-bar no-scrollbar" role="tablist">
+          ${tabs.map(t => `
+            <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.payTab === t.id}" onclick="acctSetPayTab('${t.id}')" class="acct-seg-btn ${ACCOUNT_STATE.payTab === t.id ? 'is-active' : ''}" style="background:${ACCOUNT_STATE.payTab === t.id ? '#EAF3FF' : '#F3F6FA'};color:${ACCOUNT_STATE.payTab === t.id ? '#006BFF' : '#475569'}">
+              ${t.label}
+            </button>
+          `).join('')}
+        </div>
+
+        ${isMobile ? `
+          <div class="space-y-2.5">
+            ${rows.map(r => `
+              <div class="p-3.5 rounded-2xl tn-neutral space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[#0F172A]">#${r.check}</span>
+                  <span class="acct-badge ${r.ok ? 'is-ok' : 'is-err'}">${r.ok ? pl('Muvaffaqiyatli', 'Успешно') : pl('To‘lov yaratildi', 'Платёж создан')}</span>
+                </div>
+                <div class="text-xs text-[#64748B]">${r.date} · ${r.card}</div>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-sm font-extrabold text-[#0F172A] tabular-nums">${formatPrice(r.amount)}</span>
+                  <button type="button" onclick="showToast('${pl('Chek', 'Чек')} ${r.check}: ${formatPrice(r.amount)}')" class="h-8 px-3 rounded-lg tn-blue text-xs font-bold text-[#006BFF]">${pl('Batafsil', 'Подробнее')}</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="acct-table-wrap">
+            <table class="acct-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>${pl('Chek', 'Чек')}</th>
+                  <th>${pl('Yaratilgan', 'Создан')}</th>
+                  <th>${pl('Karta / manba', 'Карта / источник')}</th>
+                  <th>${pl('Miqdori', 'Сумма')}</th>
+                  <th>${pl('Holati', 'Статус')}</th>
+                  <th>${pl('Funksiyalar', 'Действия')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r, i) => `
+                  <tr>
+                    <td class="text-[#64748B]">${i + 1}</td>
+                    <td class="font-bold">${r.check}</td>
+                    <td class="text-[#475569]">${r.date}</td>
+                    <td class="text-[#475569]">${r.card}</td>
+                    <td class="font-extrabold">${formatPrice(r.amount)}</td>
+                    <td><span class="acct-badge ${r.ok ? 'is-ok' : 'is-err'}">${r.ok ? pl('Muvaffaqiyatli', 'Успешно') : pl('To‘lov yaratildi', 'Платёж создан')}</span></td>
+                    <td>
+                      <button type="button" onclick="showToast('${pl('Chek', 'Чек')} ${r.check}: ${formatPrice(r.amount)}')" class="h-8 px-3.5 rounded-lg tn-blue tn-blue-hover text-xs font-bold text-[#006BFF]">
+                        ${pl('Batafsil', 'Подробнее')}
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </section>`;
+  }
+
+  function renderInstallmentsTab() {
+    const isMobile = isCompactMobile();
+    const list = ACCOUNT_STATE.installments;
+
+    return `
+      <section class="surface-card rounded-[22px] p-5 sm:p-6 space-y-5">
+        <div class="flex items-center gap-3 flex-wrap">
+          <h1 class="acct-h1">${pl('Mening muddatli to‘lovlarim', 'Мои рассрочки')}</h1>
+          <span class="px-3 py-1 rounded-full tn-neutral text-xs font-bold text-[#475569]">ID: M16420</span>
+        </div>
+
+        ${isMobile ? `
+          <div class="space-y-3">
+            ${list.map(r => `
+              <div class="p-4 rounded-2xl tn-neutral space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold text-[#0F172A]">AKT ${r.act}</span>
+                  <span class="acct-badge is-ok">${pl('Tugagan', 'Закрыт')}</span>
+                </div>
+                <div class="text-xs text-[#64748B]">${pl('Buyurtma sanasi:', 'Дата заказа:')} ${r.date}</div>
+                <div class="flex items-center justify-between text-xs pt-1">
+                  <span>${pl('Jami:', 'Итого:')} <strong>${formatPrice(r.total)}</strong></span>
+                  <span>${pl('Qoldi:', 'Осталось:')} <strong>${formatPrice(r.left)}</strong></span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="acct-table-wrap">
+            <table class="acct-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>${pl('AKT nomeri', 'Номер АКТа')}</th>
+                  <th>${pl('Buyurtma sanasi', 'Дата заказа')}</th>
+                  <th>${pl('Jami', 'Итого')}</th>
+                  <th>${pl('Saldo', 'Сальдо')}</th>
+                  <th>${pl('Qoldi', 'Осталось')}</th>
+                  <th>${pl('Holati', 'Статус')}</th>
+                  <th>${pl('Amallar', 'Действия')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map((r, i) => `
+                  <tr>
+                    <td class="text-[#64748B]">${i + 1}</td>
+                    <td class="font-extrabold">${r.act}</td>
+                    <td class="text-[#475569]">${r.date}</td>
+                    <td class="font-bold">${formatPrice(r.total)}</td>
+                    <td class="text-[#475569]">${formatPrice(r.saldo)}</td>
+                    <td class="text-[#475569]">${formatPrice(r.left)}</td>
+                    <td><span class="acct-badge is-ok">${pl('Tugagan', 'Закрыт')}</span></td>
+                    <td>
+                      <button type="button" onclick="showToast('AKT ${r.act} · ${pl('To‘liq yopilgan', 'Полностью погашен')}')" aria-label="${pl('Batafsil', 'Подробнее')}" class="w-8 h-8 rounded-lg tn-neutral tn-neutral-hover inline-flex items-center justify-center">
+                        ${ico('chevronRight', 'w-4 h-4')}
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </section>`;
+  }
+
+  function renderChatTab() {
+    const quicks = [
+      pl('Buyurtma qoldira olmayapman', 'Не могу оформить заказ'),
+      pl('To‘lov qila olmayapman', 'Не получается оплатить'),
+      pl('Filiallaringiz manzillarini bera olasizmi?', 'Подскажите адреса филиалов'),
+      pl('Ortiqcha to‘lov yechilgan', 'Списана лишняя сумма'),
+    ];
+    return `
+      <section class="surface-card acct-chat-card">
+        <div class="acct-chat-head">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-white text-[#006BFF] font-black text-lg flex items-center justify-center shrink-0">A</span>
+            <div>
+              <div class="text-sm font-extrabold leading-tight">${pl('Qo‘llab-quvvatlash xizmati', 'Служба поддержки')}</div>
+              <div class="text-[11.5px] text-white/80">${pl('Asaxiy AI va operatorlar · 24/7', 'Asaxiy ИИ и операторы · 24/7')}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="showToast('${pl('Operator liniyasi: +998 71 200 01 05', 'Линия оператора: +998 71 200 01 05')}')" class="h-9 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+              ${ico('headphones', 'w-4 h-4')}
+              <span>${pl('Operator bilan bog‘lanish', 'Связаться с оператором')}</span>
+            </button>
+            <button type="button" onclick="showToast('Telegram: @asaxiybot')" class="h-9 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors">
+              Telegram
+            </button>
+          </div>
+        </div>
+
+        <div id="acct-chat-scroll" class="acct-chat-body">
+          ${ACCOUNT_STATE.chat.map(m => {
+            if (m.type === 'date') return `<span class="acct-chat-date">${m.text}</span>`;
+            const txt = pl(m.textUz, m.textRu);
+            return `
+              <div class="acct-chat-msg ${m.type === 'me' ? 'is-me' : 'is-bot'}">
+                <div>${esc(txt)}</div>
+                <div class="text-[10px] mt-1 text-right ${m.type === 'me' ? 'text-white/75' : 'text-[#94A3B8]'}">${m.time}</div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="acct-chat-foot">
+          <div class="acct-quick-row">
+            ${quicks.map(q => `<button type="button" onclick="acctSendChat('${esc(q)}')" class="acct-quick-chip">${esc(q)}</button>`).join('')}
+          </div>
+          <form onsubmit="event.preventDefault(); acctSendChat();" class="flex items-center gap-2">
+            <input id="acct-chat-input" type="text" placeholder="${pl('Xabaringizni yozing...', 'Напишите ваше сообщение...')}" aria-label="${pl('Xabar yozish', 'Написать сообщение')}" class="flex-1 h-11 px-4 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm text-[#0F172A]" />
+            <button type="submit" aria-label="${pl('Yuborish', 'Отправить')}" class="w-11 h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white inline-flex items-center justify-center shrink-0 transition-colors">
+              ${ico('send', 'w-4 h-4')}
+            </button>
+          </form>
+        </div>
+      </section>`;
+  }
+
+  function renderReviewsTab() {
+    const mine = ACCOUNT_STATE.reviewsTab === 'mine';
+    const pendingItems = [
+      { title: 'HONOR X9e Pro 8/256GB Reddish Brown smartfoni', img: 'images/catalog/cat-honor-x9e-pro-0.webp' },
+      { title: pl('Nikolas Sparks: Hayot qadri (Asaxiy Books)', 'Николас Спаркс: Спеши любить (Asaxiy Books)'), img: 'images/book-hayot-0.webp' },
+    ];
+    return `
+      <section class="surface-card rounded-[22px] p-5 sm:p-6 space-y-5">
+        <h1 class="acct-h1">${pl('Mening sharhlarim', 'Мои отзывы')}</h1>
+
+        <div class="flex items-center gap-6 border-b border-[#EEF2F6]" role="tablist">
+          <button type="button" role="tab" aria-selected="${mine}" onclick="acctSetReviewsTab('mine')" class="pb-3 text-sm font-bold border-b-2 transition-colors ${mine ? 'border-[#006BFF] text-[#0F172A]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}">
+            ${pl('Mening sharhlarim', 'Мои отзывы')} ${ACCOUNT_STATE.myReviews.length ? `(${ACCOUNT_STATE.myReviews.length})` : ''}
+          </button>
+          <button type="button" role="tab" aria-selected="${!mine}" onclick="acctSetReviewsTab('pending')" class="pb-3 text-sm font-bold border-b-2 transition-colors ${!mine ? 'border-[#006BFF] text-[#0F172A]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}">
+            ${pl('Sharhlar kutilmoqda', 'Ожидают отзыва')} (${pendingItems.length})
+          </button>
+        </div>
+
+        ${mine ? (ACCOUNT_STATE.myReviews.length ? `
+          <div class="space-y-3">
+            ${ACCOUNT_STATE.myReviews.map(r => `
+              <article class="p-4 rounded-2xl tn-neutral space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-sm font-bold text-[#0F172A]">${esc(r.title)}</div>
+                  <span class="text-xs font-bold text-[#F59E0B]">${'★'.repeat(r.stars)}</span>
+                </div>
+                <p class="text-xs text-[#334155]">${esc(r.text)}</p>
+                <div class="text-[11px] text-[#64748B]">${r.date}</div>
+              </article>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="py-10 px-4 rounded-2xl tn-neutral text-center space-y-3">
+            <span class="w-12 h-12 rounded-2xl bg-white text-[#64748B] mx-auto flex items-center justify-center">${ico('star', 'w-6 h-6')}</span>
+            <div class="text-sm font-bold text-[#0F172A]">${pl('Sizda hali hech qanday sharh yo‘q.', 'У вас пока нет ни одного отзыва.')}</div>
+            <p class="text-xs text-[#64748B]">${pl('Xarid qilgan mahsulotlaringizni baholang va boshqa xaridorlarga yordam bering.', 'Оцените купленные товары и помогите другим покупателям.')}</p>
+            <button type="button" onclick="acctSetReviewsTab('pending')" class="h-10 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-xs font-bold transition-colors">
+              ${pl('Sharh qoldirish', 'Оставить отзыв')}
+            </button>
+          </div>
+        `) : `
+          <div class="space-y-3">
+            ${pendingItems.map(p => `
+              <div class="p-4 rounded-2xl tn-neutral flex items-center justify-between gap-4 flex-wrap">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="${p.img}" alt="${esc(p.title)}" class="w-12 h-12 rounded-xl bg-white p-1 object-contain shrink-0" />
+                  <div class="text-sm font-bold text-[#0F172A] truncate">${esc(p.title)}</div>
+                </div>
+                <button type="button" onclick="acctSubmitQuickReview('${esc(p.title)}', 5)" class="h-9 px-4 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-xs font-bold shrink-0">
+                  ★★★★★ ${pl('Baholash', 'Оценить')}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </section>`;
+  }
+
+  function renderAccountModal() {
+    const kind = ACCOUNT_STATE.modal;
+    if (!kind) return '';
+    if (kind === 'topup') {
+      return `
+        <div class="acct-modal-backdrop" onclick="closeAccountModal()">
+          <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Hisobni to‘ldirish', 'Пополнить баланс')}">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Hisobni to‘ldirish', 'Пополнить баланс')}</h2>
+              <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-9 h-9 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
+            </div>
+            <div class="p-3 rounded-xl tn-neutral flex items-center justify-between text-xs">
+              <span class="text-[#64748B]">${pl('Joriy balans:', 'Текущий баланс:')}</span>
+              <span class="font-extrabold text-[#0F172A] tabular-nums">${formatPrice(ACCOUNT_STATE.balance)}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              ${[50000, 100000, 250000].map(sum => `
+                <button type="button" onclick="acctTopupSubmit(${sum})" class="h-10 rounded-xl tn-blue tn-blue-hover text-xs font-bold text-[#006BFF] tabular-nums">+${formatNum(sum)}</button>
+              `).join('')}
+            </div>
+            <form onsubmit="event.preventDefault(); acctTopupSubmit();" class="space-y-3">
+              <input id="acct-topup-input" type="number" min="1000" step="1000" value="100000" aria-label="${pl('Summa', 'Сумма')}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm font-bold text-[#0F172A]" />
+              <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold">${pl('To‘ldirish', 'Пополнить')}</button>
+            </form>
+          </div>
+        </div>`;
+    }
+    if (kind === 'coupon') {
+      return `
+        <div class="acct-modal-backdrop" onclick="closeAccountModal()">
+          <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Kuponni faollashtirish', 'Активировать купон')}">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Kuponni faollashtirish', 'Активировать купон')}</h2>
+              <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-9 h-9 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
+            </div>
+            <p class="text-xs text-[#64748B]">${pl('Promokod yoki sovg‘a kuponini kiriting (masalan: ASAXIY2026).', 'Введите промокод или подарочный купон (например: ASAXIY2026).')}</p>
+            <form onsubmit="acctCouponSubmit(event)" class="space-y-3">
+              <input id="acct-coupon-input" type="text" placeholder="ASAXIY2026" value="ASAXIY2026" aria-label="${pl('Kupon kodi', 'Код купона')}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm font-bold uppercase text-[#0F172A]" />
+              <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold">${pl('Faollashtirish', 'Активировать')}</button>
+            </form>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="acct-modal-backdrop" onclick="closeAccountModal()">
+        <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Profilni tahrirlash', 'Редактировать профиль')}">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Profilni tahrirlash', 'Редактировать профиль')}</h2>
+            <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-9 h-9 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
+          </div>
+          <form onsubmit="acctEditSubmit(event)" class="space-y-3">
+            <label class="block space-y-1">
+              <span class="text-xs font-semibold text-[#475569]">${pl('Ism va familiya', 'Имя и фамилия')}</span>
+              <input id="acct-edit-name" type="text" required value="${esc(ACCOUNT_STATE.fullName)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-xs font-semibold text-[#475569]">${pl('Telefon raqami', 'Телефон')}</span>
+              <input id="acct-edit-phone" type="tel" required value="${esc(ACCOUNT_STATE.phone)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+            </label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span class="text-xs font-semibold text-[#475569]">Email</span>
+                <input id="acct-edit-email" type="text" value="${ACCOUNT_STATE.email === '—' ? '' : esc(ACCOUNT_STATE.email)}" placeholder="name@mail.uz" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-xs font-semibold text-[#475569]">${pl('Tug‘ilgan kun', 'Дата рождения')}</span>
+                <input id="acct-edit-birth" type="text" value="${esc(ACCOUNT_STATE.birthDate)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+              </label>
+            </div>
+            <label class="block space-y-1">
+              <span class="text-xs font-semibold text-[#475569]">${pl('Manzil', 'Адрес')}</span>
+              <input id="acct-edit-addr" type="text" value="${esc(state.lang === 'ru' ? ACCOUNT_STATE.addressRu : ACCOUNT_STATE.addressUz)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+            </label>
+            <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold">${pl('Saqlash', 'Сохранить')}</button>
+          </form>
+        </div>
+      </div>`;
+  }
+
+  window.renderAccountPage = function renderAccountPage() {
+    const isMobile = isCompactMobile();
+    const tab = state.accountTab || 'overview';
+    const navItems = [
+      { id: 'overview', icon: 'user', label: pl('Bosh sahifa', 'Главная') },
+      { id: 'plus', icon: 'plusBadge', label: 'Asaxiy Plus' },
+      { id: 'elyurt', icon: 'shieldCheck', label: pl('“El-yurt ishonchi”', '«Эл-юрт ишончи»') },
+      { id: 'orders', icon: 'package', label: pl('Buyurtmalar', 'Заказы'), badge: String(ACCOUNT_STATE.orders.length) },
+      { id: 'library', icon: 'library', label: pl('Kutubxonam', 'Моя библиотека') },
+      { id: 'recommendations', icon: 'thumbUp', label: pl('Siz uchun tavsiyalar', 'Рекомендации') },
+      { id: 'payments', icon: 'receipt', label: pl('To‘lovlar', 'Платежи') },
+      { id: 'installments', icon: 'calendar', label: pl('Muddatli to‘lovlar', 'Рассрочка') },
+      { id: 'chat', icon: 'messageSquare', label: pl('Chat', 'Чат') },
+      { id: 'reviews', icon: 'star', label: pl('Mening sharhlarim', 'Мои отзывы') },
+    ];
+
+    const panels = {
+      overview: renderOverviewTab,
+      plus: renderPlusTab,
+      elyurt: renderElYurtTab,
+      orders: renderOrdersTab,
+      library: renderLibraryTab,
+      recommendations: renderRecommendationsTab,
+      payments: renderPaymentsTab,
+      installments: renderInstallmentsTab,
+      chat: renderChatTab,
+      reviews: renderReviewsTab,
+    };
+    const panelHtml = (panels[tab] || renderOverviewTab)();
+
+    return `
+      <main class="${isMobile ? 'acct-is-mobile px-3.5 py-3 pb-8 space-y-3.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16 space-y-4'}">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#64748B]">
+          <button type="button" onclick="openHomePage()" class="hover:text-[#006BFF]">${pl('Bosh sahifa', 'Главная')}</button>
+          <span aria-hidden="true">›</span>
+          <span class="text-[#0F172A] font-semibold">${pl('Profil', 'Профиль')}</span>
+        </nav>
+
+        ${isMobile ? `
+          <!-- Mobil ixcham profil qatori + 10 bo‘limli gorizontal pill navigatsiya -->
+          <div class="surface-card rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-10 h-10 rounded-full bg-[#EAF3FF] text-[#006BFF] font-extrabold text-sm flex items-center justify-center shrink-0">${esc(ACCOUNT_STATE.firstName.charAt(0))}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(ACCOUNT_STATE.fullName)}</div>
+                <div class="text-[11px] text-[#64748B]">ID: ${esc(ACCOUNT_STATE.userId)} · ${formatPrice(ACCOUNT_STATE.balance)}</div>
+              </div>
+            </div>
+            <button type="button" onclick="logoutAccount()" aria-label="${pl('Chiqish', 'Выйти')}" class="h-9 px-3 rounded-xl inline-flex items-center gap-1.5 text-xs font-bold shrink-0" style="background:#FFF0F6;color:#E0005E">
+              ${ico('logOut', 'w-4 h-4')}
+              <span>${pl('Chiqish', 'Выйти')}</span>
+            </button>
+          </div>
+          <nav class="acct-mob-bar no-scrollbar mob-scroll-fade" aria-label="${pl('Profil bo‘limlari', 'Разделы профиля')}">
+            ${navItems.map(n => `
+              <button type="button" onclick="setAccountTab('${n.id}')" aria-current="${tab === n.id ? 'page' : 'false'}" class="acct-mob-pill ${tab === n.id ? 'is-active' : ''}">
+                ${n.icon === 'plusBadge' ? plusBadge(16, true) : ico(n.icon, 'w-4 h-4')}
+                <span>${n.label}</span>
+              </button>
+            `).join('')}
+          </nav>
+        ` : ''}
+
+        <div class="acct-shell">
+          ${!isMobile ? `
+            <aside class="surface-card acct-sidebar">
+              <nav class="acct-side-nav" aria-label="${pl('Profil bo‘limlari', 'Разделы профиля')}">
+                ${navItems.map(n => `
+                  <button type="button" onclick="setAccountTab('${n.id}')" aria-current="${tab === n.id ? 'page' : 'false'}" class="acct-side-btn ${tab === n.id ? 'is-active' : ''}">
+                    <span class="acct-side-btn-left">
+                      ${n.icon === 'plusBadge' ? plusBadge(20, true) : ico(n.icon, 'w-5 h-5')}
+                      <span class="truncate">${n.label}</span>
+                    </span>
+                    ${n.badge ? `<span class="acct-side-badge">${n.badge}</span>` : ''}
+                  </button>
+                `).join('')}
+              </nav>
+              <div class="hdr-pm-div" style="margin:10px 6px"></div>
+              <button type="button" onclick="logoutAccount()" class="acct-logout-btn">
+                ${ico('logOut', 'w-5 h-5')}
+                <span>${pl('Chiqish', 'Выйти')}</span>
+              </button>
+            </aside>
+          ` : ''}
+
+          <div class="min-w-0">
+            ${panelHtml}
+          </div>
+        </div>
+
+        ${renderAccountModal()}
+      </main>`;
+  };
+})();

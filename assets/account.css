@@ -1,0 +1,337 @@
+/* ============================================================================
+   Asaxiy.uz — Shaxsiy kabinet va Hover Profil Menyusi (WCAG 2.2 AA, Mobile-First)
+   AGENTS.md §1: Borderless elevation (.surface-card) + tonal inner surfaces
+   ============================================================================ */
+
+/* Hover Profil menyusi: kengroq va tartibli (296px) */
+.hdr-profile-menu-card {
+  width: 296px;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 22px 48px -14px rgba(15, 23, 42, 0.22);
+  border: 1px solid #EDF1F7;
+}
+.hdr-pm-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #F3F6FA;
+  text-align: left;
+  transition: background-color .15s ease;
+}
+.hdr-pm-head:hover { background: #EAF0F8; }
+.hdr-pm-head.is-investor { background: #EDF8F6; }
+.hdr-pm-head.is-investor:hover { background: #E1F4F0; }
+.hdr-pm-fin {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 8px;
+}
+.hdr-pm-fin-card {
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: #F3F6FA;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background-color .15s ease;
+}
+.hdr-pm-fin-card:hover { background: #EAF3FF; }
+.hdr-pm-fin-lbl { font-size: 11px; font-weight: 500; color: #64748B; line-height: 1.2; }
+.hdr-pm-fin-val { font-size: 13px; font-weight: 800; color: #0F172A; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hdr-pm-item {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 11px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1E293B;
+  text-align: left;
+  transition: background-color .14s ease, color .14s ease;
+}
+.hdr-pm-item-left { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.hdr-pm-item .ui-icon { width: 18px; height: 18px; color: #475569; transition: color .14s ease; }
+.hdr-pm-item:hover, .hdr-pm-item:focus-visible { background: #EAF3FF; color: #006BFF; }
+.hdr-pm-item:hover .ui-icon, .hdr-pm-item:focus-visible .ui-icon { color: #006BFF; }
+.hdr-pm-div { height: 1px; background: #EEF2F6; margin: 6px 6px; }
+
+/* Shaxsiy kabinet 2-ustunli maket */
+.acct-shell { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 22px; align-items: start; }
+.acct-sidebar { position: sticky; top: 138px; padding: 12px; border-radius: 22px; }
+.acct-side-nav { display: flex; flex-direction: column; gap: 3px; }
+.acct-side-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1E293B;
+  text-align: left;
+  transition: background-color .15s ease, color .15s ease;
+}
+.acct-side-btn-left { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
+.acct-side-btn .ui-icon { width: 20px; height: 20px; color: #334155; transition: color .15s ease; }
+.acct-side-btn:hover { background: #F3F6FA; color: #006BFF; }
+.acct-side-btn:hover .ui-icon { color: #006BFF; }
+.acct-side-btn.is-active { background: #EAF3FF; color: #006BFF; font-weight: 700; }
+.acct-side-btn.is-active .ui-icon { color: #006BFF; }
+.acct-side-btn:focus-visible { outline: 2px solid #006BFF; outline-offset: 2px; }
+.acct-side-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #EAF3FF;
+  color: #006BFF;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.acct-side-btn.is-active .acct-side-badge { background: #ffffff; color: #006BFF; }
+
+/* Mobil gorizontal Apple pill navigatsiya */
+.acct-mob-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 2px 0 6px; }
+.acct-mob-pill {
+  flex: none;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+  transition: background-color .15s ease, color .15s ease;
+}
+.acct-mob-pill.is-active { background: #006BFF; color: #ffffff; }
+.acct-mob-pill .ui-icon { width: 16px; height: 16px; }
+
+/* Umumiy kabinet komponentlari */
+.acct-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.acct-h1 { font-size: 24px; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; line-height: 1.2; }
+.acct-sub { font-size: 13px; color: #64748B; margin-top: 3px; }
+.acct-profile-card { padding: 22px 24px; border-radius: 22px; display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.acct-avatar-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: #EAF3FF;
+  color: #006BFF;
+  font-size: 26px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.acct-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; }
+.acct-meta-lbl { font-size: 11.5px; font-weight: 500; color: #64748B; }
+.acct-meta-val { font-size: 13.5px; font-weight: 700; color: #0F172A; margin-top: 3px; line-height: 1.38; }
+
+/* Bosh sahifa Bento qatori: chapda 2x2 kartalar, o‘ngda Bronza maqom kartasi */
+.acct-bento { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 16px; margin-top: 16px; align-items: start; }
+.acct-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.acct-mini-card { padding: 18px; border-radius: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 122px; }
+.acct-ico-tile { width: 42px; height: 42px; border-radius: 13px; background: #EAF3FF; color: #006BFF; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.acct-ico-tile.is-pink { background: #FFF0F6; color: #E0005E; }
+.acct-ico-tile.is-teal { background: #EDF8F6; color: #007C7C; }
+.acct-ico-tile.is-plus { background: #F4F1FF; }
+.acct-link-inline { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: #006BFF; }
+.acct-link-inline:hover { text-decoration: underline; }
+
+/* Maqom (Bronza) kartasi */
+.acct-tier-card { padding: 20px 22px; border-radius: 20px; overflow: hidden; position: relative; }
+.acct-tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+  margin-bottom: 16px;
+}
+.acct-tier-medal {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #D99559 0%, #8C5A34 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px -8px rgba(140, 90, 52, 0.55);
+}
+.acct-tier-bar { position: relative; height: 8px; border-radius: 999px; background: #E6ECF5; margin: 10px 0 16px; }
+.acct-tier-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #006BFF 0%, #2D8CFF 100%); }
+.acct-tier-dots { position: absolute; inset: -4px 6px auto; display: flex; justify-content: space-between; pointer-events: none; }
+.acct-tier-dot { width: 16px; height: 16px; border-radius: 999px; background: #E2E8F0; border: 2px solid #ffffff; display: inline-flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 9px; }
+.acct-tier-dot.is-lit { background: #F59E0B; color: #ffffff; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.45); }
+.acct-tier-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; border-top: 1px solid #F1F5F9; }
+.acct-tier-row:first-of-type { border-top: 0; }
+
+/* Asaxiy Plus narxlari (kabinet ichida) */
+.acct-plus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.acct-plan-free { background: #F6F9FE; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.acct-plan-price { font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+.acct-plan-plus {
+  background: linear-gradient(150deg, #E0005E 0%, #8E24AA 52%, #4A2CE8 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 18px 40px -18px rgba(142, 36, 170, 0.55);
+}
+.acct-seg { display: inline-flex; align-items: center; padding: 4px; border-radius: 999px; background: #EEF2F8; gap: 4px; }
+.acct-seg-btn {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.acct-seg-btn.is-active { background: #ffffff; color: #0F172A; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+
+/* El-yurt ishonchi */
+.acct-elyurt-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.acct-elyurt-hero {
+  border-radius: 22px;
+  padding: 26px 28px;
+  background: linear-gradient(125deg, #EAF3FF 0%, #F4F9FF 55%, #E6F7F2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.acct-elyurt-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.acct-elyurt-pill { padding: 10px 14px; border-radius: 14px; font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.acct-elyurt-pill.is-blue { background: #006BFF; color: #ffffff; }
+.acct-elyurt-pill.is-green { background: #007C7C; color: #ffffff; }
+
+/* Kutubxonam javoni */
+.acct-lib-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px; border-radius: 16px; background: #F3F6FA; }
+.acct-lib-shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.acct-book-tile {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px -12px rgba(15, 23, 42, 0.1);
+}
+.acct-book-cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background: #F8FAFC;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.acct-book-pct {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.acct-book-pct.is-done { background: #007C7C; }
+.acct-book-title { font-size: 12px; font-weight: 700; color: #0F172A; line-height: 16px; height: 32px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.acct-shelf-plank {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #E8D5C0 0%, #D5B897 100%);
+  margin-top: 8px;
+  box-shadow: 0 4px 10px -4px rgba(120, 80, 40, 0.3);
+}
+
+/* Jadvallar (To‘lovlar / Muddatli to‘lovlar) */
+.acct-table-wrap { width: 100%; overflow-x: auto; }
+.acct-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.acct-table th { text-align: left; font-size: 12px; font-weight: 600; color: #64748B; padding: 11px 12px; border-bottom: 1px solid #EEF2F6; white-space: nowrap; }
+.acct-table td { padding: 13px 12px; border-bottom: 1px solid #F1F5F9; color: #0F172A; vertical-align: middle; }
+.acct-table tr:last-child td { border-bottom: 0; }
+.acct-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.acct-badge.is-ok { background: #EDF8F6; color: #007C7C; }
+.acct-badge.is-warn { background: #FFF1E6; color: #C2410C; }
+.acct-badge.is-err { background: #FFF0F6; color: #E0005E; }
+.acct-badge.is-blue { background: #EAF3FF; color: #006BFF; }
+
+/* Qo‘llab-quvvatlash chati */
+.acct-chat-card { border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-height: 540px; }
+.acct-chat-head { background: #006BFF; color: #ffffff; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.acct-chat-body { flex: 1; padding: 18px 20px; background: #F8FAFC; display: flex; flex-direction: column; gap: 12px; max-height: 410px; overflow-y: auto; }
+.acct-chat-msg { max-width: 78%; padding: 12px 15px; border-radius: 16px; font-size: 13px; line-height: 1.48; }
+.acct-chat-msg.is-bot { align-self: flex-start; background: #ffffff; color: #0F172A; border-bottom-left-radius: 4px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+.acct-chat-msg.is-me { align-self: flex-end; background: #006BFF; color: #ffffff; border-bottom-right-radius: 4px; }
+.acct-chat-date { align-self: center; padding: 3px 10px; border-radius: 999px; background: #E9EFF7; color: #475569; font-size: 11px; font-weight: 600; }
+.acct-chat-foot { padding: 12px 16px 14px; background: #ffffff; border-top: 1px solid #EEF2F6; display: flex; flex-direction: column; gap: 10px; }
+.acct-quick-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.acct-quick-chip { padding: 6px 12px; border-radius: 999px; background: #EAF3FF; color: #006BFF; font-size: 12px; font-weight: 600; transition: background-color .14s ease; }
+.acct-quick-chip:hover { background: #DCEBFF; }
+
+/* Quick Modal (Hisobni to‘ldirish / Kupon / Profil tahrirlash) */
+.acct-modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(15, 23, 42, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.acct-modal-box { width: 100%; max-width: 440px; background: #ffffff; border-radius: 22px; padding: 22px; box-shadow: 0 24px 56px -14px rgba(15, 23, 42, 0.32); }
+
+/* Mobil adaptatsiya (iPhone 18 Pro + planshet) */
+.acct-is-mobile .acct-shell { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.acct-is-mobile .acct-profile-card { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+.acct-is-mobile .acct-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.acct-is-mobile .acct-bento { grid-template-columns: minmax(0, 1fr); }
+.acct-is-mobile .acct-plus-grid { grid-template-columns: minmax(0, 1fr); }
+.acct-is-mobile .acct-elyurt-grid { grid-template-columns: minmax(0, 1fr); }
+.acct-is-mobile .acct-lib-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.acct-is-mobile .acct-h1 { font-size: 20px; }
+.acct-is-mobile .acct-chat-msg { max-width: 90%; }
+
+@media (max-width: 1023px) {
+  .acct-shell { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .acct-profile-card { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .acct-bento, .acct-plus-grid, .acct-elyurt-grid { grid-template-columns: minmax(0, 1fr); }
+  .acct-lib-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .acct-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acct-lib-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (forced-colors: active) {
+  .hdr-profile-menu-card, .acct-mob-pill, .acct-book-tile, .acct-plan-free, .acct-plan-plus { border: 1px solid CanvasText !important; }
+}

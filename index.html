@@ -1901,7 +1901,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.80</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.81</span>
       </div>
 
       <div class="demo-controls">
@@ -5345,7 +5345,7 @@
         `}
 
         <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
-        <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white border-b border-[#E4E8EF] transition-shadow duration-200">
+        <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white border-b border-transparent transition-shadow duration-200">
           <div class="${isMobile ? 'px-3.5 pt-1.5 pb-1.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 hdr-main-row'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
             <div class="flex items-center gap-3.5 shrink-0">
@@ -5467,7 +5467,7 @@
 
         <!-- 3-QATLAM: GORIZONTAL KATEGORIYA MENYUSI (Skroll qilinganda logo qatori ostiga kirib vaqtincha yashirinadi) -->
         ${isMobile ? `
-          <nav aria-label="Asosiy kategoriyalar" class="bg-white border-b border-[#E4E8EF] px-3.5 py-1.5">
+          <nav aria-label="Asosiy kategoriyalar" class="bg-white px-3.5 py-1.5">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mob-scroll-fade">
               ${HEADER_CATEGORIES.map(c => {
                 const isNySuper = isNY && c.id === 'super';
@@ -5480,7 +5480,7 @@
             </div>
           </nav>
         ` : `
-          <nav aria-label="Asosiy kategoriyalar" class="bg-white border-b border-[#E4E8EF] relative z-20">
+          <nav aria-label="Asosiy kategoriyalar" class="bg-white relative z-20">
             <div class="max-w-[1370px] mx-auto px-4 lg:px-6 hdr-cat-row flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
               ${HEADER_CATEGORIES.map(c => {
                 const isNySuper = isNY && c.id === 'super';

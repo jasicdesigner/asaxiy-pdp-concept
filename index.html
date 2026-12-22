@@ -858,6 +858,30 @@
     }
     .book-poll-card:active { transform: scale(0.985); }
     .book-poll-card:focus-visible { outline: 2px solid #006BFF; outline-offset: 2px; }
+
+    /* PDP sarlavha tepasidagi ixcham brend qatori (Variant 1 — ramkasiz tonal pill + aniq strelka) */
+    .pdp-brand-eyebrow {
+      display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:28px;
+      padding:4px 10px 4px 5px;border-radius:999px;border:0;
+      background:#F3F6FA;color:#0F172A;font-size:12.5px;line-height:1.2;
+      transition:background-color .16s ease,color .16s ease;
+      margin-bottom:8px;cursor:pointer;
+    }
+    .pdp-brand-eyebrow:hover {background:#EAF3FF;color:#006BFF}
+    .pdp-brand-eyebrow:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
+    .pdp-brand-emblem {
+      width:20px;height:20px;border-radius:999px;background:#FFFFFF;
+      color:#0F172A;font-size:11px;font-weight:800;
+      display:inline-flex;align-items:center;justify-content:center;flex:none;
+      box-shadow:0 1px 2px rgba(15,23,42,.08);
+    }
+    .pdp-brand-eyebrow-name {font-weight:700;color:inherit;white-space:nowrap}
+    .pdp-brand-eyebrow-sep {color:#94A3B8;font-weight:400}
+    .pdp-brand-eyebrow-sub {color:#475569;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .pdp-brand-eyebrow:hover .pdp-brand-eyebrow-sub {color:#006BFF}
+    .pdp-brand-eyebrow-chev {width:14px;height:14px;color:#64748B;flex:none;transition:transform .16s ease,color .16s ease}
+    .pdp-brand-eyebrow:hover .pdp-brand-eyebrow-chev {color:#006BFF;transform:translateX(2px)}
+    @media (forced-colors:active){.pdp-brand-eyebrow {border:1px solid ButtonText}}
     .book-poll-card.is-active-blue {
       background: #EDF4FF;
       border-color: #006BFF;
@@ -1849,7 +1873,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.76</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.77</span>
       </div>
 
       <div class="demo-controls">
@@ -5717,7 +5741,7 @@
             <div class="flex items-baseline">
               <span class="text-[#64748B] shrink-0">Brend:</span>
               <span class="dot-leader"></span>
-              <button onclick="showToast('${prod.brand.name} brendi mahsulotlari')" class="font-bold text-[#006BFF] hover:underline">${prod.brand.name}</button>
+              <span class="font-bold text-[#0F172A] text-right">${prod.brand.name}</span>
             </div>
             <div class="flex items-baseline">
               <span class="text-[#64748B] shrink-0">Model:</span>
@@ -5728,7 +5752,7 @@
             <div class="flex items-baseline">
               <span class="text-[#64748B] shrink-0">${prod.isBookSet ? pl('To‘plam:', 'Набор:') : 'Muallif:'}</span>
               <span class="dot-leader"></span>
-              <button onclick="showToast('${prod.authorName} kitoblari')" class="font-bold text-[#006BFF] hover:underline text-right">${prod.authorName}</button>
+              <span class="font-bold text-[#0F172A] text-right">${prod.authorName}</span>
             </div>
             <div class="flex items-baseline">
               <span class="text-[#64748B] shrink-0">Nashriyot:</span>
@@ -5752,15 +5776,19 @@
         </div>`;
     }
 
-    function renderBrandCard(prod, compact = false) {
+    function renderBrandEyebrow(prod) {
+      if (!prod?.brand?.name) return '';
+      const safeBrand = prod.brand.name.replace(/'/g, "\\'");
+      const subLabel = prod.category === 'book'
+        ? pl('Muallif kitoblari', 'Книги автора')
+        : pl('Rasmiy brend', 'Официальный бренд');
       return `
-        <button onclick="showToast('${prod.brand.name} brendi mahsulotlari sahifasi')" class="w-full surface-card-interactive rounded-2xl ${compact ? 'px-4 py-3' : 'p-4'} flex items-center gap-3.5 text-left group">
-          <div class="${compact ? 'w-10 h-10 text-base' : 'w-12 h-12 text-lg'} rounded-xl tn-neutral flex items-center justify-center font-extrabold text-[#0F172A] shrink-0">${prod.brand.emblem}</div>
-          <div class="flex-1 min-w-0">
-            <div class="${compact ? 'text-sm' : 'text-[15px]'} font-bold text-[#0F172A] group-hover:text-[#006BFF] transition-colors">${prod.brand.name}</div>
-            <div class="${compact ? 'text-xs' : 'text-[13px]'} text-[#64748B] truncate">${prod.brand.subtitle}</div>
-          </div>
-          ${ico('arrowRight', 'w-5 h-5 text-[#64748B] group-hover:text-[#006BFF] group-hover:translate-x-0.5 transition-all')}
+        <button type="button" onclick="runSearch('${safeBrand}', {}, false)" class="pdp-brand-eyebrow" aria-label="${prod.brand.name} — ${subLabel}">
+          <span class="pdp-brand-emblem" aria-hidden="true">${prod.brand.emblem}</span>
+          <span class="pdp-brand-eyebrow-name">${prod.brand.name}</span>
+          <span class="pdp-brand-eyebrow-sep" aria-hidden="true">·</span>
+          <span class="pdp-brand-eyebrow-sub">${subLabel}</span>
+          ${ico('chevronRight', 'pdp-brand-eyebrow-chev')}
         </button>`;
     }
 
@@ -5770,7 +5798,10 @@
       const shareUrl = getProductUrl();
       return `
         <div class="surface-card rounded-2xl p-4 space-y-2.5">
-          <h1 class="text-xl font-extrabold text-[#0F172A] leading-snug tracking-tight">${getTitle()}</h1>
+          <div>
+            ${renderBrandEyebrow(prod)}
+            <h1 class="text-xl font-extrabold text-[#0F172A] leading-snug tracking-tight">${getTitle()}</h1>
+          </div>
           <div class="text-[13.5px]">${renderRatingRow(prod)}</div>
           <div class="pt-2.5 border-t border-[#F1F5F9]">${renderSkuAndActionsRow(prod, skuInfo, shareUrl)}</div>
         </div>`;
@@ -5791,11 +5822,8 @@
       const skuInfo = getSkuInfo();
       const deliv = getDeliveryInfo();
       return `
-        <div class="space-y-3">
-          <div class="surface-card rounded-2xl p-4">
-            ${renderQuickMetaBlock(prod, skuInfo, deliv)}
-          </div>
-          ${renderBrandCard(prod, true)}
+        <div class="surface-card rounded-2xl p-4">
+          ${renderQuickMetaBlock(prod, skuInfo, deliv)}
         </div>`;
     }
 
@@ -5806,9 +5834,10 @@
       const shareUrl = getProductUrl();
 
       return `
-        <div class="min-w-0 space-y-4">
+        <div class="min-w-0">
           <div class="surface-card rounded-2xl p-5 space-y-5">
             <div>
+              ${renderBrandEyebrow(prod)}
               <h1 class="text-[22px] sm:text-[26px] font-extrabold text-[#0F172A] leading-[1.24] tracking-[-0.02em]">${getTitle()}</h1>
               <div class="mt-2.5 flex items-center flex-wrap gap-x-3 gap-y-1.5 text-sm">
                 ${renderRatingRow(prod)}
@@ -5827,8 +5856,6 @@
               ${renderQuickMetaBlock(prod, skuInfo, deliv)}
             </div>
           </div>
-
-          ${renderBrandCard(prod, false)}
         </div>`;
     }
 

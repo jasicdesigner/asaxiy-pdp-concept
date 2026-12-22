@@ -45,3 +45,11 @@ Sahifa darajasidagi oq kartalar (`Galereya`, `Xususiyatlar`, `Brend kartasi`, `B
 - Har qanday yangi interfeys ikonkasi uchun avval [ikonka qo‘llanmasi](assets/icons/README.md) va [tasdiqlangan namunalar](docs/Asaxiy-UI-Icons.svg) bilan tanishing. Mavjud belgi mos kelsa, uni `ico()` yoki `featureIcon()` orqali qayta ishlating.
 - Yangi geometriya faqat `assets/icons/asaxiy-icons.js` ichida yaratiladi. 24×24, yumaloq uch va tutashuvlar, 1.8 birlik kontur, 12–16 px ko‘rinishda 1.95 birlik saqlanadi. Har bir nom uchun o‘zbekcha va ruscha yorliq kiriting. Rasmiy logolar, ijtimoiy tarmoq va to‘lov tizimlari belgilari alohida saqlanadi.
 - O‘zgarishdan keyin `python3 assets/icons/build.py`, so‘ng `python3 assets/icons/build.py --check` ni ishlating. Katalog va haqiqiy sahifada kichik o‘lcham, optik vazn va tanlangan holatni tekshiring. Manba, yangilangan HTML, SVG jadval va ZIP bir versiyada saqlanadi.
+
+## 4. Versiyalash va GitHub Pages nashri — majburiy
+
+- Har bir nashrda avval GitHub’dagi eng yangi `main` bilan loyiha mosligini tekshiring. Nashr uchun bitta yangi commit tayyorlang. Versiya HTML ichida saqlanadi. Foydalanuvchi brauzeridan GitHub API orqali versiyani hisoblamang.
+- Oxirgi o‘zgarishdan keyin commitdan oldin `python3 scripts/version.py` buyrug‘ini ishga tushiring. Skript V2.8 boshlang‘ich nuqtasidan keyingi commitlar soni bo‘yicha navbatdagi raqamni hisoblaydi. Mahalliy HEAD eskirgan bo‘lsa, `--repo` orqali eng yangi main tarixining to‘liq nusxasini ko‘rsating. Ikkala HTML nusxasini sinxron saqlang.
+- Yangilangan index.html shu nashr commitiga kirishi shart. Commitdan keyin yangi HEAD bilan `python3 scripts/version.py --check` muvaffaqiyatli o‘tishi kerak. Raqamni qaytadan V2.8 ga tushirmang. HTML raqami tarmoqsiz ham ko‘rinsin.
+- Pages har safar assets/revision.json ichiga aynan e’lon qilingan commit SHA sini qo‘yadi. Bu mexanizm uchun .nojekyll faylini qaytarmang. Panel raqami va qisqa SHA birgalikda nashrni bildiradi.
+- GitHub Pages muvaffaqiyatli tugagach jonli manzilda raqamni, commit belgisini va til almashtirilgandan keyingi holatni tekshiring. Nomuvofiqlik bo‘lsa, bosqichni yakunlangan deb hisoblamang.

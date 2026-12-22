@@ -1,0 +1,7 @@
+# Only assets/revision.json uses Liquid. The storefront is a static HTML file.
+plugins:
+  - jekyll-github-metadata
+exclude:
+  - scripts
+  - AGENTS.md
+  - assets/icons/build.py

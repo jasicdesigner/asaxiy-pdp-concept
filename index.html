@@ -125,11 +125,29 @@
       border-bottom-color: #E2E8F0;
     }
     /* Ixcham header yordamchi va kategoriya qatorlari (above-the-fold optimizatsiya, WCAG 2.5.8 >= 24px) */
-    .hdr-util-row {height:32px;font-size:12.5px}
+    .hdr-util-row {min-height:38px;font-size:12.5px}
     .hdr-util-row :is(a,button):not(.hdr-lang-btn):not(.hdr-util-social),.hdr-util-mob :is(a,button):not(.hdr-lang-btn) {min-height:24px}
-    .hdr-util-mob {height:32px;font-size:11.5px}
+    .hdr-util-mob {min-height:44px;font-size:11.5px}
     .hdr-util-social {width:24px;height:24px}
-    .hdr-lang-btn {min-height:24px;padding:0 9px;font-size:11.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+    .hdr-languages {display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap}
+    .hdr-languages>.ui-icon {width:18px;height:18px;color:#425974}
+    .hdr-languages>div {display:flex;gap:2px;padding:3px;background:#e9eff7;border-radius:10px}
+    .hdr-lang-btn {position:relative;min-height:26px;padding:0 10px;font-size:12.5px;line-height:1.25;
+      border-radius:7px;color:#43546b;font-weight:550;display:inline-flex;align-items:center;justify-content:center}
+    .hdr-lang-btn[aria-pressed=true] {color:#0057d4;background:#fff;font-weight:700;box-shadow:0 1px 3px #0a30521a}
+    .hdr-lang-btn[aria-pressed=false]:hover {color:#004cba;background:#f6faff}
+    .hdr-lang-btn:focus-visible {outline:2px solid #006bff;outline-offset:1px;z-index:1}
+    .hdr-util-mob .hdr-languages {gap:5px}
+    .hdr-util-mob .hdr-lang-btn {min-width:44px;min-height:30px;padding:0 5px;font-size:12px}
+    .hdr-util-mob .hdr-lang-btn::after {content:'';position:absolute;inset:-7px 0}
+    .ny-strip .hdr-languages>.ui-icon {color:white}
+    .ny-strip .hdr-languages button:hover {text-decoration:none}
+    @media (max-width:1080px) {
+      .hdr-util-row .hdr-util-social,.hdr-util-row button[onclick*="xaritasi"],.hdr-util-row .w-px {display:none}
+      .hdr-util-row .hdr-lang-btn {padding-inline:7px}
+      .ny-strip .hdr-util-row>button>span:last-child {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+    }
+    @media (forced-colors:active){.hdr-lang-btn[aria-pressed=true]{outline:2px solid Highlight}}
     .hdr-cat-row {height:48px}
     .hdr-cat-btn {height:36px;padding:0 12px;font-size:14.5px;line-height:1.2}
     .hdr-cat-row > .hdr-cat-btn:first-child:not(.ny-sale) {padding-left:0}
@@ -290,7 +308,7 @@
     #prototype-bar {overflow-x:auto;scrollbar-width:thin;scrollbar-color:#475569 #0f172a}
     #prototype-bar .demo-row {display:flex;align-items:center;gap:14px;min-width:max-content;width:100%;max-width:1480px;margin:auto;height:100%;padding:0 20px}
     .demo-brand {display:flex;gap:9px;align-items:center;font-weight:750;letter-spacing:.035em;margin-right:auto}
-    #demo-version {font-variant-numeric:tabular-nums;letter-spacing:0;color:#a5cdff;background:#183358;padding:2px 6px;border-radius:5px}
+    #demo-version {white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0;color:#a5cdff;background:#183358;padding:2px 6px;border-radius:5px}
     .demo-row [role=group] {gap:2px}
     .demo-row button {min-height:28px;white-space:nowrap}
     .demo-row button:hover:not([aria-pressed=true]) {background:#334155}
@@ -891,7 +909,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version">V2.8</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.35</span>
     </div>
 
       <!-- 1. Sahifa va Mahsulot tanlagich -->
@@ -2246,12 +2264,13 @@
       let node;
       while ((node = walker.nextNode())) {
         const parentTag = node.parentNode && node.parentNode.nodeName;
-        if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
+        if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || node.parentNode.getAttribute('translate') === 'no') continue;
         if (node.__uzOrig === undefined) node.__uzOrig = node.nodeValue;
         const target = isRu ? translateTextToRu(node.__uzOrig) : node.__uzOrig;
         if (node.nodeValue !== target) node.nodeValue = target;
       }
       rootEl.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(el => {
+        if (el.getAttribute('translate') === 'no') return;
         ['placeholder', 'title', 'aria-label', 'alt'].forEach(attr => {
           if (!el.hasAttribute(attr)) return;
           const key = 'uz' + attr.replace(/-([a-z])/g, (_, c) => c.toUpperCase()).replace(/^./, c => c.toUpperCase());
@@ -4036,6 +4055,17 @@
         </div>`;
     }
 
+    function languageSwitch(compact) {
+      const choices = [['uz','O‘zbekcha','UZ'], ['ru','Русский','RU']];
+      return `<div role="group" class="hdr-languages" aria-label="Interfeys tili">
+        ${ico('globe','w-5 h-5')}
+        <div>${choices.map(([code,label,short]) =>
+          `<button type="button" class="hdr-lang-btn" lang="${code}" translate="no"
+            aria-label="${label}" aria-pressed="${state.lang===code}"
+            onclick="setLang('${code}')">${compact ? short : label}</button>`).join('')}</div>
+      </div>`;
+    }
+
     function renderHeader() {
       const isMobile = isCompactMobile();
       const simulatedMobile = isSimulatedMobile();
@@ -4094,11 +4124,7 @@
               </div>
               <span class="w-px h-3.5 bg-[#E2E8F0]"></span>
 
-              <!-- Til tanlagich (O‘zb / Рус) -->
-              <div class="inline-flex items-center p-0.5 rounded-lg bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
-                <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="hdr-lang-btn rounded-md font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">O‘zb</button>
-                <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="hdr-lang-btn rounded-md font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">Рус</button>
-              </div>
+              ${languageSwitch(isMobile)}
               </div>
             </div>
           </div>
@@ -4117,10 +4143,7 @@
                   <span class="truncate">${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest'}</span>
                 </button>
               </div>
-              <div class="inline-flex items-center p-0.5 rounded-md bg-white border border-[#E4E8EF] shrink-0" role="group" aria-label="Interfeys tili">
-                <button onclick="setLang('uz')" aria-pressed="${state.lang === 'uz'}" class="hdr-lang-btn rounded font-bold transition-colors ${state.lang === 'uz' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">O‘zb</button>
-                <button onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="hdr-lang-btn rounded font-bold transition-colors ${state.lang === 'ru' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B]'}">Рус</button>
-              </div>
+              ${languageSwitch(isMobile)}
             </div>
           </div>
         `}
@@ -7662,19 +7685,20 @@
         </div>`;
     }
 
-    // First main commit after this baseline is V2.8. Later commits increment the patch.
-    async function syncDemoVersion() {
-      if (location.hostname !== 'jasicdesigner.github.io') return;
-      const baseline = '33c9c1bc275d2daf250fe97fd8cdfa1439b8e086';
+    // The numeric release ships in HTML. Pages stamps the exact build independently.
+    async function showPublishedRevision() {
       const label = document.getElementById('demo-version');
+      if (!label || location.hostname !== 'jasicdesigner.github.io') return;
       try {
-        const response = await fetch('https://api.github.com/repos/jasicdesigner/asaxiy-pdp-concept/compare/'+baseline+'...main?per_page=1');
-        if (!response.ok) return;
-        const {ahead_by} = await response.json();
-        if (Number.isInteger(ahead_by) && ahead_by > 1) label.textContent = 'V2.8.'+(ahead_by-1);
-      } catch { /* Keep the base version when offline. */ }
+        const res = await fetch('assets/revision.json', {cache:'no-store'});
+        if (!res.ok) return;
+        const {revision} = await res.json();
+        if (!/^[a-f0-9]{40}$/.test(revision)) return;
+        label.textContent += ' · ' + revision.slice(0,7);
+        label.title = revision;
+      } catch { /* The HTML retains its own version when the metadata is unavailable. */ }
     }
-    syncDemoVersion();
+    showPublishedRevision();
 
     function updateControlBarUI() {
       syncPrototypeToggleUI();
@@ -8616,9 +8640,11 @@
     }
 
     function setLang(code) {
-      if (state.lang === code) return;
+      if (!['uz','ru'].includes(code) || state.lang === code) return;
+      const restoreFocus = document.activeElement?.classList.contains('hdr-lang-btn');
       state.lang = code;
       renderApp();
+      if (restoreFocus) document.querySelector('.hdr-lang-btn[aria-pressed="true"]')?.focus({preventScroll:true});
       showToast(code === 'uz' ? 'Interfeys tili: O‘zbekcha' : 'Язык интерфейса: Русский');
     }
 

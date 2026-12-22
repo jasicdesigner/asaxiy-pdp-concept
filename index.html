@@ -318,8 +318,8 @@
     .hdr-act-slot {position:relative;min-width:0;display:flex}
     .hdr-act-btn {
       width:100%;
-      min-height:48px;
-      padding:6px 6px 5px;
+      min-height:50px;
+      padding:8px 6px 5px;
       border-radius:12px;
       border:0;
       background:transparent;
@@ -356,31 +356,34 @@
     .hdr-act-badge {
       position:absolute;
       top:-5px;
-      right:-9px;
-      min-width:18px;
-      height:18px;
-      padding:0 5px;
+      left:23px;
+      min-width:16px;
+      height:16px;
+      padding:0 4.5px;
       border-radius:999px;
       background:#006BFF;
       color:#ffffff;
-      font-size:10px;
+      font-size:9.5px;
       font-weight:700;
       line-height:1;
+      letter-spacing:-0.01em;
       display:inline-flex;
       align-items:center;
       justify-content:center;
-      box-shadow:0 0 0 2px #ffffff;
+      box-shadow:0 0 0 1.5px #ffffff;
       font-variant-numeric:tabular-nums;
+      pointer-events:none;
     }
     .hdr-act-badge.is-wish {background:#E0005E}
     .hdr-act-dot {
       position:absolute;
-      top:-1px;
-      right:-2px;
-      width:8px;
-      height:8px;
+      top:-2px;
+      left:22px;
+      width:7px;
+      height:7px;
       border-radius:999px;
-      box-shadow:0 0 0 2px #ffffff;
+      box-shadow:0 0 0 1.5px #ffffff;
+      pointer-events:none;
     }
     .hdr-act-dot.is-investor {background:#007C7C}
     .hdr-act-dot.is-plus {background:linear-gradient(135deg,#6D3BFF 0%,#E0005E 100%)}
@@ -1696,7 +1699,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.54</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.55</span>
       </div>
 
       <div class="demo-controls">

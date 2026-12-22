@@ -630,9 +630,35 @@
           </div>
 
           <div class="plp-3d-scene" aria-hidden="true">
+            <div class="plp-coin-aura"></div>
             <div class="plp-3d-rig">
-              <img src="assets/plus/plus-3d-hero.webp" alt="" class="plp-3d-art" loading="eager" decoding="async" />
+              <div class="plp-orbit-ring"></div>
+              <div class="plp-orbit-ring-2"></div>
+              <div class="plp-coin-float">
+                <div class="plp-coin-rotor">
+                  ${[-7, -4, -1, 1, 4, 7].map(z => `<span class="plp-coin-rim" style="transform:translateZ(${z}px)"></span>`).join('')}
+                  ${['is-front', 'is-back'].map(side => `
+                    <div class="plp-coin-face ${side}">
+                      <span class="plp-coin-bevel"></span>
+                      <span class="plp-coin-sheen"></span>
+                      <svg class="plp-coin-star" viewBox="298.5883 104.61 49.98 49.98" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <linearGradient id="plpStarGrad-${side}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="68%" stop-color="#F5F3FF"/>
+                            <stop offset="100%" stop-color="#E0E7FF"/>
+                          </linearGradient>
+                        </defs>
+                        <g transform="translate(0 259.2) scale(1 -1)">
+                          <path fill="url(#plpStarGrad-${side})" fill-rule="evenodd" d="M329.9236 135.5403C329.8632 135.6670 329.8031 135.7957 329.7441 135.9272L326.0398 144.0388C325.8130 144.4354 325.8130 144.5618 325.5863 144.9043C324.5278 146.3284 322.2598 146.3462 321.3527 144.1290L317.5115 135.6667L309.0492 131.8255C306.8320 130.9184 306.8498 128.6504 308.2740 127.5919C308.6164 127.3652 308.7428 127.3652 309.1394 127.1384L317.2510 123.4341C317.3825 123.3751 317.5112 123.3150 317.6379 123.2546L321.3527 115.0710C322.2598 112.8538 324.5278 112.8716 325.5863 114.2957C325.8130 114.6382 325.8130 114.7646 326.0398 115.1612L329.7441 123.2728L329.7946 123.3836L329.9054 123.4341L338.0170 127.1384C338.4136 127.3652 338.5400 127.3652 338.8825 127.5919C340.3066 128.6504 340.3244 130.9184 338.1072 131.8255Z"/>
+                        </g>
+                      </svg>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
             </div>
+            <div class="plp-coin-shadow"></div>
           </div>
         </section>
 

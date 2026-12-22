@@ -1132,20 +1132,21 @@
       align-items: center;
       gap: 16px;
     }
-    #lightbox-modal:not(.lb-mobile) .lb-head-left { min-width: 0; display: flex; align-items: center; gap: 10px; }
-    #lightbox-modal:not(.lb-mobile) .lb-head-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-    #lightbox-modal:not(.lb-mobile) #lightbox-counter {
-      font-variant-numeric: tabular-nums;
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-      background: #F3F6FA;
-      padding: 5px 10px;
-      border-radius: 999px;
+    #lightbox-modal:not(.lb-mobile) .lb-head-left { min-width: 0; display: flex; align-items: center; }
+    #lightbox-modal:not(.lb-mobile) #lightbox-counter,
+    #lightbox-modal:not(.lb-mobile) #lightbox-subtitle { display: none !important; }
+    #lightbox-modal:not(.lb-mobile) .lb-title-wrap {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
       white-space: nowrap;
+      border: 0;
     }
-    #lightbox-modal:not(.lb-mobile) #lightbox-title { font-size: 14px; font-weight: 600; color: #0F172A; }
-    #lightbox-modal:not(.lb-mobile) #lightbox-subtitle { display: none; }
+    #lightbox-modal:not(.lb-mobile) .lb-head-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
     #lightbox-modal:not(.lb-mobile) #lightbox-mode-tabs {
       justify-self: center;
       padding: 3px;
@@ -1213,8 +1214,8 @@
     }
     .lb-desk-stage.is-zoomed { cursor: zoom-out; }
     .lb-desk-media {
-      width: min(76vw, 880px);
-      height: min(73vh, 720px);
+      width: min(80vw, 940px);
+      height: min(76vh, 760px);
       max-width: 100%;
       max-height: 100%;
       display: flex;
@@ -1252,25 +1253,21 @@
     #lightbox-modal:not(.lb-mobile) #lightbox-footer {
       border-top: 0;
       background: #ffffff;
-      padding: 8px 24px 18px;
+      padding: 6px 24px 20px;
     }
+    #lightbox-modal:not(.lb-mobile) #lightbox-footer:empty { display: none; }
     .lb-desk-foot {
       width: 100%;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      display: flex;
       align-items: center;
-      gap: 20px;
+      justify-content: center;
     }
-    .lb-desk-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .lb-desk-caption { font-size: 13px; font-weight: 600; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lb-desk-hint { font-size: 11.5px; color: #64748B; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lb-desk-thumbs {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      max-width: 520px;
+      max-width: 100%;
       overflow-x: auto;
       padding: 4px 2px;
     }
@@ -1624,7 +1621,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.50</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.51</span>
       </div>
 
       <div class="demo-controls">
@@ -11247,38 +11244,18 @@
             <span>${mobCtaLabel}</span>
           </button>
         </div>
-        ${isSimulatedMobile() ? '<div style="padding-bottom:8px;background:#fff"><div class="mob-home-bar" style="margin-top:0" aria-hidden="true"></div></div>' : ''}` : `
+        ${isSimulatedMobile() ? '<div style="padding-bottom:8px;background:#fff"><div class="mob-home-bar" style="margin-top:0" aria-hidden="true"></div></div>' : ''}` : (isPhoto && count > 1 ? `
         <div class="lb-desk-foot">
-          <div class="lb-desk-meta">
-            <div class="lb-desk-caption">${isGrid ? pl(`Barcha ko‘rinishlar (${count})`, `Все ракурсы (${count})`) : activeCaption}</div>
-            <div id="lb-desk-hint" class="lb-desk-hint">${isPhoto
-              ? (state.lightboxZoom
-                  ? pl('Kichraytirish uchun bosing · 2.1×', 'Нажмите, чтобы уменьшить · 2.1×')
-                  : `${pl('Kattalashtirish uchun bosing', 'Нажмите, чтобы увеличить')}${variantSuffix}`)
-              : (pricing.variantLabel || prod.brand || '')}</div>
-          </div>
-
           <div class="lb-desk-thumbs no-scrollbar" role="tablist" aria-label="${pl('Mahsulot rasmlari', 'Фотографии товара')}">
-            ${isPhoto && count > 1 ? Array.from({ length: count }, (_, idx) => {
+            ${Array.from({ length: count }, (_, idx) => {
               const tCap = state.lang === 'ru' ? translateTextToRu(labels[idx] || `Rasm ${idx + 1}`) : (labels[idx] || `Rasm ${idx + 1}`);
               return `
               <button type="button" onclick="lightboxSelectThumb(${idx})" aria-label="${idx + 1} / ${count}: ${tCap}" aria-current="${state.activeThumb === idx ? 'true' : 'false'}" class="lb-desk-thumb ${state.activeThumb === idx ? 'is-active' : ''}">
                 ${renderProductSVG(state.productKey, idx, true)}
               </button>`;
-            }).join('') : ''}
+            }).join('')}
           </div>
-
-          <div class="lb-desk-buy">
-            <div class="lb-desk-price">
-              <div class="lb-desk-price-now">${pricing.isDigital && hasPlus() ? pl('Plus bilan bepul', 'Бесплатно с Plus') : formatPrice(pricing.price)}</div>
-              ${pricing.oldPrice ? `<div class="lb-desk-price-old">${formatPrice(pricing.oldPrice)}</div>` : ''}
-            </div>
-            <button type="button" onclick="${ctaAction}" class="${deskCtaClass}">
-              ${ico(ctaIcon, 'w-[18px] h-[18px]')}
-              <span>${deskCtaLabel}</span>
-            </button>
-          </div>
-        </div>`;
+        </div>` : '');
 
       announceLightbox(isVideo
         ? `${getTitle()} — ${pl('Video sharh', 'Видеообзор')}`

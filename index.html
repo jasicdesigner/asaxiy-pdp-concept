@@ -98,40 +98,66 @@
       margin: 0 !important;
       width: 100% !important;
       max-width: 100% !important;
-      max-height: calc(100% - 54px) !important;
-      border-radius: 24px 24px 0 0 !important;
+      max-height: calc(100% - 50px) !important;
+      border-radius: 26px 26px 0 0 !important;
       border: 0 !important;
       z-index: 62 !important;
       pointer-events: auto !important;
       overflow-y: auto !important;
       overscroll-behavior: contain;
-      box-shadow: 0 -14px 40px -10px rgba(15, 23, 42, 0.35) !important;
-      animation: simSheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      box-shadow: 0 -16px 44px -10px rgba(15, 23, 42, 0.36) !important;
+      animation: simSheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    #mobile-overlay-host #plus-dialog .pl-back { padding: 20px 16px; min-height: 136px; }
+    /* Apple HIG native iOS sheet grabber handle */
+    #mobile-overlay-host dialog[open]:not(#plus-dialog)::before,
+    #personal-panel.small[open]::before {
+      content: "";
+      display: block;
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      margin: 8px auto 0;
+      flex: none;
+    }
+    #mobile-overlay-host #plus-dialog[open]::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      z-index: 25;
+      pointer-events: none;
+    }
+    #mobile-overlay-host #plus-dialog .pl-back { padding: 22px 16px 18px; min-height: 136px; }
     #mobile-overlay-host #plus-dialog .pl-back h2 { font-size: 21px; max-width: 74%; margin-top: 12px; }
-    #mobile-overlay-host #plus-dialog .pl-content { padding: 6px 16px 20px; }
-    #mobile-overlay-host #invest-modal { padding: 18px 16px 22px !important; }
+    #mobile-overlay-host #plus-dialog .pl-content { padding: 6px 16px 22px; }
+    #mobile-overlay-host #invest-modal { padding: 8px 16px 22px !important; }
     #mobile-overlay-host #quickbuy-modal { font-size: 13.5px; }
     #mobile-overlay-host #quickbuy-modal :is(.co-body, header, footer) { padding-inline: 14px; }
-    #mobile-overlay-host #book-room { padding: 0 16px 20px; }
-    #mobile-overlay-host #personal-panel { padding: 0 16px 20px; }
+    #mobile-overlay-host #book-room { padding: 0 16px 22px; }
+    #mobile-overlay-host #personal-panel { padding: 0 16px 22px; }
     #mobile-overlay-host > div.fixed {
       position: absolute !important;
       inset: 0 !important;
       z-index: 65 !important;
       pointer-events: auto !important;
-      padding: 56px 12px 14px !important;
+      padding: 52px 12px 14px !important;
       align-items: flex-end !important;
     }
     #mobile-overlay-host > div.fixed > div {
       max-height: 100% !important;
       overflow-y: auto !important;
-      border-radius: 20px !important;
+      border-radius: 22px !important;
     }
     #mobile-overlay-host #lightbox-modal {
-      padding: 48px 0 0 !important;
+      padding: 40px 0 0 !important;
       align-items: stretch !important;
+      background: #fff !important;
     }
     #mobile-overlay-host #toast-container {
       position: absolute !important;
@@ -141,6 +167,10 @@
       top: auto !important;
       z-index: 70 !important;
       align-items: center;
+    }
+    .mobile-viewport-shell,
+    .mobile-viewport-shell * {
+      -webkit-tap-highlight-color: transparent;
     }
     @media (prefers-reduced-motion: reduce) {
       #mobile-overlay-host dialog[open] { animation: none; }
@@ -256,7 +286,7 @@
     /* Ixcham header yordamchi va kategoriya qatorlari (above-the-fold optimizatsiya, WCAG 2.5.8 >= 24px) */
     .hdr-util-row {min-height:34px;font-size:12.5px}
     .hdr-util-row :is(a,button):not(.hdr-lang-btn):not(.hdr-util-social),.hdr-util-mob :is(a,button):not(.hdr-lang-btn) {min-height:24px}
-    .hdr-util-mob {min-height:42px;font-size:11.5px}
+    .hdr-util-mob {min-height:32px;font-size:11.5px}
     .hdr-util-social {width:24px;height:24px}
     /* Til almashtirgich (Apple / Ozon / Yandex ghost-to-capsule standarti, WCAG AAA 9.9:1) */
     .hdr-lang-btn {
@@ -657,8 +687,9 @@
     #site-sticky-header form>span {color:#536987;padding-left:10px}
     #site-sticky-header form button[type=submit] {border-radius:9px;background:#0061e6;color:white;padding-inline:18px}
     #site-sticky-header form button[type=submit]:hover {background:#004fbe}
-    #site-sticky-header[data-size=small] form {height:46px;font-size:16px}
-    #site-sticky-header[data-size=small] form button[type=submit] {display:grid;place-items:center;width:44px;height:100%;padding:0}
+    #site-sticky-header[data-size=small] form {height:42px;font-size:16px;border-radius:13px;background:#EFF3F8;border-color:#DFE6F0}
+    #site-sticky-header[data-size=small] form:focus-within {background:#fff;border-color:#006BFF}
+    #site-sticky-header[data-size=small] form button[type=submit] {display:grid;place-items:center;width:40px;height:100%;padding:0;border-radius:10px}
     #site-sticky-header button:focus-visible,[data-home-card] button:focus-visible {outline:2px solid #005bd9;outline-offset:-2px;opacity:1}
     #site-sticky-header button[aria-current=page]:not([onclick="openWishlistPage()"]) {color:#0056cb;background:#edf4ff}
     @media(min-width:768px) and (max-width:1000px){
@@ -1007,18 +1038,279 @@
     #personal-panel strong {display:block;color:#005cce;background:#eef5ff;padding:14px;border-radius:14px;margin-bottom:8px}
     .account-link {width:100%;min-height:54px;border-bottom:1px solid #edf1f7;font-weight:600;font-size:15px}
     .account-link svg:last-child {margin-left:auto}
-    [data-thumb-nav] {background:#fff;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-    [data-thumb-nav] button {position:relative;min-width:0;min-height:49px;font-size:11px}
-    [data-thumb-nav] button[aria-current=page] {background:#eff5ff;border-radius:13px;color:#0055c7}
-    .reach-bar,[data-product-dock] {display:flex;align-items:center;gap:8px;bottom:0;left:0;right:0;z-index:35;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e2e8ef;font-size:14px}
+    .account-link:has(.pl-status-tag) svg:last-child {margin-left:4px}
+    [data-thumb-nav] {background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(226,232,240,.85);padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+    [data-thumb-nav] button {position:relative;min-width:0;min-height:48px;font-size:10.5px;font-weight:600;border-radius:12px;transition:color .16s ease,transform .12s ease}
+    [data-thumb-nav] button:active {transform:scale(.94)}
+    [data-thumb-nav] .mob-tab-ico {display:inline-flex;align-items:center;justify-content:center;width:46px;height:28px;border-radius:999px;transition:background-color .18s ease,color .18s ease}
+    [data-thumb-nav] button[aria-current=page] {background:transparent;color:#006BFF}
+    [data-thumb-nav] button[aria-current=page] .mob-tab-ico {background:#EAF3FF;color:#006BFF}
+    [data-thumb-nav] button.wish-active[aria-current=page] {color:#E0005E}
+    [data-thumb-nav] button.wish-active[aria-current=page] .mob-tab-ico {background:#FFF0F6;color:#E0005E}
+    .reach-bar,[data-product-dock] {display:flex;align-items:center;gap:10px;bottom:0;left:0;right:0;z-index:35;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:9px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(226,232,240,.9);font-size:14px}
     .reach-bar {flex-wrap:wrap}
-    .reach-bar b {font-size:14px;max-width:42%}
-    .reach-main {flex:1;background:#005fe5;border-radius:12px;font-weight:650;min-height:46px;color:white;font-size:13px}
-    [data-product-dock]>button:not(.reach-back) {min-height:46px;height:auto;padding:6px;min-width:0}
-    [data-product-dock] .truncate {white-space:normal;overflow:visible}
+    .reach-bar b {font-size:15px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+    .reach-main {flex:1;background:#006BFF;border-radius:13px;font-weight:700;min-height:44px;color:white;font-size:13.5px;transition:transform .12s ease,background-color .15s ease}
+    .reach-main:active {transform:scale(.98)}
+    [data-product-dock] {flex-direction:column;align-items:stretch;gap:0;padding:9px 12px calc(8px + env(safe-area-inset-bottom))}
+    .mob-dock-row {display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+    .mob-dock-cta {flex:1;min-height:44px;border-radius:13px;padding:0 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:transform .12s ease,background-color .15s ease}
+    .mob-dock-cta:active {transform:scale(.98)}
+    .mob-home-bar {margin:7px auto 0;width:124px;height:4.5px;border-radius:999px;background:rgba(15,23,42,.22);flex:none}
     .reach-bar:has(nav) {padding-bottom:0}
     .reach-bar [data-thumb-nav] {position:static;width:100%;flex:0 0 calc(100% + 24px);margin-inline:-12px}
     .mobile-scroll-area:has(~.reach-bar nav),#viewport-wrapper:has(.reach-bar.fixed nav) {padding-bottom:calc(156px + env(safe-area-inset-bottom))}
+
+    /* Apple HIG + Ozon iOS: gorizontal skroll o‘ng chetida silliq parda (keskin kesilishni yo‘qotadi) */
+    .mob-scroll-fade {
+      -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+      padding-right: 22px;
+    }
+
+    /* Apple Photos / Ozon iOS — Mobil Lightbox tizimi (md:/lg: desktop qoidalaridan to‘liq mustaqil) */
+    #lightbox-modal.lb-mobile #lightbox-rail { display: none !important; }
+    #lightbox-modal.lb-mobile .lb-head { height: 50px; padding: 0 10px; gap: 6px; }
+    #lightbox-modal.lb-mobile .lb-title-wrap { display: none !important; }
+    #lightbox-modal.lb-mobile #lightbox-counter { font-size: 11.5px; padding: 4px 9px; white-space: nowrap; }
+    #lightbox-modal.lb-mobile #lightbox-mode-tabs { font-size: 12px; padding: 2px; }
+    #lightbox-modal.lb-mobile #lightbox-mode-tabs button { padding: 5px 10px; white-space: nowrap; }
+    #lightbox-modal.lb-mobile .lb-icon-btn { width: 34px; height: 34px; border-radius: 999px; }
+    #lightbox-modal.lb-mobile #lb-prev,
+    #lightbox-modal.lb-mobile #lb-next {
+      width: 36px; height: 36px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.18);
+    }
+    #lightbox-modal.lb-mobile #lb-prev { left: 10px; }
+    #lightbox-modal.lb-mobile #lb-next { right: 10px; }
+    #lightbox-modal.lb-mobile #lightbox-stage-wrap { background: #ffffff; }
+    #lightbox-modal.lb-mobile #lightbox-footer { padding: 0; border-top: 0; }
+    .lb-mob-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px;
+      width: 100%;
+    }
+    .lb-mob-grid-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1.5px solid #E4E8EF;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .lb-mob-grid-card.is-active { border-color: #006BFF; box-shadow: 0 0 0 2px rgba(0, 107, 255, 0.14); }
+    .lb-mob-grid-card:active { transform: scale(0.98); }
+    .lb-mob-grid-img { width: 100%; aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; padding: 4px; }
+    .lb-mob-grid-cap { font-size: 11.5px; font-weight: 600; color: #334155; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .lb-mob-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100% - 28px);
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+    .lb-mob-thumbs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px 10px;
+      overflow-x: auto;
+      background: #ffffff;
+      border-top: 1px solid #F1F5F9;
+    }
+    .lb-mob-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      padding: 4px;
+      background: #ffffff;
+      border: 1.5px solid #E4E8EF;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .lb-mob-thumb.is-active {
+      border-width: 2px;
+      border-color: #006BFF;
+      box-shadow: 0 4px 12px -4px rgba(0, 107, 255, 0.4);
+    }
+    .lb-mob-thumb:active { transform: scale(0.95); }
+    .lb-mob-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px 10px;
+      background: #ffffff;
+      border-top: 1px solid #E8EDF4;
+    }
+    .lb-mob-price { min-width: 0; flex: 1; }
+    .lb-mob-price-now { font-size: 16.5px; font-weight: 800; color: #0F172A; line-height: 1.18; letter-spacing: -0.02em; white-space: nowrap; }
+    .lb-mob-price-old { font-size: 11px; color: #64748B; text-decoration: line-through; line-height: 1.25; margin-top: 2px; white-space: nowrap; }
+    .lb-mob-cta {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 13px;
+      background: #006BFF;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex: none;
+      box-shadow: 0 6px 16px -6px rgba(0, 107, 255, 0.45);
+      transition: background-color .15s ease, transform .12s ease;
+    }
+    .lb-mob-cta:active { transform: scale(0.97); background: #0052CC; }
+
+    /* Apple.com/compare + Ozon iOS — Mobil 2-ustunli yonma-yon taqqoslash tizimi */
+    .cmp-mob-scroll { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .cmp-mob-scroll::-webkit-scrollbar { display: none; }
+    .cmp-mob-card {
+      padding: 11px 10px 12px;
+      border-right: 1px solid #EEF2F6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      scroll-snap-align: start;
+      min-width: 0;
+    }
+    .cmp-mob-card:last-child { border-right: 0; }
+    .cmp-mob-img {
+      width: 100%;
+      height: 104px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cmp-mob-img > div { width: 90px; height: 90px; display: flex; align-items: center; justify-content: center; }
+    .cmp-mob-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.32;
+      min-height: 2.64em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-align: left;
+    }
+    .cmp-mob-price { font-size: 14.5px; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+    .cmp-mob-old { font-size: 10.5px; color: #64748B; text-decoration: line-through; line-height: 1.2; white-space: nowrap; }
+    .cmp-mob-cta {
+      width: 100%;
+      height: 38px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform .12s ease, background-color .15s ease;
+    }
+    .cmp-mob-cta:active { transform: scale(0.97); }
+    .cmp-mob-spec-row { border-top: 1px solid #F1F5F9; padding: 9px 0 10px; background: #ffffff; }
+    .cmp-mob-spec-row.is-diff { background: #F7FAFF; }
+    .cmp-mob-spec-label {
+      padding: 0 12px 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.25;
+    }
+    .cmp-mob-spec-vals { display: grid; align-items: start; }
+    .cmp-mob-spec-cell {
+      padding: 0 10px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #0F172A;
+      border-right: 1px solid #EEF2F6;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .cmp-mob-spec-cell:last-child { border-right: 0; }
+    .cmp-mob-act-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid #E4E8EF;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .cmp-mob-act-btn:active { transform: scale(0.95); }
+
+    /* Mobil savatcha miqdor pill stepper (Apple/Ozon) */
+    .mob-qty-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: #F3F6FA;
+    }
+    .mob-qty-pill button {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0F172A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      transition: transform .1s ease;
+    }
+    .mob-qty-pill button:active { transform: scale(0.92); }
+    .mob-qty-pill span { min-width: 26px; text-align: center; font-size: 13.5px; font-weight: 700; color: #0F172A; }
+
+    /* Mobil forma maydonlarida iOS Safari avto-zoom oldini olish (font-size >= 16px) */
+    @media (max-width: 767px) {
+      #question-modal :is(input, textarea),
+      #review-modal :is(input, textarea) { font-size: 16px; }
+    }
+    #mobile-overlay-host #question-modal :is(input, textarea),
+    #mobile-overlay-host #review-modal :is(input, textarea) { font-size: 15px; }
     .mobile-viewport-shell .visit-strip h2 {font-size:17px}
     .mobile-viewport-shell .visit-item {width:215px}
     .shelf.compact .shelf-tabs button {min-height:42px}
@@ -1070,7 +1362,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.41</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.42</span>
       </div>
 
       <div class="demo-controls">
@@ -1277,10 +1569,10 @@
   <!-- TO‘LIQ EKRANLI PREMIUM GALEREYA (G‘ildirak navigatsiya, Grid, Video)  -->
   <!-- ===================================================================== -->
   <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden flex-col bg-white select-none" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="h-14 sm:h-16 px-3 sm:px-5 border-b border-[#E4E8EF] bg-white/95 backdrop-blur-md flex items-center justify-between gap-3 shrink-0 z-20">
+    <div class="lb-head h-14 sm:h-16 px-3 sm:px-5 border-b border-[#E4E8EF] bg-white/95 backdrop-blur-md flex items-center justify-between gap-3 shrink-0 z-20">
       <div class="flex items-center gap-2.5 min-w-0">
         <span id="lightbox-counter" class="px-2.5 py-1 rounded-lg tn-neutral text-xs font-bold text-[#0F172A] shrink-0">1 / 3</span>
-        <div class="min-w-0 hidden sm:block">
+        <div class="lb-title-wrap min-w-0 hidden sm:block">
           <h3 id="lightbox-title" class="font-bold text-sm text-[#0F172A] truncate">Ko‘rish</h3>
           <div id="lightbox-subtitle" class="text-[11px] text-[#64748B] truncate"></div>
         </div>
@@ -1289,17 +1581,17 @@
       <div id="lightbox-mode-tabs" class="flex items-center p-0.5 rounded-xl tn-neutral text-xs font-semibold shrink-0"></div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="lb-btn-grid" onclick="toggleLightboxGrid()" title="Barcha rasmlar (Setka)" aria-label="Barcha rasmlar" class="w-9 h-9 rounded-xl border border-[#E4E8EF] hover:border-[#006BFF] text-[#586577] hover:text-[#006BFF] flex items-center justify-center transition-colors">
+        <button id="lb-btn-grid" onclick="toggleLightboxGrid()" title="Barcha rasmlar (Setka)" aria-label="Barcha rasmlar" class="lb-icon-btn w-9 h-9 rounded-xl border border-[#E4E8EF] hover:border-[#006BFF] text-[#586577] hover:text-[#006BFF] flex items-center justify-center transition-colors">
           <span data-ui-mark="grid" class="w-[18px] h-[18px]"></span>
         </button>
 
-        <button onclick="closeLightbox()" title="Yopish (Esc)" aria-label="Yopish" class="w-9 h-9 rounded-xl tn-neutral tn-neutral-hover text-[#0F172A] flex items-center justify-center transition-colors">
+        <button onclick="closeLightbox()" title="Yopish (Esc)" aria-label="Yopish" class="lb-icon-btn w-9 h-9 rounded-xl tn-neutral tn-neutral-hover text-[#0F172A] flex items-center justify-center transition-colors">
           <span data-ui-mark="x" class="w-[18px] h-[18px]"></span>
         </button>
       </div>
     </div>
 
-    <div class="flex-1 min-h-0 flex relative overflow-hidden bg-[#F8FAFC]">
+    <div id="lightbox-stage-wrap" class="flex-1 min-h-0 flex relative overflow-hidden bg-[#F8FAFC]">
       <aside id="lightbox-rail" class="hidden md:flex flex-col gap-2.5 w-24 p-3.5 bg-white border-r border-[#E4E8EF] overflow-y-auto shrink-0 z-10"></aside>
 
       <div class="flex-1 relative min-w-0 min-h-0 flex items-center justify-center overflow-hidden">
@@ -2298,6 +2590,8 @@
       [/\bBuxoro\b/g, 'Бухара'],
       [/\bAndijon\b/g, 'Андижан'],
       [/\bErtaga\b/g, 'Завтра'],
+      [/\b(\d+)\s*soat ichida\b/g, 'В течение $1 часов'],
+      [/\b(\d+)\s*kun ichida\b/g, 'В течение $1 дней'],
       [/\bsoat\b/g, 'ч.'],
       [/\bToshkent \(Chilonzor\)/g, 'Ташкент (Чиланзар)'],
       [/\bToshkent \(Yunusobod\)/g, 'Ташкент (Юнусабад)'],
@@ -2314,8 +2608,6 @@
       [/\b(\d+)\s*ta ovoz\b/g, (_, n) => { const m = n % 10, m100 = n % 100; return `${n} ${m === 1 && m100 !== 11 ? 'голос' : (m >= 2 && m <= 4 && !(m100 >= 12 && m100 <= 14) ? 'голоса' : 'голосов')}`; }],
       [/\b(\d+)\s*sharh\b/g, (_, n) => `${n} ${n == 1 ? 'отзыв' : (n >= 2 && n <= 4 ? 'отзыва' : 'отзывов')}`],
       [/\b(\d+)\s*ta ko‘rsatkich\b/g, '$1 параметров'],
-      [/\b(\d+)\s*soat ichida\b/g, 'В течение $1 часов'],
-      [/\b(\d+)\s*kun ichida\b/g, 'В течение $1 дней'],
       [/\b(\d+)\s*oyga oylik\b/g, 'В месяц на $1 мес.'],
       [/\b(\d+)\s*oy\b/g, '$1 мес.'],
       [/\/oy\b/g, '/мес'],
@@ -4312,7 +4604,7 @@
 
         <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
         <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white/95 backdrop-blur-md border-b border-[#E4E8EF] transition-shadow duration-200">
-          <div class="${isMobile ? 'px-3.5 pt-2 pb-2' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[74px]'} flex items-center justify-between gap-3 lg:gap-5">
+          <div class="${isMobile ? 'px-3.5 pt-1.5 pb-1.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[74px]'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
             <div class="flex items-center gap-3.5 shrink-0">
               <button onclick="openHomePage()" aria-label="Asaxiy bosh sahifa" class="relative flex items-center">
@@ -4416,7 +4708,7 @@
 
           ${isMobile ? `
             <!-- Mobil qidiruv qatori (Logo bilan birga tepada saqlanadi) -->
-            <div class="px-3.5 pb-2.5 relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
+            <div class="px-3.5 pb-2 relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
               <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
                 <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" type="search" autocomplete="off" enterkeyhint="search" placeholder="Mahsulot, brend yoki artikul" aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-3 bg-transparent min-w-0 focus:outline-none" />
                 <button type="submit" aria-label="${pl('Qidirish','Поиск')}">${ico('search','w-5 h-5')}</button>
@@ -4453,11 +4745,11 @@
         <!-- 3-QATLAM: GORIZONTAL KATEGORIYA MENYUSI (Skroll qilinganda logo qatori ostiga kirib vaqtincha yashirinadi) -->
         ${isMobile ? `
           <nav aria-label="Asosiy kategoriyalar" class="bg-white border-b border-[#E4E8EF] px-3.5 py-1.5">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mob-scroll-fade">
               ${HEADER_CATEGORIES.map(c => {
                 const isNySuper = isNY && c.id === 'super';
                 return `
-                  <button onclick="handleHeaderCategory('${c.id}')" class="px-2.5 py-1 rounded-lg text-xs whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${isNySuper ? 'ny-sale' : 'bg-[#F5F7FA] text-[#0F172A] hover:text-[#006BFF] font-medium'}">
+                  <button onclick="handleHeaderCategory('${c.id}')" class="px-2.5 py-1.5 rounded-xl text-xs whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 transition-colors ${isNySuper ? 'ny-sale' : 'bg-[#F3F6FA] text-[#0F172A] hover:text-[#006BFF] font-medium'}">
                     ${isNySuper ? ico('gift','w-3.5 h-3.5') : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
                     <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
                   </button>`;
@@ -5695,21 +5987,24 @@
       const cartAsaxiyStd = calcAsaxiyInstallment(totals.finalSum, state.cartMonths, false);
 
       return `
-        <main class="${isMobile ? 'px-3.5 py-3' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
+        <main class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
           <!-- Breadcrumbs va Mahsulotga qaytish -->
-          <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+          <div class="flex items-center justify-between gap-2 ${isMobile ? 'mb-2.5' : 'mb-4'} flex-wrap">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
               <button onclick="openHomePage()" class="hover:text-[#006BFF]">Bosh sahifa</button>
               <span class="text-slate-300">/</span>
               <span class="text-[#0F172A] font-semibold">Savatcha</span>
             </nav>
-            <button onclick="openProductPage()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#006BFF] hover:underline">
+            <button onclick="openProductPage()" class="inline-flex items-center gap-1 text-xs font-bold text-[#006BFF] hover:underline">
               ${ico('arrowLeft', 'w-3.5 h-3.5')}
-              <span>Mahsulot sahifasiga qaytish</span>
+              <span>${isMobile ? pl('Mahsulotga', 'К товару') : 'Mahsulot sahifasiga qaytish'}</span>
             </button>
           </div>
 
-          <h1 class="text-2xl font-extrabold text-[#0F172A] mb-4">Savatcha</h1>
+          <div class="flex items-center gap-2 ${isMobile ? 'mb-3' : 'mb-4'}">
+            <h1 class="${isMobile ? 'text-[19px]' : 'text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">Savatcha</h1>
+            ${totals.count > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#EDF4FF] text-[#006BFF] text-xs font-bold">${totals.count}</span>` : ''}
+          </div>
 
           ${state.cart.length === 0 ? `
             <div class="surface-card rounded-2xl py-16 px-6 text-center">
@@ -5727,13 +6022,13 @@
             ${state.cart.map((item,idx)=>`<div class="pl-row"><span>${item.title}<small>${item.variant}</small></span><button aria-label="O‘chirish" class="p-2" style="margin-left:auto" onclick="removeCartItem(${idx})">${ico('trash')}</button></div>`).join('')}
             <button class="pl-primary" onclick="openPlus('books')">Asaxiy Books ${plArrow()}</button></section>` : `
             <!-- Hozir to‘lash / Bo‘lib to‘lash tablari -->
-            <div class="grid grid-cols-2 p-1 rounded-2xl surface-card mb-5">
-              <button onclick="setCartTab('cash')" class="h-11 rounded-xl text-sm font-bold transition-all ${state.cartTab === 'cash' ? 'tn-neutral text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
+            <div class="grid grid-cols-2 p-1 rounded-2xl surface-card ${isMobile ? 'mb-3.5' : 'mb-5'}">
+              <button onclick="setCartTab('cash')" class="${isMobile ? 'h-10 text-[13px]' : 'h-11 text-sm'} rounded-xl font-bold transition-all ${state.cartTab === 'cash' ? 'tn-neutral text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
                 Hozir to‘lash
               </button>
-              <button onclick="setCartTab('installment')" ${digitalOnly?'disabled style="opacity:.45"':''} class="h-11 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${state.cartTab === 'installment' ? 'tn-neutral text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
+              <button onclick="setCartTab('installment')" ${digitalOnly?'disabled style="opacity:.45"':''} class="${isMobile ? 'h-10 text-[13px]' : 'h-11 text-sm'} rounded-xl font-bold transition-all flex items-center justify-center gap-2 ${state.cartTab === 'installment' ? 'tn-neutral text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
                 <span>Bo‘lib to‘lash</span>
-                ${isInvestor ? `<span class="px-2 py-0.5 rounded-full tn-teal text-[#007C7C] text-[10px] font-bold">Investor chegirmasi</span>` : ''}
+                ${isInvestor && !isMobile ? `<span class="px-2 py-0.5 rounded-full tn-teal text-[#007C7C] text-[10px] font-bold">Investor chegirmasi</span>` : ''}
               </button>
             </div>
 
@@ -5799,15 +6094,27 @@
                             ` : ''}
                           </div>
 
-                          <div class="flex items-center gap-2">
-                            <button onclick="changeCartQty(${idx}, -1)" aria-label="Kamaytirish" class="w-8 h-8 rounded-full border border-[#E4E8EF] hover:border-[#006BFF] flex items-center justify-center text-[#0F172A]">
-                              ${ico('minus', 'w-3.5 h-3.5')}
-                            </button>
-                            <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
-                            <button onclick="changeCartQty(${idx}, 1)" aria-label="Ko‘paytirish" class="w-8 h-8 rounded-full border border-[#E4E8EF] hover:border-[#006BFF] flex items-center justify-center text-[#0F172A]">
-                              ${ico('plus', 'w-3.5 h-3.5')}
-                            </button>
-                          </div>
+                          ${isMobile ? `
+                            <div class="mob-qty-pill">
+                              <button onclick="changeCartQty(${idx}, -1)" aria-label="Kamaytirish">
+                                ${ico('minus', 'w-3.5 h-3.5')}
+                              </button>
+                              <span>${item.qty}</span>
+                              <button onclick="changeCartQty(${idx}, 1)" aria-label="Ko‘paytirish">
+                                ${ico('plus', 'w-3.5 h-3.5')}
+                              </button>
+                            </div>
+                          ` : `
+                            <div class="flex items-center gap-2">
+                              <button onclick="changeCartQty(${idx}, -1)" aria-label="Kamaytirish" class="w-8 h-8 rounded-full border border-[#E4E8EF] hover:border-[#006BFF] flex items-center justify-center text-[#0F172A]">
+                                ${ico('minus', 'w-3.5 h-3.5')}
+                              </button>
+                              <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+                              <button onclick="changeCartQty(${idx}, 1)" aria-label="Ko‘paytirish" class="w-8 h-8 rounded-full border border-[#E4E8EF] hover:border-[#006BFF] flex items-center justify-center text-[#0F172A]">
+                                ${ico('plus', 'w-3.5 h-3.5')}
+                              </button>
+                            </div>
+                          `}
                         </div>
                       </div>`;
                   }).join('')}
@@ -6055,12 +6362,38 @@
       const totalDiffCount = [...commercialRows, ...techRows].filter(r => visibleKeys.length >= 2 && new Set(r.values.map(v => v.raw)).size > 1).length;
 
       const colCount = visibleKeys.length + (addableKeys.length > 0 && !isMobile ? 1 : 0);
-      const gridTemplate = isMobile
-        ? `grid-template-columns: 128px repeat(${visibleKeys.length}, minmax(210px, 1fr))`
-        : `grid-template-columns: 224px repeat(${visibleKeys.length}, minmax(240px, 1fr))${addableKeys.length > 0 ? ' minmax(210px, 0.85fr)' : ''}`;
+      const gridTemplate = `grid-template-columns: 224px repeat(${visibleKeys.length}, minmax(240px, 1fr))${addableKeys.length > 0 ? ' minmax(210px, 0.85fr)' : ''}`;
+      const mobGridTemplate = visibleKeys.length <= 2
+        ? `grid-template-columns: repeat(${Math.max(1, visibleKeys.length)}, minmax(0, 1fr))`
+        : `grid-template-columns: repeat(${visibleKeys.length}, 172px)`;
+      const mobMatrixMinW = visibleKeys.length <= 2 ? '100%' : `${visibleKeys.length * 172}px`;
 
       const renderRowGroup = (title, rows) => {
         if (rows.length === 0) return '';
+        if (isMobile) {
+          return `
+            <div class="border-t border-[#E4E8EF]">
+              <div class="px-3 py-2 bg-[#F8FAFC] border-b border-[#EEF2F6] flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#475569]">${title}</span>
+                <span class="text-[10.5px] text-[#94A3B8] shrink-0">${rows.length}</span>
+              </div>
+              <div>
+                ${rows.map(row => `
+                  <div class="cmp-mob-spec-row ${row.isDiff ? 'is-diff' : ''}">
+                    <div class="cmp-mob-spec-label">
+                      ${row.isDiff ? `<span class="w-1.5 h-1.5 rounded-full bg-[#006BFF] shrink-0" aria-hidden="true"></span>` : ''}
+                      <span>${row.label}</span>
+                    </div>
+                    <div class="cmp-mob-spec-vals" style="${mobGridTemplate}">
+                      ${row.values.map(v => `
+                        <div class="cmp-mob-spec-cell">${v.html}</div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>`;
+        }
         return `
           <div class="border-t border-[#E4E8EF]">
             <div class="px-4 sm:px-5 py-2.5 bg-[#F8FAFC] border-b border-[#EEF2F6] flex items-center justify-between">
@@ -6079,7 +6412,7 @@
                       ${v.html}
                     </div>
                   `).join('')}
-                  ${addableKeys.length > 0 && !isMobile ? `<div class="px-4 py-3.5 bg-[#FAFBFD] h-full"></div>` : ''}
+                  ${addableKeys.length > 0 ? `<div class="px-4 py-3.5 bg-[#FAFBFD] h-full"></div>` : ''}
                 </div>
               `).join('')}
             </div>
@@ -6087,39 +6420,58 @@
       };
 
       return `
-        <main class="${isMobile ? 'px-3.5 py-3' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
+        <main class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
           <!-- Breadcrumbs va qaytish -->
-          <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+          <div class="flex items-center justify-between gap-2 ${isMobile ? 'mb-2.5' : 'mb-4'} flex-wrap">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
               <button onclick="openHomePage()" class="hover:text-[#006BFF]">Bosh sahifa</button>
               <span class="text-slate-300">/</span>
               <span class="text-[#0F172A] font-semibold">Taqqoslash</span>
             </nav>
-            <button onclick="openProductPage()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#006BFF] hover:underline">
+            <button onclick="openProductPage()" class="inline-flex items-center gap-1 text-xs font-bold text-[#006BFF] hover:underline">
               ${ico('arrowLeft', 'w-3.5 h-3.5')}
-              <span>Mahsulot sahifasiga qaytish</span>
+              <span>${isMobile ? pl('Mahsulotga', 'К товару') : 'Mahsulot sahifasiga qaytish'}</span>
             </button>
           </div>
 
           <!-- Sahifa sarlavhasi -->
-          <div class="flex items-start sm:items-center justify-between flex-wrap gap-3 mb-5">
-            <div class="flex items-center gap-3 flex-wrap">
-              <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-[-0.02em]">Mahsulotlarni taqqoslash</h1>
-              ${comparedAll.length > 0 ? `<span class="px-2.5 py-1 rounded-full bg-[#EDF4FF] text-[#006BFF] text-xs font-bold">${comparedAll.length} ta mahsulot</span>` : ''}
-            </div>
-            ${comparedAll.length > 0 ? `
-              <div class="flex items-center gap-2">
-                <button onclick="shareCompareList()" class="h-9 px-3.5 rounded-xl bg-white border border-[#E4E8EF] hover:border-[#006BFF] text-[#475569] hover:text-[#006BFF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
-                  ${ico('share', 'w-3.5 h-3.5')}
-                  <span>Ulashish</span>
-                </button>
-                <button onclick="clearCompare()" class="h-9 px-3.5 rounded-xl bg-white border border-[#E4E8EF] hover:border-[#E53935]/40 text-[#64748B] hover:text-[#E53935] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
-                  ${ico('trash', 'w-3.5 h-3.5')}
-                  <span>Tozalash</span>
-                </button>
+          ${isMobile ? `
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <h1 class="text-[19px] font-extrabold text-[#0F172A] tracking-[-0.02em] truncate">${pl('Taqqoslash', 'Сравнение')}</h1>
+                ${comparedAll.length > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#EDF4FF] text-[#006BFF] text-[11px] font-bold shrink-0">${comparedAll.length}</span>` : ''}
               </div>
-            ` : ''}
-          </div>
+              ${comparedAll.length > 0 ? `
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="shareCompareList()" aria-label="Ulashish" title="Ulashish" class="cmp-mob-act-btn hover:border-[#006BFF] hover:text-[#006BFF]">
+                    ${ico('share', 'w-4 h-4')}
+                  </button>
+                  <button onclick="clearCompare()" aria-label="Tozalash" title="Tozalash" class="cmp-mob-act-btn hover:border-[#E53935]/40 hover:text-[#E53935]">
+                    ${ico('trash', 'w-4 h-4')}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="flex items-start sm:items-center justify-between flex-wrap gap-3 mb-5">
+              <div class="flex items-center gap-3 flex-wrap">
+                <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-[-0.02em]">Mahsulotlarni taqqoslash</h1>
+                ${comparedAll.length > 0 ? `<span class="px-2.5 py-1 rounded-full bg-[#EDF4FF] text-[#006BFF] text-xs font-bold">${comparedAll.length} ta mahsulot</span>` : ''}
+              </div>
+              ${comparedAll.length > 0 ? `
+                <div class="flex items-center gap-2">
+                  <button onclick="shareCompareList()" class="h-9 px-3.5 rounded-xl bg-white border border-[#E4E8EF] hover:border-[#006BFF] text-[#475569] hover:text-[#006BFF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+                    ${ico('share', 'w-3.5 h-3.5')}
+                    <span>Ulashish</span>
+                  </button>
+                  <button onclick="clearCompare()" class="h-9 px-3.5 rounded-xl bg-white border border-[#E4E8EF] hover:border-[#E53935]/40 text-[#64748B] hover:text-[#E53935] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+                    ${ico('trash', 'w-3.5 h-3.5')}
+                    <span>Tozalash</span>
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `}
 
           ${comparedAll.length === 0 ? `
             <!-- Bo‘sh holat (Savatcha bilan bir xil toza tuzilma) -->
@@ -6135,38 +6487,103 @@
             </div>
           ` : `
             <!-- Boshqaruv paneli: Kategoriya filtri + Faqat farqlar kaliti -->
-            <div class="surface-card rounded-2xl p-3.5 sm:px-5 mb-4 flex items-center justify-between flex-wrap gap-3">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button onclick="setCompareCategory('all')" class="h-8 px-3 rounded-xl text-xs font-bold transition-all ${activeCat === 'all' ? 'bg-[#0F172A] text-white' : 'bg-[#F5F7FA] text-[#475569] hover:text-[#0F172A]'}">
+            <div class="surface-card rounded-2xl ${isMobile ? 'p-3 mb-3 space-y-2.5' : 'p-3.5 sm:px-5 mb-4 flex items-center justify-between flex-wrap gap-3'}">
+              <div class="flex items-center gap-1.5 ${isMobile ? 'overflow-x-auto no-scrollbar mob-scroll-fade' : 'flex-wrap'}">
+                <button onclick="setCompareCategory('all')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${activeCat === 'all' ? 'bg-[#0F172A] text-white' : 'bg-[#F3F6FA] text-[#475569] hover:text-[#0F172A]'}">
                   Barchasi (${comparedAll.length})
                 </button>
                 ${elecKeys.length > 0 ? `
-                  <button onclick="setCompareCategory('electronics')" class="h-8 px-3 rounded-xl text-xs font-bold transition-all ${activeCat === 'electronics' ? 'bg-[#0F172A] text-white' : 'bg-[#F5F7FA] text-[#475569] hover:text-[#0F172A]'}">
+                  <button onclick="setCompareCategory('electronics')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${activeCat === 'electronics' ? 'bg-[#0F172A] text-white' : 'bg-[#F3F6FA] text-[#475569] hover:text-[#0F172A]'}">
                     Elektronika (${elecKeys.length})
                   </button>
                 ` : ''}
                 ${bookKeys.length > 0 ? `
-                  <button onclick="setCompareCategory('book')" class="h-8 px-3 rounded-xl text-xs font-bold transition-all ${activeCat === 'book' ? 'bg-[#0F172A] text-white' : 'bg-[#F5F7FA] text-[#475569] hover:text-[#0F172A]'}">
+                  <button onclick="setCompareCategory('book')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${activeCat === 'book' ? 'bg-[#0F172A] text-white' : 'bg-[#F3F6FA] text-[#475569] hover:text-[#0F172A]'}">
                     Kitoblar (${bookKeys.length})
                   </button>
                 ` : ''}
               </div>
 
               <!-- Top-kompaniyalar standarti: Faqat farqlarni ko‘rsatish switch -->
-              <button type="button" onclick="toggleCompareDiffOnly()" role="switch" aria-checked="${state.compareDiffOnly}" class="inline-flex items-center gap-2.5 text-xs font-semibold text-[#0F172A] group">
-                <span class="relative w-10 h-6 rounded-full transition-colors ${state.compareDiffOnly ? 'bg-[#006BFF]' : 'bg-[#CBD5E1]'}">
+              <button type="button" onclick="toggleCompareDiffOnly()" role="switch" aria-checked="${state.compareDiffOnly}" class="${isMobile ? 'w-full justify-between pt-2 border-t border-[#F1F5F9]' : ''} inline-flex items-center gap-2.5 text-xs font-semibold text-[#0F172A] group">
+                <span class="inline-flex items-center gap-2">
+                  <span>Faqat farqlarni ko‘rsatish</span>
+                  ${visibleKeys.length >= 2 ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold">${totalDiffCount}</span>` : ''}
+                </span>
+                <span class="relative w-10 h-6 rounded-full shrink-0 transition-colors ${state.compareDiffOnly ? 'bg-[#006BFF]' : 'bg-[#CBD5E1]'}">
                   <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${state.compareDiffOnly ? 'translate-x-4' : 'translate-x-0'}"></span>
                 </span>
-                <span>Faqat farqlarni ko‘rsatish</span>
-                ${visibleKeys.length >= 2 ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold">${totalDiffCount}</span>` : ''}
               </button>
             </div>
 
-            <!-- Yagona silliq taqqoslash matritsasi (Kartochkalar + Xususiyatlar) -->
+            <!-- Yagona silliq taqqoslash matritsasi (Mobil: 2 ustun yonma-yon Apple Compare | Desktop: to‘liq jadval) -->
             <div class="surface-card rounded-2xl overflow-hidden">
-              <div class="overflow-x-auto">
-                <div style="min-width: ${isMobile ? `${128 + visibleKeys.length * 210}px` : `${224 + colCount * 235}px`}">
-                  <!-- Yuqori mahsulot kartochkalari qatori -->
+              <div class="${isMobile ? 'cmp-mob-scroll' : 'overflow-x-auto'}">
+                <div style="min-width: ${isMobile ? mobMatrixMinW : `${224 + colCount * 235}px`}">
+                  ${isMobile ? `
+                    <!-- Mobil: 2 ta mahsulot to‘liq yonma-yon (128px chap ustunsiz!) -->
+                    <div class="grid items-stretch" style="${mobGridTemplate}">
+                      ${visibleKeys.map(k => {
+                        const prod = PRODUCTS[k];
+                        const p = getPricingFor(k);
+                        const inst12 = calcAsaxiyInstallment(p.price, 12, isInvestor);
+                        const wished = state.wishlist.has(k);
+                        const cartItem = cartMatch(p.variantKey);
+                        const isBestPrice = minPrice !== null && p.price === minPrice;
+                        return `
+                          <div class="cmp-mob-card">
+                            <div>
+                              <div class="flex items-center justify-between gap-1 mb-2">
+                                <div class="min-w-0">
+                                  ${p.discountPct > 0
+                                    ? `<span class="inline-block whitespace-nowrap px-1.5 py-0.5 rounded-full sale-badge text-[9.5px] font-extrabold">−${p.discountPct}%</span>`
+                                    : isBestPrice
+                                      ? `<span class="inline-block whitespace-nowrap px-1.5 py-0.5 rounded-full tn-teal text-[#007C7C] text-[9.5px] font-extrabold">${pl('Eng qulay', 'Выгодно')}</span>`
+                                      : `<span class="inline-block truncate max-w-full px-1.5 py-0.5 rounded-full bg-[#F3F6FA] text-[#475569] text-[9.5px] font-bold">${prod.brand.name}</span>`}
+                                </div>
+                                <div class="flex items-center gap-1 shrink-0">
+                                  <button onclick="toggleWishlist('${k}')" aria-label="Sevimlilar" class="w-6 h-6 rounded-lg border flex items-center justify-center transition-colors ${wished ? 'wish-btn-active' : 'border-[#E4E8EF] text-[#64748B]'}">
+                                    ${ico('heart', 'w-3 h-3', wished ? 'currentColor' : 'none')}
+                                  </button>
+                                  <button onclick="toggleCompare('${k}')" aria-label="Olib tashlash" class="w-6 h-6 rounded-lg border border-[#E4E8EF] text-[#64748B] flex items-center justify-center transition-colors">
+                                    ${ico('x', 'w-3 h-3')}
+                                  </button>
+                                </div>
+                              </div>
+
+                              <button onclick="openProductFromCart('${k}')" class="cmp-mob-img mb-2">
+                                <div>${renderProductSVG(k, 0, true)}</div>
+                              </button>
+
+                              <button onclick="openProductFromCart('${k}')" class="cmp-mob-title w-full">
+                                ${getTitleFor(k)}
+                              </button>
+                            </div>
+
+                            <div class="pt-2 border-t border-[#F1F5F9] space-y-2">
+                              <div>
+                                <div class="cmp-mob-price">${formatPrice(p.price)}</div>
+                                ${p.oldPrice ? `<div class="cmp-mob-old">${formatPrice(p.oldPrice)}</div>` : ''}
+                                <div class="mt-0.5 text-[10.5px] font-semibold truncate ${isInvestor ? 'text-[#007C7C]' : 'text-[#64748B]'}">${formatPrice(inst12.monthly)}/${pl('oy', 'мес')}</div>
+                              </div>
+
+                              ${prod.outOfStock ? `
+                                <button onclick="toggleRestockAlert('${k}')" class="cmp-mob-cta ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'tn-neutral text-[#334155]'}">
+                                  ${ico(state.restockAlerts.has(k) ? 'check' : 'bell', 'w-3.5 h-3.5')}
+                                  <span>${state.restockAlerts.has(k) ? pl('Yoqildi', 'Включено') : pl('Xabar olish', 'Сообщить')}</span>
+                                </button>
+                              ` : `
+                                <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="cmp-mob-cta bg-[#006BFF] text-white">
+                                  ${ico('cart', 'w-3.5 h-3.5')}
+                                  <span>${cartItem ? pl(`Savatda (${cartItem.qty})`, `В корзине (${cartItem.qty})`) : pl('Savatchaga', 'В корзину')}</span>
+                                </button>
+                              `}
+                            </div>
+                          </div>`;
+                      }).join('')}
+                    </div>
+                  ` : `
+                  <!-- Yuqori mahsulot kartochkalari qatori (Desktop) -->
                   <div class="grid items-stretch" style="${gridTemplate}">
                     <!-- Chap ustun sarlavha/izoh -->
                     <div class="p-4 sm:p-5 bg-[#FAFBFD] border-r border-[#EEF2F6] flex flex-col justify-between gap-3">
@@ -6203,7 +6620,7 @@
                             <div class="flex items-center justify-between gap-2 mb-3">
                               <div>
                                 ${p.discountPct > 0
-                                  ? `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full sale-badge text-[10px] font-extrabold">${isMobile ? `−${p.discountPct}%` : `CHEGIRMA · −${p.discountPct}%`}</span>`
+                                  ? `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full sale-badge text-[10px] font-extrabold">CHEGIRMA · −${p.discountPct}%</span>`
                                   : isBestPrice
                                     ? `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full tn-teal text-[#007C7C] text-[10px] font-extrabold">Eng qulay narx</span>`
                                     : `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-[#F5F7FA] text-[#475569] text-[10px] font-bold">${prod.brand.name}</span>`}
@@ -6273,7 +6690,7 @@
                     }).join('')}
 
                     <!-- "+ Mahsulot qo‘shish" tezkor ustuni (Desktop) -->
-                    ${addableKeys.length > 0 && !isMobile ? `
+                    ${addableKeys.length > 0 ? `
                       <div class="p-4 sm:p-5 bg-[#FAFBFD] flex flex-col justify-between gap-3">
                         <div>
                           <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
@@ -6300,6 +6717,7 @@
                       </div>
                     ` : ''}
                   </div>
+                  `}
 
                   <!-- Taqqoslash xususiyatlari guruhlari -->
                   ${renderRowGroup('Narx va Asaxiy Invest shartlari', visibleCommercial)}
@@ -6485,7 +6903,51 @@
             </article>`;
         }
 
-        // Premium Grid Kartochka
+        // Mobil uchun ixcham 2-ustunli Ozon/Apple kartochka (renderHomeProductCard bilan bir xil ritm)
+        if (isMobile) {
+          return `
+            <article class="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col min-w-0">
+              <div class="relative aspect-square bg-white border-b border-[#F1F5F9] p-2.5 flex items-center justify-center overflow-hidden">
+                ${p.discountPct > 0 ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full sale-badge text-[10px] font-extrabold">−${p.discountPct}%</span>` : prod.outOfStock ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-[#475569] text-white text-[10px] font-bold">Yo‘q</span>` : ''}
+                <div class="absolute top-1.5 right-1.5 z-10 flex flex-col gap-1">
+                  <button onclick="toggleWishlist('${k}')" aria-label="Sevimlilardan olish" class="w-8 h-8 rounded-full border wish-btn-active flex items-center justify-center shadow-xs">
+                    ${ico('heart', 'w-4 h-4', 'currentColor')}
+                  </button>
+                  <button onclick="toggleCompare('${k}')" aria-label="Taqqoslash" class="w-8 h-8 rounded-full border flex items-center justify-center shadow-xs ${isCompared ? 'bg-[#EDF4FF] border-[#006BFF] text-[#006BFF]' : 'bg-white/95 border-[#E4E8EF] text-[#64748B]'}">
+                    ${ico('scale', 'w-3.5 h-3.5')}
+                  </button>
+                </div>
+                <button onclick="openProductFromCart('${k}')" class="w-[82%] h-[82%] flex items-center justify-center">
+                  ${renderProductSVG(k, 0, true)}
+                </button>
+              </div>
+              <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5">
+                    <span class="text-[14.5px] font-extrabold text-[#0F172A] tracking-[-0.02em] whitespace-nowrap">${formatPrice(p.price)}</span>
+                    ${p.oldPrice ? `<del class="text-[10.5px] text-[#64748B] whitespace-nowrap">${formatNum(p.oldPrice)}</del>` : ''}
+                  </div>
+                  ${!prod.outOfStock ? `<span class="sku-instalment" style="font-size:10px;padding:1.5px 5px;margin-top:4px">${formatPrice(inst12.monthly)} × 12</span>` : ''}
+                  <button onclick="openProductFromCart('${k}')" class="mt-1.5 block w-full text-left text-[12.5px] font-normal text-[#152239] leading-[1.32] line-clamp-2 min-h-[2.64em]">
+                    ${getTitleFor(k)}
+                  </button>
+                </div>
+                ${prod.outOfStock ? `
+                  <button onclick="toggleRestockAlert('${k}')" class="w-full h-9 rounded-xl ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'tn-neutral text-[#334155]'} font-bold text-xs inline-flex items-center justify-center gap-1.5">
+                    ${ico(state.restockAlerts.has(k) ? 'check' : 'bell', 'w-3.5 h-3.5')}
+                    <span>${state.restockAlerts.has(k) ? pl('Yoqildi', 'Включено') : pl('Xabar olish', 'Сообщить')}</span>
+                  </button>
+                ` : `
+                  <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="w-full h-9 rounded-xl bg-[#006BFF] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5">
+                    ${ico('cart', 'w-3.5 h-3.5')}
+                    <span>${cartItem ? pl(`Savatda (${cartItem.qty})`, `В корзине (${cartItem.qty})`) : pl('Savatchaga', 'В корзину')}</span>
+                  </button>
+                `}
+              </div>
+            </article>`;
+        }
+
+        // Premium Grid Kartochka (Desktop)
         return `
           <article class="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col">
             <!-- Studiya rasm sahnasi -->
@@ -6575,32 +7037,36 @@
       };
 
       return `
-        <main class="${isMobile ? 'px-3.5 py-3' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
+        <main class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
           <!-- Breadcrumbs va qaytish -->
-          <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+          <div class="flex items-center justify-between gap-2 ${isMobile ? 'mb-2.5' : 'mb-4'} flex-wrap">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
               <button onclick="openHomePage()" class="hover:text-[#006BFF]">Bosh sahifa</button>
               <span class="text-slate-300">/</span>
               <span class="text-[#0F172A] font-semibold">Sevimlilar</span>
             </nav>
-            <button onclick="openProductPage()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#006BFF] hover:underline">
+            <button onclick="openProductPage()" class="inline-flex items-center gap-1 text-xs font-bold text-[#006BFF] hover:underline">
               ${ico('arrowLeft', 'w-3.5 h-3.5')}
-              <span>Mahsulot sahifasiga qaytish</span>
+              <span>${isMobile ? pl('Mahsulotga', 'К товару') : 'Mahsulot sahifasiga qaytish'}</span>
             </button>
           </div>
 
           <!-- Sahifa sarlavhasi -->
-          <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
-            <div class="flex items-center gap-3 flex-wrap">
-              <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-[-0.02em]">Sevimlilar</h1>
-              ${wishedAll.length > 0 ? `<span class="px-2.5 py-1 rounded-full wish-pill text-xs font-bold">${wishedAll.length} ta mahsulot</span>` : ''}
+          <div class="flex items-center justify-between gap-2 ${isMobile ? 'mb-3' : 'flex-wrap gap-3 mb-5'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <h1 class="${isMobile ? 'text-[19px]' : 'text-xl sm:text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">Sevimlilar</h1>
+              ${wishedAll.length > 0 ? `<span class="px-2 py-0.5 rounded-full wish-pill text-xs font-bold shrink-0">${isMobile ? wishedAll.length : `${wishedAll.length} ta mahsulot`}</span>` : ''}
             </div>
-            ${wishedAll.length > 0 ? `
+            ${wishedAll.length > 0 ? (isMobile ? `
+              <button onclick="clearWishlist()" aria-label="Ro‘yxatni tozalash" title="Ro‘yxatni tozalash" class="cmp-mob-act-btn hover:border-[#E53935]/40 hover:text-[#E53935]">
+                ${ico('trash', 'w-4 h-4')}
+              </button>
+            ` : `
               <button onclick="clearWishlist()" class="h-9 px-3.5 rounded-xl bg-white border border-[#E4E8EF] hover:border-[#E53935]/40 text-[#64748B] hover:text-[#E53935] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
                 ${ico('trash', 'w-3.5 h-3.5')}
                 <span>Ro‘yxatni tozalash</span>
               </button>
-            ` : ''}
+            `) : ''}
           </div>
 
           ${wishedAll.length === 0 ? `
@@ -6617,20 +7083,20 @@
             </div>
           ` : `
             <!-- Yuqori qiymat va Asaxiy Invest xulosasi + Ommaviy harakat -->
-            <div class="surface-card rounded-2xl p-4 sm:px-6 sm:py-5 mb-4 flex items-center justify-between flex-wrap gap-4">
-              <div class="flex items-center flex-wrap gap-x-6 gap-y-2.5">
-                <div>
+            <div class="surface-card rounded-2xl ${isMobile ? 'p-3.5 mb-3 space-y-3' : 'p-4 sm:px-6 sm:py-5 mb-4 flex items-center justify-between flex-wrap gap-4'}">
+              <div class="${isMobile ? 'grid grid-cols-2 gap-3' : 'flex items-center flex-wrap gap-x-6 gap-y-2.5'}">
+                <div class="${isMobile ? 'col-span-2' : ''}">
                   <div class="text-[11px] font-medium text-[#64748B]">Saqlanganlar umumiy qiymati</div>
-                  <div class="mt-0.5 text-xl font-extrabold text-[#0F172A]">${formatPrice(totalPrice)}</div>
+                  <div class="mt-0.5 ${isMobile ? 'text-lg' : 'text-xl'} font-extrabold text-[#0F172A]">${formatPrice(totalPrice)}</div>
                 </div>
                 ${totalSavings > 0 ? `
-                  <div class="pl-0 sm:pl-6 sm:border-l sm:border-[#EEF2F6]">
+                  <div class="${isMobile ? '' : 'pl-0 sm:pl-6 sm:border-l sm:border-[#EEF2F6]'}">
                     <div class="text-[11px] font-medium text-[#64748B]">Faol chegirmalar</div>
                     <div class="mt-0.5 text-sm font-extrabold text-[#C2410C]">−${formatPrice(totalSavings)}</div>
                   </div>
                 ` : ''}
                 ${hasPlus() ? `
-                  <div class="pl-0 sm:pl-6 sm:border-l sm:border-[#EEF2F6]">
+                  <div class="${isMobile ? '' : 'pl-0 sm:pl-6 sm:border-l sm:border-[#EEF2F6]'}">
                     <div class="text-[11px] font-medium text-[#64748B]">Plus keshbeki</div>
                     <div class="mt-0.5 inline-flex items-center gap-1 text-sm font-extrabold text-[#007C7C]">
                       ${plusBadge(14,true)}
@@ -6647,30 +7113,30 @@
             </div>
 
             <!-- Filtr, saralash va ko‘rinish paneli -->
-            <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button onclick="setWishlistFilter('all')" class="h-8 px-3 rounded-xl text-xs font-bold transition-all ${state.wishlistFilter === 'all' ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1]'}">
+            <div class="flex items-center justify-between flex-wrap gap-2.5 ${isMobile ? 'mb-3' : 'mb-4'}">
+              <div class="flex items-center gap-1.5 ${isMobile ? 'w-full overflow-x-auto no-scrollbar mob-scroll-fade' : 'flex-wrap'}">
+                <button onclick="setWishlistFilter('all')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${state.wishlistFilter === 'all' ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1]'}">
                   Barchasi (${wishedAll.length})
                 </button>
                 ${elecCount > 0 ? `
-                  <button onclick="setWishlistFilter('electronics')" class="h-8 px-3 rounded-xl text-xs font-bold transition-all ${state.wishlistFilter === 'electronics' ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1]'}">
+                  <button onclick="setWishlistFilter('electronics')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${state.wishlistFilter === 'electronics' ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1]'}">
                     Elektronika (${elecCount})
                   </button>
                 ` : ''}
                 ${bookCount > 0 ? `
-                  <button onclick="setWishlistFilter('book')" class="h-8 px-3 rounded-xl text-xs font-bold transition-all ${state.wishlistFilter === 'book' ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1]'}">
+                  <button onclick="setWishlistFilter('book')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${state.wishlistFilter === 'book' ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1]'}">
                     Kitoblar (${bookCount})
                   </button>
                 ` : ''}
                 ${discCount > 0 ? `
-                  <button onclick="setWishlistFilter('discount')" class="h-8 px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-all ${state.wishlistFilter === 'discount' ? 'bg-[#F26500] text-white' : 'tn-orange tn-orange-hover text-[#C2410C]'}">
+                  <button onclick="setWishlistFilter('discount')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-all ${state.wishlistFilter === 'discount' ? 'bg-[#F26500] text-white' : 'tn-orange tn-orange-hover text-[#C2410C]'}">
                     <span>Chegirmadagilar (${discCount})</span>
                   </button>
                 ` : ''}
               </div>
 
-              <div class="flex items-center gap-2">
-                <select onchange="setWishlistSort(this.value)" aria-label="Saralash" class="h-9 px-3 rounded-xl bg-white border border-[#E4E8EF] text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#006BFF]">
+              <div class="${isMobile ? 'w-full' : ''} flex items-center gap-2">
+                <select onchange="setWishlistSort(this.value)" aria-label="Saralash" class="${isMobile ? 'w-full h-10 text-[13.5px]' : 'h-9 text-xs'} px-3 rounded-xl bg-white border border-[#E4E8EF] font-semibold text-[#0F172A] focus:outline-none focus:border-[#006BFF]">
                   <option value="default" ${state.wishlistSort === 'default' ? 'selected' : ''}>Saralash: Ommabop</option>
                   <option value="price_asc" ${state.wishlistSort === 'price_asc' ? 'selected' : ''}>Avval arzonroq</option>
                   <option value="price_desc" ${state.wishlistSort === 'price_desc' ? 'selected' : ''}>Avval qimmatroq</option>
@@ -6697,7 +7163,7 @@
                 <button onclick="setWishlistFilter('all')" class="mt-3 text-xs font-bold text-[#006BFF] hover:underline">Barcha sevimlilarni ko‘rsatish</button>
               </div>
             ` : `
-              <div class="${effectiveView === 'list' ? 'space-y-3.5' : `grid ${isMobile ? 'grid-cols-1 gap-3.5' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'}`}">
+              <div class="${effectiveView === 'list' ? 'space-y-3.5' : `grid ${isMobile ? 'grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'}`}">
                 ${filtered.map(renderWishCard).join('')}
               </div>
             `}
@@ -6797,52 +7263,55 @@
       const offer = getSelectedInstallmentOffer();
       const isDigital = pricing.isDigital;
       const effectiveBuyMode = isDigital ? 'cash' : state.buyMode;
-      const digitalCtaLabel = hasPlus() ? plusReadLabel() : state.selectedFormat === 'audio' ? 'Audiokitobni sotib olish' : 'Elektron kitobni sotib olish';
+      const digitalCtaLabel = hasPlus() ? plusReadLabel() : state.selectedFormat === 'audio' ? pl('Audiokitob olish', 'Купить аудио') : pl('Elektron olish', 'Купить электронную');
       const posCls = isSimulatedMobile() ? 'absolute bottom-0 left-0 right-0 z-20' : 'fixed bottom-0 left-0 right-0 z-40';
 
       return `
-        <div data-product-dock class="${posCls} bg-white/95 backdrop-blur-md border-t border-[#E4E8EF] px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-[0_-8px_24px_-16px_rgba(15,23,42,0.18)]">
-          <button aria-label="${pl('Orqaga','Назад')}" class="reach-back" onclick="mobileBack()">${ico('chevronLeft','w-5 h-5')}</button>
-          ${prod.outOfStock ? `
-            <div class="min-w-0">
-              <div class="text-[11px] font-bold text-[#64748B] leading-tight">Sotuvda yo‘q</div>
-              <div class="text-sm font-extrabold text-[#64748B] truncate">${formatPrice(pricing.price)}</div>
-            </div>
-            <button onclick="toggleRestockAlert('${prod.id}')" class="flex-1 h-11 rounded-xl ${state.restockAlerts.has(prod.id) ? 'tn-teal text-[#007C7C]' : 'bg-[#006BFF] text-white'} font-bold text-xs flex items-center justify-center gap-1.5 px-3">
-              ${ico(state.restockAlerts.has(prod.id) ? 'check' : 'bell', 'w-4 h-4')}
-              <span class="truncate">${state.restockAlerts.has(prod.id) ? 'Xabarnoma yoqildi' : 'Kelganda xabar berish'}</span>
-            </button>
-          ` : effectiveBuyMode === 'installment' ? `
-            <div class="min-w-0">
-              <div class="text-[15px] font-extrabold ${offer.isInvestorDiscounted ? 'text-[#007C7C]' : 'text-[#0F172A]'} leading-tight truncate">${formatPrice(offer.monthly)}/oy</div>
-              <div class="text-[11px] font-semibold text-[#64748B] truncate">${offer.providerName} · ${offer.months} oy</div>
-            </div>
-            <button onclick="openQuickBuy('installment')" class="flex-1 h-11 rounded-xl bg-[#F26500] hover:bg-[#DC5A00] text-white font-bold text-xs flex items-center justify-center gap-1.5 px-3 shadow-[0_6px_14px_-6px_rgba(242,101,0,0.48)]">
-              <span class="truncate">Bo‘lib to‘lashga olish</span>
-            </button>
-          ` : isDigital ? `
-            <div class="min-w-0">
-              <div class="text-base font-extrabold text-[#0F172A] leading-tight">${hasPlus()?pl('Plus bilan bepul','Бесплатно с Plus'):formatPrice(pricing.price)}</div>
-              <div class="text-[11px] font-semibold text-[#007C7C] truncate">Asaxiy Books ilovasida</div>
-            </div>
-            <button onclick="openQuickBuy('cash')" class="flex-1 h-11 rounded-xl bg-[#006BFF] text-white font-bold text-xs flex items-center justify-center gap-1.5 px-3">
-              ${ico(state.selectedFormat === 'audio' ? 'headphones' : 'book', 'w-4 h-4')}
-              <span class="truncate">${digitalCtaLabel}</span>
-            </button>
-          ` : `
-            <div class="min-w-0">
-              <div class="text-base font-extrabold text-[#0F172A] leading-tight">${formatPrice(pricing.price)}</div>
-              ${pricing.oldPrice
-                ? `<div class="text-[11px] text-[#64748B] line-through truncate">${formatPrice(pricing.oldPrice)}</div>`
-                : hasPlus()
-                  ? `<div class="text-[11px] font-semibold text-[#007C7C] truncate">+${formatPrice(pricing.cashback)} keshbek</div>`
-                  : `<div class="text-[11px] font-medium text-[#64748B] truncate">To‘liq to‘lov</div>`}
-            </div>
-            <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="flex-1 h-11 rounded-xl bg-[#006BFF] text-white font-bold text-xs flex items-center justify-center gap-1.5 px-3">
-              ${ico('cart', 'w-4 h-4')}
-              <span class="truncate">${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
-            </button>
-          `}
+        <div data-product-dock class="${posCls} shadow-[0_-8px_24px_-16px_rgba(15,23,42,0.18)]">
+          <div class="mob-dock-row">
+            <button aria-label="${pl('Orqaga','Назад')}" class="reach-back" onclick="mobileBack()">${ico('chevronLeft','w-5 h-5')}</button>
+            ${prod.outOfStock ? `
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-[#64748B] leading-tight">Sotuvda yo‘q</div>
+                <div class="text-[15px] font-extrabold text-[#64748B] whitespace-nowrap">${formatPrice(pricing.price)}</div>
+              </div>
+              <button onclick="toggleRestockAlert('${prod.id}')" class="mob-dock-cta ${state.restockAlerts.has(prod.id) ? 'tn-teal text-[#007C7C]' : 'bg-[#006BFF] text-white'}">
+                ${ico(state.restockAlerts.has(prod.id) ? 'check' : 'bell', 'w-4 h-4')}
+                <span>${state.restockAlerts.has(prod.id) ? pl('Yoqildi', 'Включено') : pl('Xabar olish', 'Сообщить')}</span>
+              </button>
+            ` : effectiveBuyMode === 'installment' ? `
+              <div class="min-w-0">
+                <div class="text-[15.5px] font-extrabold ${offer.isInvestorDiscounted ? 'text-[#007C7C]' : 'text-[#0F172A]'} leading-tight whitespace-nowrap">${formatPrice(offer.monthly)}/${pl('oy','мес')}</div>
+                <div class="text-[11px] font-semibold text-[#64748B] truncate">${offer.providerName} · ${offer.months} ${pl('oy','мес')}</div>
+              </div>
+              <button onclick="openQuickBuy('installment')" class="mob-dock-cta bg-[#F26500] hover:bg-[#DC5A00] text-white shadow-[0_6px_14px_-6px_rgba(242,101,0,0.48)]">
+                <span>${pl('Bo‘lib to‘lash', 'В рассрочку')}</span>
+              </button>
+            ` : isDigital ? `
+              <div class="min-w-0">
+                <div class="text-[15.5px] font-extrabold text-[#0F172A] leading-tight whitespace-nowrap">${hasPlus()?pl('Plus bilan bepul','Бесплатно с Plus'):formatPrice(pricing.price)}</div>
+                <div class="text-[11px] font-semibold text-[#007C7C] truncate">Asaxiy Books</div>
+              </div>
+              <button onclick="openQuickBuy('cash')" class="mob-dock-cta bg-[#006BFF] text-white">
+                ${ico(state.selectedFormat === 'audio' ? 'headphones' : 'book', 'w-4 h-4')}
+                <span>${digitalCtaLabel}</span>
+              </button>
+            ` : `
+              <div class="min-w-0">
+                <div class="text-[16px] font-extrabold text-[#0F172A] leading-tight whitespace-nowrap">${formatPrice(pricing.price)}</div>
+                ${pricing.oldPrice
+                  ? `<div class="text-[11px] text-[#64748B] line-through whitespace-nowrap">${formatPrice(pricing.oldPrice)}</div>`
+                  : hasPlus()
+                    ? `<div class="text-[11px] font-semibold text-[#007C7C] truncate">+${formatNum(pricing.cashback)} ${pl('keshbek','кешбэка')}</div>`
+                    : `<div class="text-[11px] font-medium text-[#64748B] truncate">To‘liq to‘lov</div>`}
+              </div>
+              <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="mob-dock-cta bg-[#006BFF] text-white shadow-[0_6px_16px_-6px_rgba(0,107,255,0.45)]">
+                ${ico('cart', 'w-4 h-4')}
+                <span>${cartItem ? pl(`Savatchada (${cartItem.qty})`, `В корзине (${cartItem.qty})`) : pl('Savatchaga', 'В корзину')}</span>
+              </button>
+            `}
+          </div>
+          ${isSimulatedMobile() ? '<div class="mob-home-bar" aria-hidden="true"></div>' : ''}
         </div>`;
     }
 
@@ -7279,16 +7748,16 @@
 
           <!-- 2. TEZKOR KATEGORIYALAR (Mobil: silliq gorizontal svayp | Desktop: 6 ustunli bento) -->
           ${isMobile ? `
-            <section class="-mx-3.5 px-3.5 flex items-stretch gap-2.5 overflow-x-auto no-scrollbar">
+            <section class="-mx-3.5 px-3.5 flex items-stretch gap-2 overflow-x-auto no-scrollbar mob-scroll-fade">
               ${HOME_QUICK_CATS.map(cat => {
                 const active = state.homeCategory === cat.id;
                 const isNyAccent = isNY && cat.accent;
                 return `
-                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="w-[82px] shrink-0 rounded-2xl p-2 flex flex-col items-center text-center gap-1.5 transition-all ${active ? 'border border-[#006BFF] bg-[#EDF4FF]/80' : isNyAccent ? 'border ny-gifts' : 'surface-card-interactive'}">
-                    <span class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center">
+                  <button type="button" onclick="setHomeCategory('${active ? 'all' : cat.id}', true)" aria-pressed="${active}" class="min-w-[88px] w-[88px] shrink-0 rounded-2xl px-1.5 py-2 flex flex-col items-center text-center gap-1.5 transition-all ${active ? 'border border-[#006BFF] bg-[#EDF4FF]/80' : isNyAccent ? 'border ny-gifts' : 'surface-card-interactive'}">
+                    <span class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center">
                       <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-contain mix-blend-multiply" />
                     </span>
-                    <span class="text-[11px] font-bold leading-tight line-clamp-1 w-full ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : 'text-[#0F172A]'}">${isNyAccent ? 'Sovg‘alar' : cat.label}</span>
+                    <span class="text-[11px] font-bold leading-tight whitespace-nowrap w-full truncate ${active ? 'text-[#006BFF]' : isNyAccent ? 'text-[#BE123C]' : 'text-[#0F172A]'}">${isNyAccent ? 'Sovg‘alar' : cat.label}</span>
                   </button>`;
               }).join('')}
             </section>
@@ -7742,39 +8211,39 @@
       const isWish = state.page === 'wishlist' && !state.mobileCatalogOpen;
 
       return `
-        <nav data-thumb-nav aria-label="${pl('Mobil navigatsiya','Мобильная навигация')}" class="${posCls} bg-white/96 backdrop-blur-md border-t border-[#E6EAF0] px-1 pt-1.5 pb-2 shadow-[0_-6px_20px_-14px_rgba(15,23,42,0.16)]">
+        <nav data-thumb-nav aria-label="${pl('Mobil navigatsiya','Мобильная навигация')}" class="${posCls} px-1 pt-1.5 pb-1.5 shadow-[0_-6px_22px_-14px_rgba(15,23,42,0.16)]">
           <div class="grid grid-cols-5">
-            <button type="button" aria-current="${isHome?'page':'false'}" onclick="openHomePage()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isHome ? 'text-[#006BFF]' : 'text-[#64748B]'}">
-              ${ico('home', 'w-[21px] h-[21px]', 'none', isHome)}
+            <button type="button" aria-current="${isHome?'page':'false'}" onclick="openHomePage()" class="flex flex-col items-center justify-center gap-0.5 py-0.5 ${isHome ? 'text-[#006BFF]' : 'text-[#64748B]'}">
+              <span class="mob-tab-ico">${ico('home', 'w-[21px] h-[21px]', 'none', isHome)}</span>
               <span>Asosiy</span>
             </button>
-            <button type="button" aria-current="${isCat?'page':'false'}" onclick="openMobileCatalog()" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCat ? 'text-[#006BFF]' : 'text-[#64748B]'}">
-              ${ico('grid', 'w-[21px] h-[21px]', 'none', isCat)}
+            <button type="button" aria-current="${isCat?'page':'false'}" onclick="openMobileCatalog()" class="flex flex-col items-center justify-center gap-0.5 py-0.5 ${isCat ? 'text-[#006BFF]' : 'text-[#64748B]'}">
+              <span class="mob-tab-ico">${ico('grid', 'w-[21px] h-[21px]', 'none', isCat)}</span>
               <span>Katalog</span>
             </button>
-            <button type="button" aria-current="${isCart?'page':'false'}" onclick="openCartPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isCart ? 'text-[#006BFF]' : 'text-[#64748B]'}">
-              <span class="relative">
+            <button type="button" aria-current="${isCart?'page':'false'}" onclick="openCartPage()" class="flex flex-col items-center justify-center gap-0.5 py-0.5 ${isCart ? 'text-[#006BFF]' : 'text-[#64748B]'}">
+              <span class="mob-tab-ico relative">
                 ${ico('cart', 'w-[21px] h-[21px]', 'none', isCart)}
-                ${cartCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
+                ${cartCount > 0 ? `<span class="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center ring-2 ring-white">${cartCount}</span>` : ''}
               </span>
               <span>Savatcha</span>
             </button>
-            <button type="button" aria-current="${isWish?'page':'false'}" onclick="openWishlistPage()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${isWish ? 'wish-active' : 'text-[#64748B]'}">
-              <span class="relative">
+            <button type="button" aria-current="${isWish?'page':'false'}" onclick="openWishlistPage()" class="flex flex-col items-center justify-center gap-0.5 py-0.5 ${isWish ? 'wish-active' : 'text-[#64748B]'}">
+              <span class="mob-tab-ico relative">
                 ${ico('heart', 'w-[21px] h-[21px]', isWish ? 'currentColor' : 'none')}
-                ${wishCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full wish-badge text-[9.5px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
+                ${wishCount > 0 ? `<span class="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full wish-badge text-[9.5px] font-bold flex items-center justify-center ring-2 ring-white">${wishCount}</span>` : ''}
               </span>
               <span>Sevimlilar</span>
             </button>
-            <button type="button" onclick="showPersonal()" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors text-[#64748B]">
-              <span class="relative">
+            <button type="button" onclick="showPersonal()" class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-[#64748B]">
+              <span class="mob-tab-ico relative">
                 ${ico('user', 'w-[21px] h-[21px]')}
-                ${isInvestor ? '<span class="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-[#08C4B6] ring-2 ring-white"></span>' : ''}
+                ${isInvestor ? '<span class="absolute top-0.5 right-2 w-2 h-2 rounded-full bg-[#08C4B6] ring-2 ring-white"></span>' : ''}
               </span>
               <span>Kabinet</span>
             </button>
           </div>
-          ${isSimulatedMobile() ? '<div class="mt-1.5 mx-auto w-28 h-1 rounded-full bg-[#0F172A]/20" aria-hidden="true"></div>' : ''}
+          ${isSimulatedMobile() ? '<div class="mob-home-bar" aria-hidden="true"></div>' : ''}
         </nav>`;
     }
 
@@ -7923,21 +8392,24 @@
     }
     function renderCatalogDetail() {
       const i = compactItems.get(state.catalogId);
+      const isMobile = isCompactMobile();
       const saved = state.wishlist.has(i.id);
       const qty = state.cart.find(c => c.key === i.id)?.qty;
-      return `<main style="max-width:1040px;margin:auto;padding:20px 16px">
-        <button class="text-[#006BFF] font-semibold mb-4" onclick="openHomePage()">${ico('arrowLeft','inline-arrow')} ${pl('Bosh sahifa','Главная')}</button>
-        <div class="bg-white rounded-2xl grid gap-5 p-5" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:center">
-          <img src="${i.images[0]}" alt="${i.title}" class="w-full object-contain" style="height:min(40vh,380px)">
-          <section class="space-y-4">
-            <h1 class="text-2xl font-bold">${i.title}</h1>
-            ${i.oldPrice ? `<del class="block text-sm text-[#64748B]">${formatPrice(i.oldPrice)}</del>` : ''}
-            <div class="text-3xl font-extrabold">${formatPrice(i.price)}</div>
+      return `<main class="${isMobile ? 'px-3.5 py-3' : 'max-w-[1040px] mx-auto px-4 py-5'}">
+        <button class="text-[#006BFF] font-semibold text-xs ${isMobile ? 'mb-2.5' : 'mb-4'} inline-flex items-center gap-1" onclick="openHomePage()">${ico('arrowLeft','inline-arrow')} ${pl('Bosh sahifa','Главная')}</button>
+        <div class="surface-card rounded-2xl grid ${isMobile ? 'gap-4 p-4' : 'gap-5 p-5'}" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:center">
+          <img src="${i.images[0]}" alt="${i.title}" class="w-full object-contain mix-blend-multiply" style="height:${isMobile ? '230px' : 'min(40vh,380px)'}">
+          <section class="space-y-3.5">
+            <h1 class="${isMobile ? 'text-xl' : 'text-2xl'} font-extrabold leading-snug text-[#0F172A]">${i.title}</h1>
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <div class="${isMobile ? 'text-2xl' : 'text-3xl'} font-extrabold text-[#0F172A]">${formatPrice(i.price)}</div>
+              ${i.oldPrice ? `<del class="text-sm text-[#64748B]">${formatPrice(i.oldPrice)}</del>` : ''}
+            </div>
             ${i.bookFormats?bookTools('xotira'):''}
             ${plusOffer()}
             <button class="w-full bg-[#006BFF] text-white rounded-xl font-bold h-12" onclick="${qty?'openCartPage()':`addHomeItemToCart('${i.id}')`}">
               ${qty ? pl('Savatchaga o‘tish','Перейти в корзину')+' ('+qty+')' : pl('Savatchaga qo‘shish','В корзину')}</button>
-            <button class="w-full rounded-xl h-12 font-semibold bg-[#EDF4FF] text-[#006BFF]" aria-pressed="${saved}" onclick="toggleWishlist('${i.id}')">
+            <button class="w-full rounded-xl h-11 font-semibold ${saved ? 'wish-pill' : 'tn-blue text-[#006BFF]'}" aria-pressed="${saved}" onclick="toggleWishlist('${i.id}')">
               ${saved?pl('Sevimlilardan olib tashlash','Убрать из избранного'):pl('Sevimlilarga qo‘shish','В избранное')}</button>
           </section>
         </div></main>`;
@@ -8060,8 +8532,8 @@
         ${historyView?`<p>${pl('Oxirgi 10 ta mahsulot shu brauzerda saqlanadi. Tavsiyalar so‘nggi 5 ta mahsulotga asoslanadi. O‘chirsangiz, tarix ham tozalanadi.','В этом браузере сохраняются последние 10 товаров. Рекомендации основаны на последних пяти. Отключение очистит историю.')}</p>
           <label><input type="checkbox" ${visits.enabled?'checked':''} onchange="changeHistory('toggle')">${pl('Tarix va tavsiyalar','История и рекомендации')}</label>
           ${visits.list.length?`<button class="visit-clear" onclick="changeHistory('clear')">${pl('Tarixni tozalash','Очистить историю')}</button>${visitCards()}`:`<p>${pl('Ko‘rish tarixi bo‘sh','История пуста')}</p>`}`:
-        `<strong>Jasur · ${hasPlus()?'Plus · '+plInfo():pl('Oddiy xaridor','Покупатель')}</strong>
-          ${action('plus','Asaxiy Plus','openPlus()')}
+        `<strong>Jasur · ${state.userMode==='investor' ? pl('Investor · Havaskor','Инвестор · Любитель') : (state.restockPhone || '+998 90 123 45 67')}</strong>
+          ${action('plus', `Asaxiy Plus<span class="pl-status-tag ${state.userMode==='investor'?'text-[#007C7C]':'pl-accent'}">${state.userMode==='investor'?pl('Bepul','Бесплатно'):hasPlus()?pl('Faol','Активен'):pl('Ulanish','Подключить')}</span>`, 'openPlus()')}
           ${action('gem','Asaxiy Invest','openInvestModal()')}
           ${action('library',shelfName(),'openShelf()')}
           ${action('scale',pl('Taqqoslash','Сравнение'),'openComparePage()')}
@@ -8086,7 +8558,7 @@
       return `<div class="reach-bar ${isSimulatedMobile()?'absolute':'fixed'}">
         <button class="reach-back" aria-label="${pl('Orqaga','Назад')}" onclick="mobileBack()">${ico('chevronLeft','w-5 h-5')}</button>
         <b>${formatPrice(amount)}</b><button class="reach-main" onclick="${handler}">${detail?(inCart?pl('Savatga o‘tish','В корзину'):pl('Savatchaga','Добавить')):pl('Rasmiylashtirish','Оформить')}</button>
-        ${!detail?renderMobileTabBar():''}</div>`;
+        ${!detail?renderMobileTabBar():(isSimulatedMobile()?'<div class="w-full"><div class="mob-home-bar" aria-hidden="true"></div></div>':'')}</div>`;
     }
 
     function savePreferences() {
@@ -9875,35 +10347,41 @@
       const pricing = getPricing();
       const count = getThumbCount();
       const labels = GALLERY_LABELS[state.productKey] || [];
-      const isInvestor = state.userMode === 'investor';
+      const isMobile = isCompactMobile();
       const isPhoto = state.lightboxMode === 'photo';
       const isGrid = state.lightboxMode === 'grid';
       const isVideo = state.lightboxMode === 'video';
       const currentCartItem = cartMatch(pricing.variantKey);
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.toggle('lb-mobile', isMobile);
 
-      document.getElementById('lightbox-counter').textContent = isVideo ? 'Video' : isGrid ? `Setka (${count})` : `${state.activeThumb + 1} / ${count}`;
+      document.getElementById('lightbox-counter').textContent = isVideo
+        ? pl('Video', 'Видео')
+        : isGrid
+          ? (isMobile ? pl(`Setka · ${count}`, `Сетка · ${count}`) : pl(`Setka (${count})`, `Сетка (${count})`))
+          : `${state.activeThumb + 1} / ${count}`;
       document.getElementById('lightbox-title').textContent = getTitle();
       document.getElementById('lightbox-subtitle').textContent = isVideo ? 'Mahsulotning rasmiy video sharhi' : (labels[state.activeThumb] || '');
 
-      // Yuqori markaziy tablar
+      // Yuqori markaziy tablar (Mobil’da ixcham Apple segmented control — to‘qnashuvsiz)
       const modeTabs = document.getElementById('lightbox-mode-tabs');
       modeTabs.innerHTML = `
         <button onclick="setLightboxMode('photo')" class="px-3 py-1.5 rounded-lg transition-all ${!isVideo ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
-          Rasmlar (${count})
+          ${isMobile ? pl('Foto', 'Фото') : `${pl('Rasmlar', 'Фото')} (${count})`}
         </button>
         ${prod.category === 'electronics' ? `
           <button onclick="setLightboxMode('video')" class="px-3 py-1.5 rounded-lg transition-all inline-flex items-center gap-1.5 ${isVideo ? 'bg-white text-[#006BFF] shadow-sm' : 'text-[#64748B] hover:text-[#0F172A]'}">
             ${ico('play', 'w-3.5 h-3.5')}
-            <span>Video sharh</span>
+            <span>${isMobile ? pl('Video', 'Видео') : pl('Video sharh', 'Видеообзор')}</span>
           </button>
         ` : ''}`;
 
       const gridBtn = document.getElementById('lb-btn-grid');
-      gridBtn.className = `w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isGrid ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] hover:border-[#006BFF] text-[#586577] hover:text-[#006BFF]'}`;
+      gridBtn.className = `lb-icon-btn w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isGrid ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] hover:border-[#006BFF] text-[#586577] hover:text-[#006BFF]'}`;
 
-      // Chap vertikal mini-rasmlar
+      // Chap vertikal mini-rasmlar (faqat Desktop)
       const rail = document.getElementById('lightbox-rail');
-      rail.innerHTML = `
+      rail.innerHTML = isMobile ? '' : `
         ${Array.from({ length: count }, (_, idx) => `
           <button onclick="lightboxSelectThumb(${idx})" class="w-full aspect-square rounded-xl border p-1.5 bg-white flex items-center justify-center transition-all ${isPhoto && state.activeThumb === idx ? 'border-2 border-[#006BFF]' : 'border-[#E4E8EF] hover:border-slate-300'}">
             ${renderProductSVG(state.productKey, idx, true)}
@@ -9916,14 +10394,26 @@
           </button>
         ` : ''}`;
 
-      // Oldinga / orqaga tugmalari faqat photo rejimida ko‘rinadi
-      document.getElementById('lb-prev').classList.toggle('hidden', !isPhoto);
-      document.getElementById('lb-next').classList.toggle('hidden', !isPhoto);
+      // Oldinga / orqaga tugmalari faqat photo rejimida (va 2+ rasm bo‘lsa) ko‘rinadi
+      document.getElementById('lb-prev').classList.toggle('hidden', !isPhoto || count <= 1);
+      document.getElementById('lb-next').classList.toggle('hidden', !isPhoto || count <= 1);
 
       // Asosiy sahna
       const body = document.getElementById('lightbox-body');
       if (isGrid) {
-        body.innerHTML = `
+        body.innerHTML = isMobile ? `
+          <div class="w-full h-full overflow-y-auto bg-[#F8FAFC]">
+            <div class="lb-mob-grid">
+              ${Array.from({ length: count }, (_, idx) => `
+                <button onclick="lightboxSelectThumb(${idx})" class="lb-mob-grid-card ${state.activeThumb === idx ? 'is-active' : ''}">
+                  <div class="lb-mob-grid-img">
+                    ${renderProductSVG(state.productKey, idx, true)}
+                  </div>
+                  <span class="lb-mob-grid-cap">${idx + 1}. ${labels[idx] || 'Ko‘rinish'}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>` : `
           <div class="w-full h-full overflow-y-auto p-6 sm:p-10">
             <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${Array.from({ length: count }, (_, idx) => `
@@ -9938,18 +10428,24 @@
           </div>`;
       } else if (isVideo) {
         body.innerHTML = `
-          <div class="w-full max-w-3xl mx-4 aspect-video rounded-2xl bg-[#0F172A] text-white flex flex-col items-center justify-center p-6 text-center shadow-2xl border border-slate-700">
-            <div class="w-16 h-16 rounded-full bg-[#006BFF] flex items-center justify-center mb-4 shadow-lg">
-              ${ico('play', 'w-7 h-7 text-white')}
+          <div class="${isMobile ? 'w-[calc(100%-24px)] p-5 rounded-2xl' : 'w-full max-w-3xl mx-4 p-6 rounded-2xl'} aspect-video bg-[#0F172A] text-white flex flex-col items-center justify-center text-center shadow-2xl border border-slate-700">
+            <div class="${isMobile ? 'w-12 h-12 mb-3' : 'w-16 h-16 mb-4'} rounded-full bg-[#006BFF] flex items-center justify-center shadow-lg">
+              ${ico('play', isMobile ? 'w-5 h-5 text-white' : 'w-7 h-7 text-white')}
             </div>
-            <div class="text-base sm:text-lg font-bold">${getTitle()} — Rasmiy video sharh</div>
-            <p class="text-xs text-slate-400 mt-1.5">1:42 · Full HD 60 kadr/s · Asaxiy Studiya</p>
-            <button onclick="showToast('Video sharh ijro etilmoqda — demo')" class="mt-5 px-5 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition-colors">
+            <div class="${isMobile ? 'text-sm' : 'text-base sm:text-lg'} font-bold leading-snug">${getTitle()} — Rasmiy video sharh</div>
+            <p class="text-[11.5px] text-slate-400 mt-1">1:42 · Full HD 60 kadr/s · Asaxiy Studiya</p>
+            <button onclick="showToast('Video sharh ijro etilmoqda — demo')" class="${isMobile ? 'mt-3.5 px-4 h-9' : 'mt-5 px-5 h-10'} rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-xs font-semibold transition-colors">
               Ijroni boshlash
             </button>
           </div>`;
       } else {
-        body.innerHTML = `
+        body.innerHTML = isMobile ? `
+          <div id="lb-stage" class="relative w-full h-full flex items-center justify-center px-4 pt-4 pb-10">
+            <div class="w-full h-full max-w-[320px] max-h-[420px] aspect-square flex items-center justify-center">
+              ${renderProductSVG(state.productKey, state.activeThumb, 'full')}
+            </div>
+            ${labels[state.activeThumb] ? `<span class="lb-mob-caption">${labels[state.activeThumb]}</span>` : ''}
+          </div>` : `
           <div id="lb-stage" class="w-full h-full flex items-center justify-center p-6 sm:p-12">
             <div class="w-full h-full max-w-[640px] max-h-[68vh] aspect-square flex items-center justify-center">
               ${renderProductSVG(state.productKey, state.activeThumb, 'full')}
@@ -9960,17 +10456,42 @@
 
       // Pastki konversiya paneli
       const footer = document.getElementById('lightbox-footer');
-      footer.innerHTML = `
-        <div class="max-w-[1370px] mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-          <div class="flex md:hidden items-center gap-2 overflow-x-auto no-scrollbar w-full justify-center pb-1">
+      const ctaAction = pricing.isDigital && hasPlus()
+        ? `closeLightbox();openPlus('books')`
+        : prod.outOfStock
+          ? `toggleRestockAlert('${prod.id}')`
+          : (currentCartItem ? `closeLightbox();openCartPage()` : 'addCurrentToCart()');
+      const mobCtaLabel = pricing.isDigital && hasPlus()
+        ? plusReadLabel()
+        : prod.outOfStock
+          ? (state.restockAlerts.has(prod.id) ? pl('Yoqildi', 'Включено') : pl('Xabar olish', 'Сообщить'))
+          : currentCartItem
+            ? pl(`Savatchada (${currentCartItem.qty})`, `В корзине (${currentCartItem.qty})`)
+            : pl('Savatchaga', 'В корзину');
+
+      footer.innerHTML = isMobile ? `
+        ${isPhoto && count > 1 ? `
+          <div class="lb-mob-thumbs no-scrollbar">
             ${Array.from({ length: count }, (_, idx) => `
-              <button onclick="lightboxSelectThumb(${idx})" class="w-12 h-12 aspect-square rounded-lg border p-1 bg-white flex items-center justify-center shrink-0 ${isPhoto && state.activeThumb === idx ? 'border-2 border-[#006BFF]' : 'border-[#E4E8EF]'}">
+              <button onclick="lightboxSelectThumb(${idx})" aria-label="Rasm ${idx + 1}" class="lb-mob-thumb ${state.activeThumb === idx ? 'is-active' : ''}">
                 ${renderProductSVG(state.productKey, idx, true)}
               </button>
             `).join('')}
           </div>
-
-          <div class="hidden md:flex items-center gap-3">
+        ` : ''}
+        <div class="lb-mob-dock">
+          <div class="lb-mob-price">
+            <div class="lb-mob-price-now">${pricing.isDigital && hasPlus() ? pl('Plus bilan bepul', 'Бесплатно с Plus') : formatPrice(pricing.price)}</div>
+            ${pricing.oldPrice ? `<div class="lb-mob-price-old">${formatPrice(pricing.oldPrice)}</div>` : ''}
+          </div>
+          <button onclick="${ctaAction}" class="lb-mob-cta">
+            ${ico(prod.outOfStock ? (state.restockAlerts.has(prod.id) ? 'check' : 'bell') : 'cart', 'w-4 h-4')}
+            <span>${mobCtaLabel}</span>
+          </button>
+        </div>
+        ${isSimulatedMobile() ? '<div style="padding-bottom:8px;background:#fff"><div class="mob-home-bar" style="margin-top:0" aria-hidden="true"></div></div>' : ''}` : `
+        <div class="max-w-[1370px] mx-auto flex flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
             <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007C7C]">
               <span class="w-2 h-2 rounded-full bg-[#007C7C]"></span> Sotuvda bor
             </span>
@@ -9983,12 +10504,12 @@
             ` : ''}
           </div>
 
-          <div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-4">
-            <div class="text-left md:text-right">
-              <div class="font-extrabold text-base sm:text-lg text-[#0F172A] leading-tight">${pricing.isDigital && hasPlus()?pl('Plus bilan bepul','Бесплатно с Plus'):formatPrice(pricing.price)}</div>
+          <div class="flex items-center justify-end gap-4">
+            <div class="text-right">
+              <div class="font-extrabold text-lg text-[#0F172A] leading-tight">${pricing.isDigital && hasPlus()?pl('Plus bilan bepul','Бесплатно с Plus'):formatPrice(pricing.price)}</div>
               ${pricing.oldPrice ? `<div class="text-[11px] text-[#64748B] line-through">${formatPrice(pricing.oldPrice)}</div>` : ''}
             </div>
-            <button onclick="${pricing.isDigital && hasPlus()?`closeLightbox();openPlus('books')`:'addCurrentToCart()'}" class="px-5 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors shadow-sm">
+            <button onclick="${pricing.isDigital && hasPlus()?`closeLightbox();openPlus('books')`:'addCurrentToCart()'}" class="px-5 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors shadow-sm">
               ${ico('cart', 'w-4 h-4')}
               <span>${pricing.isDigital && hasPlus()?plusReadLabel():currentCartItem ? `Savatchada (${currentCartItem.qty})` : 'Savatchaga qo‘shish'}</span>
             </button>
@@ -10000,6 +10521,23 @@
     function bindLightboxStageEvents() {
       const stage = document.getElementById('lb-stage');
       if (!stage) return;
+
+      // Touch swipe (Apple Photos uslubida barmoq bilan chap/o‘ng surish)
+      let touchStartX = 0, touchStartY = 0;
+      stage.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener('touchend', e => {
+        if (!touchStartX || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = 0;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          lightboxNav(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
 
       // Sichqoncha g‘ildiragi aylantirilsa — keyingi / avvalgi rasmga silliq o‘tish
       stage.addEventListener('wheel', e => {

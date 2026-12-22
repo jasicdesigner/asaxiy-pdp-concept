@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=7" />
   <link rel="stylesheet" href="assets/account.css?v=4" />
-  <script src="assets/icons/asaxiy-icons.js?v=b2076f57ec"></script>
+  <script src="assets/icons/asaxiy-icons.js?v=32c1113396"></script>
   <script src="assets/plus/plus.js?v=28"></script>
   <script src="assets/catalog-extra.js?v=1"></script>
 
@@ -508,7 +508,7 @@
     .hdr-cat-btn {height:34px;padding:0 12px;font-size:14px;line-height:1.2}
     .hdr-cat-row > .hdr-cat-btn:first-child:not(.ny-sale) {padding-left:0}
     .hdr-cat-row > .hdr-cat-btn:last-child {padding-right:0}
-    .hdr-cat-icon {width:25px;height:25px}
+    .hdr-cat-icon {width:21px;height:21px}
 
     /* Asaxiy Invest (i) ma'lumot oynasi: faqat bosilganda ochiladi */
     .invest-info-popover {
@@ -1848,7 +1848,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.74</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.75</span>
       </div>
 
       <div class="demo-controls">
@@ -3752,7 +3752,7 @@
 
 
     const HEADER_CATEGORIES = [
-      { id: 'super',     label: 'Super narx',            iconUrl: 'images/super_icon.svg', action: () => switchProduct('iphone') },
+      { id: 'super',     label: 'Super narx',            icon: 'badgePercent', action: () => switchProduct('iphone') },
       { id: 'laptops',   label: 'Noutbuklar',            matchProduct: 'macbook', action: () => switchProduct('macbook') },
       { id: 'nasiya',    label: 'Ustamasiz nasiya!',     action: () => { setBuyMode('installment'); showToast('Ustamasiz va investor nasiya takliflari'); } },
       { id: 'phones',    label: 'Smartfonlar',           matchProduct: 'iphone', action: () => switchProduct('iphone') },
@@ -5420,7 +5420,7 @@
                 const isNySuper = isNY && c.id === 'super';
                 return `
                   <button onclick="handleHeaderCategory('${c.id}')" class="px-2.5 py-1.5 rounded-xl text-xs whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 transition-colors ${isNySuper ? 'ny-sale' : 'bg-[#F3F6FA] text-[#0F172A] hover:text-[#006BFF] font-medium'}">
-                    ${isNySuper ? ico('gift','w-3.5 h-3.5') : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                    ${isNySuper ? ico('gift','w-3.5 h-3.5') : (c.icon ? ico(c.icon, 'w-4 h-4 text-[#006BFF]', 'none', true) : c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
                     <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
                   </button>`;
               }).join('')}
@@ -5433,7 +5433,7 @@
                 const isNySuper = isNY && c.id === 'super';
                 return `
                   <button onclick="handleHeaderCategory('${c.id}')" class="hdr-cat-btn rounded-lg whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0 ${isNySuper ? 'ny-sale' : 'font-medium text-[#0F172A] hover:text-[#006BFF]'}">
-                    ${isNySuper ? ico('gift','w-4 h-4') : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="hdr-cat-icon object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                    ${isNySuper ? ico('gift','w-4 h-4') : (c.icon ? ico(c.icon, 'hdr-cat-icon text-[#006BFF]', 'none', true) : c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="hdr-cat-icon object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
                     <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
                   </button>`;
               }).join('')}

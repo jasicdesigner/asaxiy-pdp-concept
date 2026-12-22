@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="assets/plus/plus.css?v=7" />
   <script src="assets/icons/asaxiy-icons.js?v=7b491569bb"></script>
   <script src="assets/plus/plus.js?v=28"></script>
+  <script src="assets/catalog-extra.js?v=1"></script>
 
   <style>
     html, body, button, input, select, textarea {
@@ -719,6 +720,8 @@
     .sku-price-now {font-size:clamp(15px,7cqi,18px);font-weight:800;line-height:1.2;letter-spacing:-.03em;color:#0f172a;white-space:nowrap;max-width:100%}
     .sku-price del {font-size:clamp(11px,4.6cqi,12px);line-height:1.25;font-weight:500;letter-spacing:-.01em;color:#64748b;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
     /* Kun mahsuloti (Deal of the Day) — #FF006B flash-aksiya aksenti va rasmiy 1014×350 (2000:690) banner nisbati */
+    .cat-pdp-grid {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,0.88fr);gap:24px;align-items:start}
+    @media (max-width:1023px){.cat-pdp-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
     .hero-row-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
     @media(min-width:1024px){
       .hero-row-grid {grid-template-columns:minmax(0,1fr) 292px}
@@ -1408,7 +1411,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.46</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.47</span>
       </div>
 
       <div class="demo-controls">
@@ -1728,6 +1731,8 @@
       // Prototip boshqaruv paneli
       'Panelni yashirish': 'Скрыть панель',
       'Panelni ko‘rsatish': 'Показать панель',
+      'Maishiy va TV': 'Бытовая и ТВ',
+      'TO‘PLAM': 'НАБОР',
       'Konsept panelini yashirish': 'Скрыть панель концепта',
       'Konsept panelini ko‘rsatish': 'Показать панель концепта',
       'Yo‘q': 'Нет',
@@ -3598,20 +3603,23 @@
         badge: { type: 'discount' },
         outOfStock: false,
       },
+      ...(window.ASAXIY_EXTRA_CATALOG || []),
     ];
 
     const HOME_DEALS = [
       HOME_CATALOG.find(i => i.id === 'home-pad7-blue'),
-      HOME_CATALOG.find(i => i.id === 'home-iphone-glacier'),
+      HOME_CATALOG.find(i => i.id === 'cat-samsung-s26-ultra') || HOME_CATALOG.find(i => i.id === 'home-iphone-glacier'),
+      HOME_CATALOG.find(i => i.id === 'cat-bookset-2026') || HOME_CATALOG.find(i => i.id === 'home-book-hayot'),
     ];
 
+    const catCount = fn => `${HOME_CATALOG.filter(fn).length} ta`;
     const HOME_QUICK_CATS = [
-      { id: 'smartphones', label: 'Smartfonlar',  count: '3 ta', img: 'images/iphone-glacier-0.webp' },
-      { id: 'tablets',     label: 'Planshetlar',  count: '2 ta', img: 'images/pad7-gray-0.webp' },
-      { id: 'laptops',     label: 'Noutbuklar',   count: '3 ta', img: 'images/macbook-starlight-0.webp' },
-      { id: 'books',       label: 'Asaxiy Books', count: '3 ta', img: 'images/book-hayot-0.webp' },
-      { id: 'accessories', label: 'Aksessuarlar', count: '4 ta', img: 'images/bundle-pd-1.webp' },
-      { id: 'discount',    label: 'Super narx',   count: '−24%', img: 'images/iphone-burgundy-0.webp', accent: true },
+      { id: 'smartphones',   label: 'Smartfonlar',   count: catCount(i => i.category === 'smartphones'), img: 'images/catalog/cat-samsung-s26-ultra-0.webp' },
+      { id: 'tablets',       label: 'Planshetlar',   count: catCount(i => i.category === 'tablets'),     img: 'images/catalog/cat-ipad-pro-13-m5-0.webp' },
+      { id: 'laptops',       label: 'Noutbuklar',    count: catCount(i => i.category === 'laptops'),     img: 'images/macbook-starlight-0.webp' },
+      { id: 'appliances_tv', label: 'Maishiy va TV', count: catCount(i => i.category === 'appliances' || i.category === 'tv'), img: 'images/catalog/cat-dyson-v12-0.webp' },
+      { id: 'books',         label: 'Asaxiy Books',  count: catCount(i => i.category === 'books'),       img: 'images/catalog/cat-bookset-2026-0.webp' },
+      { id: 'discount',      label: 'Super narx',    count: '−42%', img: 'images/catalog/cat-airpods-pro-3-0.webp', accent: true },
     ];
 
     // -------------------------------------------------------------------------
@@ -3628,6 +3636,9 @@
       homeSlide: 0,
       homeDealIndex: 0,
       homeDealSeconds: 5 * 3600 + 42 * 60 + 18,
+      catalogThumb: 0,
+      catalogBuyMode: 'cash',
+      catalogMonths: 12,
       selectedCity: 'Toshkent',
       deliveryZoneId: 'toshkent-chilonzor',
       deliveryPickerOpen: false,
@@ -7369,13 +7380,13 @@
       return `${h}:${m}:${r}`;
     }
 
-    function buyCatalogItem(id) {
+    function buyCatalogItem(id, mode = 'cash') {
       const item=HOME_CATALOG.find(i=>i.id===id);
       if(!item || item.outOfStock)return;
       // Purchase the displayed variant, independent of the last PDP selection.
-      const variant=item.bookFormats?pl('Qog‘oz · Lotin','Бумажная · Латиница'):
-        item.category==='accessories'?'':item.storage+' GB';
-      beginOrder([{key:id,productKey:item.pdpKey,title:item.title,price:item.price,variant,qty:1}],false,'cash');
+      const variant=item.isBookSet?pl('Kitob to‘plami','Набор книг'):item.bookFormats?pl('Qog‘oz · Lotin','Бумажная · Латиница'):
+        item.specs?(item.brand||''):item.category==='accessories'?'':item.storage+' GB';
+      beginOrder([{key:id,productKey:item.pdpKey,title:item.title,price:item.price,variant,qty:1}],false,mode==='installment'?'installment':'cash');
     }
 
     function renderHomeProductCard(item) {
@@ -7655,9 +7666,11 @@
       const filteredCatalog = state.homeCategory==='personal'?picks:HOME_CATALOG.filter(it => {
         if (state.homeCategory === 'all') return true;
         if (state.homeCategory === 'discount') return !!it.oldPrice;
+        if (state.homeCategory === 'appliances_tv') return it.category === 'appliances' || it.category === 'tv';
         return it.category === state.homeCategory;
       });
       const booksShelf = HOME_CATALOG.filter(it => it.category === 'books');
+      const appliancesShelf = HOME_CATALOG.filter(it => it.category === 'appliances' || it.category === 'tv');
 
       return `
         <main class="${isNY && !isMobile ? "ny-home" : ""} ${isMobile ? 'px-3.5 py-3 space-y-5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-6 space-y-8 pb-16'}">
@@ -7853,8 +7866,9 @@
             </button>
           </section>
 
-          ${renderShelf('books', 'Asaxiy Books', booksShelf)}
-          ${renderShelf('gadgets', state.lang === 'ru' ? 'Телефоны и гаджеты' : 'Telefonlar va gadjetlar',
+          ${renderShelf('books', pl('Asaxiy Books va kitob to‘plamlari', 'Asaxiy Books и наборы книг'), booksShelf)}
+          ${renderShelf('appliances', pl('Maishiy texnika va televizorlar', 'Бытовая техника и телевизоры'), appliancesShelf)}
+          ${renderShelf('gadgets', state.lang === 'ru' ? 'Телефоны, планшеты и гаджеты' : 'Telefonlar, planshetlar va gadjetlar',
             HOME_CATALOG.filter(it => ['smartphones','tablets','accessories'].includes(it.category)))}
 
           <!-- 6. IKКI MOBIL ILOVA BANNERI (Asaxiy Market + Asaxiy Books) -->
@@ -8430,7 +8444,7 @@
 
     // Only exact models can reuse the configurable product page.
     const compactItems = new Map(HOME_CATALOG.filter(i =>
-      i.category==='accessories' || !i.title.includes(PRODUCTS[i.pdpKey].baseTitle)).map(i => [i.id,i]));
+      i.category==='accessories' || Boolean(i.specs) || !i.title.includes(PRODUCTS[i.pdpKey].baseTitle)).map(i => [i.id,i]));
     const wishCategory = k => compactItems.has(k)
       ? (plusBook(compactItems.get(k)) ? 'book' : 'electronics') : PRODUCTS[k].category;
     function wishPricing(k) {
@@ -8439,29 +8453,197 @@
       return {...i, cashback:reward(i.price,plusBook(i)),
         discountPct:i.oldPrice ? Math.round(100*(1-i.price/i.oldPrice)) : 0};
     }
+    function setCatalogThumb(idx) {
+      state.catalogThumb = idx;
+      renderApp();
+    }
+    function setCatalogBuyMode(mode) {
+      state.catalogBuyMode = mode;
+      renderApp();
+    }
+    function setCatalogMonths(m) {
+      state.catalogMonths = m;
+      renderApp();
+    }
     function renderCatalogDetail() {
       const i = compactItems.get(state.catalogId);
       const isMobile = isCompactMobile();
+      const isInvestor = state.userMode === 'investor';
       const saved = state.wishlist.has(i.id);
       const qty = state.cart.find(c => c.key === i.id)?.qty;
-      return `<main class="${isMobile ? 'px-3.5 py-3' : 'max-w-[1040px] mx-auto px-4 py-5'}">
-        <button class="text-[#006BFF] font-semibold text-xs ${isMobile ? 'mb-2.5' : 'mb-4'} inline-flex items-center gap-1" onclick="openHomePage()">${ico('arrowLeft','inline-arrow')} ${pl('Bosh sahifa','Главная')}</button>
-        <div class="surface-card rounded-2xl grid ${isMobile ? 'gap-4 p-4' : 'gap-5 p-5'}" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:center">
-          <img src="${i.images[0]}" alt="${i.title}" class="w-full object-contain mix-blend-multiply" style="height:${isMobile ? '230px' : 'min(40vh,380px)'}">
-          <section class="space-y-3.5">
-            <h1 class="${isMobile ? 'text-xl' : 'text-2xl'} font-extrabold leading-snug text-[#0F172A]">${i.title}</h1>
-            <div class="flex items-baseline gap-2.5 flex-wrap">
-              <div class="${isMobile ? 'text-2xl' : 'text-3xl'} font-extrabold text-[#0F172A]">${formatPrice(i.price)}</div>
-              ${i.oldPrice ? `<del class="text-sm text-[#64748B]">${formatPrice(i.oldPrice)}</del>` : ''}
+      const imgs = i.images && i.images.length ? i.images : ['images/iphone-burgundy-0.webp'];
+      const activeIdx = Math.min(state.catalogThumb || 0, imgs.length - 1);
+      const discountPct = i.oldPrice ? Math.round((1 - i.price / i.oldPrice) * 100) : 0;
+      const catNames = {
+        smartphones: pl('Smartfonlar', 'Смартфоны'),
+        tablets: pl('Planshetlar', 'Планшеты'),
+        laptops: pl('Noutbuklar', 'Ноутбуки'),
+        tv: pl('Televizorlar', 'Телевизоры'),
+        appliances: pl('Maishiy texnika', 'Бытовая техника'),
+        books: i.isBookSet ? pl('Kitob to‘plamlari', 'Наборы книг') : 'Asaxiy Books',
+        accessories: pl('Aksessuarlar va gadjetlar', 'Аксессуары и гаджеты'),
+      };
+      const catLabel = catNames[i.category] || pl('Katalog', 'Каталог');
+      const inst = calcAsaxiyInstallment(i.price, state.catalogMonths, isInvestor);
+      const instStd = calcAsaxiyInstallment(i.price, state.catalogMonths, false);
+      const specs = Array.isArray(i.specs) ? i.specs : [];
+      const brandName = i.brand || (i.category === 'books' ? 'Asaxiy Books' : 'Asaxiy');
+      const artikul = i.artikul || i.id.toUpperCase();
+
+      const galleryHtml = `
+        <div class="surface-card rounded-2xl ${isMobile ? 'p-3.5' : 'p-5'} space-y-3">
+          <div class="relative bg-white rounded-xl flex items-center justify-center overflow-hidden" style="height:${isMobile ? '250px' : '380px'}">
+            ${discountPct > 0 ? `<span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full sale-badge text-xs font-extrabold">−${discountPct}%</span>` : i.isBookSet ? `<span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">${pl('TO‘PLAM', 'НАБОР')}</span>` : ''}
+            ${i.category === 'books' ? `<span class="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full tn-teal text-[#007C7C] text-[11px] font-bold">${i.isBookSet ? pl('Kitob to‘plami', 'Набор книг') : 'Asaxiy Books'}</span>` : ''}
+            <img src="${imgs[activeIdx]}" alt="${i.title}" class="w-[88%] h-[88%] object-contain mix-blend-multiply" />
+          </div>
+          ${imgs.length > 1 ? `
+            <div class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+              ${imgs.map((src, idx) => `
+                <button type="button" onclick="setCatalogThumb(${idx})" aria-label="Rasm ${idx + 1}" aria-pressed="${idx === activeIdx}" class="w-14 h-14 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 transition-all ${idx === activeIdx ? 'border-2 border-[#006BFF] shadow-xs' : 'border border-[#E4E8EF] hover:border-slate-300'}">
+                  <img src="${src}" alt="" class="w-full h-full object-contain mix-blend-multiply" />
+                </button>
+              `).join('')}
             </div>
-            ${i.bookFormats?bookTools('xotira'):''}
-            ${plusOffer()}
-            <button class="w-full bg-[#006BFF] text-white rounded-xl font-bold h-12" onclick="${qty?'openCartPage()':`addHomeItemToCart('${i.id}')`}">
-              ${qty ? pl('Savatchaga o‘tish','Перейти в корзину')+' ('+qty+')' : pl('Savatchaga qo‘shish','В корзину')}</button>
-            <button class="w-full rounded-xl h-11 font-semibold ${saved ? 'wish-pill' : 'tn-blue text-[#006BFF]'}" aria-pressed="${saved}" onclick="toggleWishlist('${i.id}')">
-              ${saved?pl('Sevimlilardan olib tashlash','Убрать из избранного'):pl('Sevimlilarga qo‘shish','В избранное')}</button>
-          </section>
-        </div></main>`;
+          ` : ''}
+        </div>`;
+
+      const specsHtml = specs.length ? `
+        <section class="surface-card rounded-2xl ${isMobile ? 'p-4' : 'p-6'}">
+          <h2 class="${isMobile ? 'text-base' : 'text-lg'} font-extrabold text-[#0F172A] mb-3.5">${pl('Xususiyatlar', 'Характеристики')}</h2>
+          <dl class="space-y-2.5 text-[13px]">
+            ${specs.map(([k, v]) => `
+              <div class="flex items-baseline justify-between gap-2">
+                <dt class="text-[#64748B] shrink-0 max-w-[48%]">${k}</dt>
+                <span class="dot-leader" aria-hidden="true"></span>
+                <dd class="text-[#0F172A] font-semibold text-right min-w-0">${v}</dd>
+              </div>
+            `).join('')}
+          </dl>
+        </section>` : '';
+
+      const descHtml = i.description ? `
+        <section class="surface-card rounded-2xl ${isMobile ? 'p-4' : 'p-6'}">
+          <h2 class="${isMobile ? 'text-base' : 'text-lg'} font-extrabold text-[#0F172A] mb-2.5">${pl('Mahsulot ta’rifi', 'Описание товара')}</h2>
+          <p class="text-[13.5px] text-[#334155] leading-relaxed">${i.description}</p>
+        </section>` : '';
+
+      const buyBoxHtml = `
+        <div class="space-y-3.5">
+          <div class="surface-card rounded-2xl ${isMobile ? 'p-4' : 'p-5'} space-y-2.5">
+            <div class="flex items-center flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-lg tn-blue text-[#006BFF] font-bold">${brandName}</span>
+              <span class="px-2.5 py-0.5 rounded-lg tn-neutral text-[#475569] font-medium">${pl('Artikul', 'Артикул')}: ${artikul}</span>
+              ${i.rating ? `
+                <span class="inline-flex items-center gap-1 font-bold text-[#0F172A] ml-auto">
+                  ${ico('star', 'w-3.5 h-3.5 text-amber-400', '#FBBF24')}
+                  <span>${i.rating.toFixed(1)}</span>
+                  <span class="font-normal text-[#64748B]">(${i.reviews || 0})</span>
+                </span>
+              ` : ''}
+            </div>
+            <h1 class="${isMobile ? 'text-lg' : 'text-[22px]'} font-extrabold leading-snug text-[#0F172A] tracking-[-0.015em]">${i.title}</h1>
+            ${i.bookFormats ? bookTools('xotira') : ''}
+          </div>
+
+          <aside class="surface-card rounded-2xl ${isMobile ? 'p-4' : 'p-5'} space-y-4">
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#F3F6FA]">
+              <button type="button" onclick="setCatalogBuyMode('cash')" class="h-9 rounded-lg text-xs font-bold transition-all ${state.catalogBuyMode === 'cash' ? 'bg-white text-[#0F172A] shadow-xs' : 'text-[#64748B]'}">
+                ${pl('To‘liq to‘lov', 'Полная оплата')}
+              </button>
+              <button type="button" onclick="setCatalogBuyMode('installment')" class="h-9 rounded-lg text-xs font-bold transition-all ${state.catalogBuyMode === 'installment' ? 'bg-white text-[#0F172A] shadow-xs' : 'text-[#64748B]'}">
+                ${pl('Bo‘lib to‘lash', 'Рассрочка')}
+              </button>
+            </div>
+
+            ${state.catalogBuyMode === 'installment' ? `
+              <div class="space-y-3">
+                <div>
+                  <div class="text-xs font-medium text-[#64748B]">${pl('Oylik to‘lov', 'Ежемесячный платёж')}</div>
+                  <div class="mt-0.5 flex items-baseline gap-2 flex-wrap">
+                    <span class="text-2xl font-extrabold ${isInvestor ? 'text-[#007C7C]' : 'text-[#0F172A]'}">${formatPrice(inst.monthly)}</span>
+                    <span class="text-xs text-[#64748B]">/ ${pl('oy', 'мес')}</span>
+                    ${isInvestor ? `<del class="text-xs text-[#94A3B8]">${formatPrice(instStd.monthly)}</del>` : ''}
+                  </div>
+                  <div class="mt-1 text-xs text-[#64748B]">${pl('Umumiy qiymat', 'Итоговая сумма')}: <b class="text-[#0F172A]">${formatPrice(inst.total)}</b></div>
+                </div>
+                <div class="inst-terms">
+                  ${[3, 6, 12].map(m => `
+                    <button type="button" aria-pressed="${state.catalogMonths === m}" onclick="setCatalogMonths(${m})">${m} ${pl('oy', 'мес')}</button>
+                  `).join('')}
+                </div>
+                <button type="button" onclick="buyCatalogItem('${i.id}', 'installment')" class="w-full h-12 rounded-xl bg-[#F26500] hover:bg-[#DC5A00] text-white font-bold text-sm transition-colors shadow-sm">
+                  ${pl('Bo‘lib to‘lashga olish', 'Оформить в рассрочку')}
+                </button>
+              </div>
+            ` : `
+              <div class="space-y-3">
+                <div class="flex items-baseline gap-2.5 flex-wrap">
+                  <div class="${isMobile ? 'text-2xl' : 'text-[28px]'} font-extrabold text-[#0F172A] tracking-[-0.02em]">${formatPrice(i.price)}</div>
+                  ${i.oldPrice ? `<del class="text-sm text-[#64748B]">${formatPrice(i.oldPrice)}</del>` : ''}
+                </div>
+                ${plusOffer()}
+                <div class="space-y-2">
+                  <button type="button" class="w-full h-12 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors" onclick="${qty ? 'openCartPage()' : `addHomeItemToCart('${i.id}')`}">
+                    ${ico('cart', 'w-[18px] h-[18px]')}
+                    <span>${qty ? pl('Savatchaga o‘tish', 'Перейти в корзину') + ' (' + qty + ')' : pl('Savatchaga qo‘shish', 'Добавить в корзину')}</span>
+                  </button>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="buyCatalogItem('${i.id}', 'cash')" class="flex-1 h-11 rounded-xl tn-blue tn-blue-hover text-[#006BFF] font-bold text-sm transition-colors">
+                      ${pl('Hoziroq xarid qilish', 'Купить сейчас')}
+                    </button>
+                    <button type="button" aria-pressed="${saved}" aria-label="${pl('Sevimlilar', 'Избранное')}" onclick="toggleWishlist('${i.id}')" class="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${saved ? 'wish-btn-active' : 'bg-white border-[#E4E8EF] text-[#64748B] wish-btn-idle'}">
+                      ${ico('heart', 'w-5 h-5', saved ? 'currentColor' : 'none')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `}
+
+            <div class="deliv-tray">
+              <div>
+                <div class="deliv-eyebrow">${ico('truck', 'w-4 h-4')}<span>${pl('Yetkazib berish vaqti', 'Срок доставки')}</span></div>
+                <div class="deliv-split">
+                  <div class="deliv-col"><span>${pl('Toshkent shahri', 'г. Ташкент')}</span><b>${pl('24 soat ichida', 'В течение 24 ч.')}</b></div>
+                  <div class="deliv-col"><span>${pl('Viloyatlar', 'Области')}</span><b>${pl('3–5 kun ichida', 'За 3–5 дней')}</b></div>
+                </div>
+              </div>
+              <button type="button" onclick="showToast(pl('Mahsulotni 10 kun ichida almashtirish yoki qaytarish mumkin','Товар можно обменять или вернуть в течение 10 дней'))" class="deliv-return">
+                ${ico('rotateCcw', 'w-4 h-4')}<span>${pl('10 kun ichida almashtirish va qaytarish', 'Обмен и возврат в течение 10 дней')}</span>${ico('chevronRight', 'w-4 h-4')}
+              </button>
+            </div>
+          </aside>
+        </div>`;
+
+      return `<main class="${isMobile ? 'px-3.5 py-3 space-y-3.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-14'}">
+        <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 text-xs text-[#64748B] ${isMobile ? 'mb-1' : 'mb-4'}">
+          <button type="button" class="hover:text-[#006BFF]" onclick="openHomePage()">${pl('Bosh sahifa', 'Главная')}</button>
+          <span class="text-slate-300">/</span>
+          <button type="button" class="hover:text-[#006BFF]" onclick="runSearch('',{category:'${i.category}'},false)">${catLabel}</button>
+          <span class="text-slate-300">/</span>
+          <span class="text-[#0F172A] font-semibold truncate max-w-[220px] sm:max-w-md">${i.title}</span>
+        </nav>
+
+        ${isMobile ? `
+          <div class="space-y-3.5">
+            ${galleryHtml}
+            ${buyBoxHtml}
+            ${specsHtml}
+            ${descHtml}
+          </div>
+        ` : `
+          <div class="cat-pdp-grid">
+            <div class="space-y-5 min-w-0">
+              ${galleryHtml}
+              ${specsHtml}
+              ${descHtml}
+            </div>
+            <div class="pdp-sticky-col lg:sticky lg:top-[138px] min-w-0">
+              ${buyBoxHtml}
+            </div>
+          </div>
+        `}
+      </main>`;
     }
 
     function selection(k) {
@@ -8996,6 +9178,8 @@
       if (!item) return;
       if (compactItems.has(item.id)) {
         state.catalogId=item.id;
+        state.catalogThumb=0;
+        state.catalogBuyMode='cash';
         stopAudio();
         openSubPage('detail');
         return;
@@ -9066,8 +9250,8 @@
           key: item.id,
           productKey: item.pdpKey,
           title: item.title,
-          brand: prod.brand ? prod.brand.name : 'Asaxiy',
-          variant: item.category==='accessories' ? '' : item.id==='home-book-bookmark' ? pl('Xatcho‘p','Закладка') : item.category === 'books' ? 'Qog‘oz · Lotin' : (item.color ? `${item.color}, ${item.storage || ''} GB`.replace(',  GB', '') : 'Rasmiy kafolat'),
+          brand: item.brand || (prod.brand ? prod.brand.name : 'Asaxiy'),
+          variant: item.isBookSet ? pl('Kitob to‘plami','Набор книг') : item.category==='accessories' ? '' : item.id==='home-book-bookmark' ? pl('Xatcho‘p','Закладка') : item.category === 'books' ? 'Qog‘oz · Lotin' : (item.color ? `${item.color}, ${item.storage || ''} GB`.replace(',  GB', '') : 'Rasmiy kafolat'),
           price: item.price,
           oldPrice: item.oldPrice,
           img: item.images[0],
@@ -9429,10 +9613,9 @@
     function handleHeaderCategory(id) {
       const cat = HEADER_CATEGORIES.find(c => c.id === id);
       state.catalogOpen = false;
-      const categories={phones:'smartphones',books:'books',abooks:'books',laptops:'laptops'};
+      const categories={phones:'smartphones',books:'books',abooks:'books',laptops:'laptops',tv:'tv',appliance:'appliances'};
       if(categories[id])return runSearch('',{category:categories[id]},false);
       if(id==='super')return runSearch('',{sale:true},false);
-      if(id==='tv'||id==='appliance')return runSearch(cat.label,{},false);
       if (cat && cat.action) cat.action();
     }
 
@@ -9440,26 +9623,36 @@
     let searchState={...searchDefaults};
     const searchCategories={
       all:['Barchasi','Все'],smartphones:['Smartfonlar','Смартфоны'],tablets:['Planshetlar','Планшеты'],
-      laptops:['Noutbuklar','Ноутбуки'],books:['Kitoblar','Книги'],accessories:['Aksessuarlar','Аксессуары']
+      laptops:['Noutbuklar','Ноутбуки'],tv:['Televizorlar','Телевизоры'],appliances:['Maishiy texnika','Бытовая техника'],
+      books:['Kitoblar va to‘plamlar','Книги и наборы'],accessories:['Aksessuarlar va gadjetlar','Аксессуары и гаджеты']
     };
     const searchTerms={
-      smartphones:'telefon смартфон телефон айфон ayfon',tablets:'planshet планшет сяоми',
-      laptops:'noutbuk ноутбук макбук makbuk',books:'kitob книга книги николас спаркс',
-      accessories:'aksessuar аксессуар аксессуары'
+      smartphones:'telefon смартфон телефон айфон ayfon samsung pixel honor',
+      tablets:'planshet планшет сяоми ipad айпад',
+      laptops:'noutbuk ноутбук макбук makbuk dell lenovo',
+      tv:'televizor телевизор qled smart tv tcl artel',
+      appliances:'maishiy texnika бытовая техника kir yuvish стиральная changyutgich пылесос dyson qahva кофемашина delonghi konditsioner кондиционер gree',
+      books:'kitob книга книги to‘plam toplam набор bestseller asaxiy books николас спаркс atom odatlar harvard',
+      accessories:'aksessuar аксессуар аксессуары quloqchin наушники airpods soat часы braslet браслет playstation ps5'
     };
     const searchSynonyms={
       'home-book-hayot':'ҳаёт қадри жизнь', 'home-book-xotira':'хотира кундалиги дневник памяти',
       'home-book-bookmark':'закладка xatchop','home-pad7-keyboard':'клавиатура чехол klaviatura',
-      'home-focus-pen':'стилус qalam','home-magsafe-case':'чехол g‘ilof','home-apple-20w':'зарядка zaryadlovchi adapter'
+      'home-focus-pen':'стилус qalam','home-magsafe-case':'чехол g‘ilof','home-apple-20w':'зарядка zaryadlovchi adapter',
+      'cat-bookset-2026':'bestseller toplam набор книг 2026', 'cat-bookset-hbr-3':'harvard business review biznes toplam набор книг',
+      'cat-bookset-kids-10':'bolalar kitob toplam детские книги набор', 'cat-dyson-v12':'changyutgich пылесос дайсон',
+      'cat-delonghi-eletta':'qahva kofe кофемашина делонги', 'cat-samsung-washer-8kg':'kir yuvish стиральная машина',
+      'cat-gree-clivia-12':'konditsioner кондиционер iqlim климат', 'cat-ps5-pro-2tb':'playstation ps5 sony oyun pristavka приставка',
     };
     const cleanQuery=q=>String(q??'').replace(/\s+/g,' ').trim().slice(0,90);
     const safeQuery=q=>cleanQuery(q).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
     const words=q=>cleanQuery(q).toLowerCase().replace(/['‘’ʼ`ʻ]/g,'').replace(/(\d)(gb|гб)\b/gi,'$1 gb').replace(/гб/g,'gb').replace(/(iphone|айфон|pad|ayfon)(\d)/g,'$1 $2').match(/[\p{L}\d]+/gu)||[];
     const searchIndex=HOME_CATALOG.map(item=>{
       const variant=item.pdpKey==='book'?'hardcover-uz-lat':item.color+'-'+item.storage;
-      const sku=compactItems.has(item.id)?'':SKU_MATRIX[item.pdpKey]?.[variant]?.artikul||'';
+      const sku=item.artikul || (compactItems.has(item.id)?'':SKU_MATRIX[item.pdpKey]?.[variant]?.artikul||'');
+      const specText=Array.isArray(item.specs)?item.specs.map(s=>s.join(' ')).join(' '):'';
       const title=words(item.title);
-      const tokens=[...title,...words(searchTerms[item.category]+' '+(searchSynonyms[item.id]||'')),sku.toLowerCase(),sku.slice(1)];
+      const tokens=[...title,...words((item.brand||'')+' '+(searchTerms[item.category]||'')+' '+(searchSynonyms[item.id]||'')+' '+specText),sku.toLowerCase(),sku.replace(/^ASX-/i,'')];
       return {item,title,tokens};
     });
     // One insertion, deletion, substitution or adjacent transposition. Numbers stay exact.

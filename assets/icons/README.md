@@ -13,6 +13,7 @@ Do‘kon, katalog va eksport bir xil [vektor manbasidan](asaxiy-icons.js) foydal
 | Kontur | 1.8 birlik. 12–16 px uchun 1.95. Uchlar va tutashuvlar yumaloq. |
 | Konturli SVG | Outline, fill none, stroke #172234. Tahrirlanadigan chiziqni saqlang. |
 | To‘ldirilgan SVG | Solid, fill #006BFF, stroke none, fill-rule evenodd. Teshiklar shaffof. |
+| Shishali SVG | Glass (duotone), 64 × 64 px, orqa qatlam #006BFF (aksiyalar uchun #F8703F), old qatlam xira shisha (Gaussian blur 4.2 px) va sof oq #FFFFFF detallar. |
 | Ichki masofa | Alohida chiziqlar orasida taxminan 2 birlik. Kontur chetdan kesilmasin. |
 | Rang merosi | Interfeysda currentColor. Eksport ranglari holat ranglarini almashtirmaydi. |
 | Yuzalar | Xizmat belgisi #006BFF, foni #EAF3FF, qo‘shimcha chegara yo‘q. Plus va Invest o‘z rangini saqlaydi. |

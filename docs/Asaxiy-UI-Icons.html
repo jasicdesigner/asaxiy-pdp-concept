@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asaxiy · Interfeys ikonkalari</title>
 <link rel="stylesheet" href="../fonts/asaxiy-sans/web_woff2/asaxiy-sans.css">
-<script src="../assets/icons/asaxiy-icons.js?v=fb42b24813"></script>
+<script src="../assets/icons/asaxiy-icons.js?v=b2076f57ec"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f4f9;color:#101a30;font:14px/1.4 "Asaxiy Sans",system-ui,sans-serif}
@@ -41,13 +41,17 @@ input:focus-visible{outline:none}.search:focus-within{box-shadow:0 0 0 2px #006b
 .item[aria-pressed=true]{box-shadow:inset 0 0 0 2px #006bff;color:#005bd7}
 .item svg{width:28px;height:28px}
 .item.solid svg{color:#006bff}
+.item.glass svg{width:40px;height:40px}
 aside{position:sticky;top:20px;background:#fff;box-shadow:0 1px 2px #0f172a0a,0 6px 20px -12px #0f172a14;border-radius:20px;padding:20px}
 #stage{border-radius:14px;height:160px;display:grid;place-items:center;background:#eaf3ff;position:relative;margin-bottom:16px}
+#stage.glass{background:#f5f8ff}
 #stage:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#006bff10 1px,transparent 1px),linear-gradient(#006bff10 1px,transparent 1px);background-size:16px 16px;background-position:center;mask-image:radial-gradient(ellipse,black,transparent)}
 #stage svg{position:relative;width:78px;height:78px}
+#stage.glass svg{width:88px;height:88px}
 code{font:12px ui-monospace,monospace;color:#51617c}
 #scale{display:flex;gap:6px;justify-content:space-between;margin:18px 0}
 #scale div{display:grid;justify-items:center;grid-template-rows:34px auto;align-items:center;color:#64748b;font-size:11px}
+#scale.glass div{grid-template-rows:56px auto}
 dl{margin:16px 0 22px}
 dl div{display:flex;justify-content:space-between;margin:8px 0;gap:8px;font-size:13px}
 dt{color:#5b6b82}dd{margin:0;font-weight:600}
@@ -86,7 +90,7 @@ header .row{height:60px}.brand-text{display:none}.brand{width:100px}
 <section>
 <div class="row">
 <label class="search"><input id="query" type="search" autocomplete="off"></label>
-<div class="segments" role="group"><button data-kind="all" data-t="Barchasi|Все"></button><button data-kind="outline" data-t="Konturli|Контурные"></button><button data-kind="solid" data-t="To‘ldirilgan|Сплошные"></button></div>
+<div class="segments" role="group"><button data-kind="all" data-t="Barchasi|Все"></button><button data-kind="outline" data-t="Konturli|Контурные"></button><button data-kind="solid" data-t="To‘ldirilgan|Сплошные"></button><button data-kind="glass" data-t="Shishali|Стеклянные"></button></div>
 </div>
 <div id="grid"></div>
 </section>
@@ -101,26 +105,38 @@ header .row{height:60px}.brand-text{display:none}.brand{width:100px}
 </aside>
 </div></main>
 <script>
-const {outline,solid,labels,metrics,svg,ico}=AsaxiyIcons;
+const {outline,solid,glass,glassPalettes,labels,metrics,svg,glassSvg,ico}=AsaxiyIcons;
 const $=id=>document.getElementById(id);
-const all=['outline','solid'].flatMap(kind=>Object.keys(AsaxiyIcons[kind]).map(name=>({kind,name})));
+const all=['outline','solid','glass'].flatMap(kind=>Object.keys(AsaxiyIcons[kind]).map(name=>({kind,name})));
 let lang=0, filter='all', chosen=all.find(x=>x.name==='cart'), vector;
 const t=(u,r)=>lang?r:u;
 const plain=s=>s.toLowerCase().replace(/['‘’ʻʼ -]/g,'');
 const filters=document.querySelectorAll('[data-kind]');
 function show(item){
   chosen=item;
-  const {name,kind}=item, filled=kind==='solid';
-  vector=svg(name,filled);
-  $('stage').innerHTML=vector;
+  const {name,kind}=item, filled=kind==='solid', isGlass=kind==='glass';
+  vector=isGlass?glassSvg(name,64):svg(name,filled);
+  $('stage').className=isGlass?'glass':'';
+  $('stage').innerHTML=isGlass?glassSvg(name,88,'stage'):vector;
   $('name').textContent=labels[name][lang];
   $('id').textContent=kind+'/'+name+'.svg';
-  $('scale').innerHTML=[12,16,18,20,24,32].map(n=>'<div>'+svg(name,filled,n)+n+'</div>').join('');
-  const specs=[[t('Asosiy o‘lcham','Размер'),metrics.grid+' × '+metrics.grid+' px'],
-    [t('Rang','Цвет'),filled?metrics.brand:metrics.ink],
-    [t('Chiziq','Линия'),filled?t('Kontursiz','Без обводки'):metrics.stroke+' px'],
-    filled?[t('To‘ldirish','Заливка'),'evenodd']:[t('12–16 px da','При 12–16 px'),metrics.smallStroke+' px']];
-  $('spec').innerHTML=specs.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+  $('scale').className=isGlass?'glass':'';
+  if(isGlass){
+    const pal=glassPalettes[glass[name].palette];
+    $('scale').innerHTML=[24,32,40,44,52].map(n=>'<div>'+glassSvg(name,n,'s'+n)+n+'</div>').join('');
+    const specs=[[t('Asosiy o‘lcham','Размер'),'64 × 64 px'],
+      [t('Asosiy rang','Основной цвет'),pal.accent],
+      [t('Uslub','Стиль'),t('Shishali (duotone)','Стеклянный (duotone)')],
+      [t('Xiralashish','Размытие'),'Gaussian blur 4.2 px']];
+    $('spec').innerHTML=specs.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+  }else{
+    $('scale').innerHTML=[12,16,18,20,24,32].map(n=>'<div>'+svg(name,filled,n)+n+'</div>').join('');
+    const specs=[[t('Asosiy o‘lcham','Размер'),metrics.grid+' × '+metrics.grid+' px'],
+      [t('Rang','Цвет'),filled?metrics.brand:metrics.ink],
+      [t('Chiziq','Линия'),filled?t('Kontursiz','Без обводки'):metrics.stroke+' px'],
+      filled?[t('To‘ldirish','Заливка'),'evenodd']:[t('12–16 px da','При 12–16 px'),metrics.smallStroke+' px']];
+    $('spec').innerHTML=specs.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+  }
   $('save').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(vector);
   $('save').download=name+'-'+kind+'.svg';
   $('status').textContent='';
@@ -132,12 +148,13 @@ function render(){
   filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===filter));
   $('grid').replaceChildren();
   for(const item of items){
-    const {name,kind}=item;
+    const {name,kind}=item, isGlass=kind==='glass';
     const b=document.createElement('button');
     b.className='item '+kind;
     b.dataset.id=kind+'/'+name;
-    b.setAttribute('aria-label',labels[name][lang]+', '+(kind==='solid'?t('to‘ldirilgan','сплошная'):t('konturli','контурная')));
-    b.innerHTML=svg(name,kind==='solid').trim()+'<span></span>';
+    const kindLabel=isGlass?t('shishali','стеклянная'):(kind==='solid'?t('to‘ldirilgan','сплошная'):t('konturli','контурная'));
+    b.setAttribute('aria-label',labels[name][lang]+', '+kindLabel);
+    b.innerHTML=(isGlass?glassSvg(name,40,'g'):svg(name,kind==='solid')).trim()+'<span></span>';
     b.firstChild.setAttribute('aria-hidden','true');
     b.querySelector('span').textContent=labels[name][lang];
     b.onclick=()=>show(item);
@@ -156,7 +173,7 @@ function localize(){
   $('query').placeholder=t('Nom bo‘yicha qidirish','Поиск по названию');
   $('query').setAttribute('aria-label',$('query').placeholder);
   document.querySelector('.segments').setAttribute('aria-label',t('Ikonka turi','Тип иконки'));
-  $('counts').textContent=Object.keys(outline).length+t(' ta konturli',' контурных')+'  ·  '+Object.keys(solid).length+t(' ta to‘ldirilgan',' сплошных')+'  ·  24 × 24 px';
+  $('counts').textContent=Object.keys(outline).length+t(' ta konturli',' контурных')+'  ·  '+Object.keys(solid).length+t(' ta to‘ldirilgan',' сплошных')+'  ·  '+Object.keys(glass).length+t(' ta shishali',' стеклянных')+'  ·  24 / 64 px';
   render();
 }
 $('query').before(Object.assign(document.createElement('span'),{innerHTML:ico('search')}));

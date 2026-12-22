@@ -214,6 +214,87 @@ const AsaxiyIcons = (() => {
     snowflake: ['Qish', 'Зима'],
   };
 
+  // Frosted-glass duotone category icons (64 × 64 px): solid brand back + blurred acrylic front + white details.
+  const GLASS_PALETTES = Object.freeze({
+    blue: Object.freeze({
+      accent: '#006BFF',
+      stops: ['#D4E6FF', 0.88, '#B8D5FF', 0.82, '#9FC5FF', 0.86],
+      rim: ['#FFFFFF', 0.72, '#DCEBFF', 0.28, '#7AB2FF', 0.35],
+      blurOpacity: 0.92,
+    }),
+    orange: Object.freeze({
+      accent: '#F8703F',
+      stops: ['#FFE0D3', 0.90, '#FFC7B0', 0.84, '#FFB293', 0.88],
+      rim: ['#FFFFFF', 0.76, '#FFE8DE', 0.30, '#FF9A73', 0.38],
+      blurOpacity: 0.94,
+    }),
+  });
+
+  const GLASS_ICONS = Object.freeze({
+    smartphone: Object.freeze({
+      file: 'smartphones',
+      palette: 'blue',
+      back: '<rect x="25" y="7" width="25" height="44" rx="7" fill="#006BFF"/>',
+      front: '<rect x="13" y="13" width="27" height="44" rx="7.5"/>',
+      details: '<rect x="22" y="18.5" width="9" height="2.8" rx="1.4" fill="#FFFFFF"/><rect x="21.5" y="50.5" width="10" height="2.4" rx="1.2" fill="#FFFFFF" opacity="0.95"/>',
+    }),
+    tablet: Object.freeze({
+      file: 'tablets',
+      palette: 'blue',
+      back: '<g transform="rotate(34 45 29)"><path d="M41.5 9C41.5 6.8 43.3 5 45.5 5C47.7 5 49.5 6.8 49.5 9V43.5L45.5 52L41.5 43.5V9Z" fill="#006BFF"/></g>',
+      front: '<rect x="7" y="18" width="42" height="31" rx="7"/>',
+      details: '<circle cx="12.5" cy="33.5" r="2" fill="#FFFFFF"/><rect x="22" y="42.8" width="12" height="2.4" rx="1.2" fill="#FFFFFF" opacity="0.95"/>',
+    }),
+    laptop: Object.freeze({
+      file: 'laptops',
+      palette: 'blue',
+      back: '<rect x="6" y="42" width="52" height="9" rx="4.5" fill="#006BFF"/><rect x="20" y="34" width="30" height="14" rx="5" fill="#006BFF"/>',
+      front: '<rect x="11" y="13" width="42" height="31" rx="6.5"/>',
+      details: '<circle cx="32" cy="18" r="1.8" fill="#FFFFFF"/><rect x="26" y="45.2" width="12" height="2.4" rx="1.2" fill="#FFFFFF" opacity="0.95"/>',
+    }),
+    appliance: Object.freeze({
+      file: 'appliances_tv',
+      palette: 'blue',
+      back: '<rect x="14" y="8" width="36" height="16" rx="6" fill="#006BFF"/><circle cx="32" cy="38" r="11.5" fill="#006BFF"/>',
+      front: '<rect x="13" y="16" width="38" height="40" rx="8"/>',
+      details: '<circle cx="32" cy="38" r="9.5" stroke="#FFFFFF" stroke-width="2.8" fill="none"/><circle cx="21" cy="22" r="1.8" fill="#FFFFFF"/><circle cx="26.5" cy="22" r="1.8" fill="#FFFFFF"/><rect x="37" y="20.6" width="7" height="2.8" rx="1.4" fill="#FFFFFF"/>',
+    }),
+    book: Object.freeze({
+      file: 'books',
+      palette: 'blue',
+      back: '<path d="M31 15C38 10 47 9.5 55 12.5V48.5C47 45.5 38 46.5 31 51.5V15Z" fill="#006BFF"/><rect x="28" y="17" width="8" height="33" rx="3" fill="#006BFF"/>',
+      front: '<path d="M9 15.5C17 12.5 27 13.5 35 19V53C27 47.5 17 46.5 9 49.5V15.5Z"/>',
+      details: '<rect x="14.5" y="24" width="13.5" height="2.6" rx="1.3" fill="#FFFFFF"/><rect x="14.5" y="30" width="10.5" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.92"/><rect x="14.5" y="36" width="12.5" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.86"/>',
+    }),
+    tagPercent: Object.freeze({
+      file: 'discount',
+      palette: 'orange',
+      back: '<rect x="27" y="14" width="24" height="34" rx="6.5" transform="rotate(28 39 31)" fill="#F8703F"/>',
+      front: '<path d="M21 12.5L26 12.5C27.5 12.5 28.9 13.2 29.8 14.4L36.2 22.3C36.8 23.1 37.2 24.1 37.2 25.1V48.5C37.2 51.5 34.8 54 31.8 54H16.2C13.2 54 10.8 51.5 10.8 48.5V25.1C10.8 24.1 11.2 23.1 11.8 22.3L18.2 14.4C19.1 13.2 20.5 12.5 22 12.5Z"/>',
+      details: '<circle cx="24" cy="19.5" r="2.6" fill="#FFFFFF"/><circle cx="19.2" cy="32.2" r="2.5" fill="#FFFFFF"/><circle cx="28.8" cy="43.2" r="2.5" fill="#FFFFFF"/><line x1="28.5" y1="30.5" x2="19.5" y2="45" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round"/>',
+    }),
+    gift: Object.freeze({
+      file: 'gifts',
+      palette: 'blue',
+      back: '<ellipse cx="24.5" cy="16.5" rx="8.5" ry="5.5" transform="rotate(22 24.5 16.5)" fill="#006BFF"/><ellipse cx="39.5" cy="16.5" rx="8.5" ry="5.5" transform="rotate(-22 39.5 16.5)" fill="#006BFF"/><rect x="27.5" y="16" width="9" height="39" rx="3.5" fill="#006BFF"/>',
+      front: '<rect x="11" y="21" width="42" height="34" rx="7.5"/>',
+      details: '<rect x="11.5" y="29.5" width="41" height="3" rx="1.5" fill="#FFFFFF" opacity="0.92"/><circle cx="32" cy="31" r="3" fill="#FFFFFF"/>',
+    }),
+  });
+
+  function glassSvg(name, size = 64, uid = '') {
+    if (!Object.hasOwn(GLASS_ICONS, name)) throw new Error('Missing glass icon: ' + name);
+    if (!Number.isInteger(size) || size < 16 || size > 256) throw new RangeError('Invalid glass SVG size');
+    const item = GLASS_ICONS[name];
+    const pal = GLASS_PALETTES[item.palette];
+    const p = uid ? `ag-${name}-${uid}` : `ag-${name}`;
+    const [s0, o0, s1, o1, s2, o2] = pal.stops;
+    const [r0, ro0, r1, ro1, r2, ro2] = pal.rim;
+    const frontFill = item.front.replace(/\/>$/, ` fill="url(#${p}-g)"/>`);
+    const frontRim = item.front.replace(/\/>$/, ` fill="none" stroke="url(#${p}-r)" stroke-width="1"/>`);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}" fill="none"><defs><linearGradient id="${p}-g" x1="12%" y1="8%" x2="88%" y2="92%"><stop offset="0%" stop-color="${s0}" stop-opacity="${o0}"/><stop offset="55%" stop-color="${s1}" stop-opacity="${o1}"/><stop offset="100%" stop-color="${s2}" stop-opacity="${o2}"/></linearGradient><linearGradient id="${p}-r" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${r0}" stop-opacity="${ro0}"/><stop offset="50%" stop-color="${r1}" stop-opacity="${ro1}"/><stop offset="100%" stop-color="${r2}" stop-opacity="${ro2}"/></linearGradient><filter id="${p}-f" x="-32" y="-32" width="128" height="128" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.2"/></filter><g id="${p}-b">${item.back}</g><clipPath id="${p}-c">${item.front}</clipPath></defs><use href="#${p}-b"/><g clip-path="url(#${p}-c)">${frontFill}<use href="#${p}-b" filter="url(#${p}-f)" opacity="${pal.blurOpacity}"/></g>${frontRim}${item.details}</svg>\n`;
+  }
+
   // Keep exports independent of app CSS. Play and pause have both styles in the library.
   function svg(name, solid = false, size = metrics.grid) {
     const paths = solid ? SOLID_ICONS : ICONS;
@@ -226,7 +307,8 @@ const AsaxiyIcons = (() => {
   }
   return Object.freeze({
     outline: Object.freeze(ICONS), solid: Object.freeze(SOLID_ICONS),
-    labels: Object.freeze(labels), metrics, svg, ico, featureIcon
+    glass: GLASS_ICONS, glassPalettes: GLASS_PALETTES,
+    labels: Object.freeze(labels), metrics, svg, glassSvg, ico, featureIcon
   });
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = AsaxiyIcons;

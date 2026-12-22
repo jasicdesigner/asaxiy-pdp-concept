@@ -986,7 +986,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.39</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.40</span>
       </div>
 
       <div class="demo-controls">
@@ -4305,7 +4305,7 @@
                         <span>Jasur</span>
                         ${isInvestor ? HAVASKOR_MEDALLION(15) : ''}
                       </div>
-                      <div class="text-[11px] ${isInvestor ? 'text-[#007C7C] font-semibold' : hasPlus() ? 'pl-accent font-semibold' : 'text-[#64748B]'} mt-0.5">${isInvestor ? pl('Investor · Plus faol','Инвестор · Plus активен') : hasPlus() ? pl('Asaxiy Plus faol','Asaxiy Plus активен') : pl('Shaxsiy kabinet','Личный кабинет')}</div>
+                      <div class="text-[11px] ${isInvestor ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'} mt-0.5">${isInvestor ? pl('Investor · Havaskor','Инвестор · Любитель') : (state.restockPhone || '+998 90 123 45 67')}</div>
                     </div>
                     <button onclick="openPlus()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${plusBadge(19, true)}<span>Asaxiy Plus</span>

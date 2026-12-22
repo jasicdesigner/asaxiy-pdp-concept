@@ -281,9 +281,10 @@
       #mega-cat-pill { transition: none; }
     }
 
-    /* Skroll paytida yuqorida qoladigan asosiy logo qatori ajratuvchi chizig‘i */
+    /* Skroll paytida yuqorida qoladigan asosiy logo qatori: chiziqsiz mayin soya */
     #site-sticky-header.is-stuck {
-      border-bottom-color: #E2E8F0;
+      border-bottom-color: transparent;
+      box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.16);
     }
     /* Ixcham header yordamchi va kategoriya qatorlari (above-the-fold optimizatsiya, WCAG 2.5.8 >= 24px) */
     .hdr-util-row {min-height:30px;font-size:12.5px}
@@ -1901,7 +1902,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.82</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.83</span>
       </div>
 
       <div class="demo-controls">
@@ -11697,7 +11698,7 @@
     function updateStickyScrollUI() {
       const stickyHeader = document.getElementById('site-sticky-header');
       if (stickyHeader && !isSimulatedMobile()) {
-        stickyHeader.classList.toggle('is-stuck', window.scrollY > 36);
+        stickyHeader.classList.toggle('is-stuck', window.scrollY > 72);
       }
       const bar = document.getElementById('desktop-sticky-bar');
       if (!bar) return;

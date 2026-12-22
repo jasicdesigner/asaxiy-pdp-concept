@@ -21,7 +21,9 @@
     tier: 'BRONZA',
     tierLeftPct: 20,
     totalSpent: 2200230,
-    plusBilling: 'monthly',
+    plusBilling: 'yearly',
+    calcOrders: 2,
+    calcSpend: 1500000,
     ordersFilter: 'all',
     expandedOrderId: null,
     libTab: 'paper',
@@ -290,6 +292,26 @@
     renderApp();
   };
 
+  window.acctSetCalc = function acctSetCalc(patch) {
+    Object.assign(ACCOUNT_STATE, patch);
+    renderApp();
+  };
+
+  window.plpTilt3D = function plpTilt3D(e, el) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rig = el.querySelector('.plp-3d-rig');
+    if (!rig) return;
+    const r = el.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    rig.style.transform = `rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 12).toFixed(2)}deg)`;
+  };
+
+  window.plpReset3D = function plpReset3D(el) {
+    const rig = el.querySelector('.plp-3d-rig');
+    if (rig) rig.style.transform = 'rotateY(0deg) rotateX(0deg)';
+  };
+
   window.acctSubmitElYurt = function acctSubmitElYurt(e) {
     e.preventDefault();
     const pass = (document.getElementById('acct-ey-passport')?.value || '').trim().toUpperCase();
@@ -545,30 +567,174 @@
   function renderPlusTab() {
     const yearly = ACCOUNT_STATE.plusBilling === 'yearly';
     const plusActive = hasPlus();
-    const priceMain = yearly ? formatPrice(299000) : formatPrice(29900);
-    const priceSub = yearly ? pl('/ yil (oyiga 24 900 so‘m)', '/ год (24 900 сум в мес.)') : pl('/ oy', '/ мес.');
-    const freePerks = [
-      pl('Mahsulotlarning keng assortimenti', 'Широкий ассортимент товаров'),
-      pl('Hamyonbop va raqobatbardosh narxlar', 'Доступные и конкурентные цены'),
-      pl('O‘zbekiston bo‘ylab standart yetkazib berish', 'Стандартная доставка по Узбекистану'),
-      pl('«Super narx» aksiyalari va chegirmalar', 'Акции «Суперцена» и временные скидки'),
-      pl('Mijozlarni qo‘llab-quvvatlash xizmati', 'Служба поддержки клиентов'),
+    const isInvestor = state.userMode === 'investor';
+    const priceDisplay = yearly ? formatPrice(24900) : formatPrice(29900);
+    const priceSub = yearly
+      ? pl('/ oy · yiliga 299 000 so‘m', '/ мес. · 299 000 сум в год')
+      : pl('/ oy · har oy to‘lov', '/ мес. · помесячно');
+
+    // Jonli foyda kalkulyatori hisobi (Toshkent kuryer = 30 000 so‘m, keshbek 2% tovar + kitob bonusi)
+    const orders = ACCOUNT_STATE.calcOrders || 2;
+    const spend = ACCOUNT_STATE.calcSpend || 1500000;
+    const deliverySavedYear = orders * 30000 * 12;
+    const cashbackYear = Math.round(spend * 0.025 * 12);
+    const totalBenefitYear = deliverySavedYear + cashbackYear;
+    const netProfitYear = Math.max(0, totalBenefitYear - 299000);
+
+    const perks = [
+      { icon: 'truck', tile: '', kpi: pl('0 so‘m kuryer', '0 сум доставка'), desc: pl('O‘zbekiston bo‘ylab cheksiz bepul yetkazib berish', 'Безлимитная бесплатная доставка по Узбекистану') },
+      { icon: 'coins', tile: 'is-plus', iconCls: 'text-[#6D3BFF]', kpi: pl('5% gacha keshbek', 'До 5% кешбэка'), desc: pl('Kitoblarga 5%, texnika va gadjetlarga 2% qaytadi', '5% на книги, 2% на технику и гаджеты') },
+      { icon: 'headphones', tile: 'is-pink', kpi: pl('Asaxiy Books ∞', 'Asaxiy Books ∞'), desc: pl('1 000+ elektron va audiokitoblar ilovada bepul', '1 000+ электронных и аудиокниг бесплатно') },
+      { icon: 'zap', tile: 'is-teal', kpi: pl('Yopiq narxlar', 'Закрытые цены'), desc: pl('Super narx aksiyalari va maxsus kuponlarga erta kirish', 'Ранний доступ к акциям «Суперцена» и купонам') },
     ];
+
+    const freePerks = [
+      { ok: true, txt: pl('Mahsulotlarning to‘liq katalogi', 'Полный каталог товаров') },
+      { ok: true, txt: pl('Standart kuryer va punktlar orqali yetkazish', 'Стандартная доставка курьером и в пункты') },
+      { ok: true, txt: pl('Mijozlarni 24/7 qo‘llab-quvvatlash', 'Поддержка клиентов 24/7') },
+      { ok: false, txt: pl('Kuryer yetkazib berish — 30 000 so‘mdan', 'Курьерская доставка — от 30 000 сум') },
+      { ok: false, txt: pl('Keshbek va Asaxiy Books obunasi kirmaydi', 'Без кешбэка и подписки Asaxiy Books') },
+    ];
+
     const plusPerks = [
       pl('O‘zbekiston bo‘ylab barcha buyurtmalarni uyga bepul yetkazib berish', 'Бесплатная доставка всех заказов по Узбекистану'),
-      pl('Asaxiy Books ilovasida elektron kitoblarni bepul o‘qish imkoniyati', 'Бесплатное чтение электронных книг в Asaxiy Books'),
-      pl('Asaxiy Books ilovasida audiokitoblarni cheksiz va bepul tinglash', 'Безлимитное прослушивание аудиокниг в Asaxiy Books'),
+      pl('Asaxiy Books ilovasida barcha elektron kitoblarni bepul o‘qish', 'Бесплатное чтение всех электронных книг в Asaxiy Books'),
+      pl('Audiokitoblarni cheksiz va reklamasiz tinglash imkoniyati', 'Безлимитное прослушивание аудиокниг без ограничений'),
       pl('Xaridlardan 5% gacha keshbek (kitoblarga 5%, boshqa tovarlarga 2%)', 'Кешбэк до 5% с покупок (5% на книги, 2% на остальные товары)'),
-      pl('Bonus dasturi va maxsus yopiq takliflar', 'Бонусная программа и персональные предложения'),
+      pl('Yopiq aksiyalar, shaxsiy kuponlar va ustuvor qo‘llab-quvvatlash', 'Закрытые акции, персональные купоны и приоритетная поддержка'),
     ];
 
     return `
-      <section class="surface-card rounded-[22px] p-6 sm:p-8">
-        <div class="text-center max-w-xl mx-auto">
-          <h1 class="acct-h1">${pl('Asaxiy Plus narxlari', 'Тарифы Asaxiy Plus')}</h1>
-          <p class="acct-sub mt-2">${pl('Obuna bilan har kuni qulaylik va foydani his eting. Maxsus imkoniyatlar yordamida ehtiyojlaringizni osongina hal qiling va vaqtingizni tejang.', 'Ощутите выгоду и комфорт каждый день с подпиской Asaxiy Plus.')}</p>
+      <div class="plp-wrap">
+        <!-- 1. COSMIC 3D STUDIO HERO -->
+        <section class="plp-hero" onpointermove="plpTilt3D(event, this)" onpointerleave="plpReset3D(this)">
+          <div class="plp-hero-copy">
+            <div class="plp-pill-row">
+              ${plusBadge(26)}
+              <span class="plp-payback-tag">
+                <span class="plp-payback-dot" aria-hidden="true"></span>
+                <span>${isInvestor ? pl('Investorlarga avtomatik bepul', 'Бесплатно для инвесторов') : plusActive ? pl('Obunangiz faol', 'Ваша подписка активна') : pl('1-buyurtmadanoq o‘zini oqlaydi', 'Окупается с первого заказа')}</span>
+              </span>
+            </div>
 
-          <div class="mt-5 flex justify-center">
+            <h1 class="plp-hero-h1">${pl('Bepul kuryer, 5% keshbek va Asaxiy Books — bir obunada', 'Бесплатный курьер, до 5% кешбэка и Asaxiy Books — в одной подписке')}</h1>
+            <p class="plp-hero-proof">
+              ${pl(
+                'Toshkentda bitta kuryer yetkazib berishi — <strong>30 000 so‘m</strong>. Asaxiy Plus esa oyiga bor-yo‘g‘i <strong>29 900 so‘m</strong> (yillik tarifda <strong>24 900 so‘m</strong>).',
+                'Одна курьерская доставка в Ташкенте стоит <strong>30 000 сум</strong>. Подписка Asaxiy Plus — всего <strong>29 900 сум/мес.</strong> (<strong>24 900 сум</strong> при оплате за год).'
+              )}
+            </p>
+
+            <div class="plp-hero-actions">
+              <button type="button" onclick="${plusActive ? 'openPlus()' : "switchUserMode('plus')"}" class="plp-cta-main">
+                <span>${plusActive ? pl('Obunani boshqarish', 'Управлять подпиской') : (yearly ? pl('Yillik ulanish · 24 900 so‘m/oy', 'Подключить год · 24 900 сум/мес.') : pl('Ulanish · 29 900 so‘m/oy', 'Подключить · 29 900 сум/мес.'))}</span>
+                ${ico('arrowRight', 'w-4 h-4')}
+              </button>
+              <button type="button" onclick="document.getElementById('plp-calc')?.scrollIntoView({behavior:'smooth',block:'center'})" class="plp-cta-ghost">
+                <span>${pl('Foydani hisoblash', 'Посчитать выгоду')}</span>
+              </button>
+            </div>
+
+            <div class="plp-trust-micro">
+              ${ico('shieldCheck', 'w-3.5 h-3.5 text-[#38BDF8]')}
+              <span>${pl('Istalgan payt 1 klikda bekor qilish · Yashirin to‘lovlarsiz', 'Отмена в 1 клик в любой момент · Без скрытых платежей')}</span>
+            </div>
+          </div>
+
+          <div class="plp-3d-scene" aria-hidden="true">
+            <div class="plp-3d-rig">
+              <img src="assets/plus/plus-3d-hero.webp" alt="" class="plp-3d-art" loading="eager" decoding="async" />
+              <div class="plp-3d-chip is-tl">
+                <span class="plp-3d-chip-dot" style="background:#38BDF8"></span>
+                <span>${pl('Bepul kuryer · 0 so‘m', 'Курьер · 0 сум')}</span>
+              </div>
+              <div class="plp-3d-chip is-br">
+                <span class="plp-3d-chip-dot" style="background:#FF006B"></span>
+                <span>${pl('Kitoblarga 5% keshbek', '5% кешбэк на книги')}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 4 TA ANIQ NATIJA BENTO KARTALARI -->
+        <section class="plp-perks" aria-label="${pl('Obuna afzalliklari', 'Преимущества подписки')}">
+          ${perks.map(p => `
+            <article class="surface-card plp-perk-card">
+              <span class="acct-ico-tile ${p.tile}">${ico(p.icon, 'w-5 h-5 ' + (p.iconCls || ''))}</span>
+              <div>
+                <div class="plp-perk-kpi">${p.kpi}</div>
+                <p class="plp-perk-desc">${p.desc}</p>
+              </div>
+            </article>
+          `).join('')}
+        </section>
+
+        <!-- 3. JONLI FOYDA KALKULYATORI -->
+        <section id="plp-calc" class="surface-card plp-calc" aria-labelledby="plp-calc-h">
+          <div class="space-y-4">
+            <div>
+              <h2 id="plp-calc-h" class="text-lg font-extrabold text-[#0F172A] tracking-tight">${pl('Shaxsiy foydangizni hisoblang', 'Посчитайте вашу личную выгоду')}</h2>
+              <p class="text-xs text-[#64748B] mt-1">${pl('Odatiy oylik xaridlaringizni tanlang — tizim yillik sof tejashingizni ko‘rsatadi', 'Выберите ваши обычные покупки в месяц — покажем чистую экономию за год')}</p>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-[#334155]">${pl('Oyiga o‘rtacha buyurtmalar soni', 'Заказов в месяц')}</div>
+              <div class="plp-calc-pills" role="group" aria-label="${pl('Buyurtmalar soni', 'Количество заказов')}">
+                ${[1, 2, 3, 5].map(n => `
+                  <button type="button" aria-pressed="${orders === n}" onclick="acctSetCalc({calcOrders:${n}})" class="plp-calc-pill ${orders === n ? 'is-active' : ''}">
+                    ${n} ${pl('ta', 'шт.')}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-[#334155]">${pl('Oylik xarid summasi', 'Сумма покупок в месяц')}</div>
+              <div class="plp-calc-pills" role="group" aria-label="${pl('Oylik xarid summasi', 'Сумма покупок в месяц')}">
+                ${[
+                  { v: 500000, lbl: pl('500 ming', '500 тыс.') },
+                  { v: 1500000, lbl: pl('1,5 mln', '1,5 млн') },
+                  { v: 3000000, lbl: pl('3 mln', '3 млн') },
+                  { v: 5000000, lbl: pl('5 mln', '5 млн') },
+                ].map(opt => `
+                  <button type="button" aria-pressed="${spend === opt.v}" onclick="acctSetCalc({calcSpend:${opt.v}})" class="plp-calc-pill ${spend === opt.v ? 'is-active' : ''}">
+                    ${opt.lbl}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="plp-calc-box">
+            <div class="plp-calc-line">
+              <span>${pl('Bepul yetkazishdan (yiliga)', 'Экономия на доставке (в год)')}</span>
+              <strong>+${formatPrice(deliverySavedYear)}</strong>
+            </div>
+            <div class="plp-calc-line">
+              <span>${pl('Keshbek qaytishi (yiliga)', 'Кешбэк с покупок (в год)')}</span>
+              <strong>+${formatPrice(cashbackYear)}</strong>
+            </div>
+            <div class="plp-calc-line">
+              <span>${pl('Asaxiy Books elektron + audio', 'Asaxiy Books электронные + аудио')}</span>
+              <strong style="color:#5B3FD9">${pl('Bepul kiritilgan', 'Уже включено')}</strong>
+            </div>
+            <div class="plp-calc-net">
+              <div>
+                <div class="text-[11px] font-semibold text-[#64748B]">${pl('Yillik obuna ayrilgandagi sof foyda', 'Чистая выгода за вычетом подписки')}</div>
+                <div class="plp-calc-net-val">+${formatPrice(netProfitYear)}</div>
+              </div>
+              <span class="acct-badge is-ok">${pl('1-oydayoq qoplanadi', 'Окупится за 1 мес.')}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. TARIFLAR TAQQOSLASH -->
+        <section class="surface-card plp-plans-card">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <h2 class="text-xl font-extrabold text-[#0F172A] tracking-tight">${pl('Tarifni tanlang', 'Выберите тариф')}</h2>
+              <p class="text-xs text-[#64748B] mt-0.5">${pl('Yillik to‘lovda 2 oy bepul va 59 800 so‘m tejaysiz', 'При оплате за год — 2 месяца бесплатно и экономия 59 800 сум')}</p>
+            </div>
             <div class="acct-seg" role="tablist" aria-label="${pl('To‘lov davri', 'Период оплаты')}">
               <button type="button" role="tab" aria-selected="${!yearly}" onclick="acctSetPlusBilling('monthly')" class="acct-seg-btn ${!yearly ? 'is-active' : ''}">
                 ${pl('Oylik', 'Ежемесячно')}
@@ -579,47 +745,68 @@
               </button>
             </div>
           </div>
-        </div>
 
-        <div class="acct-plus-grid">
-          <div class="acct-plan-free">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-lg font-extrabold text-[#0F172A]">${pl('Bepul tarif', 'Бесплатный тариф')}</span>
-                ${!plusActive ? `<span class="acct-badge is-ok">${pl('Faol', 'Активен')}</span>` : ''}
+          <div class="acct-plus-grid">
+            <div class="acct-plan-free">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-lg font-extrabold text-[#0F172A]">${pl('Bepul tarif', 'Бесплатный тариф')}</span>
+                  ${!plusActive ? `<span class="acct-badge is-ok">${pl('Joriy', 'Текущий')}</span>` : ''}
+                </div>
+                <div class="acct-plan-price text-[#0F172A] mt-3">${formatPrice(0)}</div>
+                <p class="text-xs text-[#64748B] mt-2 leading-relaxed">${pl('Oddiy xaridlar uchun bazaviy imkoniyatlar.', 'Базовые возможности для обычных покупок.')}</p>
+                <ul class="mt-5 space-y-2.5 text-[13px]">
+                  ${freePerks.map(p => `
+                    <li class="flex items-start gap-2.5 ${p.ok ? 'text-[#1E293B]' : 'text-[#94A3B8]'}">
+                      ${ico(p.ok ? 'check' : 'x', 'w-4 h-4 mt-0.5 ' + (p.ok ? 'text-[#006BFF]' : 'text-[#CBD5E1]'))}
+                      <span>${p.txt}</span>
+                    </li>
+                  `).join('')}
+                </ul>
               </div>
-              <div class="acct-plan-price text-[#0F172A] mt-3">${formatPrice(0)}</div>
-              <p class="text-xs text-[#64748B] mt-2 leading-relaxed">${pl('Asosiy xizmatlar va qulayliklar bilan tanishing, unumli xaridlarni boshlang.', 'Познакомьтесь с основными сервисами и начните выгодные покупки.')}</p>
-              <ul class="mt-5 space-y-2.5 text-[13px] text-[#334155]">
-                ${freePerks.map(p => `<li class="flex items-start gap-2.5">${ico('check', 'w-4 h-4 text-[#006BFF] mt-0.5')}<span>${p}</span></li>`).join('')}
-              </ul>
+              <button type="button" ${!plusActive ? 'disabled' : `onclick="switchUserMode('regular')"`} class="w-full h-11 rounded-xl bg-white text-xs font-bold text-[#475569] border border-[#E4E8EF]">
+                ${!plusActive ? pl('Joriy tarifingiz', 'Ваш текущий тариф') : pl('Bepul tarifga o‘tish', 'Перейти на бесплатный')}
+              </button>
             </div>
-            <button type="button" ${!plusActive ? 'disabled' : `onclick="switchUserMode('regular')"`} class="w-full h-11 rounded-xl tn-neutral text-xs font-bold text-[#475569]">
-              ${!plusActive ? pl('Joriy tarifingiz', 'Ваш текущий тариф') : pl('Bepul tarifga o‘tish', 'Перейти на бесплатный')}
-            </button>
-          </div>
 
-          <div class="acct-plan-plus">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-lg font-extrabold inline-flex items-center gap-2">${plusBadge(22, true)}<span>Asaxiy Plus</span></span>
-                <span class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold">${plusActive ? pl('Faol', 'Активен') : pl('Foydali', 'Выгодно')}</span>
+            <div class="acct-plan-plus">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-lg font-extrabold inline-flex items-center gap-2">${plusBadge(22, true)}<span>Asaxiy Plus</span></span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">${plusActive ? pl('Faol', 'Активен') : pl('Tavsiya etiladi', 'Рекомендуем')}</span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2 flex-wrap">
+                  <span class="acct-plan-price">${priceDisplay}</span>
+                  <span class="text-xs text-white/75 font-semibold">${priceSub}</span>
+                </div>
+                ${yearly ? `<div class="plp-save-ribbon">${ico('sparkles', 'w-3.5 h-3.5')}<span>${pl('2 oy bepul · 59 800 so‘m tejaysiz', '2 месяца бесплатно · экономия 59 800 сум')}</span></div>` : ''}
+                <ul class="mt-5 space-y-2.5 text-[13px] text-white/90">
+                  ${plusPerks.map(p => `<li class="flex items-start gap-2.5">${ico('check', 'w-4 h-4 text-[#38BDF8] mt-0.5')}<span>${p}</span></li>`).join('')}
+                </ul>
               </div>
-              <div class="mt-3 flex items-baseline gap-2 flex-wrap">
-                <span class="acct-plan-price">${priceMain}</span>
-                <span class="text-xs text-white/80 font-semibold">${priceSub}</span>
-              </div>
-              <p class="text-xs text-white/85 mt-2 leading-relaxed">${pl('Sizning qulayligingiz uchun premium xizmatlar va foydali imkoniyatlar jamlanmasi.', 'Премиальные сервисы и максимальная выгода при каждом заказе.')}</p>
-              <ul class="mt-5 space-y-2.5 text-[13px] text-white/95">
-                ${plusPerks.map(p => `<li class="flex items-start gap-2.5">${ico('check', 'w-4 h-4 text-white mt-0.5')}<span>${p}</span></li>`).join('')}
-              </ul>
+              <button type="button" onclick="${plusActive ? 'openPlus()' : "switchUserMode('plus')"}" class="w-full h-11 rounded-xl bg-white hover:bg-[#EAF3FF] text-[#0F172A] text-sm font-extrabold transition-colors">
+                ${plusActive ? pl('Obunani boshqarish', 'Управлять подпиской') : pl('Asaxiy Plus’ga ulanish', 'Подключить Asaxiy Plus')}
+              </button>
             </div>
-            <button type="button" onclick="${plusActive ? 'openPlus()' : "switchUserMode('plus')"}" class="w-full h-11 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#0F172A] text-sm font-extrabold transition-colors">
-              ${plusActive ? pl('Obunani boshqarish', 'Управлять подпиской') : pl('Asaxiy Plus’ga ulanish', 'Подключить Asaxiy Plus')}
-            </button>
+          </div>
+        </section>
+
+        <!-- 5. ISHONCH VA EKOTIZIM KAFOLATLARI -->
+        <div class="plp-trust-strip">
+          <div class="surface-card plp-trust-item">
+            <span class="acct-ico-tile" style="width:36px;height:36px;border-radius:10px">${ico('rotateCcw', 'w-4 h-4')}</span>
+            <span>${pl('Istalgan payt 1 klikda bekor qilish', 'Отмена подписки в 1 клик')}</span>
+          </div>
+          <button type="button" onclick="openInvestModal()" class="surface-card-interactive plp-trust-item text-left">
+            <span class="acct-ico-tile is-teal" style="width:36px;height:36px;border-radius:10px">${ico('gem', 'w-4 h-4')}</span>
+            <span>${pl('Asaxiy Invest investorlariga bepul', 'Бесплатно для инвесторов Invest')}</span>
+          </button>
+          <div class="surface-card plp-trust-item">
+            <span class="acct-ico-tile is-plus" style="width:36px;height:36px;border-radius:10px">${ico('smartphone', 'w-4 h-4 text-[#6D3BFF]')}</span>
+            <span>${pl('Web, iOS, Android va Asaxiy Books’da faol', 'Работает на сайте и в приложениях')}</span>
           </div>
         </div>
-      </section>`;
+      </div>`;
   }
 
   function renderElYurtTab() {

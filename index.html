@@ -614,68 +614,61 @@
       .ny-twinkle { animation: none !important; opacity: 0.35; }
     }
 
-    /* Home category shortcuts — one material and light direction across the set. */
+    /* Sculpted category symbols. Keep the light local to each tile. */
     .quick-categories {
       display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;
       container:quick / inline-size;
     }
     .quick-category {
-      --wash:#e9f3ff;--light:#c7dfff;--shadow:41 99 186;--art:36%;
-      display:flex;align-items:center;justify-content:space-between;gap:4px;
-      text-align:left;min-width:0;min-height:96px;padding:10px 12px 10px 17px;
-      border-radius:18px;color:#101e36;font-size:14px;line-height:1.25;font-weight:700;
-      background:radial-gradient(ellipse 68% 118% at 88% 108%,var(--light),transparent 96%),
-        linear-gradient(118deg,#fff 2%,var(--wash) 72%);
-      box-shadow:0 2px 6px -4px rgb(var(--shadow) / .14);
+      --glow:0 107 255;--base:#040919;--rim:#327dff;--symbol:98px;
+      position:relative;isolation:isolate;display:flex;flex-direction:column-reverse;
+      align-items:center;justify-content:center;gap:9px;min-width:0;
+      padding:14px 4px 16px;border-radius:22px;text-align:center;
+      color:#f4f8ff;font-size:14px;line-height:1.25;font-weight:650;
+      background:radial-gradient(ellipse 72% 85% at 36% 30%,rgb(var(--glow) / .20),transparent 78%),
+        linear-gradient(135deg,rgb(var(--glow) / .11),transparent 48%),var(--base);
+      box-shadow:0 4px 10px -6px rgb(2 16 42 / .38);
     }
-    .quick-category[data-art=tablets] {--wash:#f2ecff;--light:#e2d1ff;--shadow:111 64 176;--art:40%}
-    .quick-category[data-art=laptops] {--wash:#e4f7ff;--light:#bceaff;--shadow:22 108 159;--art:44%}
-    .quick-category[data-art=appliances_tv] {--wash:#e6f8f4;--light:#c1ebdf;--shadow:28 114 109;--art:41%}
-    .quick-category[data-art=books] {--wash:#fff4e5;--light:#ffe2b8;--shadow:154 87 39;--art:39%}
-    .quick-category[data-art=discount] {--wash:#ffede5;--light:#ffcdb7;--shadow:207 78 12;--art:35%}
-    .quick-category[data-art=gifts] {--wash:#e9f2ff;--light:#c3daff;--shadow:36 76 144}
+    .quick-category[data-art=discount] {--glow:248 112 63;--base:#130d12;--rim:#f8703f}
     .quick-category img {
-      width:var(--art);height:74px;object-fit:contain;flex:none;
-      filter:drop-shadow(0 7px 5px rgb(var(--shadow) / .19));
+      width:var(--symbol);height:var(--symbol);max-width:100%;object-fit:contain;
+      filter:contrast(1.13) brightness(1.06);mix-blend-mode:screen;
     }
-    .quick-category[aria-pressed=true] {box-shadow:inset 0 0 0 2px #006bff;color:#004fbc}
-    .quick-category:focus-visible {outline:3px solid #005ddd;outline-offset:3px}
+    .quick-category::before {
+      content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+      background:radial-gradient(ellipse 62% 65% at 47% 38%,rgb(var(--glow) / .26),transparent);
+      opacity:0;z-index:-1;
+    }
+    .quick-category[aria-pressed=true] {box-shadow:inset 0 0 0 3px var(--rim)}
+    .quick-category[aria-pressed=true]::before {opacity:1}
+    .quick-category:focus-visible {outline:3px solid #0059d6;outline-offset:3px}
     @media (hover:hover) {
-      .quick-category:hover {color:#0054cb;box-shadow:0 6px 16px -6px rgb(var(--shadow) / .26)}
-      .quick-category:hover[aria-pressed=true] {box-shadow:inset 0 0 0 2px #006bff,0 6px 16px -6px rgb(var(--shadow) / .26)}
+      .quick-category:hover::before {opacity:.8}
     }
     @media (prefers-reduced-motion:no-preference) {
-      .quick-category {transition:box-shadow .2s,color .2s}
+      .quick-category::before {transition:opacity .2s}
       .quick-category img {transition:transform .24s cubic-bezier(.2,.65,.32,1)}
       @media (hover:hover) {
-        .quick-category:hover img {transform:translateY(-3px) scale(1.055)}
+        .quick-category:hover img {transform:translateY(-2px) scale(1.055)}
       }
       .quick-category:active img {transform:scale(.96)}
     }
-    @container quick (max-width:1270px) {
-      .quick-category {padding-inline:12px 9px;font-size:13.5px;min-height:88px}
-      .quick-category img {height:68px}
+    @container quick (max-width:1190px) {
+      .quick-category {--symbol:82px;font-size:13.5px;border-radius:19px;padding:13px 3px 14px}
     }
-    @container quick (max-width:1200px) {
-      .quick-category {
-        flex-direction:column-reverse;justify-content:center;gap:9px;padding:12px 3px;
-        text-align:center;font-size:13px;min-height:0;border-radius:16px;
-        background:radial-gradient(ellipse 80% 70% at 65% 25%,var(--light),transparent 97%),
-          linear-gradient(165deg,var(--wash),#fff 110%);
-      }
-      .quick-category img {width:calc(var(--art) * 2);height:64px}
+    @container quick (max-width:900px) {
+      .quick-category {--symbol:68px;font-size:12px;gap:7px;border-radius:16px}
     }
     .quick-categories.compact {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-    @container quick (max-width:740px) {
-      .quick-category {font-size:12px;gap:7px;padding:10px 2px;border-radius:14px}
-      .quick-category img {height:56px}
+    @container quick (max-width:420px) {
+      .quick-category {--symbol:61px;font-size:12px;gap:6px;padding:11px 2px 12px}
     }
     @container quick (max-width:332px) {
-      .quick-category {font-size:11px}
-      .quick-category img {height:49px}
+      .quick-category {--symbol:54px;font-size:11px;border-radius:14px}
     }
     @media (forced-colors:active) {
       .quick-category {border:1px solid ButtonText}
+      .quick-category img {mix-blend-mode:normal}
       .quick-category[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-4px}
     }
 
@@ -1855,7 +1848,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.64</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.65</span>
       </div>
 
       <div class="demo-controls">
@@ -8469,7 +8462,7 @@
                 onclick="setHomeCategory('${active ? 'all' : id}', true)"
                 aria-pressed="${active}" aria-controls="home-popular-section">
                 <span>${label}</span>
-                <img src="images/categories/${art}.webp" width="240" height="240" alt="" />
+                <img src="images/categories/${art}.webp?v=2" width="300" height="300" alt="" />
               </button>`;
             }).join('')}
           </section>

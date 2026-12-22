@@ -129,25 +129,28 @@
     .hdr-util-row :is(a,button):not(.hdr-lang-btn):not(.hdr-util-social),.hdr-util-mob :is(a,button):not(.hdr-lang-btn) {min-height:24px}
     .hdr-util-mob {min-height:44px;font-size:11.5px}
     .hdr-util-social {width:24px;height:24px}
-    .hdr-languages {display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap}
-    .hdr-languages>.ui-icon {width:18px;height:18px;color:#425974}
-    .hdr-languages>div {display:flex;gap:2px;padding:3px;background:#e9eff7;border-radius:10px}
-    .hdr-lang-btn {position:relative;min-height:26px;padding:0 10px;font-size:12.5px;line-height:1.25;
-      border-radius:7px;color:#43546b;font-weight:550;display:inline-flex;align-items:center;justify-content:center}
-    .hdr-lang-btn[aria-pressed=true] {color:#0057d4;background:#fff;font-weight:700;box-shadow:0 1px 3px #0a30521a}
-    .hdr-lang-btn[aria-pressed=false]:hover {color:#004cba;background:#f6faff}
-    .hdr-lang-btn:focus-visible {outline:2px solid #006bff;outline-offset:1px;z-index:1}
-    .hdr-util-mob .hdr-languages {gap:5px}
-    .hdr-util-mob .hdr-lang-btn {min-width:44px;min-height:30px;padding:0 5px;font-size:12px}
-    .hdr-util-mob .hdr-lang-btn::after {content:'';position:absolute;inset:-7px 0}
-    .ny-strip .hdr-languages>.ui-icon {color:white}
-    .ny-strip .hdr-languages button:hover {text-decoration:none}
+    .hdr-lang-btn {
+      position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+      min-width:112px;min-height:30px;padding:0 11px;border-radius:10px;white-space:nowrap;
+      font-size:13px;line-height:1.25;font-weight:650;color:#0057d4;background:#eaf3ff;
+      transition:background-color .16s,color .16s
+    }
+    .hdr-lang-btn>.ui-icon {width:18px;height:18px;flex:none}
+    .hdr-lang-btn:hover {color:#004cba;background:#dcebff}
+    .hdr-lang-btn:active {background:#cfe4ff}
+    .hdr-lang-btn:focus-visible {outline:2px solid #006bff;outline-offset:2px}
+    .hdr-util-mob .hdr-lang-btn {min-width:106px;min-height:32px;padding:0 8px;font-size:12.5px}
+    .hdr-util-mob .hdr-lang-btn::after {content:'';position:absolute;inset:-6px 0}
+    @media (max-width:344px) {
+      .hdr-util-mob {padding-inline:9px;gap:6px}
+      .hdr-util-mob .hdr-lang-btn {min-width:100px;padding-inline:5px;gap:5px;font-size:12px}
+    }
     @media (max-width:1080px) {
       .hdr-util-row .hdr-util-social,.hdr-util-row button[onclick*="xaritasi"],.hdr-util-row .w-px {display:none}
       .hdr-util-row .hdr-lang-btn {padding-inline:7px}
       .ny-strip .hdr-util-row>button>span:last-child {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
     }
-    @media (forced-colors:active){.hdr-lang-btn[aria-pressed=true]{outline:2px solid Highlight}}
+    @media (forced-colors:active){.hdr-lang-btn {border:1px solid ButtonText}}
     .hdr-cat-row {height:48px}
     .hdr-cat-btn {height:36px;padding:0 12px;font-size:14.5px;line-height:1.2}
     .hdr-cat-row > .hdr-cat-btn:first-child:not(.ny-sale) {padding-left:0}
@@ -184,6 +187,9 @@
     .ny-strip :is(a,button:not([aria-pressed]),svg) {color:#e5efff}
     .ny-strip button:first-child:not([aria-pressed]) {color:#ffe2ab}
     .ny-strip :is(a,button):hover {text-decoration:underline}
+    .ny-strip .hdr-lang-btn {background:rgba(255,255,255,.14)}
+    .ny-strip .hdr-lang-btn:hover {background:rgba(255,255,255,.23);text-decoration:none}
+    .ny-strip .hdr-lang-btn:focus-visible {outline-color:white}
     .ny-strip .h-4.w-px {opacity:.22}
     .ny-strip .rounded-full.bg-white svg {color:#16498d}
     @media(max-width:1199px){
@@ -909,7 +915,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.35</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.36</span>
     </div>
 
       <!-- 1. Sahifa va Mahsulot tanlagich -->
@@ -4055,15 +4061,14 @@
         </div>`;
     }
 
-    function languageSwitch(compact) {
-      const choices = [['uz','O‘zbekcha','UZ'], ['ru','Русский','RU']];
-      return `<div role="group" class="hdr-languages" aria-label="Interfeys tili">
-        ${ico('globe','w-5 h-5')}
-        <div>${choices.map(([code,label,short]) =>
-          `<button type="button" class="hdr-lang-btn" lang="${code}" translate="no"
-            aria-label="${label}" aria-pressed="${state.lang===code}"
-            onclick="setLang('${code}')">${compact ? short : label}</button>`).join('')}</div>
-      </div>`;
+    function languageSwitch() {
+      const ru = state.lang === 'ru';
+      const current = ru ? 'Русский' : 'O‘zbekcha';
+      const action = ru ? 'Переключить на узбекский' : 'Rus tiliga o‘tish';
+      return `<button type="button" class="hdr-lang-btn" lang="${state.lang}" translate="no"
+        title="${action}" aria-label="${current}. ${action}" onclick="setLang('${ru ? 'uz' : 'ru'}')">
+        ${ico('globe','w-5 h-5')}<span>${current}</span>
+      </button>`;
     }
 
     function renderHeader() {
@@ -4124,7 +4129,7 @@
               </div>
               <span class="w-px h-3.5 bg-[#E2E8F0]"></span>
 
-              ${languageSwitch(isMobile)}
+              ${languageSwitch()}
               </div>
             </div>
           </div>
@@ -4143,7 +4148,7 @@
                   <span class="truncate">${isInvestor ? 'Asaxiy Invest · Havaskor' : 'Asaxiy Invest'}</span>
                 </button>
               </div>
-              ${languageSwitch(isMobile)}
+              ${languageSwitch()}
             </div>
           </div>
         `}
@@ -8644,7 +8649,7 @@
       const restoreFocus = document.activeElement?.classList.contains('hdr-lang-btn');
       state.lang = code;
       renderApp();
-      if (restoreFocus) document.querySelector('.hdr-lang-btn[aria-pressed="true"]')?.focus({preventScroll:true});
+      if (restoreFocus) document.querySelector('.hdr-lang-btn')?.focus({preventScroll:true});
       showToast(code === 'uz' ? 'Interfeys tili: O‘zbekcha' : 'Язык интерфейса: Русский');
     }
 

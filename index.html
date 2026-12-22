@@ -286,7 +286,8 @@
       border-bottom-color: #E2E8F0;
     }
     /* Ixcham header yordamchi va kategoriya qatorlari (above-the-fold optimizatsiya, WCAG 2.5.8 >= 24px) */
-    .hdr-util-row {min-height:34px;font-size:12.5px}
+    .hdr-util-row {min-height:30px;font-size:12.5px}
+    .hdr-main-row {height:60px}
     .hdr-util-row :is(a,button):not(.hdr-lang-btn):not(.hdr-util-social),.hdr-util-mob :is(a,button):not(.hdr-lang-btn) {min-height:24px}
     .hdr-util-mob {min-height:32px;font-size:11.5px}
     .hdr-util-social {width:24px;height:24px}
@@ -319,8 +320,8 @@
     .hdr-act-slot {position:relative;min-width:0;display:flex}
     .hdr-act-btn {
       width:100%;
-      min-height:50px;
-      padding:8px 6px 5px;
+      min-height:46px;
+      padding:6px 6px 4px;
       border-radius:12px;
       border:0;
       background:transparent;
@@ -503,11 +504,13 @@
       .ny-strip .hdr-util-row>button>span:last-child {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
     }
     @media (forced-colors:active){.hdr-lang-btn,.hdr-profile-btn,.hdr-act-btn {border:1px solid ButtonText}}
-    .hdr-cat-row {height:48px}
-    .hdr-cat-btn {height:36px;padding:0 12px;font-size:14.5px;line-height:1.2}
+    .hdr-cat-row {height:42px}
+    .hdr-cat-btn {height:34px;padding:0 10px;font-size:14px;line-height:1.2}
+    .hdr-cat-btn.is-pill {height:30px;padding:0 12px;border-radius:999px;background:#EAF3FF;color:#006BFF;font-weight:600;font-size:13.5px}
+    .hdr-cat-btn.is-pill:hover {background:#DCEBFF;color:#0054CC}
     .hdr-cat-row > .hdr-cat-btn:first-child:not(.ny-sale) {padding-left:0}
-    .hdr-cat-row > .hdr-cat-btn:last-child {padding-right:0}
-    .hdr-cat-icon {width:27px;height:27px}
+    .hdr-cat-row > .hdr-cat-btn:last-child:not(.is-pill) {padding-right:0}
+    .hdr-cat-icon {width:22px;height:22px}
 
     /* Asaxiy Invest (i) ma'lumot oynasi: faqat bosilganda ochiladi */
     .invest-info-popover {
@@ -674,7 +677,7 @@
     @media(max-width:1160px){.shelf {--count:4}}
     @media(max-width:930px){.shelf {--count:3}}
     .shelf-head,.shelf-controls,.shelf-tabs {display:flex;align-items:center}
-    .shelf-head {gap:16px;min-height:40px;margin-bottom:14px;position:relative}
+    .shelf-head {gap:16px;min-height:36px;margin-bottom:10px;position:relative}
     .shelf-head h2 {font-size:24px;letter-spacing:-.025em;font-weight:800;line-height:1.2}
     .shelf-more {color:#0062e8;font-weight:700;font-size:14px;flex:none;min-height:36px}
     .shelf-more:hover {text-decoration:underline}
@@ -1011,6 +1014,7 @@
     .sku-action .sku-cart:hover {background:#d6e9ff}
     .sku-action button {transition:background-color .16s}
     .sku-action button:active {transform:scale(.98)}
+    [data-home-card][data-size=wide] .sku-stage-desk {aspect-ratio:1/.84;padding:10px 14px 6px}
     [data-home-card][data-size=small] .sku-stage-mob {aspect-ratio:1/.86;padding:10px 10px 4px}
     [data-home-card][data-size=small] .sku-tools {gap:0;right:6px;top:6px}
     [data-home-card][data-size=small] .sku-tools button,
@@ -1846,7 +1850,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.72</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.73</span>
       </div>
 
       <div class="demo-controls">
@@ -3750,14 +3754,13 @@
 
 
     const HEADER_CATEGORIES = [
-      { id: 'super',     label: 'Super narx',            iconUrl: 'images/super_icon.svg', action: () => switchProduct('iphone') },
-      { id: 'laptops',   label: 'Noutbuklar',            matchProduct: 'macbook', action: () => switchProduct('macbook') },
-      { id: 'nasiya',    label: 'Ustamasiz nasiya!',     action: () => { setBuyMode('installment'); showToast('Ustamasiz va investor nasiya takliflari'); } },
-      { id: 'phones',    label: 'Smartfonlar',           matchProduct: 'iphone', action: () => switchProduct('iphone') },
-      { id: 'appliance', label: 'Maishiy texnika',       action: () => showToast('Maishiy texnika bo‘limi — demo') },
-      { id: 'books',     label: 'Kitoblar',              matchProduct: 'book', action: () => switchProduct('book') },
-      { id: 'tv',        label: 'Televizorlar',          action: () => showToast('Televizorlar bo‘limi — demo') },
-      { id: 'abooks',    label: 'Asaxiy Books kitoblari', action: () => switchProduct('book') },
+      { id: 'super',     label: 'Super narx',        iconUrl: 'images/categories/discount.svg?v=8', nyIconUrl: 'images/categories/gifts.svg?v=8', action: () => switchProduct('iphone') },
+      { id: 'phones',    label: 'Smartfonlar',       iconUrl: 'images/categories/smartphones.svg?v=8', matchProduct: 'iphone', action: () => switchProduct('iphone') },
+      { id: 'tablets',   label: 'Planshetlar',       iconUrl: 'images/categories/tablets.svg?v=8',     action: () => switchProduct('pad7') },
+      { id: 'laptops',   label: 'Noutbuklar',        iconUrl: 'images/categories/laptops.svg?v=8',     matchProduct: 'macbook', action: () => switchProduct('macbook') },
+      { id: 'appliance', label: 'Maishiy va TV',     iconUrl: 'images/categories/appliances_tv.svg?v=8', action: () => showToast('Maishiy texnika bo‘limi — demo') },
+      { id: 'abooks',    label: 'Asaxiy Books',      iconUrl: 'images/categories/books.svg?v=8',       matchProduct: 'book', action: () => switchProduct('book') },
+      { id: 'nasiya',    label: 'Ustamasiz nasiya!', pill: true, action: () => { setBuyMode('installment'); showToast('Ustamasiz va investor nasiya takliflari'); } },
     ];
 
     const MEGA_CATALOG = [
@@ -5291,7 +5294,7 @@
 
         <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
         <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white border-b border-[#E4E8EF] transition-shadow duration-200">
-          <div class="${isMobile ? 'px-3.5 pt-1.5 pb-1.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[74px]'} flex items-center justify-between gap-3 lg:gap-5">
+          <div class="${isMobile ? 'px-3.5 pt-1.5 pb-1.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 hdr-main-row'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
             <div class="flex items-center gap-3.5 shrink-0">
               <button onclick="openHomePage()" aria-label="Asaxiy bosh sahifa" class="relative flex items-center">
@@ -5417,8 +5420,8 @@
               ${HEADER_CATEGORIES.map(c => {
                 const isNySuper = isNY && c.id === 'super';
                 return `
-                  <button onclick="handleHeaderCategory('${c.id}')" class="px-2.5 py-1.5 rounded-xl text-xs whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 transition-colors ${isNySuper ? 'ny-sale' : 'bg-[#F3F6FA] text-[#0F172A] hover:text-[#006BFF] font-medium'}">
-                    ${isNySuper ? ico('gift','w-3.5 h-3.5') : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                  <button onclick="handleHeaderCategory('${c.id}')" class="px-2.5 py-1.5 rounded-xl text-xs whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 transition-colors ${isNySuper ? 'ny-sale' : c.pill ? 'tn-blue text-[#006BFF] font-semibold' : 'bg-[#F3F6FA] text-[#0F172A] hover:text-[#006BFF] font-medium'}">
+                    ${isNySuper ? `<img src="${c.nyIconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" />` : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
                     <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
                   </button>`;
               }).join('')}
@@ -5430,8 +5433,8 @@
               ${HEADER_CATEGORIES.map(c => {
                 const isNySuper = isNY && c.id === 'super';
                 return `
-                  <button onclick="handleHeaderCategory('${c.id}')" class="hdr-cat-btn rounded-lg whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0 ${isNySuper ? 'ny-sale' : 'font-medium text-[#0F172A] hover:text-[#006BFF]'}">
-                    ${isNySuper ? ico('gift','w-4 h-4') : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="hdr-cat-icon object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                  <button onclick="handleHeaderCategory('${c.id}')" class="hdr-cat-btn rounded-lg whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0 ${isNySuper ? 'ny-sale' : c.pill ? 'is-pill' : 'font-medium text-[#0F172A] hover:text-[#006BFF]'}">
+                    ${isNySuper ? `<img src="${c.nyIconUrl}" alt="" class="hdr-cat-icon object-contain shrink-0" />` : (c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="hdr-cat-icon object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
                     <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
                   </button>`;
               }).join('')}
@@ -8043,7 +8046,7 @@
       return `
         <article data-home-card="${item.id}" data-size="${isMobile ? 'small' : 'wide'}" class="group surface-card-interactive rounded-2xl flex flex-col overflow-hidden">
           <!-- 1. Sof oq rasm sahnasi (Mobil: chiziqsiz yaxlit oq sahna + ghost yurakcha; Desktop: hover galereya) -->
-          <div class="relative ${isMobile ? 'sku-stage-mob' : 'aspect-square border-b border-[#F1F5F9] p-4'} bg-white flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage(this, '${item.id}', 0)">
+          <div class="relative ${isMobile ? 'sku-stage-mob' : 'sku-stage-desk border-b border-[#F1F5F9]'} bg-white flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage(this, '${item.id}', 0)">
             ${topBadgeHtml ? `<div class="absolute ${isMobile ? 'top-2 left-2' : 'top-2.5 left-2.5'} z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
 
             <!-- Sevimlilar (Mobil: toza ghost ikonka; Desktop: Sevimlilar + hover Taqqoslash) -->
@@ -8446,24 +8449,26 @@
       const appliancesShelf = HOME_CATALOG.filter(it => it.category === 'appliances' || it.category === 'tv');
 
       return `
-        <main class="${isNY && !isMobile ? "ny-home" : ""} ${isMobile ? 'px-3.5 py-3 space-y-5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-6 space-y-8 pb-16'}">
+        <main class="${isNY && !isMobile ? "ny-home" : ""} ${isMobile ? 'px-3.5 py-3 space-y-5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 pt-4 space-y-5 pb-16'}">
           <!-- 1. HERO QATORI: ASAXIY.UZ RASMIY 1014×350 (2000:690) BANNER KARUSEL + KUN MAHSULOTI -->
           <section class="${isMobile ? 'space-y-3.5' : 'hero-row-grid'}">
             ${renderHomeHeroBanner()}
             ${renderHomeDealCard()}
           </section>
 
-          <section class="quick-categories${isMobile ? ' compact no-scrollbar mob-scroll-fade' : ''}" aria-label="Bo‘limlar">
-            ${categories.map(({id, label, art}) => {
-              const active = state.homeCategory === id;
-              return `<button type="button" class="quick-category" data-art="${art}"
-                onclick="setHomeCategory('${active ? 'all' : id}', true)"
-                aria-pressed="${active}" aria-controls="home-popular-section">
-                <img src="images/categories/${art}.svg?v=7" width="44" height="44" alt="" />
-                <span>${label}</span>
-              </button>`;
-            }).join('')}
-          </section>
+          ${isMobile ? `
+            <section class="quick-categories compact no-scrollbar mob-scroll-fade" aria-label="Bo‘limlar">
+              ${categories.map(({id, label, art}) => {
+                const active = state.homeCategory === id;
+                return `<button type="button" class="quick-category" data-art="${art}"
+                  onclick="setHomeCategory('${active ? 'all' : id}', true)"
+                  aria-pressed="${active}" aria-controls="home-popular-section">
+                  <img src="images/categories/${art}.svg?v=8" width="40" height="40" alt="" />
+                  <span>${label}</span>
+                </button>`;
+              }).join('')}
+            </section>
+          ` : ''}
 
           ${recentStrip()}
           ${renderShelf('popular', state.homeCategory==='personal'?pl('Sizga mos mahsulotlar','Подборка для вас'):(selectedCategory?.label || 'Ommabop tovarlar'), filteredCatalog)}
@@ -10311,7 +10316,7 @@
     function handleHeaderCategory(id) {
       const cat = HEADER_CATEGORIES.find(c => c.id === id);
       state.catalogOpen = false;
-      const categories={phones:'smartphones',books:'books',abooks:'books',laptops:'laptops',tv:'tv',appliance:'appliances'};
+      const categories={phones:'smartphones',tablets:'tablets',books:'books',abooks:'books',laptops:'laptops',tv:'tv',appliance:'appliances'};
       if(categories[id])return runSearch('',{category:categories[id]},false);
       if(id==='super')return runSearch('',{sale:true},false);
       if (cat && cat.action) cat.action();

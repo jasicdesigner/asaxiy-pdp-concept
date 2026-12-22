@@ -447,7 +447,7 @@
     }
 
     .shelf [hidden] {display:none}
-    .shelf {--count:5;--gap:16px;scroll-margin-top:136px;min-width:0}
+    .shelf {--count:5;--gap:16px;scroll-margin-top:136px;min-width:0;contain:layout style}
     @media(max-width:1160px){.shelf {--count:4}}
     @media(max-width:930px){.shelf {--count:3}}
     .shelf-head,.shelf-controls,.shelf-tabs {display:flex;align-items:center}
@@ -736,9 +736,9 @@
     .hero-arrows {position:absolute;bottom:12px;right:16px;z-index:25;display:flex;align-items:center;gap:6px}
     .hero-dots-mob {bottom:10px;left:14px}
     .hero-arrows-mob {bottom:8px;right:10px}
-    .hero-arrow-btn {border-radius:999px;background:rgba(15,23,42,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .16s ease}
-    .hero-arrow-btn:hover {background:rgba(15,23,42,.52)}
-    .hero-deal-card {padding:16px;gap:8px;height:100%}
+    .hero-arrow-btn {border-radius:999px;background:rgba(15,23,42,.42);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .16s ease}
+    .hero-arrow-btn:hover {background:rgba(15,23,42,.62)}
+    .hero-deal-card {padding:16px;gap:8px;height:100%;contain:layout style paint}
     .hero-deal-card .deal-cta {height:42px}
     .deal-badge {background:#d9005b;color:#fff;box-shadow:0 3px 8px -2px rgba(217,0,91,.35)}
     .deal-stage {position:relative;flex:1 1 124px;min-height:108px;max-height:136px;border-radius:16px;background:#fff;overflow:hidden}
@@ -747,8 +747,8 @@
     .deal-stage-badge {position:absolute;top:4px;left:2px;z-index:10;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2;pointer-events:none}
     .deal-stage-dots {position:absolute;bottom:0;right:0;z-index:20;display:flex;align-items:center;gap:0}
     .deal-mob-badge {position:absolute;top:4px;left:4px;z-index:10;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.15;pointer-events:none}
-    .deal-timer {display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#fff0f6;color:#c80054;font-size:11.5px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.01em;border:0;line-height:1.2}
-    .deal-timer-sm {padding:3px 8px;font-size:11px;gap:5px}
+    .deal-timer {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:84px;padding:4px 9px;border-radius:999px;background:#fff0f6;color:#c80054;font-size:11.5px;font-weight:750;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"pnum" 0,"kern" 1;letter-spacing:.01em;border:0;line-height:1.2;contain:layout style paint}
+    .deal-timer-sm {min-width:76px;padding:3px 8px;font-size:11px;gap:5px}
     .deal-timer::before {content:"";width:6px;height:6px;border-radius:50%;background:#ff006b;flex:none}
     .deal-dot-btn {min-width:24px;min-height:24px;padding:0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer}
     .deal-dot-btn span {display:block;height:6px;width:6px;border-radius:999px;background:#76859b;transition:width .18s ease,background-color .18s ease}
@@ -1408,7 +1408,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.45</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.46</span>
       </div>
 
       <div class="demo-controls">
@@ -1481,7 +1481,7 @@
   <!-- ===================================================================== -->
   <!-- DESKTOP STICKY SKROL PANELI (Asosiy logo qatori ostidan silliq chiqadi) -->
   <!-- ===================================================================== -->
-  <div id="desktop-sticky-bar" class="fixed top-[122px] left-0 right-0 z-[35] bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] transform -translate-y-full opacity-0 pointer-events-none transition-all duration-200">
+  <div id="desktop-sticky-bar" class="fixed top-[122px] left-0 right-0 z-[35] bg-white border-b border-[#E2E8F0] transform -translate-y-full opacity-0 pointer-events-none transition-all duration-200">
     <div id="sticky-bar-content" class="max-w-[1370px] mx-auto px-4 lg:px-6 h-[60px] flex items-center justify-between gap-4"></div>
   </div>
 
@@ -4649,7 +4649,7 @@
         `}
 
         <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
-        <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white/95 backdrop-blur-md border-b border-[#E4E8EF] transition-shadow duration-200">
+        <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white border-b border-[#E4E8EF] transition-shadow duration-200">
           <div class="${isMobile ? 'px-3.5 pt-1.5 pb-1.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 h-[74px]'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
             <div class="flex items-center gap-3.5 shrink-0">
@@ -7411,11 +7411,11 @@
 
             <!-- Sevimlilar (Mobil: toza ghost ikonka; Desktop: Sevimlilar + hover Taqqoslash) -->
             <div class="sku-tools absolute ${isMobile ? 'top-1.5 right-1.5' : 'top-2.5 right-2.5'} z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
-              <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? '' : 'w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm'} flex items-center justify-center transition-all ${isWished ? 'wish-active' : 'text-[#64748B] wish-hover'}">
+              <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? '' : 'w-8 h-8 rounded-full bg-white border border-[#E6EAF0] shadow-sm'} flex items-center justify-center transition-all ${isWished ? 'wish-active' : 'text-[#64748B] wish-hover'}">
                 ${ico('heart', isMobile ? 'w-5 h-5' : 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
               </button>
               ${!isMobile && !compactItems.has(item.id) ? `
-                <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="sku-compare w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm border border-[#E6EAF0]/80 shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
+                <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="sku-compare w-8 h-8 rounded-full bg-white border border-[#E6EAF0] shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
                   ${ico('scale', 'w-[16px] h-[16px]')}
                 </button>
               ` : ''}
@@ -7429,7 +7429,7 @@
               <div class="absolute inset-0 z-10 grid" style="grid-template-columns: repeat(${item.images.length}, minmax(0, 1fr))">
                 ${item.images.map((_, idx) => `<span onmouseenter="previewHomeCardImage(this, '${item.id}', ${idx})"></span>`).join('')}
               </div>
-              <div data-home-dots class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+              <div data-home-dots class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 ${item.images.map((_, idx) => `<span data-dot="${idx}" class="h-1 rounded-full transition-all ${idx === 0 ? 'w-3 bg-[#006BFF]' : 'w-1 bg-[#CBD5E1]'}"></span>`).join('')}
               </div>
             ` : ''}
@@ -7514,10 +7514,15 @@
       const controls = shelf.querySelector('.shelf-controls');
       const [prev,next] = controls.children;
       const end = track.scrollWidth - track.clientWidth;
-      controls.hidden = end <= 1;
-      prev.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft >= end - 1;
-      shelf.querySelector('.shelf-more').hidden = !shelf.classList.contains('expanded') && end <= 1;
+      const hideCtrl = end <= 1;
+      const disPrev = track.scrollLeft <= 1;
+      const disNext = track.scrollLeft >= end - 1;
+      const more = shelf.querySelector('.shelf-more');
+      const hideMore = !shelf.classList.contains('expanded') && end <= 1;
+      if (controls.hidden !== hideCtrl) controls.hidden = hideCtrl;
+      if (prev.disabled !== disPrev) prev.disabled = disPrev;
+      if (next.disabled !== disNext) next.disabled = disNext;
+      if (more && more.hidden !== hideMore) more.hidden = hideMore;
     }
 
     const railObserver = new ResizeObserver(entries => entries.forEach(({target}) => syncRail(target)));

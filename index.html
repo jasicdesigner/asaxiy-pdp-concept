@@ -633,10 +633,6 @@
       width:44px;height:44px;flex:none;object-fit:contain;
       pointer-events:none;user-select:none;
     }
-    .quick-category[aria-pressed=true] {
-      background:#e6f0ff;color:#006bff;
-      box-shadow:0 4px 16px -8px rgba(0,107,255,.18);
-    }
     .quick-category:focus-visible {outline:2px solid #006bff;outline-offset:2px}
     @media (hover:hover) {
       .quick-category:hover {
@@ -671,7 +667,6 @@
     .quick-categories.compact .quick-category span {width:100%}
     @media (forced-colors:active) {
       .quick-category {border:1px solid ButtonText}
-      .quick-category[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-3px}
     }
 
     .shelf [hidden] {display:none}
@@ -1851,7 +1846,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.69</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.70</span>
       </div>
 
       <div class="demo-controls">
@@ -8464,7 +8459,7 @@
               return `<button type="button" class="quick-category" data-art="${art}"
                 onclick="setHomeCategory('${active ? 'all' : id}', true)"
                 aria-pressed="${active}" aria-controls="home-popular-section">
-                <img src="images/categories/${art}.svg?v=6" width="44" height="44" alt="" />
+                <img src="images/categories/${art}.svg?v=7" width="44" height="44" alt="" />
                 <span>${label}</span>
               </button>`;
             }).join('')}

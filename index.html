@@ -307,7 +307,86 @@
     .ny-strip .hdr-lang-btn:hover>.ui-icon {color:#FFFFFF}
     .hdr-util-mob .hdr-lang-btn {min-width:92px;min-height:30px;padding:0 8px;font-size:12px}
     .hdr-util-mob .hdr-lang-btn::after {content:'';position:absolute;inset:-7px 0}
-    /* Profil kapsulasi (Spotify / Yandex ID / Apple konsentrik 999px ghost-to-capsule) */
+    /* Desktop Header 4-tugmali teng oraliqli harakatlar qatori (Ozon / Yandex / Apple ritmi) */
+    .hdr-actions {
+      display:grid;
+      grid-template-columns:repeat(4, minmax(76px, 1fr));
+      gap:4px;
+      align-items:center;
+      flex-shrink:0;
+    }
+    .hdr-act-slot {position:relative;min-width:0;display:flex}
+    .hdr-act-btn {
+      width:100%;
+      min-height:48px;
+      padding:6px 6px 5px;
+      border-radius:12px;
+      border:0;
+      background:transparent;
+      color:#334155;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      font-size:12px;
+      font-weight:500;
+      line-height:1.15;
+      white-space:nowrap;
+      transition:background-color .16s ease, color .16s ease;
+    }
+    .hdr-act-btn:hover {background:#F3F6FA;color:#006BFF}
+    .hdr-act-btn.is-active {background:#EDF4FF;color:#006BFF;font-weight:600}
+    .hdr-act-btn.is-wish:hover {background:#FFF0F6;color:#E0005E}
+    .hdr-act-btn.is-wish.is-active {background:#FFF0F6;color:#E0005E;font-weight:600}
+    .hdr-act-btn[aria-expanded=true] {background:#F3F6FA;color:#006BFF;font-weight:600}
+    .hdr-act-btn.is-plus:hover,.hdr-act-btn.is-plus[aria-expanded=true] {background:#F4F1FF;color:#6D3BFF}
+    .hdr-act-btn.is-investor:hover,.hdr-act-btn.is-investor[aria-expanded=true] {background:#EDF8F6;color:#007C7C}
+    .hdr-act-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
+    .hdr-act-ico {
+      position:relative;
+      width:24px;
+      height:24px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      flex:none;
+    }
+    .hdr-act-label {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .hdr-act-badge {
+      position:absolute;
+      top:-5px;
+      right:-9px;
+      min-width:18px;
+      height:18px;
+      padding:0 5px;
+      border-radius:999px;
+      background:#006BFF;
+      color:#ffffff;
+      font-size:10px;
+      font-weight:700;
+      line-height:1;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 0 0 2px #ffffff;
+      font-variant-numeric:tabular-nums;
+    }
+    .hdr-act-badge.is-wish {background:#E0005E}
+    .hdr-act-dot {
+      position:absolute;
+      top:-1px;
+      right:-2px;
+      width:8px;
+      height:8px;
+      border-radius:999px;
+      box-shadow:0 0 0 2px #ffffff;
+    }
+    .hdr-act-dot.is-investor {background:#007C7C}
+    .hdr-act-dot.is-plus {background:linear-gradient(135deg,#6D3BFF 0%,#E0005E 100%)}
+    .hdr-login-pop {width:268px;max-width:calc(100vw - 24px)}
+
+    /* Mobil profil tugmasi */
     .hdr-profile-btn {
       display:inline-flex;align-items:center;gap:9px;height:44px;padding:4px 11px 4px 6px;
       border-radius:999px;background:transparent;border:0;text-align:left;
@@ -317,9 +396,6 @@
     .hdr-profile-btn.is-plus:hover,.hdr-profile-btn.is-plus[aria-expanded=true] {background:#F4F1FF}
     .hdr-profile-btn.is-investor:hover,.hdr-profile-btn.is-investor[aria-expanded=true] {background:#EDF8F6}
     .hdr-profile-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
-    .hdr-profile-btn .hdr-profile-chev {width:14px;height:14px;color:#64748B;flex:none;transition:transform .18s ease,color .16s ease}
-    .hdr-profile-btn:hover .hdr-profile-chev,.hdr-profile-btn[aria-expanded=true] .hdr-profile-chev {color:#0F172A}
-    .hdr-profile-btn[aria-expanded=true] .hdr-profile-chev {transform:rotate(180deg)}
     .hdr-profile-btn.is-mobile {height:36px;padding:3px 6px;gap:5px}
     @media (max-width:344px) {
       .hdr-util-mob {padding-inline:9px;gap:6px}
@@ -330,7 +406,7 @@
       .hdr-util-row .hdr-lang-btn {padding-inline:7px}
       .ny-strip .hdr-util-row>button>span:last-child {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
     }
-    @media (forced-colors:active){.hdr-lang-btn,.hdr-profile-btn {border:1px solid ButtonText}}
+    @media (forced-colors:active){.hdr-lang-btn,.hdr-profile-btn,.hdr-act-btn {border:1px solid ButtonText}}
     .hdr-cat-row {height:48px}
     .hdr-cat-btn {height:36px;padding:0 12px;font-size:14.5px;line-height:1.2}
     .hdr-cat-row > .hdr-cat-btn:first-child:not(.ny-sale) {padding-left:0}
@@ -1620,7 +1696,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.53</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.54</span>
       </div>
 
       <div class="demo-controls">
@@ -1988,6 +2064,15 @@
       'Savatcha': 'Корзина',
       'Havaskor': 'Любитель',
       'Kabinet': 'Кабинет',
+      'Kirish': 'Войти',
+      'Chiqish': 'Выйти',
+      'Akkauntga kirish': 'Войти в аккаунт',
+      'Akkauntdan chiqish': 'Выйти из аккаунта',
+      'Akkauntdan chiqildi': 'Вы вышли из аккаунта',
+      'Xush kelibsiz, Jasur!': 'Добро пожаловать, Jasur!',
+      'Buyurtmalar va bonuslarni boshqarish uchun kiring': 'Войдите, чтобы управлять заказами и бонусами',
+      'Telefon raqami': 'Номер телефона',
+      'Davom etish': 'Продолжить',
       'Asaxiy Invest · 2% keshbek faol': 'Asaxiy Invest · Кэшбэк 2% активен',
       'Oddiy foydalanuvchi': 'Обычный покупатель',
       'Asaxiy Invest kabineti': 'Кабинет Asaxiy Invest',
@@ -4000,6 +4085,8 @@
       mobileCatalogCatId: null,
       cityPopoverOpen: false,
       profileMenuOpen: false,
+      isLoggedIn: true,
+      userName: 'Jasur',
       activeThumb: 0,
       selectedColor: { iphone: 'burgundy', pad7: 'gray', macbook: 'midnight' },
       selectedStorage: { iphone: '256', pad7: '256', macbook: '256' },
@@ -5081,75 +5168,96 @@
               </div>
             ` : ''}
 
-            <!-- O‘ng: Desktop’da 4 tugma, Mobil’da toza Taqqoslash + Profil (qolganlari pastki Tab Bar’da) -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- O‘ng: Desktop’da 4 ta teng oraliqli tugma, Mobil’da Taqqoslash + Profil -->
+            <div class="${!isMobile ? 'hdr-actions' : 'flex items-center gap-1.5 shrink-0'}">
               ${!isMobile ? `
-                <button onclick="openComparePage()" aria-label="Taqqoslash" aria-current="${state.page==='compare'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF] font-semibold' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF] font-medium'} flex flex-col items-center gap-1 text-xs transition-colors">
-                  ${ico('scale', 'w-[22px] h-[22px]')}
-                  <span>Taqqoslash</span>
-                  ${compareCount > 0 ? `<span class="absolute top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#006BFF] text-white text-[10px] font-bold flex items-center justify-center">${compareCount}</span>` : ''}
+                <button type="button" onclick="openComparePage()" aria-label="Taqqoslash" aria-current="${state.page==='compare'?'page':'false'}" class="hdr-act-btn ${state.page === 'compare' ? 'is-active' : ''}">
+                  <span class="hdr-act-ico">
+                    ${ico('scale', 'w-[22px] h-[22px]')}
+                    ${compareCount > 0 ? `<span class="hdr-act-badge">${compareCount}</span>` : ''}
+                  </span>
+                  <span class="hdr-act-label">Taqqoslash</span>
                 </button>
-                <button onclick="openWishlistPage()" aria-label="Sevimlilar" aria-current="${state.page==='wishlist'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'wishlist' ? 'wish-nav-active font-semibold' : 'hover:bg-[#F5F7FA] text-[#475569] wish-hover font-medium'} flex flex-col items-center gap-1 text-xs transition-colors">
-                  ${ico('heart', 'w-[22px] h-[22px]', state.page === 'wishlist' ? 'currentColor' : 'none')}
-                  <span>Sevimlilar</span>
-                  ${wishCount > 0 ? `<span class="absolute top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full wish-badge text-[10px] font-bold flex items-center justify-center">${wishCount}</span>` : ''}
+                <button type="button" onclick="openWishlistPage()" aria-label="Sevimlilar" aria-current="${state.page==='wishlist'?'page':'false'}" class="hdr-act-btn is-wish ${state.page === 'wishlist' ? 'is-active' : ''}">
+                  <span class="hdr-act-ico">
+                    ${ico('heart', 'w-[22px] h-[22px]', state.page === 'wishlist' ? 'currentColor' : 'none')}
+                    ${wishCount > 0 ? `<span class="hdr-act-badge is-wish">${wishCount}</span>` : ''}
+                  </span>
+                  <span class="hdr-act-label">Sevimlilar</span>
                 </button>
-                <button onclick="openCartPage()" aria-label="Savatcha" aria-current="${state.page==='cart'?'page':'false'}" class="relative px-3 py-1.5 rounded-xl ${state.page === 'cart' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'hover:bg-[#F5F7FA] text-[#475569] hover:text-[#006BFF]'} flex flex-col items-center gap-1 text-xs font-semibold transition-colors">
-                  ${ico('cart', 'w-[22px] h-[22px]', 'none', state.page==='cart')}
-                  <span>Savatcha</span>
-                  ${cartCount > 0 ? `<span class="absolute top-0.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#006BFF] text-white text-[10px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
+                <button type="button" onclick="openCartPage()" aria-label="Savatcha" aria-current="${state.page==='cart'?'page':'false'}" class="hdr-act-btn ${state.page === 'cart' ? 'is-active' : ''}">
+                  <span class="hdr-act-ico">
+                    ${ico('cart', 'w-[22px] h-[22px]', 'none', state.page==='cart')}
+                    ${cartCount > 0 ? `<span class="hdr-act-badge">${cartCount}</span>` : ''}
+                  </span>
+                  <span class="hdr-act-label">Savatcha</span>
                 </button>
               ` : `
-                <button onclick="openComparePage()" aria-label="Taqqoslash" aria-current="${state.page==='compare'?'page':'false'}" class="relative w-9 h-9 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'bg-[#F2F5F9] text-[#475569]'} flex items-center justify-center transition-colors">
+                <button type="button" onclick="openComparePage()" aria-label="Taqqoslash" aria-current="${state.page==='compare'?'page':'false'}" class="relative w-9 h-9 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'bg-[#F2F5F9] text-[#475569]'} flex items-center justify-center transition-colors">
                   ${ico('scale', 'w-[18px] h-[18px]')}
                   ${compareCount > 0 ? `<span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center">${compareCount}</span>` : ''}
                 </button>
               `}
 
-              <!-- Profil tugmasi + Dropdown menyu -->
-              <div class="relative">
-                <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="Profil" aria-expanded="${state.profileMenuOpen}" class="hdr-profile-btn ${isMobile ? 'is-mobile' : ''} ${isInvestor ? 'is-investor' : hasPlus() ? 'is-plus' : ''}">
-                  <span class="${hasPlus()?'pl-avatar':''} ${isMobile ? 'w-7 h-7 text-xs' : 'w-8 h-8 text-sm'} rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white font-bold flex items-center justify-center shrink-0">J</span>
-                  ${!isMobile ? `
-                    <div class="text-left leading-tight">
-                      <div class="text-[13px] font-bold text-[#0F172A] flex items-center gap-1">
-                        <span>Jasur</span>
-                        ${isInvestor ? HAVASKOR_MEDALLION(14) : ''}
-                      </div>
-                      <div class="text-[11px] font-semibold ${isInvestor ? 'text-[#007C7C]' : hasPlus() ? 'pl-accent' : 'text-[#64748B]'}">${isInvestor ? 'Havaskor' : hasPlus() ? 'Plus' : 'Kabinet'}</div>
-                    </div>
-                    ${ico('chevronDown', 'hdr-profile-chev')}
-                  ` : (isInvestor ? HAVASKOR_MEDALLION(14) : '')}
-                </button>
+              <!-- Profil / Kirish tugmasi + Dropdown menyu -->
+              <div class="${!isMobile ? 'hdr-act-slot' : 'relative'}">
+                ${!isMobile ? `
+                  <button type="button" onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="${state.isLoggedIn ? state.userName : pl('Kirish','Войти')}" aria-expanded="${state.profileMenuOpen}" class="hdr-act-btn ${state.isLoggedIn ? (isInvestor ? 'is-investor' : hasPlus() ? 'is-plus' : '') : ''}">
+                    <span class="hdr-act-ico">
+                      ${ico('user', 'w-[22px] h-[22px]')}
+                      ${state.isLoggedIn && (isInvestor || hasPlus()) ? `<span class="hdr-act-dot ${isInvestor ? 'is-investor' : 'is-plus'}" aria-hidden="true"></span>` : ''}
+                    </span>
+                    <span class="hdr-act-label">${state.isLoggedIn ? state.userName : pl('Kirish','Войти')}</span>
+                  </button>
+                ` : `
+                  <button type="button" onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="${state.isLoggedIn ? state.userName : pl('Kirish','Войти')}" aria-expanded="${state.profileMenuOpen}" class="hdr-profile-btn is-mobile ${state.isLoggedIn ? (isInvestor ? 'is-investor' : hasPlus() ? 'is-plus' : '') : ''}">
+                    ${state.isLoggedIn
+                      ? `<span class="${hasPlus()?'pl-avatar':''} w-7 h-7 text-xs rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white font-bold flex items-center justify-center shrink-0">${state.userName.charAt(0)}</span>${isInvestor ? HAVASKOR_MEDALLION(14) : ''}`
+                      : `<span class="w-8 h-8 rounded-xl bg-[#F2F5F9] text-[#475569] flex items-center justify-center shrink-0">${ico('user', 'w-[18px] h-[18px]')}</span>`}
+                  </button>
+                `}
 
-                ${state.profileMenuOpen ? `
+                ${state.profileMenuOpen ? (state.isLoggedIn ? `
                   <div onclick="event.stopPropagation()" class="profile-actions lb-enter absolute right-0 top-[calc(100%+8px)] z-50 w-60 bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-2">
                     <div class="px-3 py-2.5 rounded-xl ${isInvestor ? 'tn-teal' : 'tn-neutral'} mb-1.5">
                       <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
-                        <span>Jasur</span>
+                        <span>${state.userName}</span>
                         ${isInvestor ? HAVASKOR_MEDALLION(15) : ''}
                       </div>
                       <div class="text-[11px] ${isInvestor ? 'text-[#007C7C] font-semibold' : 'text-[#64748B]'} mt-0.5">${isInvestor ? pl('Investor · Havaskor','Инвестор · Любитель') : (state.restockPhone || '+998 90 123 45 67')}</div>
                     </div>
-                    <button onclick="openPlus()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
+                    <button type="button" onclick="openPlus()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${plusBadge(19, true)}<span>Asaxiy Plus</span>
                       <span class="pl-status-tag ${isInvestor ? 'text-[#007C7C]' : 'pl-accent'}">${isInvestor ? pl('Bepul','Бесплатно') : hasPlus() ? pl('Faol','Активен') : pl('Ulanish','Подключить')}</span>
                     </button>
-                    <button onclick="openInvestModal(); state.profileMenuOpen=false;" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
+                    <button type="button" onclick="openInvestModal(); state.profileMenuOpen=false;" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('gem', 'w-4 h-4 text-[#007C7C]')}<span>Asaxiy Invest kabineti</span>
                     </button>
-                    <button onclick="showToast('Mening buyurtmalarim va trek'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
+                    <button type="button" onclick="showToast('Mening buyurtmalarim va trek'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('package', 'w-4 h-4 text-[#64748B]')}<span>Buyurtmalarim (Trek)</span>
                     </button>
-                    <button class="view-account" onclick="showPersonal(true)">${ico('history','w-5 h-5')}${viewedLabel()}</button>
-                    <button onclick="openShelf()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
+                    <button type="button" class="view-account" onclick="showPersonal(true)">${ico('history','w-5 h-5')}${viewedLabel()}</button>
+                    <button type="button" onclick="openShelf()" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('library', 'w-4 h-4 text-[#64748B]')}<span>Kutubxonam</span>
                     </button>
-                    <button onclick="showToast('Muddatli to‘lov jadvali va to‘lovlar'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
+                    <button type="button" onclick="showToast('Muddatli to‘lov jadvali va to‘lovlar'); state.profileMenuOpen=false; renderApp();" class="w-full px-3 py-2 rounded-xl hover:bg-[#F5F7FA] text-xs font-medium text-[#0F172A] flex items-center gap-2.5 transition-colors">
                       ${ico('receipt', 'w-5 h-5')}<span>To‘lovlarim</span>
                     </button>
+                    <div class="my-1.5 border-t border-[#EEF2F6]"></div>
+                    <button type="button" onclick="logoutAccount()" class="w-full px-3 py-2 rounded-xl hover:bg-[#FFF0F6] text-xs font-medium text-[#64748B] hover:text-[#E0005E] flex items-center gap-2.5 transition-colors">
+                      ${ico('arrowRight', 'w-4 h-4')}<span>${pl('Chiqish','Выйти')}</span>
+                    </button>
                   </div>
-                ` : ''}
+                ` : `
+                  <div onclick="event.stopPropagation()" class="hdr-login-pop lb-enter absolute right-0 top-[calc(100%+8px)] z-50 bg-white rounded-2xl border border-[#E4E8EF] shadow-2xl p-4">
+                    <div class="text-sm font-bold text-[#0F172A]">${pl('Akkauntga kirish','Войти в аккаунт')}</div>
+                    <p class="text-[11.5px] text-[#64748B] mt-1 leading-relaxed">${pl('Buyurtmalar va bonuslarni boshqarish uchun kiring','Войдите, чтобы управлять заказами и бонусами')}</p>
+                    <form onsubmit="event.preventDefault(); loginAccount();" class="mt-3 space-y-2.5">
+                      <input type="tel" value="${state.restockPhone || '+998 90 123 45 67'}" aria-label="${pl('Telefon raqami','Номер телефона')}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-xs font-medium text-[#0F172A]" />
+                      <button type="submit" class="w-full h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-xs font-bold transition-colors">${pl('Kirish','Войти')}</button>
+                    </form>
+                  </div>
+                `) : ''}
               </div>
             </div>
           </div>
@@ -9460,6 +9568,7 @@
     function switchUserMode(mode) {
       if(mode==='investor' && state.userMode==='plus') membership.renewal=false;
       state.userMode = mode;
+      if (mode === 'investor' || mode === 'plus') state.isLoggedIn = true;
       state.rewardPopoverOpen = false;
       state.investRatePopoverOpen = false;
       state.sharePopoverOpen = false;
@@ -10022,6 +10131,20 @@
       state.cityPopoverOpen = false;
       state.sharePopoverOpen = false;
       renderApp();
+    }
+
+    function logoutAccount() {
+      state.isLoggedIn = false;
+      state.profileMenuOpen = false;
+      renderApp();
+      showToast('Akkauntdan chiqildi');
+    }
+
+    function loginAccount() {
+      state.isLoggedIn = true;
+      state.profileMenuOpen = false;
+      renderApp();
+      showToast('Xush kelibsiz, Jasur!');
     }
 
     function handleHeaderCategory(id) {

@@ -1234,12 +1234,10 @@
       background: #F8FAFC;
       border-radius: 20px;
       border: 2px solid transparent;
-      padding: 20px 18px 16px;
+      padding: 20px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      text-align: center;
+      justify-content: center;
       transition: background-color .16s ease, border-color .16s ease, transform .14s ease, box-shadow .16s ease;
     }
     .lb-desk-grid-card:hover { background: #F1F5FA; transform: translateY(-2px); }
@@ -1621,7 +1619,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.51</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.52</span>
       </div>
 
       <div class="demo-controls">
@@ -11146,11 +11144,10 @@
               ${Array.from({ length: count }, (_, idx) => {
                 const cap = state.lang === 'ru' ? translateTextToRu(labels[idx] || 'Ko‘rinish') : (labels[idx] || 'Ko‘rinish');
                 return `
-                <button type="button" onclick="lightboxSelectThumb(${idx})" aria-current="${state.activeThumb === idx ? 'true' : 'false'}" class="lb-mob-grid-card ${state.activeThumb === idx ? 'is-active' : ''}">
+                <button type="button" onclick="lightboxSelectThumb(${idx})" aria-label="${idx + 1} / ${count}: ${cap}" aria-current="${state.activeThumb === idx ? 'true' : 'false'}" class="lb-mob-grid-card ${state.activeThumb === idx ? 'is-active' : ''}">
                   <div class="lb-mob-grid-img">
                     ${renderProductSVG(state.productKey, idx, true)}
                   </div>
-                  <span class="lb-mob-grid-cap">${idx + 1}. ${cap}</span>
                 </button>`;
               }).join('')}
             </div>
@@ -11160,11 +11157,10 @@
               ${Array.from({ length: count }, (_, idx) => {
                 const cap = state.lang === 'ru' ? translateTextToRu(labels[idx] || 'Ko‘rinish') : (labels[idx] || 'Ko‘rinish');
                 return `
-                <button type="button" onclick="lightboxSelectThumb(${idx})" aria-current="${state.activeThumb === idx ? 'true' : 'false'}" class="lb-desk-grid-card ${state.activeThumb === idx ? 'is-active' : ''}">
+                <button type="button" onclick="lightboxSelectThumb(${idx})" aria-label="${idx + 1} / ${count}: ${cap}" aria-current="${state.activeThumb === idx ? 'true' : 'false'}" class="lb-desk-grid-card ${state.activeThumb === idx ? 'is-active' : ''}">
                   <div class="lb-desk-grid-img">
                     ${renderProductSVG(state.productKey, idx, true)}
                   </div>
-                  <span class="lb-desk-grid-cap">${idx + 1}. ${cap}</span>
                 </button>`;
               }).join('')}
             </div>

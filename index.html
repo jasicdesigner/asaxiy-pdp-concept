@@ -1411,7 +1411,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.48</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.49</span>
       </div>
 
       <div class="demo-controls">
@@ -1705,6 +1705,7 @@
         default: ['images/book-hayot-0.webp'],
       },
     };
+
 
     const BUNDLE_IMAGES = {
       'b-ip-1': 'images/bundle-ip-1.jpg',
@@ -3069,6 +3070,125 @@
       },
     };
 
+    // 24 ta yangi asaxiy.uz mahsulotini yagona 3-ustunli flagman PDP tizimiga to‘liq ro‘yxatdan o‘tkazish
+    (() => {
+      const extraList = window.ASAXIY_EXTRA_CATALOG || [];
+      const brandEmblems = {
+        Apple: '', Samsung: 'S', Google: 'G', Honor: 'H', DELL: 'D', TCL: 'TCL', Artel: 'A',
+        Sony: 'S', Dyson: 'D', "De'Longhi": 'DL', Gree: 'G', Xiaomi: 'mi',
+        'Asaxiy Books': 'AB', 'Gutenberg nashriyoti': 'GN',
+      };
+      const catLabels = {
+        smartphones: 'Smartfonlar', tablets: 'Planshetlar', laptops: 'Noutbuklar',
+        tv: 'Televizorlar', appliances: 'Maishiy texnika', books: 'Kitoblar', accessories: 'Aksessuarlar',
+      };
+      extraList.forEach(it => {
+        it.pdpKey = it.id;
+        const isBook = it.category === 'books';
+        const isBookSet = !!it.isBookSet;
+        const brandName = it.brand || (isBook ? 'Asaxiy Books' : 'Asaxiy');
+        const emblem = brandEmblems[brandName] || brandName.slice(0, 2).toUpperCase();
+        const specs = Array.isArray(it.specs) && it.specs.length ? it.specs : [['Kafolat muddati', '1 yil']];
+        const cleanBaseTitle = it.title.replace(/\s*\((Lotin alifbosida|Kirill alifbosida)\)\s*/i, '').trim();
+        const rawModel = cleanBaseTitle
+          .replace(/^(Smartfon|Planshet|Noutbuk|Televizor|Kir yuvish mashinasi|Changyutgich|Konditsioner|O‘yin pristavkasi|Smart-braslet)\s+/i, '')
+          .replace(new RegExp(`^${brandName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+`, 'i'), '')
+          .replace(/,?\s*(smartfoni|televizori|qahva mashinasi|quloqchini|aqilli soati|planshet)(\s*,.*)?$/i, '')
+          .trim();
+        const shortModel = rawModel.length > 36 ? rawModel.slice(0, 36).replace(/\s+\S*$/, '') : rawModel;
+        const colonIdx = it.title.indexOf(':');
+        const authorName = isBookSet
+          ? 'Asaxiy Books to‘plami'
+          : (colonIdx > 2 && colonIdx < 42 ? it.title.slice(0, colonIdx).trim() : 'Asaxiy Books');
+        const publisherSpec = specs.find(([k]) => /nashriyot/i.test(k));
+        const publisherName = publisherSpec ? publisherSpec[1] : brandName;
+        const warrantySpec = specs.find(([k]) => /kafolat/i.test(k));
+        const warrantyShort = warrantySpec ? warrantySpec[1] : '1 yil';
+
+        PRODUCT_IMAGES[it.id] = { default: it.images };
+        GALLERY_LABELS[it.id] = it.images.map((_, n) =>
+          n === 0 ? 'Asosiy ko‘rinish' : n === 1 ? 'Qo‘shimcha ko‘rinish' : 'Yaqindan tafsilotlar'
+        );
+
+        const baseEntry = {
+          id: it.id,
+          isExtraCatalog: true,
+          catalogCategory: it.category,
+          isBookSet,
+          category: isBook ? 'book' : 'electronics',
+          breadcrumbs: ['Bosh sahifa', catLabels[it.category] || 'Katalog', brandName, shortModel],
+          baseTitle: it.bookFormats && !isBookSet ? cleanBaseTitle : it.title,
+          modelName: shortModel,
+          authorName,
+          publisherName,
+          warrantyShort,
+          artikul: it.artikul || it.id.toUpperCase(),
+          stockText: 'Sotuvda bor',
+          deliveryTime: '24 soat ichida',
+          badge: it.badge || (it.oldPrice ? { type: 'discount' } : null),
+          keySpecs: specs.slice(0, 6).map(([label, value]) => ({ label, value })),
+          fullSpecs: [['Ishlab chiqaruvchi', brandName], ...specs.filter(([k]) => k.toLowerCase() !== 'ishlab chiqaruvchi')],
+          description: it.description || `${it.title} — Asaxiy.uz rasmiy kafolati bilan.`,
+          brand: {
+            name: brandName,
+            emblem,
+            subtitle: isBook ? 'Asaxiy Books rasmiy nashrlari' : 'Rasmiy brend mahsulotlari',
+          },
+          bundle: isBook && !isBookSet
+            ? [{ id: 'b-bk-2', meta: 'Asaxiy Books · Aksessuar', name: 'Asaxiy Books magnitli xatcho‘p to‘plami', price: 24000 }]
+            : [],
+          votes: Math.max(8, Math.round((it.reviews || 20) * 0.6)),
+          reviews: [
+            {
+              author: isBook ? 'Madina K.' : 'Jamshidbek',
+              date: '14-dekabr, 2026',
+              rating: 5,
+              verified: true,
+              text: isBookSet
+                ? 'To‘plamdagi barcha kitoblar sifatli nashrda va chiroyli qadoqlangan holda tez yetib keldi.'
+                : isBook
+                  ? 'Tarjimasi ravon, qog‘oz sifati a’lo. Asaxiy yetkazib berishi doimgidek tez.'
+                  : 'Original mahsulot, rasmiy kafolat bilan keldi. Sifati va ishlashidan to‘liq mamnunman.',
+            },
+          ],
+          questions: [
+            {
+              author: 'Bekzod',
+              date: '10-dekabr, 2026',
+              q: isBook ? 'O‘zbekiston viloyatlariga ham yetkazib berasizlarmi?' : 'Rasmiy kafolat va bo‘lib to‘lash mavjudmi?',
+              a: isBook
+                ? 'Ha, Toshkent shahrida 24 soat ichida, viloyatlarga esa 3–5 ish kuni ichida yetkazib beramiz.'
+                : `Ha, mahsulotga ${warrantyShort} rasmiy kafolat beriladi hamda Asaxiy Nasiya va Uzum Nasiya orqali 3–12 oyga bo‘lib to‘lash mavjud.`,
+            },
+          ],
+        };
+
+        if (isBook) {
+          if (it.bookFormats && !isBookSet) {
+            baseEntry.singleVariant = false;
+            baseEntry.formats = [
+              { id: 'hardcover', label: 'Qog‘oz',   icon: 'book',       sub: `${publisherName}`,        price: it.price, oldPrice: it.oldPrice, digital: false },
+              { id: 'audio',     label: 'Audio',    icon: 'headphones', sub: 'Asaxiy Books ilovasida',  price: Math.max(25000, round100(it.price * 0.55)), oldPrice: null, digital: true },
+              { id: 'ebook',     label: 'Elektron', icon: 'smartphone', sub: 'Darhol o‘qish · App',     price: Math.max(19000, round100(it.price * 0.42)), oldPrice: null, digital: true },
+            ];
+            baseEntry.editions = PRODUCTS.book.editions;
+          } else {
+            baseEntry.singleVariant = true;
+            baseEntry.formats = [
+              { id: 'hardcover', label: 'Kitob to‘plami', icon: 'book', sub: publisherName, price: it.price, oldPrice: it.oldPrice, digital: false },
+            ];
+            baseEntry.editions = [];
+          }
+        } else {
+          baseEntry.singleVariant = true;
+          baseEntry.colors = [{ id: 'default', name: 'Asosiy', hex: '#1E293B' }];
+          baseEntry.storages = [{ id: 'std', label: 'Standart', price: it.price, oldPrice: it.oldPrice }];
+        }
+
+        PRODUCTS[it.id] = baseEntry;
+      });
+    })();
+
     // -------------------------------------------------------------------------
     // 2.1. HEADER MENYULARI, YETKAZIB BERISH HUDUDLARI VA MEGA-KATALOG
     // -------------------------------------------------------------------------
@@ -3162,6 +3282,7 @@
         'silver-512':    { artikul: 'T104841', stock: 'Vaqtincha sotuvda yo‘q' },
       },
     };
+
 
     const HEADER_CATEGORIES = [
       { id: 'super',     label: 'Super narx',            iconUrl: 'images/super_icon.svg', action: () => switchProduct('iphone') },
@@ -3758,6 +3879,9 @@
     }
 
     function getBookEdition(prod = PRODUCTS.book) {
+      if (prod && Array.isArray(prod.editions) && prod.editions.length === 0) {
+        return { id: 'std', label: 'O‘zbekcha', shortLabel: 'O‘zb', deltaPaper: 0, deltaDigital: 0 };
+      }
       const editions = (prod && prod.editions) || PRODUCTS.book.editions;
       const isAudio = state.selectedFormat === 'audio';
       let ed = editions.find(e => e.id === state.selectedBookEdition) || editions[0];
@@ -3851,6 +3975,9 @@
         const st = state.selectedStorage.macbook || '256';
         return `https://asaxiy.uz/product/noutbuk-apple-macbook-air-13-m4-16-${st}gb-${col}`;
       }
+      if (prod.isExtraCatalog) {
+        return `https://asaxiy.uz/product/${prod.id.replace(/^cat-/, '')}`;
+      }
       return `https://asaxiy.uz/product/nikolas-sparks-hayot-qadri`;
     }
 
@@ -3870,12 +3997,12 @@
           cashback,
           isDigital: false,
           variantKey: `${prod.id}-${col.id}-${st.id}`,
-          variantLabel: `${col.name}, ${st.label}`,
+          variantLabel: prod.singleVariant ? prod.brand.name : `${col.name}, ${st.label}`,
         };
       } else {
         const fmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
         const ed = getBookEdition(prod);
-        const delta = fmt.digital ? (ed.deltaDigital || 0) : (ed.deltaPaper || 0);
+        const delta = prod.singleVariant ? 0 : (fmt.digital ? (ed.deltaDigital || 0) : (ed.deltaPaper || 0));
         const price = fmt.price + delta;
         const oldPrice = fmt.oldPrice ? fmt.oldPrice + delta : null;
         const discountPct = oldPrice ? Math.round((1 - price / oldPrice) * 100) : 0;
@@ -3888,7 +4015,7 @@
           cashback,
           isDigital: !!fmt.digital,
           variantKey: `${prod.id}-${fmt.id}-${ed.id}`,
-          variantLabel: `${fmt.label}, ${edDisplay}`,
+          variantLabel: prod.singleVariant ? fmt.label : `${fmt.label}, ${edDisplay}`,
         };
       }
     }
@@ -3899,6 +4026,15 @@
 
     function getTitleFor(productKey) {
       const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
+      if (prod.isExtraCatalog) {
+        if (prod.category === 'book' && !prod.singleVariant) {
+          const fmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
+          const ed = getBookEdition(prod);
+          const edShort = fmt.id === 'audio' ? (ed.audioLabel || ed.shortLabel) : ed.shortLabel;
+          return `${prod.baseTitle} (${fmt.label} · ${edShort})`;
+        }
+        return prod.baseTitle;
+      }
       if (prod.id === 'iphone') {
         const col = prod.colors.find(c => c.id === state.selectedColor.iphone) || prod.colors[0];
         const st = prod.storages.find(s => s.id === state.selectedStorage.iphone) || prod.storages[0];
@@ -3993,6 +4129,29 @@
           author: '—',
           pages: '—',
           cover: '—',
+        };
+      }
+      if (prod.isExtraCatalog) {
+        const findSpec = re => {
+          const hit = prod.fullSpecs.find(([k]) => re.test(k));
+          return hit ? hit[1] : '—';
+        };
+        return {
+          brand: prod.brand.name,
+          screen: findSpec(/ekran|diagonal|displey/i),
+          refresh: findSpec(/chastota|yangilanish|gts|hz/i),
+          cpu: findSpec(/protsessor|chip/i),
+          memory: findSpec(/xotira|ram|ssd|rom/i),
+          battery: findSpec(/batareya|akkumulyator|quvvat/i),
+          charging: findSpec(/quvvatlash|zaryad/i),
+          mainCam: findSpec(/bosh kamera|asosiy kamera/i),
+          frontCam: findSpec(/old kamera|frontal/i),
+          connectivity: findSpec(/sim|wi-?fi|bluetooth|aloqa/i),
+          body: findSpec(/og‘irlik|o‘lcham|korpus|material/i),
+          warranty: findSpec(/kafolat/i) !== '—' ? findSpec(/kafolat/i) : (prod.warrantyShort || '1 yil'),
+          author: prod.authorName || '—',
+          pages: findSpec(/betlar|sahifa/i),
+          cover: findSpec(/muqova/i),
         };
       }
       return {
@@ -4844,7 +5003,7 @@
             : '';
 
       const newBadgeHtml = prod.category === 'book'
-        ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full tn-teal text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>Asaxiy Books nashri</span></span>`
+        ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full tn-teal text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>${prod.isBookSet ? pl('Kitob to‘plami', 'Набор книг') : 'Asaxiy Books nashri'}</span></span>`
         : '';
 
       const thumbsHtml = Array.from({ length: count }, (_, idx) => `
@@ -4881,7 +5040,7 @@
                     <span class="${isMobile ? 'w-6 h-6' : 'w-[26px] h-[26px]'} rounded-full bg-[#00A878] text-white flex items-center justify-center shrink-0">
                       ${ico('shieldCheck', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
                     </span>
-                    <span class="text-[#334155] font-medium whitespace-nowrap">Kafolat <b class="font-extrabold text-[#0F172A]">1 yil</b></span>
+                    <span class="text-[#334155] font-medium whitespace-nowrap">Kafolat <b class="font-extrabold text-[#0F172A]">${prod.warrantyShort || '1 yil'}</b></span>
                   </div>
 
                   <!-- Pastki o‘ng: Video sharh -->
@@ -4889,7 +5048,7 @@
                     ${ico('play', 'w-3.5 h-3.5')}
                     <span>Video sharh</span>
                   </button>
-                ` : `
+                ` : !prod.isBookSet ? `
                   <!-- Kitob uchun pastki o‘rta: Parcha o‘qish va Audio parcha -->
                   <div class="absolute ${isMobile ? 'bottom-3' : 'bottom-4'} left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
                     <button onclick="event.stopPropagation(); openModal('excerpt-modal');" class="h-9 px-3.5 rounded-full bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
@@ -4901,7 +5060,7 @@
                       <span>Audio parcha</span>
                     </button>
                   </div>
-                `}
+                ` : ''}
               </div>
 
               <!-- Kitob audio parcha pleyeri -->
@@ -5021,6 +5180,7 @@
     }
 
     function renderVariantSelectorBlock(prod) {
+      if (prod.singleVariant) return '';
       return prod.category === 'electronics' ? `
         <div class="space-y-4">
           <div>
@@ -5093,6 +5253,9 @@
     }
 
     function renderQuickMetaBlock(prod, skuInfo, deliv) {
+      const extraMetaRows = prod.singleVariant && Array.isArray(prod.keySpecs)
+        ? prod.keySpecs.filter(s => !/^(brend|model|muallif|nashriyot|ishlab chiqaruvchi)$/i.test(s.label)).slice(0, 5)
+        : [];
       return `
         <div class="space-y-3 text-sm">
           ${prod.category === 'electronics' ? `
@@ -5104,20 +5267,27 @@
             <div class="flex items-baseline">
               <span class="text-[#64748B] shrink-0">Model:</span>
               <span class="dot-leader"></span>
-              <span class="font-bold text-[#0F172A]">${prod.modelName}</span>
+              <span class="font-bold text-[#0F172A] text-right">${prod.modelName}</span>
             </div>
           ` : `
             <div class="flex items-baseline">
-              <span class="text-[#64748B] shrink-0">Muallif:</span>
+              <span class="text-[#64748B] shrink-0">${prod.isBookSet ? pl('To‘plam:', 'Набор:') : 'Muallif:'}</span>
               <span class="dot-leader"></span>
-              <button onclick="showToast('${prod.authorName} kitoblari')" class="font-bold text-[#006BFF] hover:underline">${prod.authorName}</button>
+              <button onclick="showToast('${prod.authorName} kitoblari')" class="font-bold text-[#006BFF] hover:underline text-right">${prod.authorName}</button>
             </div>
             <div class="flex items-baseline">
               <span class="text-[#64748B] shrink-0">Nashriyot:</span>
               <span class="dot-leader"></span>
-              <span class="font-bold text-[#0F172A]">${prod.publisherName}</span>
+              <span class="font-bold text-[#0F172A] text-right">${prod.publisherName}</span>
             </div>
           `}
+          ${extraMetaRows.map(s => `
+            <div class="flex items-baseline gap-1">
+              <span class="text-[#64748B] shrink-0">${s.label}:</span>
+              <span class="dot-leader"></span>
+              <span class="font-semibold text-[#0F172A] text-right truncate max-w-[58%]" title="${s.value}">${s.value}</span>
+            </div>
+          `).join('')}
         </div>
         <div class="mt-4 pt-3.5 border-t border-[#F1F5F9] flex items-center">
           <button onclick="jumpToFullSpecs()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#006BFF] hover:text-[#0052CC] transition-colors group">
@@ -5153,9 +5323,11 @@
 
     function renderMobileVariantCard() {
       const prod = PRODUCTS[state.productKey];
+      const html = renderVariantSelectorBlock(prod);
+      if (!html) return '';
       return `
         <div class="surface-card rounded-2xl p-4">
-          ${renderVariantSelectorBlock(prod)}
+          ${html}
         </div>`;
     }
 
@@ -5191,11 +5363,12 @@
               </div>
             </div>
 
-            <div>
-              ${renderVariantSelectorBlock(prod)}
-            </div>
+            ${(() => {
+              const vHtml = renderVariantSelectorBlock(prod);
+              return vHtml ? `<div>${vHtml}</div>` : '';
+            })()}
 
-            <div class="pt-4 border-t border-[#F1F5F9]">
+            <div class="${prod.singleVariant ? '' : 'pt-4 border-t border-[#F1F5F9]'}">
               ${renderQuickMetaBlock(prod, skuInfo, deliv)}
             </div>
           </div>
@@ -5656,6 +5829,7 @@
       }
 
       const bundleList = getProductBundles();
+      if (!bundleList.length) return '';
       const selectedExtras = bundleList.filter(b => state.bundleChecked[b.id]);
       const extraOriginal = selectedExtras.reduce((s, b) => s + b.price, 0);
       const extraDiscounted = selectedExtras.reduce((s, b) => s + Math.round(b.price * 0.9), 0);
@@ -6245,7 +6419,7 @@
     function renderComparePage() {
       const isMobile = isCompactMobile();
       const isInvestor = state.userMode === 'investor';
-      const allKeys = ['iphone', 'pad7', 'macbook', 'book'];
+      const allKeys = Object.keys(PRODUCTS);
       const comparedAll = allKeys.filter(k => state.compared.has(k));
 
       const elecKeys = comparedAll.filter(k => PRODUCTS[k].category === 'electronics');
@@ -6262,7 +6436,7 @@
           ? bookKeys
           : comparedAll;
 
-      const addableKeys = allKeys.filter(k => !state.compared.has(k));
+      const addableKeys = allKeys.filter(k => !state.compared.has(k)).slice(0, 5);
       const hasBook = visibleKeys.some(k => PRODUCTS[k].category === 'book');
       const hasElec = visibleKeys.some(k => PRODUCTS[k].category === 'electronics');
 
@@ -6821,7 +6995,7 @@
       const isInvestor = state.userMode === 'investor';
       const allKeys = [...productKeys,...compactItems.keys()];
       const wishedAll = allKeys.filter(k => state.wishlist.has(k));
-      const unwishedKeys = productKeys.filter(k => !state.wishlist.has(k));
+      const unwishedKeys = productKeys.filter(k => !state.wishlist.has(k)).slice(0, 6);
 
       // Jami qiymat va foyda statistikasi
       const totalPrice = wishedAll.reduce((s, k) => s + wishPricing(k).price, 0);
@@ -8444,7 +8618,7 @@
 
     // Only exact models can reuse the configurable product page.
     const compactItems = new Map(HOME_CATALOG.filter(i =>
-      i.category==='accessories' || Boolean(i.specs) || !i.title.includes(PRODUCTS[i.pdpKey].baseTitle)).map(i => [i.id,i]));
+      !PRODUCTS[i.id] && (i.category==='accessories' || !i.title.includes(PRODUCTS[i.pdpKey].baseTitle))).map(i => [i.id,i]));
     const wishCategory = k => compactItems.has(k)
       ? (plusBook(compactItems.get(k)) ? 'book' : 'electronics') : PRODUCTS[k].category;
     function wishPricing(k) {
@@ -8647,25 +8821,30 @@
     }
 
     function selection(k) {
-      return k==='book' ? [state.selectedFormat,state.selectedBookEdition] :
-        [state.selectedColor[k],state.selectedStorage[k]];
+      const p = PRODUCTS[k];
+      if (p?.category === 'book') return [state.selectedFormat, state.selectedBookEdition];
+      return [state.selectedColor[k] || p?.colors?.[0]?.id || 'default', state.selectedStorage[k] || p?.storages?.[0]?.id || 'std'];
     }
     function selectVariant(k, pair) {
       if (!Array.isArray(pair)) return;
       const p = PRODUCTS[k];
-      if (k==='book') {
-        if (p.formats.some(f=>f.id===pair[0])) state.selectedFormat=pair[0];
-        if (p.editions.some(e=>e.id===pair[1])) state.selectedBookEdition=pair[1];
+      if (!p) return;
+      if (p.category === 'book') {
+        if (p.formats?.some(f=>f.id===pair[0])) state.selectedFormat=pair[0];
+        if (p.editions?.some(e=>e.id===pair[1])) state.selectedBookEdition=pair[1];
       } else {
-        if (p.colors.some(c=>c.id===pair[0])) state.selectedColor[k]=pair[0];
-        if (p.storages.some(v=>v.id===pair[1])) state.selectedStorage[k]=pair[1];
+        if (p.colors?.some(c=>c.id===pair[0])) state.selectedColor[k]=pair[0];
+        if (p.storages?.some(v=>v.id===pair[1])) state.selectedStorage[k]=pair[1];
       }
     }
     const storeKey='asaxiy.pdp.v2.1';
     const productKeys=Object.keys(PRODUCTS);
-    const catalogVariants=new Map(HOME_CATALOG.filter(item=>!compactItems.has(item.id)).map(item=>[
-      item.id,item.pdpKey==='book'?'book-hardcover-uz-lat':[item.pdpKey,item.color,item.storage].join('-')
-    ]));
+    const catalogVariants=new Map(HOME_CATALOG.filter(item=>!compactItems.has(item.id)).map(item=>{
+      const prod=PRODUCTS[item.pdpKey];
+      if(prod?.category==='book')return [item.id,`${item.pdpKey}-hardcover-${prod.editions?.length?'uz-lat':'std'}`];
+      if(prod?.isExtraCatalog)return [item.id,`${item.pdpKey}-default-std`];
+      return [item.id,[item.pdpKey,item.color,item.storage].join('-')];
+    }));
     const cartIdentity=key=>catalogVariants.get(key)||key;
     const cartMatch=key=>state.cart.find(i=>cartIdentity(i.key)===cartIdentity(key));
 
@@ -9184,7 +9363,10 @@
         openSubPage('detail');
         return;
       }
-      if(item.pdpKey==='book') selectVariant('book',['hardcover','uz-lat']);
+      if (PRODUCTS[item.pdpKey]?.category === 'book') {
+        state.selectedFormat = 'hardcover';
+        state.selectedBookEdition = 'uz-lat';
+      }
       if (item.color && state.selectedColor[item.pdpKey] !== undefined) {
         state.selectedColor[item.pdpKey] = item.color;
       }

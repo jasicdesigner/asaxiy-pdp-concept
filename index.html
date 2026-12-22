@@ -1042,7 +1042,9 @@
     [data-thumb-nav] {background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(226,232,240,.85);padding-bottom:calc(6px + env(safe-area-inset-bottom))}
     [data-thumb-nav] button {position:relative;min-width:0;min-height:48px;font-size:10.5px;font-weight:600;border-radius:12px;transition:color .16s ease,transform .12s ease}
     [data-thumb-nav] button:active {transform:scale(.94)}
-    [data-thumb-nav] .mob-tab-ico {display:inline-flex;align-items:center;justify-content:center;width:46px;height:28px;border-radius:999px;transition:background-color .18s ease,color .18s ease}
+    [data-thumb-nav] .mob-tab-ico {position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:28px;border-radius:999px;transition:background-color .18s ease,color .18s ease}
+    [data-thumb-nav] .mob-tab-badge {position:absolute;top:-4px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;font-size:9.5px;font-weight:750;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+    [data-thumb-nav] .mob-tab-dot {position:absolute;top:2px;right:9px;width:8px;height:8px;border-radius:999px;background:#08C4B6;box-shadow:0 0 0 2px #fff;pointer-events:none}
     [data-thumb-nav] button[aria-current=page] {background:transparent;color:#006BFF}
     [data-thumb-nav] button[aria-current=page] .mob-tab-ico {background:#EAF3FF;color:#006BFF}
     [data-thumb-nav] button.wish-active[aria-current=page] {color:#E0005E}
@@ -1362,7 +1364,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.42</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.43</span>
       </div>
 
       <div class="demo-controls">
@@ -8222,23 +8224,23 @@
               <span>Katalog</span>
             </button>
             <button type="button" aria-current="${isCart?'page':'false'}" onclick="openCartPage()" class="flex flex-col items-center justify-center gap-0.5 py-0.5 ${isCart ? 'text-[#006BFF]' : 'text-[#64748B]'}">
-              <span class="mob-tab-ico relative">
+              <span class="mob-tab-ico">
                 ${ico('cart', 'w-[21px] h-[21px]', 'none', isCart)}
-                ${cartCount > 0 ? `<span class="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center ring-2 ring-white">${cartCount}</span>` : ''}
+                ${cartCount > 0 ? `<span class="mob-tab-badge bg-[#006BFF] text-white">${cartCount}</span>` : ''}
               </span>
               <span>Savatcha</span>
             </button>
             <button type="button" aria-current="${isWish?'page':'false'}" onclick="openWishlistPage()" class="flex flex-col items-center justify-center gap-0.5 py-0.5 ${isWish ? 'wish-active' : 'text-[#64748B]'}">
-              <span class="mob-tab-ico relative">
+              <span class="mob-tab-ico">
                 ${ico('heart', 'w-[21px] h-[21px]', isWish ? 'currentColor' : 'none')}
-                ${wishCount > 0 ? `<span class="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full wish-badge text-[9.5px] font-bold flex items-center justify-center ring-2 ring-white">${wishCount}</span>` : ''}
+                ${wishCount > 0 ? `<span class="mob-tab-badge wish-badge">${wishCount}</span>` : ''}
               </span>
               <span>Sevimlilar</span>
             </button>
             <button type="button" onclick="showPersonal()" class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-[#64748B]">
-              <span class="mob-tab-ico relative">
+              <span class="mob-tab-ico">
                 ${ico('user', 'w-[21px] h-[21px]')}
-                ${isInvestor ? '<span class="absolute top-0.5 right-2 w-2 h-2 rounded-full bg-[#08C4B6] ring-2 ring-white"></span>' : ''}
+                ${isInvestor ? '<span class="mob-tab-dot"></span>' : ''}
               </span>
               <span>Kabinet</span>
             </button>

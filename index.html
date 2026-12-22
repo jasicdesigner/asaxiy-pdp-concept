@@ -170,32 +170,52 @@
       border-bottom-color: #E2E8F0;
     }
     /* Ixcham header yordamchi va kategoriya qatorlari (above-the-fold optimizatsiya, WCAG 2.5.8 >= 24px) */
-    .hdr-util-row {min-height:38px;font-size:12.5px}
+    .hdr-util-row {min-height:34px;font-size:12.5px}
     .hdr-util-row :is(a,button):not(.hdr-lang-btn):not(.hdr-util-social),.hdr-util-mob :is(a,button):not(.hdr-lang-btn) {min-height:24px}
-    .hdr-util-mob {min-height:44px;font-size:11.5px}
+    .hdr-util-mob {min-height:42px;font-size:11.5px}
     .hdr-util-social {width:24px;height:24px}
+    /* Til almashtirgich (Apple / Ozon / Yandex ghost-to-capsule standarti, WCAG AAA 9.9:1) */
     .hdr-lang-btn {
-      position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
-      min-width:112px;min-height:30px;padding:0 11px;border-radius:10px;white-space:nowrap;
-      font-size:13px;line-height:1.25;font-weight:650;color:#0057d4;background:#eaf3ff;
-      transition:background-color .16s,color .16s
+      position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
+      min-width:104px;min-height:28px;padding:0 9px;border-radius:999px;white-space:nowrap;
+      font-size:12.5px;line-height:1.2;font-weight:600;color:#334155;background:transparent;
+      transition:background-color .16s ease,color .16s ease;
     }
-    .hdr-lang-btn>.ui-icon {width:18px;height:18px;flex:none}
-    .hdr-lang-btn:hover {color:#004cba;background:#dcebff}
-    .hdr-lang-btn:active {background:#cfe4ff}
-    .hdr-lang-btn:focus-visible {outline:2px solid #006bff;outline-offset:2px}
-    .hdr-util-mob .hdr-lang-btn {min-width:106px;min-height:32px;padding:0 8px;font-size:12.5px}
-    .hdr-util-mob .hdr-lang-btn::after {content:'';position:absolute;inset:-6px 0}
+    .hdr-lang-btn>.ui-icon {width:15px;height:15px;flex:none;color:#64748B;transition:color .16s ease}
+    .hdr-lang-btn:hover {color:#0F172A;background:#EAEFF6}
+    .hdr-lang-btn:hover>.ui-icon {color:#006BFF}
+    .hdr-lang-btn:active {background:#DFE7F2}
+    .hdr-lang-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
+    .ny-strip .hdr-lang-btn {color:#E5EFFF;background:transparent}
+    .ny-strip .hdr-lang-btn>.ui-icon {color:#BFD8FF}
+    .ny-strip .hdr-lang-btn:hover {color:#FFFFFF;background:rgba(255,255,255,.14)}
+    .ny-strip .hdr-lang-btn:hover>.ui-icon {color:#FFFFFF}
+    .hdr-util-mob .hdr-lang-btn {min-width:92px;min-height:30px;padding:0 8px;font-size:12px}
+    .hdr-util-mob .hdr-lang-btn::after {content:'';position:absolute;inset:-7px 0}
+    /* Profil kapsulasi (Spotify / Yandex ID / Apple konsentrik 999px ghost-to-capsule) */
+    .hdr-profile-btn {
+      display:inline-flex;align-items:center;gap:9px;height:44px;padding:4px 11px 4px 6px;
+      border-radius:999px;background:transparent;border:0;text-align:left;
+      transition:background-color .16s ease;
+    }
+    .hdr-profile-btn:hover,.hdr-profile-btn[aria-expanded=true] {background:#F1F5F9}
+    .hdr-profile-btn.is-plus:hover,.hdr-profile-btn.is-plus[aria-expanded=true] {background:#F4F1FF}
+    .hdr-profile-btn.is-investor:hover,.hdr-profile-btn.is-investor[aria-expanded=true] {background:#EDF8F6}
+    .hdr-profile-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
+    .hdr-profile-btn .hdr-profile-chev {width:14px;height:14px;color:#64748B;flex:none;transition:transform .18s ease,color .16s ease}
+    .hdr-profile-btn:hover .hdr-profile-chev,.hdr-profile-btn[aria-expanded=true] .hdr-profile-chev {color:#0F172A}
+    .hdr-profile-btn[aria-expanded=true] .hdr-profile-chev {transform:rotate(180deg)}
+    .hdr-profile-btn.is-mobile {height:36px;padding:3px 6px;gap:5px}
     @media (max-width:344px) {
       .hdr-util-mob {padding-inline:9px;gap:6px}
-      .hdr-util-mob .hdr-lang-btn {min-width:100px;padding-inline:5px;gap:5px;font-size:12px}
+      .hdr-util-mob .hdr-lang-btn {min-width:86px;padding-inline:5px;gap:4px;font-size:11.5px}
     }
     @media (max-width:1080px) {
       .hdr-util-row .hdr-util-social,.hdr-util-row button[onclick*="xaritasi"],.hdr-util-row .w-px {display:none}
       .hdr-util-row .hdr-lang-btn {padding-inline:7px}
       .ny-strip .hdr-util-row>button>span:last-child {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
     }
-    @media (forced-colors:active){.hdr-lang-btn {border:1px solid ButtonText}}
+    @media (forced-colors:active){.hdr-lang-btn,.hdr-profile-btn {border:1px solid ButtonText}}
     .hdr-cat-row {height:48px}
     .hdr-cat-btn {height:36px;padding:0 12px;font-size:14.5px;line-height:1.2}
     .hdr-cat-row > .hdr-cat-btn:first-child:not(.ny-sale) {padding-left:0}
@@ -966,7 +986,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.38</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.39</span>
       </div>
 
       <div class="demo-controls">
@@ -4120,7 +4140,7 @@
       const action = ru ? 'Переключить на узбекский' : 'Rus tiliga o‘tish';
       return `<button type="button" class="hdr-lang-btn" lang="${state.lang}" translate="no"
         title="${action}" aria-label="${current}. ${action}" onclick="setLang('${ru ? 'uz' : 'ru'}')">
-        ${ico('globe','w-5 h-5')}<span>${current}</span>
+        ${ico('globe','w-4 h-4')}<span>${current}</span>
       </button>`;
     }
 
@@ -4264,8 +4284,8 @@
 
               <!-- Profil tugmasi + Dropdown menyu -->
               <div class="relative">
-                <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="Profil" aria-expanded="${state.profileMenuOpen}" class="${isMobile ? 'h-9 px-1.5' : 'h-12 pl-2.5 pr-3.5'} rounded-xl ${isInvestor ? 'tn-teal tn-teal-hover' : hasPlus() ? 'pl-profile-pill' : 'tn-neutral tn-neutral-hover'} flex items-center gap-2 transition-all">
-                  <span class="${hasPlus()?'pl-avatar':''} ${isMobile ? 'w-6 h-6 text-xs' : 'w-8 h-8 text-sm'} rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white font-bold flex items-center justify-center shrink-0">J</span>
+                <button onclick="event.stopPropagation(); toggleProfileMenu()" aria-label="Profil" aria-expanded="${state.profileMenuOpen}" class="hdr-profile-btn ${isMobile ? 'is-mobile' : ''} ${isInvestor ? 'is-investor' : hasPlus() ? 'is-plus' : ''}">
+                  <span class="${hasPlus()?'pl-avatar':''} ${isMobile ? 'w-7 h-7 text-xs' : 'w-8 h-8 text-sm'} rounded-full ${isInvestor ? 'bg-[#007C7C]' : 'bg-[#006BFF]'} text-white font-bold flex items-center justify-center shrink-0">J</span>
                   ${!isMobile ? `
                     <div class="text-left leading-tight">
                       <div class="text-[13px] font-bold text-[#0F172A] flex items-center gap-1">
@@ -4274,6 +4294,7 @@
                       </div>
                       <div class="text-[11px] font-semibold ${isInvestor ? 'text-[#007C7C]' : hasPlus() ? 'pl-accent' : 'text-[#64748B]'}">${isInvestor ? 'Havaskor' : hasPlus() ? 'Plus' : 'Kabinet'}</div>
                     </div>
+                    ${ico('chevronDown', 'hdr-profile-chev')}
                   ` : (isInvestor ? HAVASKOR_MEDALLION(14) : '')}
                 </button>
 

@@ -509,6 +509,7 @@
     .hdr-cat-row > .hdr-cat-btn:first-child:not(.ny-sale) {padding-left:0}
     .hdr-cat-row > .hdr-cat-btn:last-child {padding-right:0}
     .hdr-cat-icon {width:21px;height:21px}
+    .hdr-cat-super-ico {color:var(--brand-orange,#F8703F)}
 
     /* Asaxiy Invest (i) ma'lumot oynasi: faqat bosilganda ochiladi */
     .invest-info-popover {
@@ -679,8 +680,8 @@
     .shelf-head h2 {font-size:24px;letter-spacing:-.025em;font-weight:800;line-height:1.2}
     .shelf-more {color:#0062e8;font-weight:700;font-size:14px;flex:none;min-height:36px}
     .shelf-more:hover {text-decoration:underline}
-    .shelf-controls {margin-left:auto;gap:8px}
-    .shelf-controls button {width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:white;border:1px solid #dbe3ef;color:#17243a;transition:background .18s,color .18s}
+    .shelf-controls {margin-left:auto;gap:6px}
+    .shelf-controls button {width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:white;border:1px solid #dbe3ef;color:#17243a;transition:background .18s,color .18s}
     .shelf-controls button:disabled {color:#98a6ba;background:transparent;cursor:default}
     .shelf-controls button:enabled:hover {color:white;background:#006bff;border-color:#006bff}
     .shelf :focus-visible:not(h2) {outline:2px solid #006bff;outline-offset:2px}
@@ -1848,7 +1849,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.75</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.76</span>
       </div>
 
       <div class="demo-controls">
@@ -5420,7 +5421,7 @@
                 const isNySuper = isNY && c.id === 'super';
                 return `
                   <button onclick="handleHeaderCategory('${c.id}')" class="px-2.5 py-1.5 rounded-xl text-xs whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 transition-colors ${isNySuper ? 'ny-sale' : 'bg-[#F3F6FA] text-[#0F172A] hover:text-[#006BFF] font-medium'}">
-                    ${isNySuper ? ico('gift','w-3.5 h-3.5') : (c.icon ? ico(c.icon, 'w-4 h-4 text-[#006BFF]', 'none', true) : c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                    ${isNySuper ? ico('gift','w-3.5 h-3.5') : (c.icon ? ico(c.icon, 'w-4 h-4 hdr-cat-super-ico', 'none', true) : c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
                     <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
                   </button>`;
               }).join('')}
@@ -5433,7 +5434,7 @@
                 const isNySuper = isNY && c.id === 'super';
                 return `
                   <button onclick="handleHeaderCategory('${c.id}')" class="hdr-cat-btn rounded-lg whitespace-nowrap inline-flex items-center gap-2 transition-colors shrink-0 ${isNySuper ? 'ny-sale' : 'font-medium text-[#0F172A] hover:text-[#006BFF]'}">
-                    ${isNySuper ? ico('gift','w-4 h-4') : (c.icon ? ico(c.icon, 'hdr-cat-icon text-[#006BFF]', 'none', true) : c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="hdr-cat-icon object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
+                    ${isNySuper ? ico('gift','w-4 h-4') : (c.icon ? ico(c.icon, 'hdr-cat-icon hdr-cat-super-ico', 'none', true) : c.iconUrl ? `<img src="${c.iconUrl}" alt="" class="hdr-cat-icon object-contain shrink-0" onerror="this.style.display='none'" />` : '')}
                     <span>${isNySuper ? 'Yangi yil chegirmalari' : c.label}</span>
                   </button>`;
               }).join('')}
@@ -8127,8 +8128,8 @@
               ${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (mobile ? (ru ? 'Все' : 'Barchasi') : (ru ? 'Смотреть все' : 'Barchasini ko‘rish'))}
             </button>
             <div class="shelf-controls">
-              <button aria-controls="rail-${key}" aria-label="${ru ? 'Предыдущие товары' : 'Oldingi mahsulotlar'}" disabled>${ico('chevronLeft','w-5 h-5')}</button>
-              <button aria-controls="rail-${key}" aria-label="${ru ? 'Следующие товары' : 'Keyingi mahsulotlar'}">${ico('chevronRight','w-5 h-5')}</button>
+              <button aria-controls="rail-${key}" aria-label="${ru ? 'Предыдущие товары' : 'Oldingi mahsulotlar'}" disabled>${ico('chevronLeft','w-4 h-4')}</button>
+              <button aria-controls="rail-${key}" aria-label="${ru ? 'Следующие товары' : 'Keyingi mahsulotlar'}">${ico('chevronRight','w-4 h-4')}</button>
             </div>
           </div>
         </div>

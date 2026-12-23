@@ -713,16 +713,6 @@
     .shelf.expanded .shelf-track,.shelf.is-grid .shelf-track {grid-auto-flow:row;grid-template-columns:repeat(var(--count),minmax(0,1fr));overflow:visible;scroll-snap-type:none;padding:0;margin:0}
     .shelf.expanded .shelf-controls,.shelf.compact .shelf-controls,.shelf.is-grid .shelf-controls {display:none}
     .shelf:not(.compact) + .shelf:not(.compact) {margin-top:36px}
-    .shelf-footer {display:flex;justify-content:center;margin-top:18px}
-    .shelf.compact .shelf-footer {margin-top:12px}
-    .shelf-show-more {display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 28px;border-radius:12px;border:0;background:#EAF3FF;color:#0057D9;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .16s ease,color .16s ease,transform .14s ease}
-    .shelf-show-more:hover {background:#DCEBFF;color:#004BBF}
-    .shelf-show-more:active {transform:scale(.985)}
-    .shelf-show-more:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
-    .shelf.compact .shelf-show-more {width:100%;height:40px;font-size:13px;padding:0 16px}
-    @media (forced-colors:active) {
-      .shelf-show-more {border:1px solid ButtonText}
-    }
     .shelf.compact {--count:2;--gap:10px;scroll-margin-top:112px}
     .shelf.compact .shelf-head {gap:8px;margin-bottom:8px}
     .shelf.compact h2 {font-size:18px}
@@ -1942,7 +1932,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.93</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.94</span>
       </div>
 
       <div class="demo-controls">
@@ -8173,31 +8163,22 @@
       const isRail = layout === 'rail';
       const cols = getShelfCols(mobile);
       const defaultLimit = defaultRows * cols;
-      const canExpand = isRail ? items.length > cols : items.length > defaultLimit;
-      const expanded = (isRail || canExpand) && state.openShelves.has(key);
-      const visibleItems = isRail || expanded ? items : items.slice(0, defaultLimit);
-      const remaining = isRail ? 0 : Math.max(0, items.length - visibleItems.length);
+      const visibleItems = isRail ? items : items.slice(0, defaultLimit);
       const ru = state.lang === 'ru';
-      return `<section id="home-${key}-section" class="shelf ${isRail ? '' : 'is-grid'} ${mobile ? 'compact' : ''} ${expanded ? 'expanded' : ''}" aria-labelledby="title-${key}">
+      return `<section id="home-${key}-section" class="shelf ${isRail ? '' : 'is-grid'} ${mobile ? 'compact' : ''}" aria-labelledby="title-${key}">
         <div class="shelf-head">
           <h2 id="title-${key}">${title}</h2>
-          ${isRail ? `
-            <div class="shelf-actions">
-              <button type="button" class="shelf-more" aria-controls="rail-${key}" aria-expanded="${expanded}" onclick="toggleShelf('${key}')">
-                ${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (mobile ? (ru ? 'Все' : 'Barchasi') : (ru ? 'Смотреть все' : 'Barchasini ko‘rish'))}
-              </button>
+          <div class="shelf-actions">
+            <button type="button" class="shelf-more" onclick="openShelfPage('${key}')">
+              ${mobile ? (ru ? 'Все' : 'Barchasi') : (ru ? 'Смотреть все' : 'Barchasini ko‘rish')}
+            </button>
+            ${isRail ? `
               <div class="shelf-controls">
                 <button type="button" aria-controls="rail-${key}" aria-label="${ru ? 'Предыдущие товары' : 'Oldingi mahsulotlar'}" disabled>${ico('chevronLeft','w-4 h-4')}</button>
                 <button type="button" aria-controls="rail-${key}" aria-label="${ru ? 'Следующие товары' : 'Keyingi mahsulotlar'}">${ico('chevronRight','w-4 h-4')}</button>
               </div>
-            </div>
-          ` : canExpand ? `
-            <div class="shelf-actions">
-              <button type="button" class="shelf-more" aria-controls="rail-${key}" aria-expanded="${expanded}" onclick="toggleShelf('${key}')">
-                ${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (mobile ? (ru ? 'Все' : 'Barchasi') : (ru ? 'Смотреть все' : 'Barchasini ko‘rish'))}
-              </button>
-            </div>
-          ` : ''}
+            ` : ''}
+          </div>
         </div>
         ${filters}
         ${key==='popular'&&state.homeCategory==='personal'?`<button class="why-picks" onclick="showPersonal(true)">${pl('Ko‘rgan mahsulotlaringiz asosida · Boshqarish','По вашим просмотрам · Настроить')}</button>`:''}
@@ -8205,32 +8186,24 @@
           <div class="shelf-track" ${isRail ? 'tabindex="0"' : ''} role="group" aria-labelledby="title-${key}" id="rail-${key}" data-filter="${key === 'popular' ? state.homeCategory : ''}">
             ${visibleItems.map(renderHomeProductCard).join('')}
           </div>
-          ${!isRail && canExpand ? `
-            <div class="shelf-footer">
-              <button type="button" class="shelf-show-more" aria-controls="rail-${key}" aria-expanded="${expanded}" onclick="toggleShelf('${key}', true)">
-                <span>${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (ru ? `Показать ещё (${remaining})` : `Yana ko‘rsatish (${remaining})`)}</span>
-                ${ico(expanded ? 'chevronUp' : 'chevronDown', 'w-4 h-4')}
-              </button>
-            </div>
-          ` : ''}
         </div>
       </section>`;
     }
 
-    function toggleShelf(key, fromFooter = false) {
-      const wasExpanded = state.openShelves.has(key);
-      if (wasExpanded) state.openShelves.delete(key);
-      else state.openShelves.add(key);
-      renderApp();
-      const sec = document.getElementById('home-' + key + '-section');
-      if (wasExpanded && fromFooter && sec) {
-        const rect = sec.getBoundingClientRect();
-        if (rect.top < 110) {
-          sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    function openShelfPage(key) {
+      if (key === 'popular') {
+        if (state.homeCategory === 'discount') {
+          runSearch('', { shelf: 'popular', sale: true }, false);
+        } else if (state.homeCategory === 'appliances_tv') {
+          runSearch('', { shelf: 'appliances' }, false);
+        } else if (state.homeCategory !== 'all' && state.homeCategory !== 'personal' && Object.hasOwn(searchCategories, state.homeCategory)) {
+          runSearch('', { shelf: 'popular', category: state.homeCategory }, false);
+        } else {
+          runSearch('', { shelf: 'popular' }, false);
         }
+        return;
       }
-      const focusTarget = fromFooter ? '.shelf-show-more' : '.shelf-more';
-      sec?.querySelector(focusTarget)?.focus({ preventScroll: true });
+      runSearch('', { shelf: key }, false);
     }
 
     function syncRail(track) {
@@ -8243,12 +8216,9 @@
       const hideCtrl = end <= 1;
       const disPrev = track.scrollLeft <= 1;
       const disNext = track.scrollLeft >= end - 1;
-      const more = shelf.querySelector('.shelf-more');
-      const hideMore = !shelf.classList.contains('expanded') && end <= 1;
       if (controls.hidden !== hideCtrl) controls.hidden = hideCtrl;
       if (prev.disabled !== disPrev) prev.disabled = disPrev;
       if (next.disabled !== disNext) next.disabled = disNext;
-      if (more && more.hidden !== hideMore) more.hidden = hideMore;
     }
 
     const railObserver = new ResizeObserver(entries => entries.forEach(({target}) => syncRail(target)));
@@ -9541,7 +9511,7 @@
       } catch {}
     }
     function routeKey() {
-      return state.page+':'+(state.page==='search'?searchState.query:state.page==='product'?state.productKey:state.page==='detail'?state.catalogId:'');
+      return state.page+':'+(state.page==='search'?(searchState.shelf||'')+':'+searchState.category+':'+searchState.query:state.page==='product'?state.productKey:state.page==='detail'?state.catalogId:'');
     }
     function syncRoute() {
       const {page,productKey,catalogId,homeCategory,homeSlide}=state;
@@ -10636,8 +10606,14 @@
       if (cat && cat.action) cat.action();
     }
 
-    const searchDefaults={query:'',category:'all',sort:'match',stock:false,sale:false};
+    const searchDefaults={query:'',category:'all',sort:'match',stock:false,sale:false,shelf:''};
     let searchState={...searchDefaults};
+    const SHELF_PAGES={
+      popular:{title:['Ommabop tovarlar','Популярные товары'],cats:null},
+      books:{title:['Asaxiy Books va kitob to‘plamlari','Asaxiy Books и наборы книг'],cats:['books']},
+      appliances:{title:['Maishiy texnika va televizorlar','Бытовая техника и телевизоры'],cats:['appliances','tv']},
+      gadgets:{title:['Telefonlar, planshetlar va gadjetlar','Телефоны, планшеты и гаджеты'],cats:['smartphones','tablets','accessories']}
+    };
     const searchCategories={
       all:['Barchasi','Все'],smartphones:['Smartfonlar','Смартфоны'],tablets:['Planshetlar','Планшеты'],
       laptops:['Noutbuklar','Ноутбуки'],tv:['Televizorlar','Телевизоры'],appliances:['Maishiy texnika','Бытовая техника'],
@@ -10778,35 +10754,42 @@
       document.querySelector('[data-filter-key="'+key+'"]')?.focus({preventScroll:true});
     }
     function renderSearchPage(){
-      const {query,category,sort,stock,sale}=searchState;
+      const {query,category,sort,stock,sale,shelf}=searchState;
+      const shelfConf=shelf&&Object.hasOwn(SHELF_PAGES,shelf)?SHELF_PAGES[shelf]:null;
       const hits=matchCatalog(query);
-      const pool=hits.map(h=>h.item).filter(i=>(!stock||!i.outOfStock)&&(!sale||i.oldPrice>i.price));
+      const basePool=hits.map(h=>h.item).filter(i=>!shelfConf?.cats||shelfConf.cats.includes(i.category));
+      const pool=basePool.filter(i=>(!stock||!i.outOfStock)&&(!sale||i.oldPrice>i.price));
       const items=pool.filter(i=>category==='all'||i.category===category);
       const sorts={cheap:(a,b)=>a.price-b.price,expensive:(a,b)=>b.price-a.price,rating:(a,b)=>b.rating-a.rating||b.reviews-a.reviews,popular:(a,b)=>b.reviews-a.reviews};
       if(Object.hasOwn(sorts,sort))items.sort(sorts[sort]);
       const labels={match:pl('Mosligi','По соответствию'),cheap:pl('Avval arzonlari','Сначала дешевле'),expensive:pl('Avval qimmatlari','Сначала дороже'),rating:pl('Yuqori reyting','По рейтингу'),popular:pl('Ommabopligi','По популярности')};
       const filtered=category!=='all'||sale||stock;
       const recommended=HOME_CATALOG.filter(i=>!i.outOfStock).sort(sorts.popular).slice(0,4);
+      const heading=query?'«'+safeQuery(query)+'»':shelfConf?pl(...shelfConf.title):category!=='all'&&searchCategories[category]?pl(...searchCategories[category]):sale?pl('Super narx — chegirmalar','Суперцена — скидки'):pl('Katalog','Каталог');
+      const allowedCats=shelfConf?.cats?['all',...shelfConf.cats]:Object.keys(searchCategories);
+      const showCatChips=allowedCats.length>2;
       return `<main class="find-page ${isCompactMobile()?'narrow':''}">
         <button class="find-home" onclick="openHomePage()">${ico('arrowLeft','inline-arrow')} ${pl('Bosh sahifa','Главная')}</button>
-        <h1>${query?'«'+safeQuery(query)+'»':pl('Katalog','Каталог')}</h1>
+        <h1>${heading}</h1>
         ${hits[0]?.corrected?`<p>${pl('Aniq moslik yo‘q. Yaqin natijalar ko‘rsatildi.','Точных совпадений нет. Показаны похожие товары.')}</p>`:''}
-        <div class="find-cats">${Object.entries(searchCategories).map(([id,name])=>{
+        ${showCatChips?`<div class="find-cats">${allowedCats.map(id=>{
+          const name=searchCategories[id];
+          if(!name)return '';
           const count=id==='all'?pool.length:pool.filter(i=>i.category===id).length;
           return count||id==='all'||id===category?`<button aria-pressed="${category===id}" ${category===id?'data-filter-key="category"':''} onclick="setSearchFilter('category','${id}')">${pl(...name)} · ${count}</button>`:'';
-        }).join('')}</div>
+        }).join('')}</div>`:''}
         <div class="find-options">
           <label><input type="checkbox" data-filter-key="stock" ${stock?'checked':''} onchange="setSearchFilter('stock',this.checked)">${pl('Sotuvda bor','В наличии')}</label>
           <label><input type="checkbox" data-filter-key="sale" ${sale?'checked':''} onchange="setSearchFilter('sale',this.checked)">${pl('Chegirmali','Со скидкой')}</label>
-          ${filtered?`<button onclick="runSearch(searchState.query,{},false)">${pl('Filtrlarni tozalash','Сбросить фильтры')}</button>`:''}
+          ${filtered?`<button onclick="runSearch(searchState.query,{shelf:searchState.shelf},false)">${pl('Filtrlarni tozalash','Сбросить фильтры')}</button>`:''}
           <select aria-label="${pl('Saralash','Сортировка')}" data-filter-key="sort" onchange="setSearchFilter('sort',this.value)">${Object.entries(labels).map(([id,name])=>`<option value="${id}" ${sort===id?'selected':''}>${name}</option>`).join('')}</select>
         </div>
         <p role="status">${pl('Natijalar','Результаты')} · ${items.length}${sort==='popular'?' · '+pl('Sharhlar soni bo‘yicha','По числу отзывов'):''}</p>
         ${!items.length?`<section><h2>${pl('Mahsulot topilmadi','Товары не найдены')}</h2>
-          <p>${hits.length?pl('Filtrlarni o‘zgartirib ko‘ring.','Попробуйте изменить фильтры.'):pl('Imlo yoki artikulni tekshiring.','Проверьте написание или артикул.')}</p>
-          <button onclick="runSearch('',{},false)">${pl('Katalogni ochish','Весь каталог')}</button></section>
-          ${!hits.length?`<h2>${pl('Boshqa takliflar','Другие предложения')}</h2>`:''}`:''}
-        <div class="find-grid">${(hits.length?items:recommended).map(renderHomeProductCard).join('')}</div></main>`;
+          <p>${basePool.length?pl('Filtrlarni o‘zgartirib ko‘ring.','Попробуйте изменить фильтры.'):pl('Imlo yoki artikulni tekshiring.','Проверьте написание или артикул.')}</p>
+          <button onclick="runSearch('',{shelf:searchState.shelf},false)">${shelfConf?pl('Filtrlarni tozalash','Сбросить фильтры'):pl('Katalogni ochish','Весь каталог')}</button></section>
+          ${!basePool.length?`<h2>${pl('Boshqa takliflar','Другие предложения')}</h2>`:''}`:''}
+        <div class="find-grid">${(basePool.length?items:recommended).map(renderHomeProductCard).join('')}</div></main>`;
     }
     function copyShareLink() {
       const url = getProductUrl();

@@ -1,4 +1,4 @@
-// Asaxiy.uz real mahsulotlar katalogi (24 ta mahsulot: smartfonlar, planshetlar, noutbuklar,
+// Asaxiy.uz real mahsulotlar katalogi (29 ta mahsulot: smartfonlar, planshetlar, noutbuklar,
 // televizorlar, maishiy va iqlim texnikasi, gadjetlar, Asaxiy Books kitoblari va kitob to'plamlari)
 window.ASAXIY_EXTRA_CATALOG = [
   {
@@ -1665,5 +1665,291 @@ window.ASAXIY_EXTRA_CATALOG = [
       ]
     ],
     "description": "Bolajonga sovg‘a: yozgi ta’til uchun 10 kitob! (9-14 yosh) Yozgi ta’til — bolalar dam oladigan, yangi narsalarni o‘rganadigan va tasavvurini kengaytiradigan eng qulay davr. Ushbu to‘plam aynan shu maqsad uchun tayyorlandi: farzandingiz ta’til vaqtini mazmunli o‘tkazsin, qiziqarli hikoyalar o‘qisin va kitob bilan do‘stlashsin. To‘plamga bolalar adabiyotining mashhur asarlari, ibratli ertaklar, zamonaviy o‘zbek muallifining ta’sirli kitobi hamda dunyoni o‘zgartirgan buyuk shaxslar haqidagi biografik kitoblar..."
+  },
+  {
+    "id": "cat-book-katta-qizlar",
+    "pdpKey": "book",
+    "category": "books",
+    "isBookSet": false,
+    "bookFormats": false,
+    "title": "Javlon Jovliyev: Katta qizlar (Oldindan Buyurtma)",
+    "brand": "Turkiya",
+    "artikul": "ASX-84672",
+    "price": 89000,
+    "oldPrice": null,
+    "images": [
+      "images/catalog/cat-book-katta-qizlar-0.webp",
+      "images/catalog/cat-book-katta-qizlar-1.webp",
+      "images/catalog/cat-book-katta-qizlar-2.webp"
+    ],
+    "rating": 4.9,
+    "reviews": 19,
+    "badge": {
+      "type": "top"
+    },
+    "outOfStock": false,
+    "specs": [
+      [
+        "ISBN",
+        "978-9910-5337-8-5"
+      ],
+      [
+        "Muqova materiali",
+        "Qog‘oz"
+      ],
+      [
+        "Qog‘oz formati",
+        "A5"
+      ],
+      [
+        "Muqovasi",
+        "Yumshoq"
+      ],
+      [
+        "Betlar soni",
+        "732"
+      ],
+      [
+        "Ishlab chiqaruvchi mamlakat",
+        "Turkiya"
+      ],
+      [
+        "Aksiyalar",
+        "Oldindan buyurtma"
+      ],
+      [
+        "Chop etilgan yili",
+        "2026"
+      ]
+    ],
+    "description": "Javlon Jovliyev: Katta qizlar (Oldindan Buyurtma) — Asaxiy.uz rasmiy kafolatli original mahsuloti."
+  },
+  {
+    "id": "cat-samsung-fridge",
+    "pdpKey": "pad7",
+    "category": "appliances",
+    "isBookSet": false,
+    "bookFormats": false,
+    "title": "Samsung RB29FERNDWW (Oq) sovutgichi",
+    "brand": "O‘zbekiston",
+    "artikul": "ASX-20829",
+    "price": 8099000,
+    "oldPrice": null,
+    "images": [
+      "images/catalog/cat-samsung-fridge-0.webp",
+      "images/catalog/cat-samsung-fridge-1.webp",
+      "images/catalog/cat-samsung-fridge-2.webp"
+    ],
+    "rating": 4.9,
+    "reviews": 32,
+    "badge": {
+      "type": "top"
+    },
+    "outOfStock": false,
+    "specs": [
+      [
+        "Kafolat muddati",
+        "3 yil"
+      ],
+      [
+        "Muzlatish kamerasining joylashuvi",
+        "Pastda"
+      ],
+      [
+        "Umumiy hajmi, L",
+        "290 L"
+      ],
+      [
+        "Ishlab chiqaruvchi mamlakat",
+        "O‘zbekiston"
+      ],
+      [
+        "Og‘irlik",
+        "65 кг"
+      ],
+      [
+        "Sovutgich turi",
+        "Ikki kamerali"
+      ],
+      [
+        "Kompressor turi",
+        "Invertor"
+      ],
+      [
+        "Sovutgich kamerasini muzdan tushirish",
+        "No Frost"
+      ]
+    ],
+    "description": "Samsung RB29FERNDWW (Oq) sovutgichi — Asaxiy.uz rasmiy kafolatli original mahsuloti."
+  },
+  {
+    "id": "cat-samsung-microwave",
+    "pdpKey": "pad7",
+    "category": "appliances",
+    "isBookSet": false,
+    "bookFormats": false,
+    "title": "Samsung MS23K3614AW/UZ mikroto‘lqinli pechi",
+    "brand": "O‘zbekiston",
+    "artikul": "ASX-47576",
+    "price": 1979000,
+    "oldPrice": null,
+    "images": [
+      "images/catalog/cat-samsung-microwave-0.webp",
+      "images/catalog/cat-samsung-microwave-1.webp",
+      "images/catalog/cat-samsung-microwave-2.webp"
+    ],
+    "rating": 4.9,
+    "reviews": 27,
+    "badge": {
+      "type": "top"
+    },
+    "outOfStock": false,
+    "specs": [
+      [
+        "Kafolat muddati",
+        "1 yil"
+      ],
+      [
+        "Ishlab chiqaruvchi mamlakat",
+        "O‘zbekiston"
+      ],
+      [
+        "Og‘irlik",
+        "12 кг"
+      ],
+      [
+        "Quvvati",
+        "800 Vt"
+      ],
+      [
+        "Sig‘imi",
+        "23 L"
+      ],
+      [
+        "Turi",
+        "Oddiy (yakkaxon)"
+      ],
+      [
+        "Kengligi",
+        "48.9 sm"
+      ],
+      [
+        "Balandligi",
+        "27.5 sm"
+      ]
+    ],
+    "description": "Samsung MS23K3614AW/UZ mikroto‘lqinli pechi — Asaxiy.uz rasmiy kafolatli original mahsuloti."
+  },
+  {
+    "id": "cat-xiaomi-airfryer",
+    "pdpKey": "pad7",
+    "category": "appliances",
+    "isBookSet": false,
+    "bookFormats": false,
+    "title": "Xiaomi Dual Zone Air Fryer 10L aerogrili",
+    "brand": "Xitoy",
+    "artikul": "ASX-78459",
+    "price": 1889000,
+    "oldPrice": 2039000,
+    "images": [
+      "images/catalog/cat-xiaomi-airfryer-0.webp",
+      "images/catalog/cat-xiaomi-airfryer-1.webp",
+      "images/catalog/cat-xiaomi-airfryer-2.webp"
+    ],
+    "rating": 4.9,
+    "reviews": 30,
+    "badge": {
+      "type": "discount"
+    },
+    "outOfStock": false,
+    "specs": [
+      [
+        "Kafolat muddati",
+        "1 yil"
+      ],
+      [
+        "Ishlab chiqaruvchi mamlakat",
+        "Xitoy"
+      ],
+      [
+        "Foydalanish doirasi",
+        "Uy uchun"
+      ],
+      [
+        "Xususiyatlari",
+        "Ikki qismli  Taymer bilan \n\nAvtomatik haroratni saqlash"
+      ],
+      [
+        "Savatning ko'rinishi",
+        "Olinadigan"
+      ],
+      [
+        "Hajmi",
+        "10 L"
+      ],
+      [
+        "Quvvat diapazoni",
+        "1150 Vt - 2700 Vt"
+      ]
+    ],
+    "description": "Xiaomi Dual Zone Air Fryer 10L aerogrili — Asaxiy.uz rasmiy kafolatli original mahsuloti."
+  },
+  {
+    "id": "cat-smart-tv-55",
+    "pdpKey": "pad7",
+    "category": "tv",
+    "isBookSet": false,
+    "bookFormats": false,
+    "title": "LG 55QNED876RA 4K UHD webOS televizori",
+    "brand": "LG",
+    "artikul": "ASX-74219",
+    "price": 10629000,
+    "oldPrice": null,
+    "images": [
+      "images/catalog/cat-smart-tv-55-0.webp",
+      "images/catalog/cat-smart-tv-55-1.webp",
+      "images/catalog/cat-smart-tv-55-2.webp"
+    ],
+    "rating": 4.9,
+    "reviews": 19,
+    "badge": {
+      "type": "top"
+    },
+    "outOfStock": false,
+    "specs": [
+      [
+        "Kafolat muddati",
+        "3 yil"
+      ],
+      [
+        "Diagonali",
+        "55\""
+      ],
+      [
+        "Ekran aniqligi",
+        "4K Ultra HD (3840x2160)"
+      ],
+      [
+        "Og‘irlik",
+        "23.7 кг"
+      ],
+      [
+        "Televizor turi",
+        "QNED"
+      ],
+      [
+        "Operatsion tizim",
+        "WebOS"
+      ],
+      [
+        "Maqsadi",
+        "Mehmonxona uchun"
+      ],
+      [
+        "Ramka rangi",
+        "Qora"
+      ]
+    ],
+    "description": "LG 55QNED876RA 4K UHD webOS televizori — Asaxiy.uz rasmiy kafolatli original Smart TV."
   }
 ];

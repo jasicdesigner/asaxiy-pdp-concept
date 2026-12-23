@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="assets/account.css?v=4" />
   <script src="assets/icons/asaxiy-icons.js?v=32c1113396"></script>
   <script src="assets/plus/plus.js?v=28"></script>
-  <script src="assets/catalog-extra.js?v=1"></script>
+  <script src="assets/catalog-extra.js?v=2"></script>
 
   <style>
     html, body, button, input, select, textarea {
@@ -693,8 +693,19 @@
     .shelf-track {display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% + var(--gap))/var(--count) - var(--gap));gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 2px 14px;margin:-4px -2px -14px}
     .shelf-track::-webkit-scrollbar {display:none}
     .shelf-track>article {min-width:0;scroll-snap-align:start}
-    .shelf.expanded .shelf-track {grid-auto-flow:row;grid-template-columns:repeat(var(--count),minmax(0,1fr))}
-    .shelf.expanded .shelf-controls,.shelf.compact .shelf-controls {display:none}
+    .shelf.expanded .shelf-track,.shelf.is-grid .shelf-track {grid-auto-flow:row;grid-template-columns:repeat(var(--count),minmax(0,1fr));overflow:visible;scroll-snap-type:none;padding:0;margin:0}
+    .shelf.expanded .shelf-controls,.shelf.compact .shelf-controls,.shelf.is-grid .shelf-controls {display:none}
+    .shelf.is-grid:not(.compact) + .shelf.is-grid:not(.compact) {margin-top:36px}
+    .shelf-footer {display:flex;justify-content:center;margin-top:18px}
+    .shelf.compact .shelf-footer {margin-top:12px}
+    .shelf-show-more {display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 28px;border-radius:12px;border:0;background:#EAF3FF;color:#0057D9;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .16s ease,color .16s ease,transform .14s ease}
+    .shelf-show-more:hover {background:#DCEBFF;color:#004BBF}
+    .shelf-show-more:active {transform:scale(.985)}
+    .shelf-show-more:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
+    .shelf.compact .shelf-show-more {width:100%;height:40px;font-size:13px;padding:0 16px}
+    @media (forced-colors:active) {
+      .shelf-show-more {border:1px solid ButtonText}
+    }
     .shelf.compact {--count:2;--gap:10px;scroll-margin-top:112px}
     .shelf.compact .shelf-head {gap:8px;margin-bottom:8px}
     .shelf.compact h2 {font-size:18px}
@@ -1863,7 +1874,7 @@
     .shelf.compact .library-entry button {padding-inline:12px}
     .why-picks {min-height:32px;margin-top:-6px;margin-bottom:10px}
     @media(min-width:960px){
-      .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) {grid-auto-columns:calc((100% - var(--gap))/2)}
+      .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) {grid-auto-columns:calc((100% - var(--gap))/2);grid-template-columns:repeat(2,minmax(0,1fr))}
       .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) article {flex-direction:row}
       .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) article>div:first-child {width:44%;align-self:center;border:0}
       .shelf:not(.compact):has(.why-picks) .shelf-track:not(:has(article:nth-child(3))) article>div:last-child {min-width:0;padding:20px}
@@ -1903,7 +1914,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.86</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.87</span>
       </div>
 
       <div class="demo-controls">
@@ -8121,42 +8132,73 @@
         </article>`;
     }
 
-    function renderShelf(key, title, items, filters = '') {
+    function getShelfCols(mobile) {
+      if (mobile) return 2;
+      const w = window.innerWidth;
+      if (w <= 930) return 3;
+      if (w <= 1160) return 4;
+      return 5;
+    }
+
+    function renderShelf(key, title, items, filters = '', defaultRows = 2) {
       const mobile = isCompactMobile();
-      const expanded = state.openShelves.has(key);
+      const cols = getShelfCols(mobile);
+      const defaultLimit = defaultRows * cols;
+      const canExpand = items.length > defaultLimit;
+      const expanded = canExpand && state.openShelves.has(key);
+      const visibleItems = expanded ? items : items.slice(0, defaultLimit);
+      const remaining = Math.max(0, items.length - visibleItems.length);
       const ru = state.lang === 'ru';
-      return `<section id="home-${key}-section" class="shelf ${mobile ? 'compact' : ''} ${expanded ? 'expanded' : ''}" aria-labelledby="title-${key}">
+      return `<section id="home-${key}-section" class="shelf is-grid ${mobile ? 'compact' : ''} ${expanded ? 'expanded' : ''}" aria-labelledby="title-${key}">
         <div class="shelf-head">
           <h2 id="title-${key}">${title}</h2>
-          <div class="shelf-actions">
-            <button class="shelf-more" aria-controls="rail-${key}" aria-expanded="${expanded}" onclick="toggleShelf('${key}')">
-              ${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (mobile ? (ru ? 'Все' : 'Barchasi') : (ru ? 'Смотреть все' : 'Barchasini ko‘rish'))}
-            </button>
-            <div class="shelf-controls">
-              <button aria-controls="rail-${key}" aria-label="${ru ? 'Предыдущие товары' : 'Oldingi mahsulotlar'}" disabled>${ico('chevronLeft','w-4 h-4')}</button>
-              <button aria-controls="rail-${key}" aria-label="${ru ? 'Следующие товары' : 'Keyingi mahsulotlar'}">${ico('chevronRight','w-4 h-4')}</button>
+          ${canExpand ? `
+            <div class="shelf-actions">
+              <button type="button" class="shelf-more" aria-controls="rail-${key}" aria-expanded="${expanded}" onclick="toggleShelf('${key}')">
+                ${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (mobile ? (ru ? 'Все' : 'Barchasi') : (ru ? 'Смотреть все' : 'Barchasini ko‘rish'))}
+              </button>
             </div>
-          </div>
+          ` : ''}
         </div>
         ${filters}
         ${key==='popular'&&state.homeCategory==='personal'?`<button class="why-picks" onclick="showPersonal(true)">${pl('Ko‘rgan mahsulotlaringiz asosida · Boshqarish','По вашим просмотрам · Настроить')}</button>`:''}
         <div class="shelf-body">
-          <div class="shelf-track" tabindex="0" role="group" aria-labelledby="title-${key}" id="rail-${key}" data-filter="${key === 'popular' ? state.homeCategory : ''}">
-            ${items.map(renderHomeProductCard).join('')}
+          <div class="shelf-track" role="group" aria-labelledby="title-${key}" id="rail-${key}" data-filter="${key === 'popular' ? state.homeCategory : ''}">
+            ${visibleItems.map(renderHomeProductCard).join('')}
           </div>
+          ${canExpand ? `
+            <div class="shelf-footer">
+              <button type="button" class="shelf-show-more" aria-controls="rail-${key}" aria-expanded="${expanded}" onclick="toggleShelf('${key}', true)">
+                <span>${expanded ? (ru ? 'Свернуть' : 'Yig‘ish') : (ru ? `Показать ещё (${remaining})` : `Yana ko‘rsatish (${remaining})`)}</span>
+                ${ico(expanded ? 'chevronUp' : 'chevronDown', 'w-4 h-4')}
+              </button>
+            </div>
+          ` : ''}
         </div>
       </section>`;
     }
 
-    function toggleShelf(key) {
-      if (!state.openShelves.delete(key)) state.openShelves.add(key);
+    function toggleShelf(key, fromFooter = false) {
+      const wasExpanded = state.openShelves.has(key);
+      if (wasExpanded) state.openShelves.delete(key);
+      else state.openShelves.add(key);
       renderApp();
-      document.querySelector('#home-' + key + '-section .shelf-more')?.focus({preventScroll:true});
+      const sec = document.getElementById('home-' + key + '-section');
+      if (wasExpanded && fromFooter && sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < 110) {
+          sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+        }
+      }
+      const focusTarget = fromFooter ? '.shelf-show-more' : '.shelf-more';
+      sec?.querySelector(focusTarget)?.focus({ preventScroll: true });
     }
 
     function syncRail(track) {
       const shelf = track.closest('.shelf');
+      if (!shelf || shelf.classList.contains('is-grid')) return;
       const controls = shelf.querySelector('.shelf-controls');
+      if (!controls || controls.children.length < 2) return;
       const [prev,next] = controls.children;
       const end = track.scrollWidth - track.clientWidth;
       const hideCtrl = end <= 1;
@@ -8181,7 +8223,10 @@
     function initShelves(saved) {
       document.querySelectorAll('.shelf-track').forEach(track => {
         const shelf = track.closest('.shelf');
-        const [prev,next] = shelf.querySelector('.shelf-controls').children;
+        if (!shelf || shelf.classList.contains('is-grid')) return;
+        const controls = shelf.querySelector('.shelf-controls');
+        if (!controls || controls.children.length < 2) return;
+        const [prev,next] = controls.children;
         const move = direction => {
           if (track.children.length < 2) return;
           const stride = cardStride(track);
@@ -8476,12 +8521,12 @@
           ` : ''}
 
           ${recentStrip()}
-          ${renderShelf('popular', state.homeCategory==='personal'?pl('Sizga mos mahsulotlar','Подборка для вас'):(selectedCategory?.label || 'Ommabop tovarlar'), filteredCatalog)}
+          ${renderShelf('popular', state.homeCategory==='personal'?pl('Sizga mos mahsulotlar','Подборка для вас'):(selectedCategory?.label || pl('Ommabop tovarlar','Популярные товары')), filteredCatalog, '', 3)}
 
-          ${renderShelf('books', pl('Asaxiy Books va kitob to‘plamlari', 'Asaxiy Books и наборы книг'), booksShelf)}
-          ${renderShelf('appliances', pl('Maishiy texnika va televizorlar', 'Бытовая техника и телевизоры'), appliancesShelf)}
+          ${renderShelf('books', pl('Asaxiy Books va kitob to‘plamlari', 'Asaxiy Books и наборы книг'), booksShelf, '', 2)}
+          ${renderShelf('appliances', pl('Maishiy texnika va televizorlar', 'Бытовая техника и телевизоры'), appliancesShelf, '', 2)}
           ${renderShelf('gadgets', state.lang === 'ru' ? 'Телефоны, планшеты и гаджеты' : 'Telefonlar, planshetlar va gadjetlar',
-            HOME_CATALOG.filter(it => ['smartphones','tablets','accessories'].includes(it.category)))}
+            HOME_CATALOG.filter(it => ['smartphones','tablets','accessories'].includes(it.category)), '', 2)}
 
           <!-- 6. IKКI MOBIL ILOVA BANNERI (Asaxiy Market + Asaxiy Books) -->
           <section class="${isMobile ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-2 gap-5'}">
@@ -11714,13 +11759,20 @@
     window.addEventListener('scroll', updateStickyScrollUI, { passive: true });
 
     let lastCompactMobile = null;
+    let lastShelfCols = null;
     window.addEventListener('resize', () => {
       const nowCompact = isCompactMobile();
-      if (lastCompactMobile !== null && nowCompact !== lastCompactMobile) {
+      const nowCols = getShelfCols(nowCompact);
+      if ((lastCompactMobile !== null && nowCompact !== lastCompactMobile) ||
+          (state.page === 'home' && lastShelfCols !== null && nowCols !== lastShelfCols)) {
         lastCompactMobile = nowCompact;
+        lastShelfCols = nowCols;
         renderApp();
-      } else if (state.catalogOpen) {
-        initMegaCatalogCache(state.activeCatalogId);
+      } else {
+        lastShelfCols = nowCols;
+        if (state.catalogOpen) {
+          initMegaCatalogCache(state.activeCatalogId);
+        }
       }
     });
 

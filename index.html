@@ -1169,8 +1169,9 @@
       .sku-action>div>button:nth-child(2) {min-width:0;padding-inline:0}
     }
     .format-choice {display:flex;flex-wrap:wrap;gap:6px}
-    .format-choice button {height:40px;padding:0 11px;flex-direction:row;align-items:center;justify-content:center;line-height:1;gap:6px;font-size:13px;white-space:nowrap}
-    .format-choice small {font-size:10.5px;line-height:1;font-weight:700;color:#6D3BFF;background:#F4F1FF;padding:3px 6px;border-radius:999px;margin-left:1px}
+    .format-choice.has-plus-tag {padding-top:6px;row-gap:12px}
+    .format-choice button {position:relative;height:40px;padding:0 11px;flex-direction:row;align-items:center;justify-content:center;line-height:1;gap:6px;font-size:13px;white-space:nowrap}
+    .format-choice small {position:absolute;top:-8px;right:6px;font-size:9.5px;line-height:1;font-weight:750;letter-spacing:.01em;color:#5B2CE0;background:#F2ECFF;padding:2.5px 6px;border-radius:999px;box-shadow:0 0 0 2px #fff;pointer-events:none}
     .pdp-book-subtitle {margin-top:4px;font-size:13.5px;font-weight:500;color:#64748B;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .deliv-tray {border-radius:13px;background:#f3f6fa;border:0;padding:13px 14px;display:flex;flex-direction:column;gap:11px}
     .deliv-eyebrow {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#334155;line-height:1.25}
@@ -1939,7 +1940,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.115</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.116</span>
       </div>
 
       <div class="demo-controls">
@@ -6415,12 +6416,13 @@
         const visibleEditions = isAudio ? prod.editions.filter(e => e.audioLabel) : prod.editions;
         const activeEdLabel = isAudio ? (activeEd.audioLabel || activeEd.label) : activeEd.label;
 
+        const hasPlusTag = hasPlus() && prod.formats.some(f => f.digital);
         return `
           <div class="space-y-4">
             <!-- 1. Ixcham gorizontal Format tanlagichi (iPhone 40px chip ritmi bilan bir xil) -->
             <div>
               <div class="text-[13.5px] text-[#64748B] mb-2.5">Format: <span class="font-bold text-[#0F172A]">${activeFmt.label}</span></div>
-              <div class="format-choice" role="group" aria-label="Kitob turi">
+              <div class="format-choice${hasPlusTag ? ' has-plus-tag' : ''}" role="group" aria-label="Kitob turi">
                 ${prod.formats.map(f => {
                   const active = activeFmt.id === f.id;
                   return `

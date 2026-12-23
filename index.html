@@ -543,7 +543,6 @@
     @media (max-width:1080px) {
       .hdr-util-row .hdr-util-social,.hdr-util-row button[onclick*="xaritasi"],.hdr-util-row .w-px {display:none}
       .hdr-util-row .hdr-lang-btn {padding-inline:7px}
-      .hdr-util-row .ny-util-pill>span {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
     }
     @media (forced-colors:active){.hdr-lang-btn,.hdr-profile-btn,.hdr-act-btn {border:1px solid ButtonText}}
     .hdr-cat-row {height:40px;padding-top:2px;padding-bottom:6px}
@@ -576,31 +575,24 @@
        (Sayt va header foni o‘zgarmaydi, qorparchalar va yon archalar yo‘q)
        ===================================================================== */
 
-    .ny-util-pill {
-      display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;
-      border-radius:999px;background:#FFF0F5;color:#C40052;font-size:12px;font-weight:700;
-      white-space:nowrap;transition:background-color .16s ease,color .16s ease;
-    }
-    .ny-util-pill:hover {background:#FFE2EC;color:#A80045}
-    .ny-util-pill svg {color:#E0005E;flex:none}
     .ny-sale {color:#C40052;background:#FFF0F5;border:0;font-weight:700;border-radius:999px;padding-inline:11px !important}
     .ny-sale:hover {background:#FFE2EC;color:#A80045}
     .ny-sale svg {color:#E0005E}
     .ny-santa-hat {
-      position:absolute;left:4px;top:-11px;width:32px;height:24px;
-      pointer-events:none;z-index:5;transform:rotate(-10deg);transform-origin:42% 78%;
-      filter:drop-shadow(0 2px 3px rgba(15,23,42,.18));
+      position:absolute;left:1px;top:-11px;width:40px;height:30px;
+      pointer-events:none;z-index:5;transform:rotate(-13deg);transform-origin:42% 80%;
+      filter:drop-shadow(0 2px 3px rgba(15,23,42,.2));
     }
-    .ny-santa-hat.is-mob {left:2px;top:-8px;width:22px;height:16px}
+    .ny-santa-hat.is-mob {left:0;top:-8px;width:28px;height:21px}
     #site-sticky-header [data-catalog].ny-cat-snow {position:relative;overflow:visible}
     .ny-btn-snow {
-      position:absolute;top:-6px;left:-1px;width:calc(100% + 2px);height:18px;
+      position:absolute;top:-7px;left:-1px;width:calc(100% + 2px);height:20px;
       pointer-events:none;z-index:3;
     }
     #site-sticky-header form.ny-search-form {
       position:relative;overflow:visible !important;
-      border-color:#B7D4FB;
-      background:linear-gradient(90deg,#EEF5FF 0%,#F6FAFF 34%,#F6F8FC 100%);
+      border-color:#B2D0F8;
+      background:#F7FAFF;
     }
     #site-sticky-header form.ny-search-form:focus-within {
       background:#fff;border-color:#006BFF;
@@ -609,9 +601,24 @@
       position:absolute;inset:0;border-radius:inherit;overflow:hidden;
       pointer-events:none;z-index:0;
     }
+    .ny-frost-l,.ny-frost-r {
+      position:absolute;top:0;height:100%;width:auto;max-width:none;
+      mix-blend-mode:multiply;user-select:none;pointer-events:none;
+    }
+    .ny-frost-l {
+      left:0;opacity:.92;
+      -webkit-mask-image:linear-gradient(to right,#000 58%,transparent 100%);
+      mask-image:linear-gradient(to right,#000 58%,transparent 100%);
+    }
+    .ny-frost-r {
+      right:94px;opacity:.76;
+      -webkit-mask-image:linear-gradient(to left,#000 55%,transparent 100%);
+      mask-image:linear-gradient(to left,#000 55%,transparent 100%);
+    }
+    #site-sticky-header[data-size=small] .ny-frost-r {right:40px;opacity:.62}
     .ny-search-snow {
-      position:absolute;top:-5px;right:2px;width:54px;height:15px;
-      pointer-events:none;z-index:4;
+      position:absolute;top:-7px;right:3px;width:92px;height:19px;
+      pointer-events:none;z-index:12;
     }
     .ny-campaign {
       container-type:inline-size;min-height:360px;height:auto;
@@ -1976,7 +1983,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.118</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.119</span>
       </div>
 
       <div class="demo-controls">
@@ -5994,80 +6001,75 @@
       const stickyTopCls = simulatedMobile ? 'top-0 z-40' : 'top-12 z-40';
 
       const nySantaHat = (mob = false) => `
-        <svg class="ny-santa-hat${mob ? ' is-mob' : ''}" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+        <svg class="ny-santa-hat${mob ? ' is-mob' : ''}" viewBox="0 0 48 36" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="nyHatRed${mob ? 'M' : 'D'}" x1="10" y1="3" x2="31" y2="25" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FB375B"/>
-              <stop offset="56%" stop-color="#E11D48"/>
+            <linearGradient id="nyHatRed${mob ? 'M' : 'D'}" x1="9" y1="3" x2="34" y2="27" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF3D64"/>
+              <stop offset="52%" stop-color="#E11D48"/>
               <stop offset="100%" stop-color="#9F1239"/>
             </linearGradient>
-            <linearGradient id="nyHatFur${mob ? 'M' : 'D'}" x1="18" y1="18" x2="18" y2="28" gradientUnits="userSpaceOnUse">
+            <linearGradient id="nyHatFur${mob ? 'M' : 'D'}" x1="19" y1="19" x2="19" y2="30" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="72%" stop-color="#F1F5F9"/>
-              <stop offset="100%" stop-color="#CBD5E1"/>
+              <stop offset="68%" stop-color="#EEF4FC"/>
+              <stop offset="100%" stop-color="#CBDDF3"/>
             </linearGradient>
-            <radialGradient id="nyHatPom${mob ? 'M' : 'D'}" cx="35%" cy="32%" r="65%">
+            <radialGradient id="nyHatPom${mob ? 'M' : 'D'}" cx="34%" cy="30%" r="68%">
               <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="70%" stop-color="#F1F5F9"/>
-              <stop offset="100%" stop-color="#CBD5E1"/>
+              <stop offset="64%" stop-color="#ECF3FC"/>
+              <stop offset="100%" stop-color="#C2D8F2"/>
             </radialGradient>
           </defs>
-          <path d="M8 23C9.5 11.4 17 4.2 26.5 4.8C32.5 5.2 37.2 9.4 39.2 15.2C36.6 13.8 33.4 13.4 30.8 14.8C29.4 15.6 28.8 18.8 29.4 23.2H8Z" fill="url(#nyHatRed${mob ? 'M' : 'D'})"/>
-          <path d="M13 19.5C14.8 11.8 20 7.2 27.2 7.2" stroke="#FDA4AF" stroke-width="1.5" stroke-linecap="round" opacity="0.58"/>
-          <ellipse cx="18.6" cy="25.8" rx="12" ry="3.1" fill="#0F172A" opacity="0.14"/>
-          <path d="M6.2 22.8C6.2 20.5 8.1 19 10.6 19.2C12.8 18.4 15.5 18.2 18.8 18.3C22.2 18.2 25.1 18.5 27.3 19.3C29.7 19.2 31.4 20.8 31.4 22.9C31.4 25.1 29.5 26.5 27.1 26.3C24.5 26.9 21.6 27 18.8 26.9C15.9 27 12.9 26.8 10.4 26.2C7.9 26.4 6.2 24.9 6.2 22.8Z" fill="url(#nyHatFur${mob ? 'M' : 'D'})" stroke="#E2E8F0" stroke-width="0.6"/>
-          <circle cx="39.2" cy="16.4" r="4.3" fill="url(#nyHatPom${mob ? 'M' : 'D'})" stroke="#E2E8F0" stroke-width="0.55"/>
+          <!-- Qizil baxmal qalpoq tanasi -->
+          <path d="M7.5 24.5C9.2 11.4 17.6 3.5 28.2 4.2C34.8 4.6 39.8 9.2 41.8 15.8C39 14.2 35.5 13.8 32.8 15.4C31.2 16.3 30.5 19.8 31.2 24.6H7.5Z" fill="url(#nyHatRed${mob ? 'M' : 'D'})"/>
+          <!-- Yumshoq yorug‘lik jilosi -->
+          <path d="M13 20.4C15 12 20.6 7 28.6 7" stroke="#FDA4AF" stroke-width="1.7" stroke-linecap="round" opacity="0.6"/>
+          <!-- Qalpoq ostida A cho‘qqisiga tushadigan mayin soya -->
+          <ellipse cx="19.5" cy="27.6" rx="13" ry="3.2" fill="#0F172A" opacity="0.16"/>
+          <!-- Qalin yumshoq oq mo‘yna gardish (oq fonda tiniq ko‘rinishi uchun och ko‘k kontur bilan) -->
+          <path d="M5.4 24.2C5.4 21.6 7.5 19.8 10.2 20C12.7 19.1 15.7 18.8 19.4 19C23.1 18.8 26.3 19.2 28.8 20.1C31.5 19.9 33.4 21.8 33.4 24.2C33.4 26.7 31.3 28.4 28.6 28.1C25.8 28.8 22.6 29 19.4 28.8C16.2 29 12.9 28.7 10.1 28C7.4 28.3 5.4 26.6 5.4 24.2Z" fill="url(#nyHatFur${mob ? 'M' : 'D'})" stroke="#B7D2F2" stroke-width="0.9"/>
+          <!-- Yumshoq dumaloq pompon -->
+          <circle cx="41.8" cy="17.2" r="4.8" fill="url(#nyHatPom${mob ? 'M' : 'D'})" stroke="#B7D2F2" stroke-width="0.85"/>
         </svg>`;
       const nyCatalogSnow = `
-        <svg class="ny-btn-snow" viewBox="0 0 132 22" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <svg class="ny-btn-snow" viewBox="0 0 132 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="nySnowCap" x1="66" y1="1" x2="66" y2="18" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="58%" stop-color="#F4F9FF"/>
-              <stop offset="100%" stop-color="#D4E5FA"/>
+            <linearGradient id="nySnowCap" x1="66" y1="1" x2="66" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F2F8FF"/>
+              <stop offset="52%" stop-color="#DCECFD"/>
+              <stop offset="100%" stop-color="#BBD8FA"/>
             </linearGradient>
           </defs>
-          <path d="M4 11.5C6 8.5 13 6 24 6.2C36 6.4 45 3.8 61 4C77 4.2 87 6.8 101 6.4C114 6 123 7.4 128 11.5C128.8 13.8 126.5 16.5 122.5 15.8C117 14.8 113 12 105 12.6C96 13.2 91 17.8 83 17.6C75 17.4 71 12.6 62 12.6C53 12.6 47 16.2 38 15.8C29 15.4 25 11.8 16 12.8C10 13.5 6.8 17.2 4.5 15.8C2.8 14.8 3 13 4 11.5Z" fill="#00358C" opacity="0.22" transform="translate(0 1.8)"/>
-          <path d="M2.5 10.5C4.8 6.4 13.5 3.6 25.5 3.8C36.8 4 46.2 1.2 61.5 1.4C77.2 1.6 88.2 4.8 102.5 4.2C115.2 3.7 125.2 5.4 129.5 10.2C130.6 12.6 128.4 15.8 124.2 15C118.4 13.9 114.4 10.8 106 11.4C96.8 12.1 91.6 16.8 83.2 16.6C75 16.4 70.8 11.4 61.8 11.4C52.6 11.4 46.8 15.2 37.8 14.8C28.8 14.4 24.4 10.6 15.6 11.6C9.6 12.3 6.2 16.2 3.8 14.6C1.8 13.3 1.5 12 2.5 10.5Z" fill="url(#nySnowCap)"/>
-          <path d="M12 6.8C22 5.2 33 5.6 45 4.1C56 2.7 69 2.7 80 4.4C92 6.2 106 5.6 119 6.8" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" opacity="0.92"/>
+          <!-- Ko‘k tugmaga tushadigan qor soyasi -->
+          <path d="M3.5 12.2C5.8 8.6 13.5 5.8 25 6C36.8 6.2 46 3.2 61.5 3.4C77.2 3.6 88 6.6 102.2 6.2C115 5.8 124.8 7.5 129 12C130 14.5 127.6 17.6 123.5 16.8C117.6 15.6 113.5 12.4 105.5 13C96.5 13.8 91.5 18.8 83 18.5C74.8 18.3 70.6 13 61.6 13C52.6 13 46.8 17 37.8 16.6C28.8 16.2 24.4 12.2 15.6 13.2C9.6 14 6.2 18 3.8 16.4C2 15.2 2.2 13.8 3.5 12.2Z" fill="#002D7A" opacity="0.28" transform="translate(0 2.1)"/>
+          <!-- Och ko‘k effektli hajmli 3D qor qatlami (oq header fonda tiniq ajralib turadi) -->
+          <path d="M2.2 11.2C4.8 6.6 13.6 3.5 25.5 3.8C36.8 4 46.2 1.2 61.5 1.4C77.2 1.6 88.2 4.8 102.5 4.2C115.2 3.7 125.2 5.4 129.8 10.6C131 13.2 128.6 16.6 124.2 15.8C118.4 14.6 114.2 11.4 105.8 12C96.6 12.8 91.4 17.8 83 17.5C74.8 17.3 70.6 12 61.6 12C52.6 12 46.8 16 37.8 15.6C28.8 15.2 24.4 11.2 15.6 12.2C9.6 13 6.2 17 3.8 15.4C1.8 14 1.2 12.8 2.2 11.2Z" fill="url(#nySnowCap)" stroke="#9AC4F6" stroke-width="1.15" stroke-linejoin="round"/>
+          <!-- Ichki oppoq yorug‘lik qirrasi -->
+          <path d="M12 7.2C22 5.4 33 5.8 45 4.2C56 2.8 69 2.8 80 4.6C92 6.4 106 5.8 119 7.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.95"/>
         </svg>`;
       const nySearchFrost = `
         <span class="ny-search-frost" aria-hidden="true">
-          <svg class="w-full h-full" viewBox="0 0 640 48" preserveAspectRatio="none" fill="none">
-            <g stroke="#93C5FD" stroke-linecap="round" stroke-linejoin="round" opacity="0.58">
-              <path d="M0 10C14 8 24 4 36 0M6 22C18 16 26 11 40 8M0 36C12 31 20 26 28 20M18 48C26 40 34 36 46 34" stroke-width="1.25"/>
-              <path d="M14 7l-3-5M22 14l4-5M11 28l-5-3M26 39l-2 6" stroke-width="1.1"/>
-              <g transform="translate(22 14) scale(0.55)" stroke-width="1.6"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-              <g transform="translate(52 6) scale(0.42)" stroke-width="1.6" opacity="0.72"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-              <g transform="translate(38 40) scale(0.4)" stroke-width="1.6" opacity="0.65"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-              <g transform="translate(515 7) scale(0.45)" stroke-width="1.5" opacity="0.55"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-            </g>
-          </svg>
+          <img src="images/ny-frost-left.webp" alt="" class="ny-frost-l" decoding="async" />
+          <img src="images/ny-frost-right.webp" alt="" class="ny-frost-r" decoding="async" />
         </span>`;
       const nySearchBtnSnow = `
-        <svg class="ny-search-snow" viewBox="0 0 58 16" fill="none" aria-hidden="true">
+        <svg class="ny-search-snow" viewBox="0 0 96 22" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="nyBtnSnowS" x1="29" y1="1" x2="29" y2="14" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="65%" stop-color="#F2F8FF"/>
-              <stop offset="100%" stop-color="#D2E4FA"/>
+            <linearGradient id="nyBtnSnowS" x1="48" y1="1" x2="48" y2="18" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F2F8FF"/>
+              <stop offset="52%" stop-color="#DCECFD"/>
+              <stop offset="100%" stop-color="#BBD8FA"/>
             </linearGradient>
           </defs>
-          <path d="M3 8.5C7 5.2 16 3 27 3.2C38 3.4 48 4.6 54.5 9.2C56 10.8 54.5 13.6 51.5 13C47 12.1 44 9.5 37.5 10.2C30.5 11 26.5 14 20 13.4C14 12.8 11 10 5.5 10.8C2.5 11.2 1.8 9.8 3 8.5Z" fill="#00358C" opacity="0.2" transform="translate(0 1.4)"/>
-          <path d="M2 8C6.5 4.2 15.5 1.8 27 2C38.5 2.2 49 3.6 55.2 8.4C56.8 10.2 55 13.2 51.8 12.4C47 11.2 44 8.6 37.5 9.4C30.5 10.2 26.5 13.4 20 12.8C13.8 12.2 10.5 9.2 5 10.2C2 10.7 1 9.2 2 8Z" fill="url(#nyBtnSnowS)"/>
+          <path d="M3 10.6C7 6.4 18 3.6 32 3.8C45 4 56 1.8 70 2.6C82 3.2 90 5.4 93.4 10.2C94.5 12.6 92.4 15.8 88.6 15C83 13.8 78 10.8 70 11.4C61 12.2 55 16.8 47 16.4C39 16 34 11.4 24 12.2C16 12.8 11 16 6.2 14.6C2.8 13.6 1.8 12 3 10.6Z" fill="#002D7A" opacity="0.26" transform="translate(0 1.9)"/>
+          <path d="M2 10C6.4 5.4 17.6 2.6 32 2.8C45.2 3 56.2 1.1 70.2 1.8C82.4 2.4 90.4 4.8 94 9.6C95.2 12.2 93 15.4 89 14.5C83.2 13.2 78.2 10.2 70 10.8C61 11.6 55 16.2 47 15.8C39 15.4 34 10.8 24 11.6C16 12.2 10.8 15.4 5.8 14C2.2 13 1 11.4 2 10Z" fill="url(#nyBtnSnowS)" stroke="#9AC4F6" stroke-width="1.15" stroke-linejoin="round"/>
+          <path d="M12 6.6C24 4.8 38 4.8 52 3.6C66 2.8 78 4 86 6.4" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" opacity="0.95"/>
         </svg>`;
 
       return `
         <!-- 1-QATLAM: IXCHAM UTILITY STRIP (Oq fon o‘zgarmaydi) -->
         ${!isMobile ? `
           <div class="bg-white relative z-30">
-            <div class="max-w-[1370px] mx-auto px-4 lg:px-6 hdr-util-row flex items-center ${isNY ? 'justify-between' : 'justify-end'} gap-4 text-[#475569]">
-              ${isNY ? `
-                <button type="button" onclick="runSearch('', { sale: true }, false)" class="ny-util-pill">
-                  ${ico('gift', 'w-3.5 h-3.5')}
-                  <span>Yangi yil aksiyasi — sovg‘alarga −24% gacha</span>
-                </button>
-              ` : ''}
+            <div class="max-w-[1370px] mx-auto px-4 lg:px-6 hdr-util-row flex items-center justify-end gap-4 text-[#475569]">
               <div class="flex items-center gap-3.5">
               ${!hasPlus() ? `
                 <button type="button" onclick="openPlus()" class="pl-util-link" aria-label="Asaxiy Plus">

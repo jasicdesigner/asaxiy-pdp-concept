@@ -590,31 +590,26 @@
     }
     #site-sticky-header form.ny-search-form {
       position:relative;overflow:visible !important;
-      border-color:#B2D0F8;
-      background:#F7FAFF;
+      border-color:#B5D4FA;
+      background:linear-gradient(180deg,#F5FAFF 0%,#FFFFFF 46%,#F9FCFF 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 2px 6px rgba(187,216,250,.22);
     }
     #site-sticky-header form.ny-search-form:focus-within {
       background:#fff;border-color:#006BFF;
+      box-shadow:0 0 0 4px rgba(0,107,255,.1);
     }
     .ny-search-frost {
-      position:absolute;inset:0;border-radius:inherit;overflow:hidden;
+      position:absolute;inset:0;border-radius:10.5px;overflow:hidden;
       pointer-events:none;z-index:0;
     }
     .ny-frost-l,.ny-frost-r {
       position:absolute;top:0;height:100%;width:auto;max-width:none;
-      mix-blend-mode:multiply;user-select:none;pointer-events:none;
+      user-select:none;pointer-events:none;
     }
-    .ny-frost-l {
-      left:0;opacity:.92;
-      -webkit-mask-image:linear-gradient(to right,#000 58%,transparent 100%);
-      mask-image:linear-gradient(to right,#000 58%,transparent 100%);
-    }
-    .ny-frost-r {
-      right:94px;opacity:.76;
-      -webkit-mask-image:linear-gradient(to left,#000 55%,transparent 100%);
-      mask-image:linear-gradient(to left,#000 55%,transparent 100%);
-    }
-    #site-sticky-header[data-size=small] .ny-frost-r {right:40px;opacity:.62}
+    .ny-frost-l {left:0;opacity:.92}
+    .ny-frost-r {right:0;opacity:.96}
+    #site-sticky-header[data-size=small] .ny-frost-l {opacity:.72;max-width:34%}
+    #site-sticky-header[data-size=small] .ny-frost-r {right:0;opacity:.82;max-width:56%}
     .ny-search-snow {
       position:absolute;top:-7px;right:3px;width:92px;height:19px;
       pointer-events:none;z-index:12;
@@ -1982,7 +1977,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.120</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.121</span>
       </div>
 
       <div class="demo-controls">
@@ -6045,8 +6040,8 @@
         </svg>`;
       const nySearchFrost = `
         <span class="ny-search-frost" aria-hidden="true">
-          <img src="images/ny-frost-left.webp" alt="" class="ny-frost-l" decoding="async" />
-          <img src="images/ny-frost-right.webp" alt="" class="ny-frost-r" decoding="async" />
+          <img src="images/ny-frost-left.svg?v=2" alt="" class="ny-frost-l" decoding="async" />
+          <img src="images/ny-frost-right.svg?v=2" alt="" class="ny-frost-r" decoding="async" />
         </span>`;
       const nySearchBtnSnow = `
         <svg class="ny-search-snow" viewBox="0 0 96 22" preserveAspectRatio="none" fill="none" aria-hidden="true">

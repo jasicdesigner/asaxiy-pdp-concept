@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 48" preserveAspectRatio="xMaxYMid slice" fill="none">
+  <defs>
+    <!-- Exact Bo'limlar snow cap palette (#F2F8FF -> #DCECFD -> #BBD8FA, stroke #9AC4F6) -->
+    <radialGradient id="mistR" cx="72%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#BBD8FA" stop-opacity="0.62"/>
+      <stop offset="42%" stop-color="#DCECFD" stop-opacity="0.34"/>
+      <stop offset="76%" stop-color="#F2F8FF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="driftR1" x1="210" y1="0" x2="48" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C2DEFC" stop-opacity="0.9"/>
+      <stop offset="48%" stop-color="#DCECFD" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="driftR2" x1="210" y1="48" x2="84" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C2DEFC" stop-opacity="0.82"/>
+      <stop offset="52%" stop-color="#DCECFD" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="swirlR" x1="200" y1="6" x2="54" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7FB5F6" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#9AC4F6" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#BBD8FA" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="plumeR" x1="202" y1="6" x2="108" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BBD8FA" stop-opacity="0.88"/>
+      <stop offset="58%" stop-color="#DCECFD" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+  <!-- Seamless frosted glow extending cleanly behind Qidirish button (zero hard seam!) -->
+  <rect width="288" height="48" fill="url(#mistR)"/>
+  <!-- Silky sculpted ice-frost drifts matching Bo'limlar & Qidirish snow cap -->
+  <path d="M288 0H52C82 3.2 110 5.4 138 4.2C164 3 182 9.4 204 13C224 16 254 14 288 18V0Z" fill="url(#driftR1)"/>
+  <path d="M288 48H92C118 45 140 43 162 44C182 45 198 39.5 214 35C232 30 258 32 288 30V48Z" fill="url(#driftR2)"/>
+  <!-- Soft feathered frost plumes hugging the edge beside Qidirish -->
+  <path d="M198.0 6.0Q187.8 5.5 178.2 11.4Q192.4 11.7 198.0 6.0ZM188.0 3.5Q179.8 4.5 172.9 10.7Q184.1 8.9 188.0 3.5ZM172.0 2.8Q165.3 2.6 159.0 6.9Q168.2 6.7 172.0 2.8ZM194.0 15.0Q188.3 18.8 186.3 28.1Q192.9 21.6 194.0 15.0ZM192.0 26.0Q185.4 23.7 177.8 26.0Q187.1 28.7 192.0 26.0ZM198.0 43.0Q192.2 37.6 181.1 37.3Q190.2 43.2 198.0 43.0ZM184.0 45.0Q180.1 40.2 171.8 38.9Q178.1 44.4 184.0 45.0ZM160.0 45.8Q156.6 42.4 150.0 42.1Q155.4 45.9 160.0 45.8ZM144.0 5.0Q138.3 5.6 133.4 9.9Q141.2 8.7 144.0 5.0ZM118.0 4.0Q113.3 3.7 108.8 6.7Q115.3 6.7 118.0 4.0Z" fill="url(#plumeR)" stroke="#9AC4F6" stroke-width="0.45" stroke-opacity="0.58"/>
+  <!-- Graceful calligraphic winter frost swirls (morozniy uzor) -->
+  <path d="M206 14C190 4.5 168 2.2 144 4.2C124 5.8 108 2.5 88 4C74 5 66 9.2 71 12.6C74.5 15 81 13.8 80 10.6" stroke="url(#swirlR)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M206 14C190 4.5 168 2.2 144 4.2C124 5.8 108 2.5 88 4" stroke="#FFFFFF" stroke-width="0.72" stroke-linecap="round" opacity="0.9" transform="translate(0 -0.7)"/>
+  <path d="M196 22C182 17.5 168 20.5 157 26.5C148 31.4 139 30.2 140 25.5" stroke="url(#swirlR)" stroke-width="1.0" stroke-linecap="round" opacity="0.86"/>
+  <path d="M196 22C182 17.5 168 20.5 157 26.5" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.85" transform="translate(0 -0.6)"/>
+  <path d="M206 35C192 43.2 172 45.8 148 44.2C132 43.1 119 45.4 107 42C101 40.2 101.5 36.2 106 36.2" stroke="url(#swirlR)" stroke-width="1.1" stroke-linecap="round" opacity="0.86"/>
+  <path d="M206 35C192 43.2 172 45.8 148 44.2" stroke="#FFFFFF" stroke-width="0.65" stroke-linecap="round" opacity="0.84" transform="translate(0 -0.6)"/>
+  <!-- Crisp faceted hexagonal ice crystals -->
+  <path d="M165.0 16.5L166.6 18.0L168.6 17.2L167.0 15.7ZM165.0 16.5L164.5 18.6L166.2 20.0L166.7 17.8ZM165.0 16.5L162.9 17.2L162.6 19.3L164.7 18.6ZM165.0 16.5L163.4 15.0L161.4 15.8L163.0 17.3ZM165.0 16.5L165.5 14.4L163.8 13.0L163.3 15.2ZM165.0 16.5L167.1 15.8L167.4 13.7L165.3 14.4ZM131.0 34.5L131.8 35.9L133.5 35.8L132.7 34.4ZM131.0 34.5L130.2 35.9L131.1 37.3L131.9 35.9ZM131.0 34.5L129.3 34.5L128.6 36.0L130.3 36.0ZM131.0 34.5L130.2 33.1L128.5 33.2L129.3 34.6ZM131.0 34.5L131.8 33.1L130.9 31.7L130.1 33.1ZM131.0 34.5L132.7 34.5L133.4 33.0L131.7 33.0ZM102.0 12.0L102.9 13.1L104.3 12.7L103.4 11.7ZM102.0 12.0L101.5 13.3L102.5 14.3L103.0 13.0ZM102.0 12.0L100.6 12.2L100.2 13.6L101.6 13.3ZM102.0 12.0L101.1 10.9L99.7 11.3L100.6 12.3ZM102.0 12.0L102.5 10.7L101.5 9.7L101.0 11.0ZM102.0 12.0L103.4 11.8L103.8 10.4L102.4 10.7ZM68.0 9.5L68.8 10.2L69.7 9.7L68.9 9.1ZM68.0 9.5L67.8 10.5L68.6 11.1L68.8 10.1ZM68.0 9.5L67.0 9.8L66.9 10.9L67.9 10.5ZM68.0 9.5L67.2 8.8L66.3 9.3L67.1 9.9ZM68.0 9.5L68.2 8.5L67.4 7.9L67.2 8.9ZM68.0 9.5L69.0 9.2L69.1 8.1L68.1 8.5ZM178.0 37.5L178.8 38.4L180.0 38.1L179.2 37.2ZM178.0 37.5L177.6 38.7L178.5 39.5L178.9 38.3ZM178.0 37.5L176.8 37.7L176.5 38.9L177.7 38.7ZM178.0 37.5L177.2 36.6L176.0 36.9L176.8 37.8ZM178.0 37.5L178.4 36.3L177.5 35.5L177.1 36.7ZM178.0 37.5L179.2 37.3L179.5 36.1L178.3 36.3Z" fill="#DCECFD" opacity="0.94"/>
+  <path d="M165.0 16.5L171.7 17.7M169.1 17.3L170.9 15.7M169.1 17.3L170.2 19.3M167.4 16.9L168.5 15.9M167.4 16.9L168.1 18.3M165.0 16.5L167.3 22.9M166.4 20.5L168.6 21.2M166.4 20.5L165.2 22.4M165.8 18.8L167.3 19.3M165.8 18.8L165.0 20.1M165.0 16.5L160.6 21.7M162.3 19.7L162.8 22.0M162.3 19.7L160.0 19.6M163.4 18.4L163.7 19.8M163.4 18.4L161.9 18.3M165.0 16.5L158.3 15.3M160.9 15.7L159.1 17.3M160.9 15.7L159.8 13.7M162.6 16.1L161.5 17.1M162.6 16.1L161.9 14.7M165.0 16.5L162.7 10.1M163.6 12.5L161.4 11.8M163.6 12.5L164.8 10.6M164.2 14.2L162.7 13.7M164.2 14.2L165.0 12.9M165.0 16.5L169.4 11.3M167.7 13.3L167.2 11.0M167.7 13.3L170.0 13.4M166.6 14.6L166.3 13.2M166.6 14.6L168.1 14.7M131.0 34.5L135.6 36.9M133.9 36.0L135.5 35.2M133.9 36.0L134.2 37.7M132.7 35.4L133.7 34.9M132.7 35.4L132.9 36.5M131.0 34.5L131.2 39.7M131.1 37.7L132.6 38.7M131.1 37.7L129.8 38.9M131.1 36.4L132.0 37.0M131.1 36.4L130.2 37.1M131.0 34.5L126.6 37.3M128.3 36.2L128.1 38.0M128.3 36.2L126.6 35.6M129.4 35.5L129.3 36.6M129.4 35.5L128.3 35.1M131.0 34.5L126.4 32.1M128.1 33.0L126.5 33.8M128.1 33.0L127.8 31.3M129.3 33.6L128.3 34.1M129.3 33.6L129.1 32.5M131.0 34.5L130.8 29.3M130.9 31.3L129.4 30.3M130.9 31.3L132.2 30.1M130.9 32.6L130.0 32.0M130.9 32.6L131.8 31.9M131.0 34.5L135.4 31.7M133.7 32.8L133.9 31.0M133.7 32.8L135.4 33.4M132.6 33.5L132.7 32.4M132.6 33.5L133.7 33.9M102.0 12.0L106.2 13.4M104.4 12.8L105.6 12.0M104.4 12.8L104.9 14.1M102.0 12.0L102.9 16.3M102.5 14.5L103.8 15.1M102.5 14.5L101.6 15.6M102.0 12.0L98.7 14.9M100.1 13.7L100.2 15.1M100.1 13.7L98.7 13.5M102.0 12.0L97.8 10.6M99.6 11.2L98.4 12.0M99.6 11.2L99.1 9.9M102.0 12.0L101.1 7.7M101.5 9.5L100.2 8.9M101.5 9.5L102.4 8.4M102.0 12.0L105.3 9.1M103.9 10.3L103.8 8.9M103.9 10.3L105.3 10.5M68.0 9.5L71.2 9.9M68.0 9.5L69.2 12.5M68.0 9.5L66.0 12.0M68.0 9.5L64.8 9.1M68.0 9.5L66.8 6.5M68.0 9.5L70.0 7.0M178.0 37.5L181.7 38.6M180.1 38.1L181.1 37.4M180.1 38.1L180.6 39.2M178.0 37.5L178.9 41.2M178.5 39.6L179.6 40.1M178.5 39.6L177.8 40.6M178.0 37.5L175.3 40.1M176.4 39.0L176.5 40.2M176.4 39.0L175.2 38.9M178.0 37.5L174.3 36.4M175.9 36.9L174.9 37.6M175.9 36.9L175.4 35.8M178.0 37.5L177.1 33.8M177.5 35.4L176.4 34.9M177.5 35.4L178.2 34.4M178.0 37.5L180.7 34.9M179.6 36.0L179.5 34.8M179.6 36.0L180.8 36.1" stroke="#87BAF6" stroke-width="0.85" stroke-linecap="round" opacity="0.92"/>
+  <circle cx="165" cy="16.5" r="1.6" fill="#FFFFFF"/>
+  <circle cx="131" cy="34.5" r="1.3" fill="#FFFFFF"/>
+  <circle cx="102" cy="12" r="1.1" fill="#FFFFFF"/>
+  <circle cx="68" cy="9.5" r="0.9" fill="#FFFFFF"/>
+  <circle cx="178" cy="37.5" r="1.0" fill="#FFFFFF"/>
+  <!-- Twinkling 4-point frost glints -->
+  <path d="M146.0 7.9Q146.9 10.6 149.6 11.5Q146.9 12.4 146.0 15.1Q145.1 12.4 142.4 11.5Q145.1 10.6 146.0 7.9ZM114.0 21.5Q114.7 23.8 117.0 24.5Q114.7 25.2 114.0 27.5Q113.3 25.2 111.0 24.5Q113.3 23.8 114.0 21.5ZM84.0 14.4Q84.6 16.4 86.6 17.0Q84.6 17.6 84.0 19.6Q83.4 17.6 81.4 17.0Q83.4 16.4 84.0 14.4ZM152.0 36.6Q152.7 38.8 154.9 39.5Q152.7 40.2 152.0 42.4Q151.3 40.2 149.1 39.5Q151.3 38.8 152.0 36.6ZM104.0 37.6Q104.6 39.4 106.4 40.0Q104.6 40.6 104.0 42.4Q103.4 40.6 101.6 40.0Q103.4 39.4 104.0 37.6ZM52.0 6.3Q52.5 8.0 54.2 8.5Q52.5 9.0 52.0 10.7Q51.5 9.0 49.8 8.5Q51.5 8.0 52.0 6.3Z" fill="#8EBFF7" opacity="0.78"/>
+  <circle cx="146" cy="11.5" r="0.95" fill="#FFFFFF"/>
+  <circle cx="114" cy="24.5" r="0.85" fill="#FFFFFF"/>
+  <circle cx="152" cy="39.5" r="0.85" fill="#FFFFFF"/>
+</svg>

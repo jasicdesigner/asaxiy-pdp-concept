@@ -751,6 +751,24 @@
     }
     /* Desktop sticky mahsulot skrol paneli: asosiy 72px logo paneliga 0px yopishib turadi va ustidan nozik ajratuvchi chiziq bilan ajraladi */
     #desktop-sticky-bar {top:120px;border-top:1px solid #E2E8F0}
+    /* PDP desktop (lg >= 1024px): Markaziy ustun va To‘liq to‘lov (Buy Box) osti bir xil tekislikda */
+    .pdp-center-card {display:flex;flex-direction:column;gap:20px}
+    .pdp-buybox-top {display:flex;flex-direction:column;gap:16px}
+    .pdp-buybox-cta-group {display:flex;flex-direction:column;gap:14px}
+    .pdp-buybox-oos {display:flex;flex-direction:column;gap:16px}
+    @media (min-width: 1024px) {
+      .pdp-hero-grid.is-aligned-row {align-items:stretch}
+      .pdp-hero-grid.is-aligned-row > .pdp-gallery-col {align-self:start}
+      .pdp-hero-grid.is-aligned-row > .pdp-center-col,
+      .pdp-hero-grid.is-aligned-row > .pdp-buybox-col {display:flex;flex-direction:column}
+      .pdp-hero-grid.is-aligned-row .pdp-center-wrap {flex:1;display:flex;flex-direction:column}
+      .pdp-hero-grid.is-aligned-row .pdp-center-card {flex:1}
+      .pdp-hero-grid.is-aligned-row .pdp-center-meta {margin-top:auto}
+      .pdp-hero-grid.is-aligned-row .pdp-buybox-col > aside {flex:1;display:flex;flex-direction:column}
+      .pdp-hero-grid.is-aligned-row .pdp-buybox-top {flex:1 0 auto}
+      .pdp-hero-grid.is-aligned-row .pdp-buybox-cta-group {margin-top:auto}
+      .pdp-hero-grid.is-aligned-row .pdp-oos-alt-btn {margin-top:auto}
+    }
     #mega-catalog-panel {min-height:calc(100vh - 120px);max-height:calc(100vh - 120px)}
     /* Konsept panelini yashirish / ko‘rsatish rejimi (yagona suzuvchi tugma) */
     body.proto-hidden #prototype-bar {display:none}
@@ -1919,7 +1937,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.111</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.112</span>
       </div>
 
       <div class="demo-controls">
@@ -6407,7 +6425,7 @@
             </div>
           `}
         </div>
-        <div class="mt-4 pt-3.5 border-t border-[#F1F5F9] flex items-center">
+        <div class="mt-3.5 flex items-center">
           <button onclick="jumpToFullSpecs()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#006BFF] hover:text-[#0052CC] transition-colors group">
             <span>Barcha xususiyatlarni ko‘rish</span>
             ${ico('chevronDown', 'w-4 h-4 group-hover:translate-y-0.5 transition-transform')}
@@ -6473,8 +6491,8 @@
       const shareUrl = getProductUrl();
 
       return `
-        <div class="min-w-0">
-          <div class="surface-card rounded-2xl p-5 space-y-5">
+        <div class="pdp-center-wrap min-w-0">
+          <div class="pdp-center-card surface-card rounded-2xl p-5">
             <div>
               ${renderBrandEyebrow(prod)}
               <h1 class="text-[22px] sm:text-[26px] font-extrabold text-[#0F172A] leading-[1.24] tracking-[-0.02em]">${getTitle()}</h1>
@@ -6491,7 +6509,7 @@
               return vHtml ? `<div>${vHtml}</div>` : '';
             })()}
 
-            <div class="${prod.singleVariant ? '' : 'pt-4 border-t border-[#F1F5F9]'}">
+            <div class="pdp-center-meta ${prod.singleVariant ? '' : 'pt-4 border-t border-[#F1F5F9]'}">
               ${renderQuickMetaBlock(prod, skuInfo, deliv)}
             </div>
           </div>
@@ -6514,7 +6532,7 @@
         const isAlertActive = state.restockAlerts.has(prod.id);
 
         return `
-          <aside class="min-w-0 surface-card rounded-2xl p-5 space-y-4">
+          <aside class="pdp-buybox-oos min-w-0 surface-card rounded-2xl p-5">
             <!-- 1. Holat beyji va Narx/Kelish kuzatuvi qo‘ng‘iroqchasi -->
             <div class="flex items-center justify-between gap-2">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full tn-neutral text-[#475569] text-[13px] font-bold">
@@ -6565,7 +6583,7 @@
             `}
 
             <!-- 4. Ikkinchi darajali konversiya yo‘li: sotuvda bor muqobillar -->
-            <button type="button" onclick="scrollToAlternatives()" class="w-full h-12 rounded-xl tn-blue tn-blue-hover text-[#006BFF] font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+            <button type="button" onclick="scrollToAlternatives()" class="pdp-oos-alt-btn w-full h-12 rounded-xl tn-blue tn-blue-hover text-[#006BFF] font-bold text-sm flex items-center justify-center gap-2 transition-colors">
               <span>Sotuvda bor o‘xshash mahsulotlar</span>
               ${ico('arrowRight', 'w-4 h-4')}
             </button>
@@ -6589,7 +6607,7 @@
         <aside class="min-w-0 rounded-[20px] surface-card">
           ${state.theme === 'newyear' ? '<div class="mx-5 h-[3px] rounded-b-full bg-gradient-to-r from-[#006BFF] via-[#38BDF8] to-[#F59E0B]" aria-hidden="true"></div>' : ''}
           <!-- YUQORI NARX VA XARID BLOKI (Pastki yetkazish qismidan nafis soya bilan ajralib turadi) -->
-          <div class="relative z-10 bg-white rounded-[19px] p-4 sm:p-5 space-y-4 ${!isDigital ? 'shadow-[0_1px_0_rgba(226,232,240,0.95),0_12px_20px_-14px_rgba(15,23,42,0.18)]' : ''}">
+          <div class="pdp-buybox-top relative z-10 bg-white rounded-[19px] p-4 sm:p-5 ${!isDigital ? 'shadow-[0_1px_0_rgba(226,232,240,0.95),0_12px_20px_-14px_rgba(15,23,42,0.18)]' : ''}">
           ${!isDigital ? `
             <!-- Rejim tanlagich: To‘liq to‘lov / Bo‘lib to‘lash -->
             <div class="grid grid-cols-2 p-1 rounded-[12px] bg-[#F1F5F9]" role="tablist" aria-label="To‘lov usuli">
@@ -6636,6 +6654,7 @@
               </div>
             ` : ''}
 
+            <div class="pdp-buybox-cta-group">
             ${plusOffer()}
 
             <!-- Asosiy harakat tugmalari -->
@@ -6661,6 +6680,7 @@
                 </button>
               </div>
             `}
+            </div>
           ` : `
             <!-- BO‘LIB TO‘LASH REJIMI (Apple/Stripe uslubi: Hero oylik narx + muddat chiplari + yagona hamkor ro‘yxati) -->
             <div class="space-y-4">
@@ -10219,6 +10239,7 @@
           `).join('')}
         </nav>`;
 
+      const isInstallmentTab = !prod.outOfStock && !getPricing().isDigital && state.buyMode === 'installment';
       const pdpGridHtml = isMobile ? `
         <!-- MOBIL KONVERSIYA TARTIBI: Sarlavha/Reyting -> Ixcham Galereya -> Variantlar -> Narx/Yetkazish/Xarid -> Xususiyatlar/Brend -->
         <div class="space-y-3">
@@ -10230,14 +10251,14 @@
         </div>
       ` : `
         <!-- PLANSHET (2 USTUN: 768–1023px) VA KENG DESKTOP (3 USTUN: 1024px+) -->
-        <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:grid-cols-[minmax(0,1.24fr)_minmax(0,1fr)_minmax(0,0.96fr)] gap-6 items-start">
-          <div class="pdp-sticky-col min-w-0 md:col-start-1 md:row-start-1 lg:col-start-1 lg:row-start-1 lg:sticky lg:top-[138px]">
+        <div class="pdp-hero-grid ${isInstallmentTab ? '' : 'is-aligned-row'} grid grid-cols-1 md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:grid-cols-[minmax(0,1.24fr)_minmax(0,1fr)_minmax(0,0.96fr)] gap-6 items-start">
+          <div class="pdp-gallery-col pdp-sticky-col min-w-0 md:col-start-1 md:row-start-1 lg:col-start-1 lg:row-start-1 lg:sticky lg:top-[138px]">
             ${renderGallery()}
           </div>
-          <div class="min-w-0 md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1">
+          <div class="pdp-center-col min-w-0 md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1">
             ${renderCenterColumn()}
           </div>
-          <div class="pdp-sticky-col min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-[138px] lg:col-start-3 lg:row-start-1 lg:row-span-1 lg:static">
+          <div class="pdp-buybox-col pdp-sticky-col min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-[138px] lg:col-start-3 lg:row-start-1 lg:row-span-1 lg:static">
             ${renderBuyBox()}
           </div>
         </div>

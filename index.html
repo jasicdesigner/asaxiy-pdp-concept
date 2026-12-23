@@ -1017,14 +1017,19 @@
       .hero-row-grid {grid-template-columns:minmax(0,1fr) 292px}
     }
     .hero-banner-stage {aspect-ratio:2000/690;width:100%;height:auto;isolation:isolate;z-index:0}
-    .hero-banner-stage.pl-hero:not(.small),.hero-banner-stage.ny-campaign {min-height:0;height:auto;aspect-ratio:2000/690}
-    .hero-banner-stage.pl-hero:not(.small) {padding-bottom:32px}
     .hero-banner-mob {aspect-ratio:1400/800;width:100%;height:auto;isolation:isolate;z-index:0}
-    .hero-banner-mob.ny-campaign.ny-small {min-height:0;height:auto;aspect-ratio:1400/800}
-    .hero-img-slide {padding:0 !important}
-    .hero-img-link {display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
-    .hero-img-link img {display:block;width:100%;height:100%;object-fit:cover}
+    .hero-carousel {cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+    .hero-carousel.is-dragging,.hero-carousel.is-dragging * {cursor:grabbing !important}
+    .hero-carousel img {-webkit-user-drag:none;user-select:none}
+    .hero-track {display:flex;width:100%;height:100%;will-change:transform;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+    .hero-track.no-anim {transition:none !important}
+    .hero-slide {flex:0 0 100%;width:100%;height:100% !important;min-height:0 !important;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .hero-slide.pl-hero:not(.small) {padding-bottom:32px}
+    .hero-slide.hero-img-slide {padding:0 !important}
+    .hero-img-link {display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:inherit}
+    .hero-img-link img {display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
     .hero-img-link:focus-visible {outline:2px solid #006bff;outline-offset:-2px;border-radius:inherit}
+    @media (prefers-reduced-motion:reduce) {.hero-track {transition:none !important}}
     .hero-dots {position:absolute;bottom:14px;left:22px;z-index:25;display:flex;align-items:center;gap:6px}
     .hero-arrows {position:absolute;bottom:12px;right:16px;z-index:25;display:flex;align-items:center;gap:6px}
     .hero-dots-mob {bottom:10px;left:14px}
@@ -1918,7 +1923,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.89</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.90</span>
       </div>
 
       <div class="demo-controls">
@@ -8337,65 +8342,83 @@
       return slides;
     }
 
+    function renderHeroSlideInner(slide, isMobile, isNY, isActive, isClone, idx) {
+      const inactive = !isActive || isClone;
+      const padCls = slide.imageSlide ? 'hero-img-slide' : (isMobile ? 'p-4 pb-10' : 'px-10 py-7');
+      const gradCls = isNY || slide.plus || slide.imageSlide ? '' : 'bg-gradient-to-br';
+      const inner = slide.imageSlide ? `
+        <button type="button" onclick="${slide.action}" aria-label="${slide.alt}" class="hero-img-link">
+          <img src="${isMobile ? slide.mobileSrc : slide.desktopSrc}" alt="${slide.alt}" draggable="false" />
+        </button>
+      ` : slide.plus ? plusHome() : `
+        <div class="relative z-20 ${slide.campaign ? 'ny-copy' : ''} ${isMobile ? 'flex-1 min-w-0 space-y-2' : 'max-w-[460px] space-y-3'}">
+          <span class="inline-flex items-center ${isMobile ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'} rounded-full font-extrabold tracking-wide ${slide.tagCls}">
+            ${slide.tag}
+          </span>
+          <${isActive && !isClone ? 'h1' : 'div'} class="${isMobile ? 'text-[19px] leading-[1.18]' : 'text-[34px] leading-[1.15]'} font-extrabold text-white tracking-[-0.02em]">
+            ${slide.title}
+          </${isActive && !isClone ? 'h1' : 'div'}>
+          <p class="${isMobile ? 'text-xs leading-snug line-clamp-2' : 'text-[15.5px] leading-relaxed max-w-[420px]'} text-white/85">
+            ${slide.sub}
+          </p>
+          <div class="pt-1">
+            <button type="button" onclick="${slide.action}" class="${isMobile ? 'h-9 px-4 text-xs' : 'h-12 px-6 text-[15px]'} rounded-xl bg-white hover:bg-[#F8FAFC] active:scale-[0.99] text-[#0F172A] font-bold inline-flex items-center gap-1.5 shadow-lg transition-all">
+              <span>${slide.cta}</span>
+              ${ico('arrowRight', isMobile ? 'w-3.5 h-3.5 text-[#006BFF]' : 'w-4 h-4 text-[#006BFF]')}
+            </button>
+          </div>
+        </div>
+        ${slide.campaign ? '' : isMobile ? (slide.mobileImg ? `
+          <div class="relative z-10 w-[92px] h-[112px] rounded-2xl bg-white p-2 shadow-xl flex items-center justify-center shrink-0 rotate-2">
+            <img src="${slide.mobileImg}" alt="" draggable="false" class="w-full h-full object-contain" />
+          </div>
+        ` : `
+          <div class="relative z-10 w-[86px] rounded-2xl bg-white/14 backdrop-blur-md border border-white/20 p-2.5 text-center text-white shrink-0">
+            <div class="flex justify-center">${HAVASKOR_MEDALLION(24)}</div>
+            <div class="text-base font-extrabold mt-1">2%</div>
+            <div class="text-[10px] text-[#A7F3EE]">Keshbek</div>
+          </div>
+        `) : `
+          <div class="flex flex-1 h-full items-center justify-center pointer-events-none select-none pr-4">
+            ${slide.visual}
+          </div>
+        `}
+      `;
+      return `<div class="hero-slide ${padCls} ${gradCls} ${slide.bg}" data-slide-idx="${idx}" ${isClone ? 'data-clone="true"' : ''} ${inactive ? 'aria-hidden="true" inert' : ''}>${inner}</div>`;
+    }
+
     function renderHomeHeroBanner() {
       const isMobile = isCompactMobile();
       const isNY = state.theme === 'newyear';
       const slides = getHomeHeroSlides(isMobile, isNY);
-      const activeIdx = ((state.homeSlide % slides.length) + slides.length) % slides.length;
-      const activeSlide = slides[activeIdx];
-      return `
-            <div id="home-hero-banner" class="relative ${isMobile ? 'rounded-2xl hero-banner-mob p-4 pb-10' : 'rounded-[22px] hero-banner-stage px-10 py-7'} ${activeSlide.imageSlide ? 'hero-img-slide' : ''} ${isNY || activeSlide.plus || activeSlide.imageSlide ? '' : 'bg-gradient-to-br'} ${activeSlide.bg} overflow-hidden flex items-center justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)]">
-              ${activeSlide.imageSlide ? `
-                <button type="button" onclick="${activeSlide.action}" aria-label="${activeSlide.alt}" class="hero-img-link">
-                  <img src="${isMobile ? activeSlide.mobileSrc : activeSlide.desktopSrc}" alt="${activeSlide.alt}" />
-                </button>
-              ` : activeSlide.plus ? plusHome() : `
-              <div class="relative z-20 ${activeSlide.campaign ? "ny-copy" : ""} ${isMobile ? 'flex-1 min-w-0 space-y-2' : 'max-w-[460px] space-y-3'}">
-                <span class="inline-flex items-center ${isMobile ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'} rounded-full font-extrabold tracking-wide ${activeSlide.tagCls}">
-                  ${activeSlide.tag}
-                </span>
-                <h1 class="${isMobile ? 'text-[19px] leading-[1.18]' : 'text-[34px] leading-[1.15]'} font-extrabold text-white tracking-[-0.02em]">
-                  ${activeSlide.title}
-                </h1>
-                <p class="${isMobile ? 'text-xs leading-snug line-clamp-2' : 'text-[15.5px] leading-relaxed max-w-[420px]'} text-white/85">
-                  ${activeSlide.sub}
-                </p>
-                <div class="pt-1">
-                  <button type="button" onclick="${activeSlide.action}" class="${isMobile ? 'h-9 px-4 text-xs' : 'h-12 px-6 text-[15px]'} rounded-xl bg-white hover:bg-[#F8FAFC] active:scale-[0.99] text-[#0F172A] font-bold inline-flex items-center gap-1.5 shadow-lg transition-all">
-                    <span>${activeSlide.cta}</span>
-                    ${ico('arrowRight', isMobile ? 'w-3.5 h-3.5 text-[#006BFF]' : 'w-4 h-4 text-[#006BFF]')}
-                  </button>
-                </div>
-              </div>
+      const count = slides.length;
+      const activeIdx = ((state.homeSlide % count) + count) % count;
+      const trackPos = count > 1 ? activeIdx + 1 : 0;
+      const trackSlides = count > 1
+        ? [
+            renderHeroSlideInner(slides[count - 1], isMobile, isNY, false, true, count - 1),
+            ...slides.map((s, idx) => renderHeroSlideInner(s, isMobile, isNY, idx === activeIdx, false, idx)),
+            renderHeroSlideInner(slides[0], isMobile, isNY, false, true, 0),
+          ].join('')
+        : renderHeroSlideInner(slides[0], isMobile, isNY, true, false, 0);
 
-              ${activeSlide.campaign ? "" : isMobile ? (activeSlide.mobileImg ? `
-                <div class="relative z-10 w-[92px] h-[112px] rounded-2xl bg-white p-2 shadow-xl flex items-center justify-center shrink-0 rotate-2">
-                  <img src="${activeSlide.mobileImg}" alt="" class="w-full h-full object-contain" />
-                </div>
-              ` : `
-                <div class="relative z-10 w-[86px] rounded-2xl bg-white/14 backdrop-blur-md border border-white/20 p-2.5 text-center text-white shrink-0">
-                  <div class="flex justify-center">${HAVASKOR_MEDALLION(24)}</div>
-                  <div class="text-base font-extrabold mt-1">2%</div>
-                  <div class="text-[10px] text-[#A7F3EE]">Keshbek</div>
-                </div>
-              `) : `
-                <div class="flex flex-1 h-full items-center justify-center pointer-events-none select-none pr-4">
-                  ${activeSlide.visual}
-                </div>
-              `}
-              `}
+      return `
+            <div id="home-hero-banner" role="region" aria-roledescription="carousel" aria-label="${pl('Asosiy aksiyalar banneri','Главный баннер акций')}" data-slide-count="${count}" data-active-idx="${activeIdx}" data-track-pos="${trackPos}" class="hero-carousel relative ${isMobile ? 'rounded-2xl hero-banner-mob' : 'rounded-[22px] hero-banner-stage'} overflow-hidden shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)]">
+              <div class="hero-track no-anim" style="transform:translate3d(${-trackPos * 100}%,0,0)">
+                ${trackSlides}
+              </div>
 
               <!-- Pastki boshqaruv: chapda slayd nuqtalari, o‘ngda nafis strelkalar -->
               <div class="hero-dots ${isMobile ? 'hero-dots-mob' : ''}">
                 ${slides.map((_, idx) => `
-                  <button type="button" onclick="setHomeSlide(${idx})" aria-label="Slayd ${idx + 1}" class="h-1.5 rounded-full transition-all ${activeIdx === idx ? 'w-6 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'}"></button>
+                  <button type="button" data-hero-dot="${idx}" onclick="setHomeSlide(${idx})" aria-label="${pl('Slayd','Слайд')} ${idx + 1}" aria-current="${activeIdx === idx ? 'true' : 'false'}" class="h-1.5 rounded-full transition-all ${activeIdx === idx ? 'w-6 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'}"></button>
                 `).join('')}
               </div>
               <div class="hero-arrows ${isMobile ? 'hero-arrows-mob' : ''}">
-                <button type="button" onclick="stepHomeSlide(-1)" aria-label="Avvalgi slayd" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} hero-arrow-btn">
+                <button type="button" onclick="stepHomeSlide(-1)" aria-label="${pl('Avvalgi slayd','Предыдущий слайд')}" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} hero-arrow-btn">
                   ${ico('chevronLeft', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
                 </button>
-                <button type="button" onclick="stepHomeSlide(1)" aria-label="Keyingi slayd" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} hero-arrow-btn">
+                <button type="button" onclick="stepHomeSlide(1)" aria-label="${pl('Keyingi slayd','Следующий слайд')}" class="${isMobile ? 'w-7 h-7' : 'w-9 h-9'} hero-arrow-btn">
                   ${ico('chevronRight', isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4')}
                 </button>
               </div>
@@ -9689,6 +9712,7 @@
       if (state.lightboxOpen) renderLightbox();
       applyGlobalLanguage();
       initShelves(savedRails);
+      initHeroCarousel();
       if(visitScroll&&sameView&&root.querySelector('.visit-track'))root.querySelector('.visit-track').scrollLeft=visitScroll;
       if (mobileScroll && simulatedMobile && sameView) document.querySelector('.mobile-scroll-area').scrollTop = mobileScroll;
       if (state.catalogOpen) initMegaCatalogCache(state.activeCatalogId);
@@ -9898,23 +9922,226 @@
       }
     }
 
+    function syncHeroBannerUI(banner, activeIdx, trackPos) {
+      banner.dataset.activeIdx = String(activeIdx);
+      banner.dataset.trackPos = String(trackPos);
+      banner.querySelectorAll('[data-hero-dot]').forEach(dot => {
+        const isAct = Number(dot.dataset.heroDot) === activeIdx;
+        dot.setAttribute('aria-current', isAct ? 'true' : 'false');
+        dot.classList.toggle('w-6', isAct);
+        dot.classList.toggle('bg-white', isAct);
+        dot.classList.toggle('w-1.5', !isAct);
+        dot.classList.toggle('bg-white/45', !isAct);
+      });
+      banner.querySelectorAll('.hero-slide').forEach(slideEl => {
+        const isClone = slideEl.hasAttribute('data-clone');
+        const isAct = !isClone && Number(slideEl.dataset.slideIdx) === activeIdx;
+        if (isAct) {
+          slideEl.removeAttribute('aria-hidden');
+          slideEl.removeAttribute('inert');
+        } else {
+          slideEl.setAttribute('aria-hidden', 'true');
+          slideEl.setAttribute('inert', '');
+        }
+      });
+    }
+
+    function normalizeHeroTrack(banner) {
+      if (!banner) return;
+      const count = Number(banner.dataset.slideCount) || 1;
+      if (count <= 1) return;
+      const track = banner.querySelector('.hero-track');
+      if (!track) return;
+      let pos = Number(banner.dataset.trackPos);
+      if (pos === 0) pos = count;
+      else if (pos === count + 1) pos = 1;
+      else return;
+      track.classList.add('no-anim');
+      track.style.transform = `translate3d(${-pos * 100}%,0,0)`;
+      banner.dataset.trackPos = String(pos);
+      void track.offsetWidth;
+    }
+
+    function moveHeroToTrackPos(banner, targetPos, animate = true) {
+      const count = Number(banner.dataset.slideCount) || 1;
+      const track = banner.querySelector('.hero-track');
+      if (!track) return patchHomeHeroBanner();
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const activeIdx = count > 1
+        ? (((targetPos - 1) % count) + count) % count
+        : 0;
+      state.homeSlide = activeIdx;
+      const useAnim = animate && !reduceMotion;
+      if (useAnim) {
+        if (track.classList.contains('no-anim')) {
+          void track.offsetWidth;
+          track.classList.remove('no-anim');
+        }
+      } else {
+        track.classList.add('no-anim');
+      }
+      const finalPos = (!useAnim && count > 1 && (targetPos === 0 || targetPos === count + 1))
+        ? (targetPos === 0 ? count : 1)
+        : targetPos;
+      track.style.transform = `translate3d(${-finalPos * 100}%,0,0)`;
+      syncHeroBannerUI(banner, activeIdx, finalPos);
+      syncRoute();
+    }
+
+    function initHeroCarousel() {
+      const banner = document.getElementById('home-hero-banner');
+      if (!banner || banner.dataset.dragInit === '1') return;
+      banner.dataset.dragInit = '1';
+      const track = banner.querySelector('.hero-track');
+      const count = Number(banner.dataset.slideCount) || 1;
+      if (!track || count <= 1) return;
+
+      let pointerId = null;
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let lastTime = 0;
+      let velocityX = 0;
+      let dx = 0;
+      let dragging = false;
+      let lockedVertical = false;
+      let suppressClickUntil = 0;
+
+      track.addEventListener('transitionend', e => {
+        if (e.target !== track || e.propertyName !== 'transform') return;
+        normalizeHeroTrack(banner);
+      });
+
+      banner.addEventListener('dragstart', e => e.preventDefault());
+
+      banner.addEventListener('click', e => {
+        if (performance.now() < suppressClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      banner.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('.hero-arrows, .hero-dots')) return;
+        normalizeHeroTrack(banner);
+        pointerId = e.pointerId;
+        startX = lastX = e.clientX;
+        startY = e.clientY;
+        lastTime = performance.now();
+        velocityX = 0;
+        dx = 0;
+        dragging = false;
+        lockedVertical = false;
+      });
+
+      banner.addEventListener('pointermove', e => {
+        if (pointerId === null || e.pointerId !== pointerId || lockedVertical) return;
+        const curX = e.clientX;
+        const curY = e.clientY;
+        const moveX = curX - startX;
+        const moveY = curY - startY;
+
+        if (!dragging) {
+          if (Math.abs(moveX) < 6 && Math.abs(moveY) < 6) return;
+          if (e.pointerType !== 'mouse' && Math.abs(moveY) > Math.abs(moveX) * 1.15) {
+            lockedVertical = true;
+            pointerId = null;
+            return;
+          }
+          dragging = true;
+          banner.classList.add('is-dragging');
+          track.classList.add('no-anim');
+          try { banner.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+
+        const now = performance.now();
+        const dt = now - lastTime;
+        if (dt > 0) {
+          const instV = (curX - lastX) / dt;
+          velocityX = velocityX * 0.4 + instV * 0.6;
+        }
+        lastX = curX;
+        lastTime = now;
+        dx = moveX;
+
+        const maxDrag = banner.clientWidth * 0.96;
+        const clamped = Math.max(-maxDrag, Math.min(maxDrag, dx));
+        const basePos = Number(banner.dataset.trackPos) || 1;
+        track.style.transform = `translate3d(calc(${-basePos * 100}% + ${clamped}px),0,0)`;
+      });
+
+      function finishDrag(e) {
+        if (pointerId === null || (e && e.pointerId !== pointerId)) return;
+        const wasDragging = dragging;
+        const finalDx = dx;
+        const finalVx = velocityX;
+        const curPos = Number(banner.dataset.trackPos) || 1;
+        const pid = pointerId;
+
+        pointerId = null;
+        dragging = false;
+        lockedVertical = false;
+        dx = 0;
+        velocityX = 0;
+        banner.classList.remove('is-dragging');
+        if (wasDragging) {
+          try { if (banner.hasPointerCapture(pid)) banner.releasePointerCapture(pid); } catch (_) {}
+          suppressClickUntil = performance.now() + 280;
+          const width = banner.clientWidth || 1;
+          const distTrigger = Math.abs(finalDx) >= width * 0.16;
+          const flickTrigger = Math.abs(finalDx) >= 28 && Math.abs(finalVx) >= 0.32 && (finalDx * finalVx > 0);
+          let targetPos = curPos;
+          if (distTrigger || flickTrigger) {
+            targetPos = finalDx < 0 ? curPos + 1 : curPos - 1;
+          }
+          moveHeroToTrackPos(banner, targetPos, true);
+        }
+      }
+
+      banner.addEventListener('pointerup', finishDrag);
+      banner.addEventListener('pointercancel', finishDrag);
+      banner.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); stepHomeSlide(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); stepHomeSlide(1); }
+      });
+    }
+
     function patchHomeHeroBanner() {
       const cur = document.getElementById('home-hero-banner');
       if (!cur) return renderApp();
       cur.outerHTML = renderHomeHeroBanner();
       const next = document.getElementById('home-hero-banner');
-      if (next) applyLanguageToElement(next);
+      if (next) {
+        applyLanguageToElement(next);
+        initHeroCarousel();
+      }
       syncRoute();
     }
 
     function setHomeSlide(idx) {
+      const banner = document.getElementById('home-hero-banner');
       const count = getHomeHeroSlides(isCompactMobile(), state.theme === 'newyear').length;
-      state.homeSlide = ((idx % count) + count) % count;
+      const targetIdx = ((idx % count) + count) % count;
+      if (banner && banner.querySelector('.hero-track') && Number(banner.dataset.slideCount) === count) {
+        normalizeHeroTrack(banner);
+        moveHeroToTrackPos(banner, count > 1 ? targetIdx + 1 : 0, true);
+        return;
+      }
+      state.homeSlide = targetIdx;
       patchHomeHeroBanner();
     }
 
     function stepHomeSlide(delta) {
+      const banner = document.getElementById('home-hero-banner');
       const count = getHomeHeroSlides(isCompactMobile(), state.theme === 'newyear').length;
+      if (banner && banner.querySelector('.hero-track') && Number(banner.dataset.slideCount) === count && count > 1) {
+        normalizeHeroTrack(banner);
+        const curPos = Number(banner.dataset.trackPos) || 1;
+        const step = delta >= 0 ? 1 : -1;
+        moveHeroToTrackPos(banner, curPos + step, true);
+        return;
+      }
       state.homeSlide = ((state.homeSlide + delta) % count + count) % count;
       patchHomeHeroBanner();
     }

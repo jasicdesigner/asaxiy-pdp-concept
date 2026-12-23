@@ -1168,8 +1168,10 @@
       .sku-action>div>button {min-width:34px}
       .sku-action>div>button:nth-child(2) {min-width:0;padding-inline:0}
     }
-    .format-choice button {height:auto;min-height:66px;padding:10px 6px;flex-direction:column;line-height:1.2;gap:5px;font-size:13px;text-align:center}
-    .format-choice small {font-size:11px;line-height:1;font-weight:650;color:#5b3fd9;margin-top:-1px}
+    .format-choice {display:flex;flex-wrap:wrap;gap:8px}
+    .format-choice button {height:40px;padding:0 13px;flex-direction:row;align-items:center;justify-content:center;line-height:1;gap:7px;font-size:13.5px;white-space:nowrap}
+    .format-choice small {font-size:10.5px;line-height:1;font-weight:700;color:#6D3BFF;background:#F4F1FF;padding:3px 6px;border-radius:999px;margin-left:1px}
+    .pdp-book-subtitle {margin-top:4px;font-size:13.5px;font-weight:500;color:#64748B;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .deliv-tray {border-radius:13px;background:#f3f6fa;border:0;padding:13px 14px;display:flex;flex-direction:column;gap:11px}
     .deliv-eyebrow {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#334155;line-height:1.25}
     .deliv-eyebrow svg {color:#475569;flex:none}
@@ -1937,7 +1939,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.112</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.113</span>
       </div>
 
       <div class="demo-controls">
@@ -2283,6 +2285,11 @@
       'Tasma:': 'Ремешок:',
       'Standart to‘plam': 'Стандартный набор',
       'Sovg‘a qutida': 'В подарочной коробке',
+      'Nashriyot kitoblari': 'Книги издательства',
+      'Qudrat, farovonlik va kambag‘allik manbalari': 'Почему одни страны богатые, а другие бедные',
+      'Oldindan buyurtma · muallif dastxati bilan': 'Предзаказ · с автографом автора',
+      '3 ta kitob to‘plami · Qattiq muqova': 'Набор из 3 книг · Твёрдый переплёт',
+      '9–14 yosh bolalar uchun sara to‘plam': 'Подборка для детей 9–14 лет',
       'Qora': 'Чёрный',
       'Oq': 'Белый',
       'Kumush': 'Серебристый',
@@ -3565,7 +3572,6 @@
           { id: 'uz-lat', label: 'O‘zbekcha (lotin)',  pill: 'O‘zbek (lotin)',  shortLabel: 'Lotin',     audioLabel: 'O‘zbekcha', deltaPaper: 0,     deltaDigital: 0 },
           { id: 'uz-cyr', label: 'O‘zbekcha (kirill)', pill: 'O‘zbek (kirill)', shortLabel: 'Kirill',    audioLabel: null,        deltaPaper: 0,     deltaDigital: 0 },
           { id: 'ru',     label: 'Rus tilida',         pill: 'Ruscha',          shortLabel: 'Ruscha',    audioLabel: 'Ruscha',    deltaPaper: 10000, deltaDigital: 5000 },
-          { id: 'en',     label: 'Ingliz tilida',      pill: 'Inglizcha',       shortLabel: 'Inglizcha', audioLabel: 'Inglizcha', deltaPaper: 26000, deltaDigital: 10000 },
         ],
         keySpecs: [
           { label: 'Muallif', value: 'Nikolas Sparks' },
@@ -4218,15 +4224,70 @@
         };
       };
 
+      const BOOK_EDITIONS_MASTER = {
+        'uz-lat': { id: 'uz-lat', label: 'O‘zbekcha (lotin)',  pill: 'O‘zbek (lotin)',  shortLabel: 'Lotin',     audioLabel: 'O‘zbekcha', deltaPaper: 0,     deltaDigital: 0 },
+        'uz-cyr': { id: 'uz-cyr', label: 'O‘zbekcha (kirill)', pill: 'O‘zbek (kirill)', shortLabel: 'Kirill',    audioLabel: null,        deltaPaper: 0,     deltaDigital: 0 },
+        'ru':     { id: 'ru',     label: 'Rus tilida',         pill: 'Ruscha',          shortLabel: 'Ruscha',    audioLabel: 'Ruscha',    deltaPaper: 10000, deltaDigital: 5000 },
+        'en':     { id: 'en',     label: 'Ingliz tilida',      pill: 'Inglizcha',       shortLabel: 'Inglizcha', audioLabel: 'Inglizcha', deltaPaper: 26000, deltaDigital: 10000 },
+      };
+      const BOOK_EDITORIAL_MAP = {
+        'home-book-xotira': {
+          title: 'Nikolas Sparks: Xotira kundaligi',
+          formats: ['hardcover', 'audio', 'ebook'],
+          editions: ['uz-lat', 'ru'],
+        },
+        'cat-book-atom-odatlar': {
+          title: 'Jeyms Klir: Atom odatlar',
+          formats: ['hardcover', 'audio', 'ebook'],
+          editions: ['uz-lat', 'uz-cyr', 'en'],
+        },
+        'cat-book-mamlakatlar': {
+          title: 'Mamlakatlar tanazzuli sabablari',
+          subtitle: 'Qudrat, farovonlik va kambag‘allik manbalari',
+          breadcrumb: 'Mamlakatlar tanazzuli sabablari',
+          formats: ['hardcover', 'audio', 'ebook'],
+          editions: ['uz-lat', 'uz-cyr'],
+        },
+        'cat-book-ibratli-imlo': {
+          title: 'Orif Tolib: Ibratli imlo',
+          formats: ['hardcover', 'ebook'],
+          editions: ['uz-lat', 'uz-cyr'],
+        },
+        'cat-book-katta-qizlar': {
+          title: 'Javlon Jovliyev: Katta qizlar',
+          subtitle: 'Oldindan buyurtma · muallif dastxati bilan',
+          breadcrumb: 'Javlon Jovliyev — Katta qizlar',
+          formats: ['hardcover', 'ebook'],
+          editions: ['uz-lat'],
+        },
+        'cat-bookset-2026': {
+          title: '«Asaxiy yil bestsellerlari 2026» to‘plami',
+          editions: ['uz-lat', 'uz-cyr'],
+        },
+        'cat-bookset-hbr-3': {
+          title: 'Harvard Business Review: 10 o‘qilishi shart maqola',
+          subtitle: '3 ta kitob to‘plami · Qattiq muqova',
+          breadcrumb: 'Harvard Business Review (3 ta kitob)',
+          editions: ['uz-lat'],
+        },
+        'cat-bookset-kids-10': {
+          title: 'Bolaga sovg‘a: yozgi ta’til uchun 10 kitob',
+          subtitle: '9–14 yosh bolalar uchun sara to‘plam',
+          breadcrumb: 'Bolaga sovg‘a: 10 kitob to‘plami',
+          editions: ['uz-lat'],
+        },
+      };
+
       extraList.forEach(it => {
         it.pdpKey = it.id;
         const isBookAccessory = !!it.isBookAccessory;
         const isBook = it.category === 'books' && !isBookAccessory;
         const isBookSet = !!it.isBookSet;
+        const bookEdit = isBook ? (BOOK_EDITORIAL_MAP[it.id] || null) : null;
         const brandName = it.brand || (isBook || isBookAccessory ? 'Asaxiy Books' : 'Asaxiy');
         const emblem = brandEmblems[brandName] || brandName.slice(0, 2).toUpperCase();
         const specs = Array.isArray(it.specs) && it.specs.length ? it.specs : [['Kafolat muddati', '1 yil']];
-        const cleanBaseTitle = it.title.replace(/\s*\((Lotin alifbosida|Kirill alifbosida)\)\s*/i, '').trim();
+        const cleanBaseTitle = it.title.replace(/\s*\((Lotin alifbosida|Kirill alifbosida|Asaxiy Books)\)\s*/gi, '').trim();
         const rawModel = cleanBaseTitle
           .replace(/^(Smartfon|Planshet|Noutbuk|Televizor|Kir yuvish mashinasi|Changyutgich|Konditsioner|O‘yin pristavkasi|Smart-braslet)\s+/i, '')
           .replace(new RegExp(`^${brandName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+`, 'i'), '')
@@ -4270,8 +4331,9 @@
           isBookSet,
           isBookAccessory,
           category: isBook ? 'book' : 'electronics',
-          breadcrumbs: ['Bosh sahifa', catLabels[it.category] || 'Katalog', brandName, elecCfg?.modelName || shortModel],
-          baseTitle: elecCfg?.baseTitleOverride || (it.bookFormats && !isBookSet ? cleanBaseTitle : it.title),
+          breadcrumbs: ['Bosh sahifa', catLabels[it.category] || 'Katalog', brandName, bookEdit?.breadcrumb || elecCfg?.modelName || shortModel],
+          baseTitle: bookEdit?.title || elecCfg?.baseTitleOverride || (it.bookFormats && !isBookSet ? cleanBaseTitle : it.title),
+          subtitle: bookEdit?.subtitle || null,
           titleMode: elecCfg?.titleMode || null,
           modelName: elecCfg?.modelName || shortModel,
           authorName,
@@ -4318,19 +4380,21 @@
 
         if (isBook) {
           baseEntry.singleVariant = false;
+          const edIds = bookEdit?.editions || ['uz-lat', 'uz-cyr'];
+          baseEntry.editions = edIds.map(id => BOOK_EDITIONS_MASTER[id]).filter(Boolean);
           if (isBookSet) {
             baseEntry.formats = [
               { id: 'hardcover', label: 'Standart to‘plam', icon: 'book', sub: publisherName, price: it.price, oldPrice: it.oldPrice, digital: false },
               { id: 'giftbox',   label: 'Sovg‘a qutida',    icon: 'gift', sub: 'Sovg‘a qadoq bilan', price: it.price + 25000, oldPrice: it.oldPrice ? it.oldPrice + 25000 : null, digital: false },
             ];
-            baseEntry.editions = PRODUCTS.book.editions.filter(e => e.id === 'uz-lat' || e.id === 'uz-cyr');
           } else {
-            baseEntry.formats = [
+            const allFmts = [
               { id: 'hardcover', label: 'Qog‘oz',   icon: 'book',       sub: `${publisherName}`,        price: it.price, oldPrice: it.oldPrice, digital: false },
               { id: 'audio',     label: 'Audio',    icon: 'headphones', sub: 'Asaxiy Books ilovasida',  price: Math.max(25000, round100(it.price * 0.55)), oldPrice: null, digital: true },
               { id: 'ebook',     label: 'Elektron', icon: 'smartphone', sub: 'Darhol o‘qish · App',     price: Math.max(19000, round100(it.price * 0.42)), oldPrice: null, digital: true },
             ];
-            baseEntry.editions = PRODUCTS.book.editions;
+            const allowedFmts = bookEdit?.formats || ['hardcover', 'audio', 'ebook'];
+            baseEntry.formats = allFmts.filter(f => allowedFmts.includes(f.id));
           }
         } else {
           baseEntry.singleVariant = false;
@@ -5200,12 +5264,6 @@
         return `${prod.baseTitle} ${st.label} ${col.name}`;
       }
       if (prod.isExtraCatalog) {
-        if (prod.category === 'book' && !prod.singleVariant) {
-          const fmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
-          const ed = getBookEdition(prod);
-          const edShort = fmt.id === 'audio' ? (ed.audioLabel || ed.shortLabel) : ed.shortLabel;
-          return `${prod.baseTitle} (${fmt.label} · ${edShort})`;
-        }
         return prod.baseTitle;
       }
       if (prod.id === 'iphone') {
@@ -5223,10 +5281,7 @@
         const st = prod.storages.find(s => s.id === state.selectedStorage.macbook) || prod.storages[0];
         return `${prod.baseTitle} ${st.label} ${col.name}`;
       }
-      const fmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
-      const ed = getBookEdition(prod);
-      const edShort = fmt.id === 'audio' ? (ed.audioLabel || ed.shortLabel) : ed.shortLabel;
-      return `${prod.baseTitle} (${fmt.label} · ${edShort})`;
+      return prod.baseTitle;
     }
 
     function getTitle() {
@@ -6364,15 +6419,15 @@
 
         return `
           <div class="space-y-4">
-            <!-- 1. Format tanlagichi (Ikonka tepada, matn ostida — O‘zb/Rus bir xil) -->
+            <!-- 1. Ixcham gorizontal Format tanlagichi (iPhone 40px chip ritmi bilan bir xil) -->
             <div>
               <div class="text-[13.5px] text-[#64748B] mb-2.5">Format: <span class="font-bold text-[#0F172A]">${activeFmt.label}</span></div>
-              <div class="format-choice grid ${prod.formats.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2" role="group" aria-label="Kitob turi">
+              <div class="format-choice" role="group" aria-label="Kitob turi">
                 ${prod.formats.map(f => {
                   const active = activeFmt.id === f.id;
                   return `
                     <button type="button" onclick="selectFormat('${f.id}')" aria-pressed="${active}" class="rounded-xl border font-bold inline-flex items-center justify-center transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
-                      ${ico(f.icon || 'book', `w-5 h-5 shrink-0 ${active ? 'text-[#006BFF]' : 'text-[#64748B]'}`)}
+                      ${ico(f.icon || 'book', `w-4 h-4 shrink-0 ${active ? 'text-[#006BFF]' : 'text-[#64748B]'}`)}
                       <span>${f.label}</span>
                       ${f.digital && hasPlus() ? `<small>${pl('Bepul','Бесплатно')}</small>` : ''}
                     </button>`;
@@ -6380,16 +6435,16 @@
               </div>
             </div>
 
-            <!-- 2. Til va yozuv tanlagichi (Narxsiz: Lotin / Kirill / Ruscha / Inglizcha) -->
+            <!-- 2. Real mavjud til va yozuv tanlagichi (1 qatorli ixcham chiplar) -->
             <div>
               <div class="text-[13.5px] text-[#64748B] mb-2.5">${isAudio ? 'Tili:' : 'Til va yozuv:'} <span class="font-bold text-[#0F172A]">${activeEdLabel}</span></div>
-              <div class="grid ${isAudio ? 'grid-cols-3' : 'grid-cols-2'} gap-2" role="group" aria-label="Kitob tili va yozuvi">
+              <div class="flex items-center flex-wrap gap-2" role="group" aria-label="Kitob tili va yozuvi">
                 ${visibleEditions.map(ed => {
                   const active = activeEd.id === ed.id;
                   const btnLabel = isAudio ? ed.audioLabel : ed.pill;
                   return `
-                    <button type="button" onclick="selectBookEdition('${ed.id}')" aria-pressed="${active}" class="h-10 px-3 rounded-xl border text-[13.5px] font-bold flex items-center justify-center transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
-                      <span class="truncate">${btnLabel}</span>
+                    <button type="button" onclick="selectBookEdition('${ed.id}')" aria-pressed="${active}" class="h-10 px-3.5 rounded-xl border text-[13.5px] font-bold inline-flex items-center justify-center transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
+                      <span class="whitespace-nowrap">${btnLabel}</span>
                     </button>`;
                 }).join('')}
               </div>
@@ -6436,8 +6491,9 @@
     function renderBrandEyebrow(prod) {
       if (!prod?.brand?.name) return '';
       const safeBrand = prod.brand.name.replace(/'/g, "\\'");
+      const isPublisherBrand = /nashriyot|asaxiy books/i.test(prod.brand.name);
       const subLabel = prod.category === 'book'
-        ? pl('Muallif kitoblari', 'Книги автора')
+        ? (isPublisherBrand ? pl('Nashriyot kitoblari', 'Книги издательства') : pl('Muallif kitoblari', 'Книги автора'))
         : pl('Brend mahsulotlari', 'Товары бренда');
       return `
         <button type="button" onclick="runSearch('${safeBrand}', {}, false)" class="pdp-brand-eyebrow" aria-label="${prod.brand.name} — ${subLabel}">
@@ -6458,6 +6514,7 @@
           <div>
             ${renderBrandEyebrow(prod)}
             <h1 class="text-xl font-extrabold text-[#0F172A] leading-snug tracking-tight">${getTitle()}</h1>
+            ${prod.subtitle ? `<p class="pdp-book-subtitle">${prod.subtitle}</p>` : ''}
           </div>
           <div class="text-[13.5px]">${renderRatingRow(prod)}</div>
           <div class="pt-2.5 border-t border-[#F1F5F9]">${renderSkuAndActionsRow(prod, skuInfo, shareUrl)}</div>
@@ -6489,13 +6546,16 @@
       const skuInfo = getSkuInfo();
       const deliv = getDeliveryInfo();
       const shareUrl = getProductUrl();
+      const titleText = getTitle();
+      const titleSizeCls = titleText.length > 42 ? 'text-[21px] sm:text-[23px]' : 'text-[22px] sm:text-[26px]';
 
       return `
         <div class="pdp-center-wrap min-w-0">
           <div class="pdp-center-card surface-card rounded-2xl p-5">
             <div>
               ${renderBrandEyebrow(prod)}
-              <h1 class="text-[22px] sm:text-[26px] font-extrabold text-[#0F172A] leading-[1.24] tracking-[-0.02em]">${getTitle()}</h1>
+              <h1 class="${titleSizeCls} font-extrabold text-[#0F172A] leading-[1.24] tracking-[-0.02em]">${titleText}</h1>
+              ${prod.subtitle ? `<p class="pdp-book-subtitle">${prod.subtitle}</p>` : ''}
               <div class="mt-2.5 flex items-center flex-wrap gap-x-3 gap-y-1.5 text-sm">
                 ${renderRatingRow(prod)}
               </div>
@@ -10334,6 +10394,15 @@
     function switchProduct(key) {
       state.productKey = key;
       state.page = 'product';
+      const targetProd = PRODUCTS[key];
+      if (targetProd?.category === 'book') {
+        if (!targetProd.formats?.some(f => f.id === state.selectedFormat)) {
+          state.selectedFormat = targetProd.formats?.[0]?.id || 'hardcover';
+        }
+        if (targetProd.editions?.length && !targetProd.editions.some(e => e.id === state.selectedBookEdition)) {
+          state.selectedBookEdition = targetProd.editions[0].id;
+        }
+      }
       state.mobileCatalogOpen = false;
       state.mobileCatalogCatId = null;
       state.activeThumb = 0;

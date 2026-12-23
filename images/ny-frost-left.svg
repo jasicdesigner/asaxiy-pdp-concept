@@ -1,26 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 48" preserveAspectRatio="xMinYMid slice" fill="none">
   <defs>
     <radialGradient id="mistL" cx="0%" cy="50%" r="76%">
-      <stop offset="0%" stop-color="#C6E0FC" stop-opacity="0.56"/>
-      <stop offset="44%" stop-color="#DCECFD" stop-opacity="0.28"/>
-      <stop offset="78%" stop-color="#F2F8FF" stop-opacity="0.08"/>
+      <stop offset="0%" stop-color="#C6E0FC" stop-opacity="0.48"/>
+      <stop offset="44%" stop-color="#DCECFD" stop-opacity="0.22"/>
+      <stop offset="78%" stop-color="#F2F8FF" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="driftL1" x1="0" y1="0" x2="116" y2="24" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#C8E1FC" stop-opacity="0.72"/>
-      <stop offset="55%" stop-color="#DCECFD" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="driftL2" x1="0" y1="48" x2="86" y2="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#C8E1FC" stop-opacity="0.62"/>
-      <stop offset="56%" stop-color="#DCECFD" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0"/>
-    </linearGradient>
   </defs>
-  <!-- Pure soft frosted-ice corner glow (zero lines around magnifying glass) -->
+  <!-- Pure soft frosted-ice corner glow (zero hard shapes or lines around magnifying glass) -->
   <rect width="164" height="48" fill="url(#mistL)"/>
-  <path d="M0 0H126C104 3 84 4.8 64 3.8C44 2.8 30 7.6 14 10.2C6 11.6 2 15 0 20V0Z" fill="url(#driftL1)"/>
-  <path d="M0 48H86C68 45.4 52 43.8 36 44.5C21 45.2 11 41.2 4.5 37.5C2 36 0.8 34 0 31V48Z" fill="url(#driftL2)"/>
   <!-- Delicate airy snowflakes & glints clear of the lupa -->
   <path d="M50.0 9.5L51.0 10.5L52.4 10.0L51.4 9.0ZM50.0 9.5L49.6 10.9L50.7 11.9L51.1 10.5ZM50.0 9.5L48.6 9.9L48.3 11.3L49.7 10.9ZM50.0 9.5L49.0 8.5L47.6 9.0L48.6 10.0ZM50.0 9.5L50.4 8.1L49.3 7.1L48.9 8.5ZM50.0 9.5L51.4 9.1L51.7 7.7L50.3 8.1ZM84.0 8.2L84.8 8.8L85.7 8.4L84.9 7.8ZM84.0 8.2L83.8 9.2L84.6 9.8L84.8 8.8ZM84.0 8.2L83.1 8.5L83.0 9.5L83.9 9.2ZM84.0 8.2L83.2 7.6L82.3 8.0L83.1 8.6ZM84.0 8.2L84.2 7.2L83.4 6.6L83.2 7.6ZM84.0 8.2L84.9 7.9L85.0 6.9L84.1 7.2Z" fill="#DCECFD" opacity="0.9"/>
   <path d="M50.0 9.5L54.5 10.5M52.6 10.1L53.7 9.2M52.6 10.1L53.2 11.4M50.0 9.5L51.4 13.9M50.8 12.0L52.2 12.6M50.8 12.0L50.0 13.3M50.0 9.5L46.9 12.9M48.2 11.5L48.4 12.9M48.2 11.5L46.7 11.4M50.0 9.5L45.5 8.5M47.4 8.9L46.3 9.8M47.4 8.9L46.8 7.6M50.0 9.5L48.6 5.1M49.2 7.0L47.8 6.4M49.2 7.0L50.0 5.7M50.0 9.5L53.1 6.1M51.8 7.5L51.6 6.1M51.8 7.5L53.3 7.6M84.0 8.2L87.1 8.6M84.0 8.2L85.2 11.1M84.0 8.2L82.1 10.6M84.0 8.2L80.9 7.8M84.0 8.2L82.8 5.3M84.0 8.2L85.9 5.8" stroke="#8BBDF6" stroke-width="0.78" stroke-linecap="round" opacity="0.86"/>

@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="assets/account.css?v=4" />
   <script src="assets/icons/asaxiy-icons.js?v=15b79811ba"></script>
   <script src="assets/plus/plus.js?v=28"></script>
-  <script src="assets/catalog-extra.js?v=2"></script>
+  <script src="assets/catalog-extra.js?v=3"></script>
 
   <style>
     html, body, button, input, select, textarea {
@@ -1919,7 +1919,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.106</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.107</span>
       </div>
 
       <div class="demo-controls">
@@ -2227,6 +2227,9 @@
       'b-pd-2': 'images/bundle-pd-2.png',
       'b-bk-1': 'images/bundle-bk-1.webp',
       'b-bk-2': 'images/bundle-bk-2.webp',
+      'b-airpods': 'images/catalog/cat-airpods-pro-3-0.webp',
+      'b-band10': 'images/catalog/cat-xiaomi-band-10-0.webp',
+      'b-bk-hayot': 'images/book-hayot-0.webp',
     };
 
     const round100 = n => Math.round(n / 100) * 100;
@@ -3608,13 +3611,270 @@
       },
     };
 
-    // 24 ta yangi asaxiy.uz mahsulotini yagona 3-ustunli flagman PDP tizimiga to‘liq ro‘yxatdan o‘tkazish
+    // Bosh sahifadagi alohida SKU'lar (noutbuklar, aksessuarlar va kitoblar) + barcha 29 ta asaxiy.uz mahsulotini yagona 3-ustunli flagman PDP tizimiga to‘liq ro‘yxatdan o‘tkazish
     (() => {
-      const extraList = window.ASAXIY_EXTRA_CATALOG || [];
+      const homeBaseStandalone = [
+        {
+          id: 'home-macbook-m3',
+          category: 'laptops',
+          brand: 'Apple',
+          artikul: 'T104712',
+          title: 'Apple MacBook Air 13″ M3 16/256 GB Starlight',
+          price: 14890000,
+          oldPrice: 15990000,
+          images: ['images/macbook-starlight-0.webp', 'images/macbook-starlight-1.webp', 'images/macbook-starlight-2.webp'],
+          badge: { type: 'discount' },
+          reviews: 18,
+          specs: [
+            ['Ekran diagonali', '13.6″ Liquid Retina IPS (2560×1664, 500 nit)'],
+            ['Protsessor', 'Apple M3 (8-yadro CPU, 10-yadro GPU)'],
+            ['Operativ xotira', '16 GB Unified Memory'],
+            ['Ichki xotira', '256 GB SSD'],
+            ['Avtonom ishlash', '18 soatgacha (52.6 Vt·soat)'],
+            ['Portlar', 'MagSafe 3, 2× Thunderbolt / USB 4, 3.5 mm'],
+            ['Old kamera', '1080p FaceTime HD'],
+            ['Audio', '4 dinamikli Spatial Audio tizimi'],
+            ['Aloqa', 'Wi-Fi 6E, Bluetooth 5.3'],
+            ['Korpus', 'Alyuminiy, Starlight · 1.24 kg (11.3 mm)'],
+            ['Kafolat muddati', '1 yil'],
+          ],
+          description: 'Apple MacBook Air 13″ M3 16/256 GB Starlight — yengil, shovqinsiz va yuqori unumdorlikka ega ultrabuk. Kuchli Apple M3 chipi, 16 GB yagona xotira, yorqin 13.6 dyuymli Liquid Retina ekran hamda 18 soatgacha avtonom ishlash bilan dasturlash, dizayn, ofis ishlari va o‘qish uchun eng qulay tanlovdir.',
+          customBundle: [
+            { id: 'b-ip-2', meta: 'Apple · Quvvatlash', name: 'Apple 20W USB-C original quvvatlagich', price: 320000 },
+            { id: 'b-airpods', meta: 'Apple · Quloqchin', name: 'Apple AirPods Pro 3 simsiz quloqchini', price: 3449000 },
+          ],
+          customReviews: [
+            { author: 'Azizbek T.', date: '16-dekabr, 2026', rating: 5, verified: true, text: 'Starlight rangi jonli ko‘rinishda juda nafis ekan. 16 GB xotira bilan Figma, VS Code va brauzer birga bemalol ishlayapti, umuman qizimaydi.' },
+            { author: 'Nilufar M.', date: '9-dekabr, 2026', rating: 5, verified: true, text: 'Toshkent bo‘yicha 4 soatda yetkazib berishdi. Original muhrlangan qutida, kafolat taloni bilan keldi.' },
+          ],
+          customQuestions: [
+            { author: 'Sardor', date: '12-dekabr, 2026', q: 'Klaviaturasida kirill harflari bormi?', a: 'Ha, xohishingizga ko‘ra standart inglizcha yoki ruscha/inglizcha klaviatura versiyasini buyurtma paytida tanlashingiz mumkin.' },
+          ],
+        },
+        {
+          id: 'home-macbook-15-m4',
+          category: 'laptops',
+          brand: 'Apple',
+          artikul: 'T104855',
+          title: 'Apple MacBook Air 15″ M4 16/512 GB Silver',
+          price: 19290000,
+          oldPrice: null,
+          images: ['images/macbook-silver-0.webp', 'images/macbook-silver-1.webp', 'images/macbook-silver-2.png'],
+          badge: { type: 'new', label: 'Yangi' },
+          reviews: 9,
+          specs: [
+            ['Ekran diagonali', '15.3″ Liquid Retina IPS (2880×1864, 500 nit)'],
+            ['Protsessor', 'Apple M4 (10-yadro CPU, 10-yadro GPU)'],
+            ['Operativ xotira', '16 GB Unified Memory'],
+            ['Ichki xotira', '512 GB SSD'],
+            ['Avtonom ishlash', '18 soatgacha (66.5 Vt·soat)'],
+            ['Portlar', 'MagSafe 3, 2× Thunderbolt 4, 3.5 mm'],
+            ['Old kamera', '12 MP Center Stage'],
+            ['Audio', '6 dinamikli Spatial Audio tizimi'],
+            ['Aloqa', 'Wi-Fi 6E, Bluetooth 5.3'],
+            ['Korpus', 'Alyuminiy, Silver · 1.51 kg (11.5 mm)'],
+            ['Kafolat muddati', '1 yil'],
+          ],
+          description: 'Apple MacBook Air 15″ M4 16/512 GB Silver — keng 15.3 dyuymli Liquid Retina ekrani va eng yangi Apple M4 protsessorini o‘ta ingichka korpusda birlashtirgan flagman noutbuk. 512 GB tezkor SSD, 6 dinamikli studiya darajasidagi ovoz va ikki tashqi 6K monitorni qo‘llab-quvvatlash imkoniyati bilan professional ish jarayonlarini yangi bosqichga olib chiqadi.',
+          customBundle: [
+            { id: 'b-ip-2', meta: 'Apple · Quvvatlash', name: 'Apple 20W USB-C original quvvatlagich', price: 320000 },
+            { id: 'b-airpods', meta: 'Apple · Quloqchin', name: 'Apple AirPods Pro 3 simsiz quloqchini', price: 3449000 },
+          ],
+          customReviews: [
+            { author: 'Timur R.', date: '18-dekabr, 2026', rating: 5, verified: true, text: '15 dyuymli ekran bilan ishlash 13 dyuymga qaraganda ancha qulay ekan, og‘irligi ham deyarli sezilmaydi. M4 chipi juda tez.' },
+            { author: 'Shahnoza', date: '11-dekabr, 2026', rating: 5, verified: true, text: 'Asaxiy Nasiya orqali 12 oyga rasmiylashtirdim, 15 daqiqada tasdiqlandi va ertasi kuni olib kelib berishdi.' },
+          ],
+          customQuestions: [
+            { author: 'Otabek', date: '14-dekabr, 2026', q: 'Ikkita tashqi monitor ulasa bo‘ladimi?', a: 'Ha, Apple M4 chipi qopqoq ochiq holatda ham bir vaqtning o‘zida ikkita 6K gacha tashqi displeyni qo‘llab-quvvatlaydi.' },
+          ],
+        },
+        {
+          id: 'home-pad7-keyboard',
+          category: 'accessories',
+          brand: 'Xiaomi',
+          artikul: 'T80891',
+          title: 'Xiaomi Pad 7 magnitli klaviatura-g‘ilof',
+          price: 890000,
+          oldPrice: 990000,
+          images: ['images/bundle-pd-1.webp'],
+          badge: { type: 'discount' },
+          reviews: 27,
+          specs: [
+            ['Moslik', 'Xiaomi Pad 7 / Xiaomi Pad 7 Pro'],
+            ['Ulanish turi', 'Magnitli Pogo Pin (batareyasiz)'],
+            ['Tugmalar soni', '64 ta to‘liq o‘lchamli tugma (1.3 mm yurish)'],
+            ['Qiyalik burchagi', '120° barqaror ish holati'],
+            ['Tashqi material', 'Barmoq iziga chidamli yumshoq PU-teri'],
+            ['Avto-uyg‘onish', 'Qopqoq ochilganda ekran avtomatik yonadi'],
+            ['Og‘irligi', '320 g'],
+            ['Kafolat muddati', '6 oy'],
+          ],
+          description: 'Xiaomi Pad 7 original magnitli klaviatura-g‘ilofi planshetingizni bir zumda ixcham ish noutbukiga aylantiradi. Pogo Pin ulanishi tufayli Bluetooth sozlash yoki alohida quvvatlash shart emas — planshetni qo‘yishingiz bilan nol kechikishda yozishni boshlaysiz va korpusni har ikki tomondan ishonchli himoya qilasiz.',
+          customBundle: [
+            { id: 'b-pd-2', meta: 'Xiaomi · Stilus', name: 'Xiaomi Focus Pen original stilus', price: 750000 },
+          ],
+          customReviews: [
+            { author: 'Javohir K.', date: '15-dekabr, 2026', rating: 5, verified: true, text: 'Tugmalari juda yumshoq bosiladi, magniti kuchli ushlab turadi. Pad 7 bilan to‘liq original mos keldi.' },
+            { author: 'Sevara', date: '6-dekabr, 2026', rating: 5, verified: true, text: 'Universitetda konspekt yozish uchun juda qulay, alohida zaryadlash kerak emasligi eng katta afzalligi.' },
+          ],
+        },
+        {
+          id: 'home-magsafe-case',
+          category: 'accessories',
+          brand: 'Apple',
+          artikul: 'T100491',
+          title: 'Apple MagSafe silikon g‘ilof (Burgundy)',
+          price: 441000,
+          oldPrice: 490000,
+          images: ['images/bundle-ip-1.jpg'],
+          badge: { type: 'discount' },
+          reviews: 31,
+          specs: [
+            ['Moslik', 'Apple iPhone 18 Pro'],
+            ['MagSafe qo‘llab-quvvatlash', 'O‘rnatilgan kuchli magnitli halqa (Qi2 / MagSafe)'],
+            ['Tashqi qoplama', 'Ipaksimon yumshoq suyuq silikon'],
+            ['Ichki himoya', 'Chizilishdan saqlovchi yumshoq mikrofibra'],
+            ['Kamera va ekran himoyasi', 'Ko‘tarilgan chetki hoshiya'],
+            ['Rangi', 'Burgundy'],
+            ['Kafolat muddati', '6 oy'],
+          ],
+          description: 'Apple MagSafe silikon g‘ilofi iPhone 18 Pro uchun maxsus ishlab chiqilgan bo‘lib, qo‘lda sirpanmaydigan ipaksimon teginish hissini beradi. Ichki yumshoq mikrofibra qatlami korpusni tirnalishdan asraydi, o‘rnatilgan MagSafe magnitlari esa simsiz quvvatlagich va aksessuarlarga mustahkam birikadi.',
+          customBundle: [
+            { id: 'b-ip-2', meta: 'Apple · Quvvatlash', name: 'Apple 20W USB-C original quvvatlagich', price: 320000 },
+          ],
+          customReviews: [
+            { author: 'Bobur', date: '17-dekabr, 2026', rating: 5, verified: true, text: 'Burgundy rangi iPhone korpusiga 100% mos tushdi. MagSafe quvvatlagich juda mahkam yopishadi.' },
+            { author: 'Diyora', date: '8-dekabr, 2026', rating: 5, verified: true, text: 'Qo‘lda juda yoqimli turadi, chang yig‘maydi. Original sifati darhol bilinadi.' },
+          ],
+        },
+        {
+          id: 'home-focus-pen',
+          category: 'accessories',
+          brand: 'Xiaomi',
+          artikul: 'T80892',
+          title: 'Xiaomi Focus Pen original stilus',
+          price: 675000,
+          oldPrice: 750000,
+          images: ['images/bundle-pd-2.png'],
+          badge: { type: 'discount' },
+          reviews: 19,
+          specs: [
+            ['Moslik', 'Xiaomi Pad 7 / Pad 7 Pro / Pad 6S Pro'],
+            ['Bosim sezgirligi', '8192 daraja aniqlik'],
+            ['Kechikish vaqti', '3 ms ultra-past kechikish'],
+            ['Namuna olish chastotasi', '240 Gts'],
+            ['Fokus tugmasi', 'Virtual lazer ko‘rsatkich va taqdimot boshqaruvi'],
+            ['Quvvatlash', 'Planshet yoniga magnitli simsiz'],
+            ['Og‘irligi', '15.6 g'],
+            ['Kafolat muddati', '6 oy'],
+          ],
+          description: 'Xiaomi Focus Pen original stilusi 8192 darajali bosim sezgirligi va atigi 3 ms kechikish bilan qog‘ozda qalam bilan chizgandek tabiiy tuyg‘u beradi. Maxsus Fokus tugmasi taqdimotlarda lazer ko‘rsatkich va slayd almashtirish vazifasini bajaradi, planshet yoniga yopishtirilganda esa avtomatik simsiz quvvatlanadi.',
+          customBundle: [
+            { id: 'b-pd-1', meta: 'Xiaomi · Klaviatura', name: 'Xiaomi Pad 7 magnitli klaviatura-g‘ilof', price: 990000 },
+          ],
+          customReviews: [
+            { author: 'Farrux D.', date: '14-dekabr, 2026', rating: 5, verified: true, text: 'Rasm chizish va PDF ustida belgi qo‘yish uchun zo‘r. Planshetga tekkizishingiz bilan bir soniyada ulandi.' },
+          ],
+        },
+        {
+          id: 'home-book-xotira',
+          category: 'books',
+          brand: 'Nikolas Sparks',
+          artikul: 'T91520',
+          title: 'Nikolas Sparks: Xotira kundaligi (Asaxiy Books)',
+          price: 65000,
+          oldPrice: 78000,
+          images: ['images/bundle-bk-1.webp'],
+          badge: { type: 'discount' },
+          bookFormats: true,
+          reviews: 44,
+          specs: [
+            ['Muallif', 'Nikolas Sparks'],
+            ['Nashriyot', 'Asaxiy Books'],
+            ['Sahifalar soni', '288 bet'],
+            ['Muqova turi', 'Qattiq muqova'],
+            ['Qog‘oz sifati', 'Ofset, krem rangli'],
+            ['Til va yozuv', 'O‘zbekcha (Lotin)'],
+            ['Nashr yili', '2025-yil'],
+            ['ISBN', '978-9943-8922-1-4'],
+            ['Og‘irligi', '310 g'],
+          ],
+          description: 'Dunyoga mashhur adib Nikolas Sparksning «Xotira kundaligi» (The Notebook) romani vaqt sinovidan o‘tgan sadoqat, chin muhabbat va xotira qudrati haqidagi eng ta’sirli sevgi qissasidir. Asaxiy Books nashriyoti tomonidan yuqori sifatli o‘zbekcha tarjima va bezakda chop etilgan.',
+          customBundle: [
+            { id: 'b-bk-hayot', meta: 'Nikolas Sparks · Roman', name: 'Nikolas Sparks: Hayot qadri (Asaxiy Books)', price: 69000 },
+            { id: 'b-bk-2', meta: 'Asaxiy Books · Aksessuar', name: 'Asaxiy Books magnitli xatcho‘p to‘plami', price: 24000 },
+          ],
+          customReviews: [
+            { author: 'Zilola A.', date: '13-dekabr, 2026', rating: 5, verified: true, text: 'Filmini ko‘rgan edim, kitobi undan ham ta’sirliroq ekan. Asaxiy Books qog‘oz sifati va tarjimasi a’lo.' },
+            { author: 'Umidjon', date: '4-dekabr, 2026', rating: 5, verified: true, text: 'Sovg‘a uchun buyurtma berdim, ertasi kuni chiroyli qadoqda yetib keldi.' },
+          ],
+        },
+        {
+          id: 'home-book-bookmark',
+          category: 'books',
+          brand: 'Asaxiy Books',
+          artikul: 'T91599',
+          title: 'Asaxiy Books magnitli xatcho‘p to‘plami',
+          price: 24000,
+          oldPrice: null,
+          images: ['images/bundle-bk-2.webp'],
+          badge: { type: 'top', label: 'TOP' },
+          isBookAccessory: true,
+          reviews: 63,
+          specs: [
+            ['Turi', 'Magnitli kitob xatcho‘plari to‘plami'],
+            ['To‘plamdagi soni', '4 dona (turli minimalistik dizayn)'],
+            ['Material', 'Qalin laminatsiyali karton + yumshoq magnit'],
+            ['O‘lchami', '6 × 2.5 sm (buklangan holatda)'],
+            ['Afzalligi', 'Sahifani buklamaydi va sirpanib tushmaydi'],
+            ['Ishlab chiqaruvchi', 'Asaxiy Books'],
+          ],
+          description: 'Asaxiy Books magnitli xatcho‘p to‘plami har bir kitobxon uchun eng qulay va nafis aksessuar. Kuchli yumshoq magnitlar sahifaga mahkam yopishadi, qog‘oz chetlarini buklamaydi va kitobingizni qayerda to‘xtatganingizni doimo aniq saqlab turadi.',
+          customBundle: [
+            { id: 'b-bk-1', meta: 'Nikolas Sparks · Roman', name: 'Nikolas Sparks: Xotira kundaligi', price: 65000 },
+          ],
+          customReviews: [
+            { author: 'Munisa', date: '15-dekabr, 2026', rating: 5, verified: true, text: 'Juda chiroyli va sifatli! Kitoblarim orasidan tushib ketmaydi, sovg‘aga qo‘shib berish uchun ham zo‘r.' },
+            { author: 'Akmal', date: '2-dekabr, 2026', rating: 5, verified: true, text: 'Narxiga nisbatan sifati a’lo, 4 xil dizayn hammasi didli ishlangan.' },
+          ],
+        },
+        {
+          id: 'home-apple-20w',
+          category: 'accessories',
+          brand: 'Apple',
+          artikul: 'T100492',
+          title: 'Apple 20W USB-C original quvvatlagich',
+          price: 288000,
+          oldPrice: 320000,
+          images: ['images/bundle-ip-2.webp'],
+          badge: { type: 'discount' },
+          reviews: 82,
+          specs: [
+            ['Chiqish quvvati', '20 Vt (USB-C Power Delivery 3.0)'],
+            ['Port turi', '1× USB Type-C'],
+            ['Tez quvvatlash', 'iPhone’ni 30 daqiqada 50% gacha'],
+            ['Moslik', 'iPhone, iPad, AirPods, Apple Watch'],
+            ['Himoya tizimi', 'Qizib ketish va qisqa tutashuvdan himoya'],
+            ['Vilka turi', 'EU (O‘zbekiston rozetkalariga mos)'],
+            ['Rangi', 'Oq'],
+            ['Kafolat muddati', '1 yil'],
+          ],
+          description: 'Apple 20W USB-C original quvvatlagichi uyda, ofisda yoki safarda qurilmalaringizni tez va xavfsiz quvvatlash imkonini beradi. USB-C Power Delivery texnologiyasi batareya salomatligini asragan holda iPhone va iPad qurilmalarini qisqa vaqtda to‘ldiradi.',
+          customBundle: [
+            { id: 'b-ip-1', meta: 'Apple · MagSafe g‘ilof', name: 'Apple MagSafe silikon g‘ilof (Burgundy)', price: 490000 },
+          ],
+          customReviews: [
+            { author: 'Sherzod', date: '17-dekabr, 2026', rating: 5, verified: true, text: '100% original Apple adapteri. Qizimaydi, iPhone 18 Pro ni juda tez quvvatlayapti.' },
+            { author: 'Dilshod M.', date: '7-dekabr, 2026', rating: 5, verified: true, text: 'Bozordagi soxta adapterlardan qo‘rqib Asaxiydan oldim — sifati va og‘irligidan original ekani shundoq bilinadi.' },
+          ],
+        },
+      ];
+
+      const extraList = [...homeBaseStandalone, ...(window.ASAXIY_EXTRA_CATALOG || [])];
       const brandEmblems = {
         Apple: '', Samsung: 'S', Google: 'G', Honor: 'H', DELL: 'D', TCL: 'TCL', Artel: 'A',
-        Sony: 'S', Dyson: 'D', "De'Longhi": 'DL', Gree: 'G', Xiaomi: 'mi',
-        'Asaxiy Books': 'AB', 'Gutenberg nashriyoti': 'GN',
+        Sony: 'S', Dyson: 'D', "De'Longhi": 'DL', Gree: 'G', Xiaomi: 'mi', LG: 'LG',
+        'Asaxiy Books': 'AB', 'Gutenberg nashriyoti': 'GN', 'Nikolas Sparks': 'NS',
       };
       const catLabels = {
         smartphones: 'Smartfonlar', tablets: 'Planshetlar', laptops: 'Noutbuklar',
@@ -3624,6 +3884,7 @@
         it.pdpKey = it.id;
         const isBook = it.category === 'books';
         const isBookSet = !!it.isBookSet;
+        const isBookAccessory = !!it.isBookAccessory;
         const brandName = it.brand || (isBook ? 'Asaxiy Books' : 'Asaxiy');
         const emblem = brandEmblems[brandName] || brandName.slice(0, 2).toUpperCase();
         const specs = Array.isArray(it.specs) && it.specs.length ? it.specs : [['Kafolat muddati', '1 yil']];
@@ -3637,9 +3898,11 @@
         const colonIdx = it.title.indexOf(':');
         const authorName = isBookSet
           ? 'Asaxiy Books to‘plami'
-          : (colonIdx > 2 && colonIdx < 42 ? it.title.slice(0, colonIdx).trim() : 'Asaxiy Books');
+          : isBookAccessory
+            ? 'Asaxiy Books'
+            : (colonIdx > 2 && colonIdx < 42 ? it.title.slice(0, colonIdx).trim() : 'Asaxiy Books');
         const publisherSpec = specs.find(([k]) => /nashriyot/i.test(k));
-        const publisherName = publisherSpec ? publisherSpec[1] : brandName;
+        const publisherName = publisherSpec ? publisherSpec[1] : (isBook ? 'Asaxiy Books' : brandName);
         const warrantySpec = specs.find(([k]) => /kafolat/i.test(k));
         const warrantyShort = warrantySpec ? warrantySpec[1] : '1 yil';
 
@@ -3648,11 +3911,27 @@
           n === 0 ? 'Asosiy ko‘rinish' : n === 1 ? 'Qo‘shimcha ko‘rinish' : 'Yaqindan tafsilotlar'
         );
 
+        const defaultBundle = Array.isArray(it.customBundle)
+          ? it.customBundle
+          : isBook && !isBookSet && !isBookAccessory
+            ? [{ id: 'b-bk-2', meta: 'Asaxiy Books · Aksessuar', name: 'Asaxiy Books magnitli xatcho‘p to‘plami', price: 24000 }]
+            : it.category === 'smartphones'
+              ? [
+                  { id: 'b-ip-2', meta: 'Apple · Quvvatlash', name: 'Apple 20W USB-C original quvvatlagich', price: 320000 },
+                  { id: 'b-band10', meta: 'Xiaomi · Aqlli braslet', name: 'Xiaomi Smart Band 10 (Midnight Black)', price: 549000 },
+                ]
+              : it.category === 'laptops' || it.category === 'tablets'
+                ? [
+                    { id: 'b-ip-2', meta: 'Apple · Quvvatlash', name: 'Apple 20W USB-C original quvvatlagich', price: 320000 },
+                  ]
+                : [];
+
         const baseEntry = {
           id: it.id,
           isExtraCatalog: true,
           catalogCategory: it.category,
           isBookSet,
+          isBookAccessory,
           category: isBook ? 'book' : 'electronics',
           breadcrumbs: ['Bosh sahifa', catLabels[it.category] || 'Katalog', brandName, shortModel],
           baseTitle: it.bookFormats && !isBookSet ? cleanBaseTitle : it.title,
@@ -3672,11 +3951,9 @@
             emblem,
             subtitle: isBook ? 'Asaxiy Books rasmiy nashrlari' : 'Rasmiy brend mahsulotlari',
           },
-          bundle: isBook && !isBookSet
-            ? [{ id: 'b-bk-2', meta: 'Asaxiy Books · Aksessuar', name: 'Asaxiy Books magnitli xatcho‘p to‘plami', price: 24000 }]
-            : [],
+          bundle: defaultBundle,
           votes: Math.max(8, Math.round((it.reviews || 20) * 0.6)),
-          reviews: [
+          reviews: Array.isArray(it.customReviews) ? it.customReviews : [
             {
               author: isBook ? 'Madina K.' : 'Jamshidbek',
               date: '14-dekabr, 2026',
@@ -3689,7 +3966,7 @@
                   : 'Original mahsulot, rasmiy kafolat bilan keldi. Sifati va ishlashidan to‘liq mamnunman.',
             },
           ],
-          questions: [
+          questions: Array.isArray(it.customQuestions) ? it.customQuestions : [
             {
               author: 'Bekzod',
               date: '10-dekabr, 2026',
@@ -3702,7 +3979,7 @@
         };
 
         if (isBook) {
-          if (it.bookFormats && !isBookSet) {
+          if (it.bookFormats && !isBookSet && !isBookAccessory) {
             baseEntry.singleVariant = false;
             baseEntry.formats = [
               { id: 'hardcover', label: 'Qog‘oz',   icon: 'book',       sub: `${publisherName}`,        price: it.price, oldPrice: it.oldPrice, digital: false },
@@ -3713,7 +3990,7 @@
           } else {
             baseEntry.singleVariant = true;
             baseEntry.formats = [
-              { id: 'hardcover', label: 'Kitob to‘plami', icon: 'book', sub: publisherName, price: it.price, oldPrice: it.oldPrice, digital: false },
+              { id: 'hardcover', label: isBookAccessory ? 'Aksessuar' : 'Kitob to‘plami', icon: 'book', sub: publisherName, price: it.price, oldPrice: it.oldPrice, digital: false },
             ];
             baseEntry.editions = [];
           }
@@ -3744,6 +4021,7 @@
     const OOS_LAPTOP_ALTERNATIVES = [
       {
         id: 'alt-mba-m3',
+        homeId: 'home-macbook-m3',
         brand: 'Apple',
         title: 'Apple MacBook Air 13″ M3 16/256 GB Starlight',
         specLine: 'M3 · 13.6″ Liquid Retina · 1.24 kg',
@@ -3755,6 +4033,7 @@
       },
       {
         id: 'alt-mba15-m4',
+        homeId: 'home-macbook-15-m4',
         brand: 'Apple',
         title: 'Apple MacBook Air 15″ M4 16/512 GB Silver',
         specLine: 'M4 · 15.3″ Liquid Retina · 18 soat',
@@ -3766,6 +4045,7 @@
       },
       {
         id: 'alt-mbp14-m4',
+        homeId: 'cat-macbook-air-m5',
         brand: 'Apple',
         title: 'Apple MacBook Pro 14″ M4 16/512 GB Space Black',
         specLine: 'M4 · 14.2″ 120 Gts ProMotion · 24 soat',
@@ -4073,9 +4353,9 @@
       },
       {
         id: 'home-macbook-m3',
-        pdpKey: 'macbook',
-        color: 'starlight',
-        storage: '256',
+        pdpKey: 'home-macbook-m3',
+        color: 'default',
+        storage: 'std',
         category: 'laptops',
         title: 'Apple MacBook Air 13″ M3 16/256 GB Starlight',
         price: 14890000,
@@ -4132,9 +4412,9 @@
       },
       {
         id: 'home-macbook-15-m4',
-        pdpKey: 'macbook',
-        color: 'silver',
-        storage: '512',
+        pdpKey: 'home-macbook-15-m4',
+        color: 'default',
+        storage: 'std',
         category: 'laptops',
         title: 'Apple MacBook Air 15″ M4 16/512 GB Silver',
         price: 19290000,
@@ -4147,9 +4427,9 @@
       },
       {
         id: 'home-pad7-keyboard',
-        pdpKey: 'pad7',
-        color: 'gray',
-        storage: '256',
+        pdpKey: 'home-pad7-keyboard',
+        color: 'default',
+        storage: 'std',
         category: 'accessories',
         title: 'Xiaomi Pad 7 magnitli klaviatura-g‘ilof',
         price: 890000,
@@ -4192,9 +4472,9 @@
       },
       {
         id: 'home-magsafe-case',
-        pdpKey: 'iphone',
-        color: 'burgundy',
-        storage: '256',
+        pdpKey: 'home-magsafe-case',
+        color: 'default',
+        storage: 'std',
         category: 'accessories',
         title: 'Apple MagSafe silikon g‘ilof (Burgundy)',
         price: 441000,
@@ -4207,9 +4487,9 @@
       },
       {
         id: 'home-focus-pen',
-        pdpKey: 'pad7',
-        color: 'gray',
-        storage: '256',
+        pdpKey: 'home-focus-pen',
+        color: 'default',
+        storage: 'std',
         category: 'accessories',
         title: 'Xiaomi Focus Pen original stilus',
         price: 675000,
@@ -4222,7 +4502,7 @@
       },
       {
         id: 'home-book-xotira',
-        pdpKey: 'book',
+        pdpKey: 'home-book-xotira',
         category: 'books',
         title: 'Nikolas Sparks: Xotira kundaligi (Asaxiy Books)',
         price: 65000,
@@ -4236,7 +4516,7 @@
       },
       {
         id: 'home-book-bookmark',
-        pdpKey: 'book',
+        pdpKey: 'home-book-bookmark',
         category: 'books',
         title: 'Asaxiy Books magnitli xatcho‘p to‘plami',
         price: 24000,
@@ -4249,9 +4529,9 @@
       },
       {
         id: 'home-apple-20w',
-        pdpKey: 'iphone',
-        color: 'glacier',
-        storage: '256',
+        pdpKey: 'home-apple-20w',
+        color: 'default',
+        storage: 'std',
         category: 'accessories',
         title: 'Apple 20W USB-C original quvvatlagich',
         price: 288000,
@@ -5511,7 +5791,7 @@
             : '';
 
       const newBadgeHtml = prod.category === 'book'
-        ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full tn-teal text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>${prod.isBookSet ? pl('Kitob to‘plami', 'Набор книг') : 'Asaxiy Books nashri'}</span></span>`
+        ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full tn-teal text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>${prod.isBookSet ? pl('Kitob to‘plami', 'Набор книг') : prod.isBookAccessory ? 'Asaxiy Books' : 'Asaxiy Books nashri'}</span></span>`
         : '';
 
       const thumbsHtml = Array.from({ length: count }, (_, idx) => `
@@ -5556,14 +5836,14 @@
                     ${ico('play', 'w-3.5 h-3.5')}
                     <span>Video sharh</span>
                   </button>
-                ` : !prod.isBookSet ? `
+                ` : (!prod.isBookSet && !prod.isBookAccessory) ? `
                   <!-- Kitob uchun pastki o‘rta: Parcha o‘qish va Audio parcha -->
                   <div class="absolute ${isMobile ? 'bottom-3' : 'bottom-4'} left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
-                    <button onclick="event.stopPropagation(); openModal('excerpt-modal');" class="h-9 px-3.5 rounded-full bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
+                    <button onclick="event.stopPropagation(); ${prod.id === 'home-book-xotira' ? "startSample('xotira','ebook')" : "openModal('excerpt-modal')"};" class="h-9 px-3.5 rounded-full bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border border-[#E4E8EF] hover:border-[#006BFF] shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
                       ${ico('book', 'w-4 h-4')}
                       <span>Parcha o‘qish</span>
                     </button>
-                    <button onclick="event.stopPropagation(); toggleAudioPreview();" class="h-9 px-3.5 rounded-full border shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${state.audioOpen ? 'bg-[#006BFF] text-white border-[#006BFF]' : 'bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border-[#E4E8EF] hover:border-[#006BFF]'}">
+                    <button onclick="event.stopPropagation(); ${prod.id === 'home-book-xotira' ? "startSample('xotira','audio')" : "toggleAudioPreview()"};" class="h-9 px-3.5 rounded-full border shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] text-[13px] font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${state.audioOpen ? 'bg-[#006BFF] text-white border-[#006BFF]' : 'bg-white hover:bg-[#006BFF] text-[#0F172A] hover:text-white border-[#E4E8EF] hover:border-[#006BFF]'}">
                       ${ico('headphones', 'w-4 h-4')}
                       <span>Audio parcha</span>
                     </button>
@@ -5766,7 +6046,7 @@
         : [];
       return `
         <div class="space-y-3 text-sm">
-          ${prod.category === 'electronics' ? `
+          ${prod.category === 'electronics' || prod.isBookAccessory ? `
             <div class="flex items-baseline">
               <span class="text-[#64748B] shrink-0">Brend:</span>
               <span class="dot-leader"></span>
@@ -6221,7 +6501,7 @@
     // -------------------------------------------------------------------------
     function renderBookReaderPoll() {
       const prod = PRODUCTS[state.productKey];
-      if (!prod || prod.category !== 'book') return '';
+      if (!prod || prod.category !== 'book' || prod.isBookAccessory) return '';
       const isMobile = isCompactMobile();
       const c = state.bookPollCounts;
       const total = c.read + c.reading + c.want + c.recommend;
@@ -6296,7 +6576,7 @@
                 const cartItem = state.cart.find(i => i.key === alt.id);
                 return `
                   <article class="group rounded-2xl border border-[#E4E8EF] hover:border-[#CBD5E1] hover:shadow-[0_10px_24px_-16px_rgba(15,23,42,0.16)] bg-white overflow-hidden flex flex-col transition-all">
-                    <div class="relative h-[192px] bg-white border-b border-[#F1F5F9] p-4 flex items-center justify-center overflow-hidden">
+                    <div class="relative h-[192px] bg-white border-b border-[#F1F5F9] p-4 flex items-center justify-center overflow-hidden ${alt.homeId ? 'cursor-pointer' : ''}" ${alt.homeId ? `onclick="openHomeItem('${alt.homeId}')"` : ''}>
                       ${discountPct > 0
                         ? `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full sale-badge text-[11px] font-extrabold">CHEGIRMA · −${discountPct}%</span>`
                         : `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[11px] font-extrabold">${alt.badge}</span>`}
@@ -6307,9 +6587,9 @@
                     <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                       <div>
                         <div class="text-xs text-[#64748B] truncate">${alt.specLine}</div>
-                        <div class="mt-1.5 text-[15px] font-bold text-[#0F172A] leading-snug line-clamp-2 min-h-[2.6rem]">
+                        <button type="button" ${alt.homeId ? `onclick="openHomeItem('${alt.homeId}')"` : ''} class="mt-1.5 text-left text-[15px] font-bold text-[#0F172A] hover:text-[#006BFF] leading-snug line-clamp-2 min-h-[2.6rem] transition-colors">
                           ${alt.title}
-                        </div>
+                        </button>
                         <div class="mt-1 text-xs text-[#94A3B8]">Artikul: ${alt.artikul}</div>
                       </div>
                       <div class="pt-3 border-t border-[#F1F5F9] space-y-3">
@@ -9331,8 +9611,11 @@
       if(compactItems.has(v.id))return true;
       if(!productKeys.includes(v.id)||!Array.isArray(v.pair)||v.pair.length!==2)return false;
       const p=PRODUCTS[v.id], [a,b]=v.pair;
-      return v.id==='book'?p.formats.some(f=>f.id===a)&&p.editions.some(e=>e.id===b&&(a!=='audio'||e.audioLabel)):
-        p.colors.some(c=>c.id===a)&&p.storages.some(t=>t.id===b);
+      if(p.category==='book'){
+        if(!p.formats?.some(f=>f.id===a))return false;
+        return !p.editions?.length || p.editions.some(e=>e.id===b&&(a!=='audio'||e.audioLabel));
+      }
+      return p.colors?.some(c=>c.id===a)&&p.storages?.some(t=>t.id===b);
     }
     function loadVisits(){
       try{
@@ -9358,14 +9641,21 @@
       const item=compactItems.get(id);
       if(item)return {title:item.title,image:item.images[0],price:item.price,group:item.pdpKey,category:item.category};
       const p=PRODUCTS[id], [a,b]=pair;
-      if(id==='book'){
-        const f=p.formats.find(f=>f.id===a),e=p.editions.find(e=>e.id===b);
+      if(p.category==='book'){
+        const f=p.formats.find(f=>f.id===a)||p.formats[0];
+        const e=p.editions?.find(e=>e.id===b)||p.editions?.[0];
+        const img=(PRODUCT_IMAGES[id]?.default||PRODUCT_IMAGES.book.default)[0];
+        if(p.singleVariant || !e){
+          return {title:p.baseTitle,price:f.price,image:img,group:id,category:'books',digital:f.digital};
+        }
         return {title:p.baseTitle+' · '+translateOrder(f.label)+' · '+translateOrder(a==='audio'?e.audioLabel:e.shortLabel),
-          price:f.price+(f.digital?e.deltaDigital:e.deltaPaper),image:PRODUCT_IMAGES.book.default[0],group:id,category:'books',digital:f.digital};
+          price:f.price+(f.digital?e.deltaDigital:e.deltaPaper),image:img,group:id,category:'books',digital:f.digital};
       }
-      const color=p.colors.find(c=>c.id===a),storage=p.storages.find(s=>s.id===b);
-      return {title:p.baseTitle+' '+storage.label+' '+color.name,price:storage.price,image:PRODUCT_IMAGES[id][a][0],
-        group:id,category:{iphone:'smartphones',pad7:'tablets',macbook:'laptops'}[id],out:p.outOfStock};
+      const color=p.colors.find(c=>c.id===a)||p.colors[0],storage=p.storages.find(s=>s.id===b)||p.storages[0];
+      const img=(PRODUCT_IMAGES[id]?.[color.id]||PRODUCT_IMAGES[id]?.default||Object.values(PRODUCT_IMAGES[id])[0])[0];
+      const title=p.isExtraCatalog?p.baseTitle:`${p.baseTitle} ${storage.label} ${color.name}`;
+      return {title,price:storage.price,image:img,
+        group:id,category:p.catalogCategory||{iphone:'smartphones',pad7:'tablets',macbook:'laptops'}[id]||'accessories',out:p.outOfStock};
     }
     function reopenVisit(index){
       const v=visits.list[index];

@@ -1668,12 +1668,12 @@ window.ASAXIY_EXTRA_CATALOG = [
   },
   {
     "id": "cat-book-katta-qizlar",
-    "pdpKey": "book",
+    "pdpKey": "cat-book-katta-qizlar",
     "category": "books",
     "isBookSet": false,
-    "bookFormats": false,
+    "bookFormats": true,
     "title": "Javlon Jovliyev: Katta qizlar (Oldindan Buyurtma)",
-    "brand": "Turkiya",
+    "brand": "Asaxiy Books",
     "artikul": "ASX-84672",
     "price": 89000,
     "oldPrice": null,
@@ -1685,53 +1685,54 @@ window.ASAXIY_EXTRA_CATALOG = [
     "rating": 4.9,
     "reviews": 19,
     "badge": {
-      "type": "top"
+      "type": "top",
+      "label": "TOP"
     },
     "outOfStock": false,
     "specs": [
+      [
+        "Muallif",
+        "Javlon Jovliyev"
+      ],
+      [
+        "Nashriyot",
+        "Asaxiy Books"
+      ],
       [
         "ISBN",
         "978-9910-5337-8-5"
       ],
       [
-        "Muqova materiali",
-        "Qog‘oz"
-      ],
-      [
-        "Qog‘oz formati",
-        "A5"
+        "Betlar soni",
+        "732 bet"
       ],
       [
         "Muqovasi",
         "Yumshoq"
       ],
       [
-        "Betlar soni",
-        "732"
-      ],
-      [
-        "Ishlab chiqaruvchi mamlakat",
-        "Turkiya"
-      ],
-      [
-        "Aksiyalar",
-        "Oldindan buyurtma"
+        "Qog‘oz formati",
+        "A5"
       ],
       [
         "Chop etilgan yili",
-        "2026"
+        "2026-yil"
+      ],
+      [
+        "Aksiya",
+        "Oldindan buyurtma · muallif dastxati bilan"
       ]
     ],
-    "description": "Javlon Jovliyev: Katta qizlar (Oldindan Buyurtma) — Asaxiy.uz rasmiy kafolatli original mahsuloti."
+    "description": "«Qo‘rqma» bestsellari muallifi Javlon Jovliyevning yangi «Katta qizlar» romani — zamonaviy o‘zbek adabiyotidagi eng kutilgan asarlardan biri. 732 sahifali ushbu keng ko‘lamli roman inson taqdiri, jasorat, xotira va erkinlik haqida chuqur falsafiy va badiiy hikoya qiladi. Oldindan buyurtma qilingan barcha nusxalar Asaxiy Books tomonidan muallifning shaxsiy dastxati bilan yetkazib beriladi."
   },
   {
     "id": "cat-samsung-fridge",
-    "pdpKey": "pad7",
+    "pdpKey": "cat-samsung-fridge",
     "category": "appliances",
     "isBookSet": false,
     "bookFormats": false,
     "title": "Samsung RB29FERNDWW (Oq) sovutgichi",
-    "brand": "O‘zbekiston",
+    "brand": "Samsung",
     "artikul": "ASX-20829",
     "price": 8099000,
     "oldPrice": null,
@@ -1743,7 +1744,8 @@ window.ASAXIY_EXTRA_CATALOG = [
     "rating": 4.9,
     "reviews": 32,
     "badge": {
-      "type": "top"
+      "type": "top",
+      "label": "TOP"
     },
     "outOfStock": false,
     "specs": [
@@ -1752,44 +1754,44 @@ window.ASAXIY_EXTRA_CATALOG = [
         "3 yil"
       ],
       [
-        "Muzlatish kamerasining joylashuvi",
-        "Pastda"
-      ],
-      [
-        "Umumiy hajmi, L",
+        "Umumiy hajmi",
         "290 L"
       ],
       [
-        "Ishlab chiqaruvchi mamlakat",
-        "O‘zbekiston"
+        "Kompressor turi",
+        "Digital Inverter"
       ],
       [
-        "Og‘irlik",
-        "65 кг"
+        "Muzdan tushirish tizimi",
+        "No Frost"
       ],
       [
         "Sovutgich turi",
         "Ikki kamerali"
       ],
       [
-        "Kompressor turi",
-        "Invertor"
+        "Muzlatish kamerasi",
+        "Pastda joylashgan"
       ],
       [
-        "Sovutgich kamerasini muzdan tushirish",
-        "No Frost"
+        "Og‘irligi",
+        "65 kg"
+      ],
+      [
+        "Ishlab chiqaruvchi mamlakat",
+        "O‘zbekiston"
       ]
     ],
-    "description": "Samsung RB29FERNDWW (Oq) sovutgichi — Asaxiy.uz rasmiy kafolatli original mahsuloti."
+    "description": "Samsung RB29FERNDWW ikki kamerali sovutgichi 290 litr foydali hajm, shovqinsiz va tejamkor Digital Inverter kompressori hamda muz to‘planishining oldini oluvchi to‘liq No Frost tizimi bilan jihozlangan. Qulay Easy Slide surilma tokchasi va keng eshik bo‘limlari mahsulotlarni uzoq vaqt yangi saqlashga yordam beradi."
   },
   {
     "id": "cat-samsung-microwave",
-    "pdpKey": "pad7",
+    "pdpKey": "cat-samsung-microwave",
     "category": "appliances",
     "isBookSet": false,
     "bookFormats": false,
     "title": "Samsung MS23K3614AW/UZ mikroto‘lqinli pechi",
-    "brand": "O‘zbekiston",
+    "brand": "Samsung",
     "artikul": "ASX-47576",
     "price": 1979000,
     "oldPrice": null,
@@ -1801,7 +1803,8 @@ window.ASAXIY_EXTRA_CATALOG = [
     "rating": 4.9,
     "reviews": 27,
     "badge": {
-      "type": "top"
+      "type": "top",
+      "label": "TOP"
     },
     "outOfStock": false,
     "specs": [
@@ -1810,44 +1813,44 @@ window.ASAXIY_EXTRA_CATALOG = [
         "1 yil"
       ],
       [
-        "Ishlab chiqaruvchi mamlakat",
-        "O‘zbekiston"
-      ],
-      [
-        "Og‘irlik",
-        "12 кг"
+        "Sig‘imi",
+        "23 L"
       ],
       [
         "Quvvati",
         "800 Vt"
       ],
       [
-        "Sig‘imi",
-        "23 L"
+        "Ichki qoplama",
+        "Biokeramika (tirnalishga chidamli)"
       ],
       [
         "Turi",
-        "Oddiy (yakkaxon)"
+        "Solo (yakkaxon)"
       ],
       [
-        "Kengligi",
-        "48.9 sm"
+        "O‘lchami (K×B)",
+        "48.9 × 27.5 sm"
       ],
       [
-        "Balandligi",
-        "27.5 sm"
+        "Og‘irligi",
+        "12 kg"
+      ],
+      [
+        "Ishlab chiqaruvchi mamlakat",
+        "O‘zbekiston"
       ]
     ],
-    "description": "Samsung MS23K3614AW/UZ mikroto‘lqinli pechi — Asaxiy.uz rasmiy kafolatli original mahsuloti."
+    "description": "Samsung MS23K3614AW/UZ mikroto‘lqinli pechi 23 litr hajm va 800 Vt quvvat bilan taomlarni bir tekis isitish hamda tez muzdan tushirish uchun yaratilgan. Ichki biokeramik qoplama yog‘ va dog‘larni oson tozalash imkonini beradi, 3-to‘lqinli taqsimlash tizimi esa taomning har bir qismini bir xil qizdiradi."
   },
   {
     "id": "cat-xiaomi-airfryer",
-    "pdpKey": "pad7",
+    "pdpKey": "cat-xiaomi-airfryer",
     "category": "appliances",
     "isBookSet": false,
     "bookFormats": false,
     "title": "Xiaomi Dual Zone Air Fryer 10L aerogrili",
-    "brand": "Xitoy",
+    "brand": "Xiaomi",
     "artikul": "ASX-78459",
     "price": 1889000,
     "oldPrice": 2039000,
@@ -1868,35 +1871,35 @@ window.ASAXIY_EXTRA_CATALOG = [
         "1 yil"
       ],
       [
-        "Ishlab chiqaruvchi mamlakat",
-        "Xitoy"
+        "Umumiy hajmi",
+        "10 L (ikki mustaqil zona)"
       ],
       [
-        "Foydalanish doirasi",
-        "Uy uchun"
+        "Quvvati",
+        "2700 Vt gacha"
       ],
       [
         "Xususiyatlari",
-        "Ikki qismli  Taymer bilan \n\nAvtomatik haroratni saqlash"
+        "Ikki qismli, taymer, avtomatik harorat saqlash"
       ],
       [
-        "Savatning ko'rinishi",
-        "Olinadigan"
+        "Savat turi",
+        "Olinadigan, yopishmaydigan qoplama"
       ],
       [
-        "Hajmi",
-        "10 L"
+        "Foydalanish doirasi",
+        "Uy va katta oila uchun"
       ],
       [
-        "Quvvat diapazoni",
-        "1150 Vt - 2700 Vt"
+        "Ishlab chiqaruvchi mamlakat",
+        "Xitoy"
       ]
     ],
-    "description": "Xiaomi Dual Zone Air Fryer 10L aerogrili — Asaxiy.uz rasmiy kafolatli original mahsuloti."
+    "description": "Xiaomi Dual Zone Air Fryer 10L — bir vaqtning o‘zida ikki xil taomni alohida harorat va vaqtda yog‘siz yoki minimal yog‘ bilan tayyorlash imkonini beruvchi ikki zonali aerogril. 2700 Vt quvvat va 360° issiq havo aylanishi taomlarni tashqi tomondan qarsildoq, ichidan esa yumshoq pishiradi."
   },
   {
     "id": "cat-smart-tv-55",
-    "pdpKey": "pad7",
+    "pdpKey": "cat-smart-tv-55",
     "category": "tv",
     "isBookSet": false,
     "bookFormats": false,
@@ -1913,7 +1916,8 @@ window.ASAXIY_EXTRA_CATALOG = [
     "rating": 4.9,
     "reviews": 19,
     "badge": {
-      "type": "top"
+      "type": "top",
+      "label": "TOP"
     },
     "outOfStock": false,
     "specs": [
@@ -1927,19 +1931,15 @@ window.ASAXIY_EXTRA_CATALOG = [
       ],
       [
         "Ekran aniqligi",
-        "4K Ultra HD (3840x2160)"
-      ],
-      [
-        "Og‘irlik",
-        "23.7 кг"
+        "4K Ultra HD (3840×2160)"
       ],
       [
         "Televizor turi",
-        "QNED"
+        "QNED (Quantum Dot + NanoCell)"
       ],
       [
         "Operatsion tizim",
-        "WebOS"
+        "webOS Smart TV"
       ],
       [
         "Maqsadi",
@@ -1948,8 +1948,12 @@ window.ASAXIY_EXTRA_CATALOG = [
       [
         "Ramka rangi",
         "Qora"
+      ],
+      [
+        "Og‘irligi",
+        "23.7 kg"
       ]
     ],
-    "description": "LG 55QNED876RA 4K UHD webOS televizori — Asaxiy.uz rasmiy kafolatli original Smart TV."
+    "description": "LG 55QNED876RA 55 dyuymli 4K UHD QNED televizori Quantum Dot va NanoCell texnologiyalarini birlashtirib, nihoyatda tiniq ranglar va chuqur kontrast taqdim etadi. Zamonaviy webOS Smart TV platformasi, kuchli tasvir protsessori va ingichka ramkali dizayn mehmonxonangizni haqiqiy uy kinoteatriga aylantiradi."
   }
 ];

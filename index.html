@@ -332,7 +332,6 @@
     }
     /* Ixcham yagona oq header (Ozon logo bloki balandligi 72px, yuqoridan nafas + WCAG 2.5.8 >= 24px) */
     .hdr-util-row {height:30px;min-height:30px;padding-top:6px;font-size:12.5px}
-    .ny-strip .hdr-util-row {height:32px;min-height:32px;padding-top:0}
     .hdr-main-row {height:72px}
     .hdr-util-row :is(a,button):not(.hdr-lang-btn):not(.hdr-util-social),.hdr-util-mob :is(a,button):not(.hdr-lang-btn) {min-height:24px}
     .hdr-util-mob {min-height:32px;font-size:11.5px}
@@ -350,10 +349,6 @@
     .hdr-lang-btn:hover>.ui-icon {color:#006BFF}
     .hdr-lang-btn:active {background:#DFE7F2}
     .hdr-lang-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
-    .ny-strip .hdr-lang-btn {color:#E5EFFF;background:transparent}
-    .ny-strip .hdr-lang-btn>.ui-icon {color:#BFD8FF}
-    .ny-strip .hdr-lang-btn:hover {color:#FFFFFF;background:rgba(255,255,255,.14)}
-    .ny-strip .hdr-lang-btn:hover>.ui-icon {color:#FFFFFF}
     .hdr-util-mob .hdr-lang-btn {min-width:92px;min-height:30px;padding:0 8px;font-size:12px}
     .hdr-util-mob .hdr-lang-btn::after {content:'';position:absolute;inset:-7px 0}
     /* Desktop Header 4-tugmali teng oraliqli harakatlar qatori (Ozon / Yandex / Apple ritmi) */
@@ -548,7 +543,7 @@
     @media (max-width:1080px) {
       .hdr-util-row .hdr-util-social,.hdr-util-row button[onclick*="xaritasi"],.hdr-util-row .w-px {display:none}
       .hdr-util-row .hdr-lang-btn {padding-inline:7px}
-      .ny-strip .hdr-util-row>button>span:last-child {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+      .hdr-util-row .ny-util-pill>span {max-width:170px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
     }
     @media (forced-colors:active){.hdr-lang-btn,.hdr-profile-btn,.hdr-act-btn {border:1px solid ButtonText}}
     .hdr-cat-row {height:40px;padding-top:2px;padding-bottom:6px}
@@ -577,35 +572,46 @@
     }
 
     /* =====================================================================
-       YANGI YIL (NEW YEAR) BAYRAMONA DIZAYN REJIMI — PREMIUM WINTER CRAFT
+       YANGI YIL (NEW YEAR) — TOZA OQ FONLI NAFIS BAYRAMONA ELEMENTLAR
+       (Sayt va header foni o‘zgarmaydi, qorparchalar va yon archalar yo‘q)
        ===================================================================== */
 
-    body.ny-theme {
-      background: linear-gradient(#c7ddfb 200px,#e9f2ff 610px,#f1f4f9 990px) no-repeat #f1f4f9;
+    .ny-util-pill {
+      display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;
+      border-radius:999px;background:#FFF0F5;color:#C40052;font-size:12px;font-weight:700;
+      white-space:nowrap;transition:background-color .16s ease,color .16s ease;
     }
-    .ny-frost-line {height:1px;background:linear-gradient(90deg,#bfd8ff,#ebc987,#bfd8ff)}
-    .ny-strip {background:linear-gradient(105deg,#061942,#123c76,#061942)}
-    .ny-strip :is(a,button:not([aria-pressed]),svg) {color:#e5efff}
-    .ny-strip button:first-child:not([aria-pressed]) {color:#ffe2ab}
-    .ny-strip :is(a,button):hover {text-decoration:underline}
-    .ny-strip .hdr-lang-btn {background:rgba(255,255,255,.14)}
-    .ny-strip .hdr-lang-btn:hover {background:rgba(255,255,255,.23);text-decoration:none}
-    .ny-strip .hdr-lang-btn:focus-visible {outline-color:white}
-    .ny-strip .h-4.w-px {opacity:.22}
-    .ny-strip .rounded-full.bg-white svg {color:#16498d}
-    @media(max-width:1199px){
-      .ny-strip button[onclick*="xaritasi"],.ny-strip .h-4.w-px,.ny-strip a[target] {display:none}
+    .ny-util-pill:hover {background:#FFE2EC;color:#A80045}
+    .ny-util-pill svg {color:#E0005E;flex:none}
+    .ny-sale {color:#C40052;background:#FFF0F5;border:0;font-weight:700;border-radius:999px;padding-inline:11px !important}
+    .ny-sale:hover {background:#FFE2EC;color:#A80045}
+    .ny-sale svg {color:#E0005E}
+    .ny-santa-hat {
+      position:absolute;left:4px;top:-11px;width:32px;height:24px;
+      pointer-events:none;z-index:5;transform:rotate(-10deg);transform-origin:42% 78%;
+      filter:drop-shadow(0 2px 3px rgba(15,23,42,.18));
     }
-    .ny-sale {color:#11386d;background:#edf5ff;border:1px solid #c6daf6;font-weight:700}
-    .ny-sale:hover {background:#daeaff}
-    .ny-home {position:relative;isolation:isolate}
-    @media(min-width:1460px) {
-      .ny-home::before,.ny-home::after {
-        content:"";position:absolute;pointer-events:none;z-index:-1;
-        width:min(315px,calc(50vw - 655px));aspect-ratio:2/3;
-        top:0;left:calc(50% - 50vw);background:url(images/spruce.webp) top left/contain no-repeat;
-      }
-      .ny-home::after {left:auto;right:calc(50% - 50vw);transform:scaleX(-1)}
+    .ny-santa-hat.is-mob {left:2px;top:-8px;width:22px;height:16px}
+    #site-sticky-header [data-catalog].ny-cat-snow {position:relative;overflow:visible}
+    .ny-btn-snow {
+      position:absolute;top:-6px;left:-1px;width:calc(100% + 2px);height:18px;
+      pointer-events:none;z-index:3;
+    }
+    #site-sticky-header form.ny-search-form {
+      position:relative;overflow:visible !important;
+      border-color:#B7D4FB;
+      background:linear-gradient(90deg,#EEF5FF 0%,#F6FAFF 34%,#F6F8FC 100%);
+    }
+    #site-sticky-header form.ny-search-form:focus-within {
+      background:#fff;border-color:#006BFF;
+    }
+    .ny-search-frost {
+      position:absolute;inset:0;border-radius:inherit;overflow:hidden;
+      pointer-events:none;z-index:0;
+    }
+    .ny-search-snow {
+      position:absolute;top:-5px;right:2px;width:54px;height:15px;
+      pointer-events:none;z-index:4;
     }
     .ny-campaign {
       container-type:inline-size;min-height:360px;height:auto;
@@ -629,9 +635,6 @@
     .ny-copy button:hover {filter:brightness(1.09);transform:translateY(-2px)}
     .ny-campaign button[aria-label*="slayd"],.ny-campaign button[aria-label*="слайд"] {background:#0417389e;border:1px solid #ffffff70}
     .ny-campaign button[aria-label*="slayd"]:hover {background:#0d3068}
-    .ny-deal {background:linear-gradient(#fff8e8,white 24%);border-color:#e7d5b4}
-    .ny-theme #home-deal-timer {background:#0d2854;color:#ffe5ae;font-variant-numeric:tabular-nums}
-    .ny-theme #home-deal-timer::before {background:#ffe5ae}
     .ny-secondary {background-image:linear-gradient(100deg,#041738 25%,#09295a99),url(images/winter.webp);background-size:cover;background-position:center}
     @container (max-width:760px) {
       .ny-campaign .ny-copy {max-width:55%}
@@ -652,16 +655,6 @@
     .ny-small .ny-copy p {font-size:15px}
     .ny-small .ny-copy button {height:36px}
     .ny-small::after {content:"";position:absolute;inset:85% 0 0;background:linear-gradient(transparent,#061634aa)}
-    @keyframes nyTwinkle {
-      0%, 100% { opacity: 0.45; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.12); }
-    }
-    .ny-twinkle {
-      animation: nyTwinkle 3.2s ease-in-out infinite;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ny-twinkle { animation: none !important; opacity: 0.35; }
-    }
 
     /* Tezkor kategoriyalar — ixcham oq borderless-elevation kartalar + Asaxiy frosted-glass duotone ikonkalar */
     .quick-categories {
@@ -1983,7 +1976,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.117</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.118</span>
       </div>
 
       <div class="demo-controls">
@@ -6000,16 +5993,78 @@
       const activeCat = MEGA_CATALOG.find(c => c.id === state.activeCatalogId) || MEGA_CATALOG[0];
       const stickyTopCls = simulatedMobile ? 'top-0 z-40' : 'top-12 z-40';
 
+      const nySantaHat = (mob = false) => `
+        <svg class="ny-santa-hat${mob ? ' is-mob' : ''}" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nyHatRed${mob ? 'M' : 'D'}" x1="10" y1="3" x2="31" y2="25" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FB375B"/>
+              <stop offset="56%" stop-color="#E11D48"/>
+              <stop offset="100%" stop-color="#9F1239"/>
+            </linearGradient>
+            <linearGradient id="nyHatFur${mob ? 'M' : 'D'}" x1="18" y1="18" x2="18" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="72%" stop-color="#F1F5F9"/>
+              <stop offset="100%" stop-color="#CBD5E1"/>
+            </linearGradient>
+            <radialGradient id="nyHatPom${mob ? 'M' : 'D'}" cx="35%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="70%" stop-color="#F1F5F9"/>
+              <stop offset="100%" stop-color="#CBD5E1"/>
+            </radialGradient>
+          </defs>
+          <path d="M8 23C9.5 11.4 17 4.2 26.5 4.8C32.5 5.2 37.2 9.4 39.2 15.2C36.6 13.8 33.4 13.4 30.8 14.8C29.4 15.6 28.8 18.8 29.4 23.2H8Z" fill="url(#nyHatRed${mob ? 'M' : 'D'})"/>
+          <path d="M13 19.5C14.8 11.8 20 7.2 27.2 7.2" stroke="#FDA4AF" stroke-width="1.5" stroke-linecap="round" opacity="0.58"/>
+          <ellipse cx="18.6" cy="25.8" rx="12" ry="3.1" fill="#0F172A" opacity="0.14"/>
+          <path d="M6.2 22.8C6.2 20.5 8.1 19 10.6 19.2C12.8 18.4 15.5 18.2 18.8 18.3C22.2 18.2 25.1 18.5 27.3 19.3C29.7 19.2 31.4 20.8 31.4 22.9C31.4 25.1 29.5 26.5 27.1 26.3C24.5 26.9 21.6 27 18.8 26.9C15.9 27 12.9 26.8 10.4 26.2C7.9 26.4 6.2 24.9 6.2 22.8Z" fill="url(#nyHatFur${mob ? 'M' : 'D'})" stroke="#E2E8F0" stroke-width="0.6"/>
+          <circle cx="39.2" cy="16.4" r="4.3" fill="url(#nyHatPom${mob ? 'M' : 'D'})" stroke="#E2E8F0" stroke-width="0.55"/>
+        </svg>`;
+      const nyCatalogSnow = `
+        <svg class="ny-btn-snow" viewBox="0 0 132 22" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nySnowCap" x1="66" y1="1" x2="66" y2="18" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="58%" stop-color="#F4F9FF"/>
+              <stop offset="100%" stop-color="#D4E5FA"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 11.5C6 8.5 13 6 24 6.2C36 6.4 45 3.8 61 4C77 4.2 87 6.8 101 6.4C114 6 123 7.4 128 11.5C128.8 13.8 126.5 16.5 122.5 15.8C117 14.8 113 12 105 12.6C96 13.2 91 17.8 83 17.6C75 17.4 71 12.6 62 12.6C53 12.6 47 16.2 38 15.8C29 15.4 25 11.8 16 12.8C10 13.5 6.8 17.2 4.5 15.8C2.8 14.8 3 13 4 11.5Z" fill="#00358C" opacity="0.22" transform="translate(0 1.8)"/>
+          <path d="M2.5 10.5C4.8 6.4 13.5 3.6 25.5 3.8C36.8 4 46.2 1.2 61.5 1.4C77.2 1.6 88.2 4.8 102.5 4.2C115.2 3.7 125.2 5.4 129.5 10.2C130.6 12.6 128.4 15.8 124.2 15C118.4 13.9 114.4 10.8 106 11.4C96.8 12.1 91.6 16.8 83.2 16.6C75 16.4 70.8 11.4 61.8 11.4C52.6 11.4 46.8 15.2 37.8 14.8C28.8 14.4 24.4 10.6 15.6 11.6C9.6 12.3 6.2 16.2 3.8 14.6C1.8 13.3 1.5 12 2.5 10.5Z" fill="url(#nySnowCap)"/>
+          <path d="M12 6.8C22 5.2 33 5.6 45 4.1C56 2.7 69 2.7 80 4.4C92 6.2 106 5.6 119 6.8" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" opacity="0.92"/>
+        </svg>`;
+      const nySearchFrost = `
+        <span class="ny-search-frost" aria-hidden="true">
+          <svg class="w-full h-full" viewBox="0 0 640 48" preserveAspectRatio="none" fill="none">
+            <g stroke="#93C5FD" stroke-linecap="round" stroke-linejoin="round" opacity="0.58">
+              <path d="M0 10C14 8 24 4 36 0M6 22C18 16 26 11 40 8M0 36C12 31 20 26 28 20M18 48C26 40 34 36 46 34" stroke-width="1.25"/>
+              <path d="M14 7l-3-5M22 14l4-5M11 28l-5-3M26 39l-2 6" stroke-width="1.1"/>
+              <g transform="translate(22 14) scale(0.55)" stroke-width="1.6"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+              <g transform="translate(52 6) scale(0.42)" stroke-width="1.6" opacity="0.72"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+              <g transform="translate(38 40) scale(0.4)" stroke-width="1.6" opacity="0.65"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+              <g transform="translate(515 7) scale(0.45)" stroke-width="1.5" opacity="0.55"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
+            </g>
+          </svg>
+        </span>`;
+      const nySearchBtnSnow = `
+        <svg class="ny-search-snow" viewBox="0 0 58 16" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nyBtnSnowS" x1="29" y1="1" x2="29" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="65%" stop-color="#F2F8FF"/>
+              <stop offset="100%" stop-color="#D2E4FA"/>
+            </linearGradient>
+          </defs>
+          <path d="M3 8.5C7 5.2 16 3 27 3.2C38 3.4 48 4.6 54.5 9.2C56 10.8 54.5 13.6 51.5 13C47 12.1 44 9.5 37.5 10.2C30.5 11 26.5 14 20 13.4C14 12.8 11 10 5.5 10.8C2.5 11.2 1.8 9.8 3 8.5Z" fill="#00358C" opacity="0.2" transform="translate(0 1.4)"/>
+          <path d="M2 8C6.5 4.2 15.5 1.8 27 2C38.5 2.2 49 3.6 55.2 8.4C56.8 10.2 55 13.2 51.8 12.4C47 11.2 44 8.6 37.5 9.4C30.5 10.2 26.5 13.4 20 12.8C13.8 12.2 10.5 9.2 5 10.2C2 10.7 1 9.2 2 8Z" fill="url(#nyBtnSnowS)"/>
+        </svg>`;
+
       return `
-        <!-- 1-QATLAM: IXCHAM UTILITY STRIP (Skroll paytida yuqoriga ketib yashirinadi) -->
+        <!-- 1-QATLAM: IXCHAM UTILITY STRIP (Oq fon o‘zgarmaydi) -->
         ${!isMobile ? `
-          <div class="${isNY ? 'ny-strip' : 'bg-white'} relative z-30">
+          <div class="bg-white relative z-30">
             <div class="max-w-[1370px] mx-auto px-4 lg:px-6 hdr-util-row flex items-center ${isNY ? 'justify-between' : 'justify-end'} gap-4 text-[#475569]">
               ${isNY ? `
-                <button type="button" onclick="runSearch('', { sale: true }, false)" class="inline-flex items-center gap-2 text-[#0B3C9E] hover:text-[#006BFF] font-semibold whitespace-nowrap transition-colors">
-                  <span class="w-5 h-5 rounded-full bg-white border border-[#BFDBFE] text-[#006BFF] flex items-center justify-center shrink-0">
-                    ${ico('gift', 'w-3 h-3')}
-                  </span>
+                <button type="button" onclick="runSearch('', { sale: true }, false)" class="ny-util-pill">
+                  ${ico('gift', 'w-3.5 h-3.5')}
                   <span>Yangi yil aksiyasi — sovg‘alarga −24% gacha</span>
                 </button>
               ` : ''}
@@ -6052,7 +6107,7 @@
             </div>
           </div>
         ` : `
-          <div class="${isNY ? 'ny-strip' : 'bg-white'}">
+          <div class="bg-white">
             <div class="px-3.5 hdr-util-mob flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 ${!hasPlus() ? `
@@ -6074,26 +6129,30 @@
         <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
         <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white">
           <div class="${isMobile ? 'px-3.5 pt-1.5 pb-1.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 hdr-main-row'} flex items-center justify-between gap-3 lg:gap-5">
-            <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
+            <!-- Chap: Real Asaxiy logosi (+ Yangi yilda qorbobo qalpoqchasi) va Bo‘limlar tugmasi (+ qor qoplamasi) -->
             <div class="flex items-center gap-3.5 shrink-0">
               <button onclick="openHomePage()" aria-label="Asaxiy bosh sahifa" class="relative flex items-center">
                 ${BRAND_LOGOS.asaxiy(isMobile ? 'h-[26px]' : 'h-[38px]')}
+                ${isNY ? nySantaHat(isMobile) : ''}
               </button>
               ${!isMobile ? `
-                <button data-catalog aria-label="${pl('Bo‘limlar','Каталог')}" onclick="event.stopPropagation(); toggleCatalog()" aria-expanded="${state.catalogOpen}" class="h-12 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-[15px] inline-flex items-center gap-2 transition-all shadow-sm">
+                <button data-catalog aria-label="${pl('Bo‘limlar','Каталог')}" onclick="event.stopPropagation(); toggleCatalog()" aria-expanded="${state.catalogOpen}" class="${isNY ? 'ny-cat-snow ' : ''}h-12 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-[15px] inline-flex items-center gap-2 transition-all shadow-sm">
+                  ${isNY ? nyCatalogSnow : ''}
                   ${ico(state.catalogOpen ? 'x' : 'menu', 'w-5 h-5')}
                   <span>Bo‘limlar</span>
                 </button>
               ` : ''}
             </div>
 
-            <!-- Markaz: Keng Smart Qidiruv + Vizual qidiruv (Kamera) -->
+            <!-- Markaz: Keng Smart Qidiruv (+ Yangi yilda qirov naqshi va tugma ustida qor) -->
             ${!isMobile ? `
               <div class="flex-1 max-w-2xl relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
-                <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="flex items-center h-12 rounded-xl bg-[#F5F7FA] border-[1.5px] border-[#E4E8EF] focus-within:bg-white focus-within:border-[#006BFF] focus-within:ring-4 focus-within:ring-[#006BFF]/10 transition-all overflow-hidden">
-                  <span class="pl-4 text-[#94A3B8] flex items-center">${ico('search', 'w-5 h-5')}</span>
-                  <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" aria-label="${pl('Mahsulot qidirish','Поиск товара')}" type="search" placeholder="Mahsulot, brend yoki artikul" class="flex-1 h-full px-3 bg-transparent text-[15px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none min-w-0" autocomplete="off" />
-                  <button type="submit" class="h-full px-6 bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm tracking-wide transition-colors shrink-0">
+                <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="${isNY ? 'ny-search-form ' : ''}flex items-center h-12 rounded-xl bg-[#F5F7FA] border-[1.5px] border-[#E4E8EF] focus-within:bg-white focus-within:border-[#006BFF] focus-within:ring-4 focus-within:ring-[#006BFF]/10 transition-all overflow-hidden">
+                  ${isNY ? nySearchFrost : ''}
+                  ${isNY ? nySearchBtnSnow : ''}
+                  <span class="relative z-10 pl-4 text-[#94A3B8] flex items-center">${ico('search', 'w-5 h-5')}</span>
+                  <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" aria-label="${pl('Mahsulot qidirish','Поиск товара')}" type="search" placeholder="${isNY ? pl('Yangi yil sovg‘alari, mahsulot yoki brend', 'Новогодние подарки, товар или бренд') : 'Mahsulot, brend yoki artikul'}" class="relative z-10 flex-1 h-full px-3 bg-transparent text-[15px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none min-w-0" autocomplete="off" />
+                  <button type="submit" class="relative z-10 h-full px-6 bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm tracking-wide transition-colors shrink-0">
                     Qidirish
                   </button>
                 </form>
@@ -6159,9 +6218,10 @@
           ${isMobile ? `
             <!-- Mobil qidiruv qatori (Logo bilan birga tepada saqlanadi) -->
             <div class="px-3.5 pb-2 relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
-              <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
-                <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" type="search" autocomplete="off" enterkeyhint="search" placeholder="Mahsulot, brend yoki artikul" aria-label="Mahsulot yoki artikul qidirish" class="flex-1 h-full px-3 bg-transparent min-w-0 focus:outline-none" />
-                <button type="submit" aria-label="${pl('Qidirish','Поиск')}">${ico('search','w-5 h-5')}</button>
+              <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="${isNY ? 'ny-search-form ' : ''}flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
+                ${isNY ? nySearchFrost : ''}
+                <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" type="search" autocomplete="off" enterkeyhint="search" placeholder="${isNY ? pl('Yangi yil sovg‘alari, mahsulot yoki brend', 'Новогодние подарки, товар или бренд') : 'Mahsulot, brend yoki artikul'}" aria-label="Mahsulot yoki artikul qidirish" class="relative z-10 flex-1 h-full px-3 bg-transparent min-w-0 focus:outline-none" />
+                <button type="submit" aria-label="${pl('Qidirish','Поиск')}" class="relative z-10">${ico('search','w-5 h-5')}</button>
               </form>
               ${searchPanel()}
             </div>
@@ -6189,7 +6249,6 @@
               </div>
             ` : ''}
           `}
-          ${isNY ? '<div class="ny-frost-line" aria-hidden="true"></div>' : ''}
         </header>
 
         <!-- 3-QATLAM: GORIZONTAL KATEGORIYA MENYUSI (Skroll qilinganda logo qatori ostiga kirib vaqtincha yashirinadi) -->
@@ -6708,7 +6767,6 @@
 
       return `
         <aside class="min-w-0 rounded-[20px] surface-card">
-          ${state.theme === 'newyear' ? '<div class="mx-5 h-[3px] rounded-b-full bg-gradient-to-r from-[#006BFF] via-[#38BDF8] to-[#F59E0B]" aria-hidden="true"></div>' : ''}
           <!-- YUQORI NARX VA XARID BLOKI (Pastki yetkazish qismidan nafis soya bilan ajralib turadi) -->
           <div class="pdp-buybox-top relative z-10 bg-white rounded-[19px] p-4 sm:p-5 ${!isDigital ? 'shadow-[0_1px_0_rgba(226,232,240,0.95),0_12px_20px_-14px_rgba(15,23,42,0.18)]' : ''}">
           ${!isDigital ? `
@@ -9136,10 +9194,11 @@
       const dealDisc = deal.oldPrice ? Math.round((1 - deal.price / deal.oldPrice) * 100) : 0;
       const dealInst = calcAsaxiyInstallment(deal.price, 12, isInvestor);
       return isMobile ? `
-              <aside id="home-deal-card" aria-labelledby="home-deal-heading" class="${isNY ? 'bg-white border ny-deal shadow-[0_1px_2px_rgba(15,23,42,0.03)]' : 'surface-card'} rounded-2xl p-3.5 space-y-2.5">
+              <aside id="home-deal-card" aria-labelledby="home-deal-heading" class="surface-card rounded-2xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
                     <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0F172A]">
+                      ${isNY ? ico('gift', 'w-4 h-4 text-[#E0005E]') : ''}
                       <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
                     </h2>
                     <div class="deal-mob-dots" role="group" aria-label="${pl('Kun takliflari','Предложения дня')}">
@@ -9170,9 +9229,10 @@
                 </div>
               </aside>
             ` : `
-              <aside id="home-deal-card" aria-labelledby="home-deal-heading" class="relative overflow-hidden ${isNY ? 'bg-white border ny-deal shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]' : 'surface-card'} rounded-[22px] hero-deal-card flex flex-col justify-between">
+              <aside id="home-deal-card" aria-labelledby="home-deal-heading" class="relative overflow-hidden surface-card rounded-[22px] hero-deal-card flex flex-col justify-between">
                 <div class="flex items-center justify-between gap-2">
                   <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-[14.5px] font-extrabold text-[#0F172A]">
+                    ${isNY ? ico('gift', 'w-4 h-4 text-[#E0005E]') : ''}
                     <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
                   </h2>
                   <span id="home-deal-timer" role="timer" aria-live="off" aria-label="${pl('Aksiya tugashigacha qolgan vaqt','До окончания акции')}" class="deal-timer">${formatDealCountdown(state.homeDealSeconds)}</span>
@@ -9232,7 +9292,7 @@
       const appliancesShelf = HOME_CATALOG.filter(it => it.category === 'appliances' || it.category === 'tv');
 
       return `
-        <main class="${isNY && !isMobile ? "ny-home" : ""} ${isMobile ? 'px-3.5 py-3 space-y-5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 pt-4 space-y-5 pb-16'}">
+        <main class="${isMobile ? 'px-3.5 py-3 space-y-5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 pt-4 space-y-5 pb-16'}">
           <!-- 1. HERO QATORI: ASAXIY.UZ RASMIY 1014×350 (2000:690) BANNER KARUSEL + KUN MAHSULOTI -->
           <section class="${isMobile ? 'space-y-3.5' : 'hero-row-grid'}">
             ${renderHomeHeroBanner()}
@@ -9407,28 +9467,10 @@
         },
       ];
 
-      const isNY = state.theme === 'newyear';
       return `
         <footer class="${isMobile ? 'mt-4' : 'mt-8'}">
           <!-- 1. ASAXIY AFZALLIKLARI (Asaxiy.uz rasmiy SVG ikonkalari bilan ko‘k brend polosasi) -->
-          <div class="relative overflow-hidden ${isNY ? 'bg-gradient-to-r from-[#06205C] via-[#0052CC] to-[#006BFF]' : 'bg-[#006BFF]'} ${isMobile ? 'px-3.5 py-4' : 'py-10'}">
-            ${isNY ? `
-              <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full select-none" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice" fill="none">
-                <g stroke="#BFDBFE" stroke-width="1.4" stroke-linecap="round" opacity="0.35">
-                  <g transform="translate(64 44) scale(0.95)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-                  <g transform="translate(260 24) scale(0.65)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-                  <g transform="translate(1375 56) scale(1.05)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-                  <g transform="translate(1240 26) scale(0.7)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-                  <g transform="translate(88 186) scale(0.75)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-                  <g transform="translate(1352 178) scale(0.8)"><path d="M0-10v20M-10 0h20M-7-7 7 7M7-7-7 7"/></g>
-                </g>
-                <g fill="#FDE68A">
-                  <path class="ny-twinkle" d="M148 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6 1.6-4Z"/>
-                  <path class="ny-twinkle" style="animation-delay:1.4s" d="M1310 34l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8 1.8-4.2Z"/>
-                  <path class="ny-twinkle" style="animation-delay:0.8s" d="M720 18l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5 1.5-3.5Z"/>
-                </g>
-              </svg>
-            ` : ''}
+          <div class="relative overflow-hidden bg-[#006BFF] ${isMobile ? 'px-3.5 py-4' : 'py-10'}">
             <div class="relative z-10 ${isMobile ? '' : 'max-w-[1370px] mx-auto px-4 lg:px-6'}">
               <div class="bg-white ${isMobile ? 'rounded-2xl divide-y divide-[#EEF2F6]' : 'rounded-[20px] px-9 py-8 grid grid-cols-2 lg:grid-cols-[1.18fr_0.94fr_0.92fr_0.96fr] gap-7 shadow-[0_12px_36px_-8px_rgba(255,255,255,0.22),0_20px_48px_-20px_rgba(3,30,85,0.24)]'}">
                 ${pillars.map(p => `
@@ -10391,7 +10433,7 @@
 
       if (simulatedMobile) {
         stickyBar.classList.add('hidden', '-translate-y-full', 'opacity-0', 'pointer-events-none');
-        wrapper.className = `w-full mobile-stage-wrap ${state.theme === 'newyear' ? 'bg-[#DCE8F8]' : 'bg-[#E2E8F0]'}`;
+        wrapper.className = 'w-full mobile-stage-wrap bg-[#E2E8F0]';
         root.innerHTML = `
           <div class="mobile-viewport-shell">
             ${renderIphoneStatusBar()}

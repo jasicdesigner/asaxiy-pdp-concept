@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=7" />
   <link rel="stylesheet" href="assets/account.css?v=4" />
-  <script src="assets/icons/asaxiy-icons.js?v=678f6170ca"></script>
+  <script src="assets/icons/asaxiy-icons.js?v=bd4668341e"></script>
   <script src="assets/plus/plus.js?v=28"></script>
   <script src="assets/catalog-extra.js?v=2"></script>
 
@@ -1932,7 +1932,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.98</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.99</span>
       </div>
 
       <div class="demo-controls">
@@ -5411,7 +5411,7 @@
               ${!isMobile ? `
                 <button type="button" onclick="openComparePage()" aria-label="Taqqoslash" aria-current="${state.page==='compare'?'page':'false'}" class="hdr-act-btn ${state.page === 'compare' ? 'is-active' : ''}">
                   <span class="hdr-act-ico">
-                    ${ico('scale', 'w-[22px] h-[22px]')}
+                    ${ico('compare', 'w-[22px] h-[22px]', 'none', state.page==='compare')}
                     ${compareCount > 0 ? `<span class="hdr-act-badge">${compareCount}</span>` : ''}
                   </span>
                   <span class="hdr-act-label">Taqqoslash</span>
@@ -5425,14 +5425,14 @@
                 </button>
                 <button type="button" onclick="openCartPage()" aria-label="Savatcha" aria-current="${state.page==='cart'?'page':'false'}" class="hdr-act-btn ${state.page === 'cart' ? 'is-active' : ''}">
                   <span class="hdr-act-ico">
-                    ${ico('cart', 'w-[22px] h-[22px]', 'none', state.page==='cart')}
+                    ${ico('basket', 'w-[22px] h-[22px]', 'none', state.page==='cart')}
                     ${cartCount > 0 ? `<span class="hdr-act-badge">${cartCount}</span>` : ''}
                   </span>
                   <span class="hdr-act-label">Savatcha</span>
                 </button>
               ` : `
                 <button type="button" onclick="openComparePage()" aria-label="Taqqoslash" aria-current="${state.page==='compare'?'page':'false'}" class="relative w-9 h-9 rounded-xl ${state.page === 'compare' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'bg-[#F2F5F9] text-[#475569]'} flex items-center justify-center transition-colors">
-                  ${ico('scale', 'w-[18px] h-[18px]')}
+                  ${ico('compare', 'w-[18px] h-[18px]', 'none', state.page==='compare')}
                   ${compareCount > 0 ? `<span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#006BFF] text-white text-[9.5px] font-bold flex items-center justify-center">${compareCount}</span>` : ''}
                 </button>
               `}
@@ -5662,7 +5662,7 @@
 
           <div class="flex items-center gap-2 shrink-0">
             <button onclick="toggleCompare('${prod.id}')" title="Taqqoslash" aria-label="Taqqoslash" aria-pressed="${isCompared}" class="w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isCompared ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#586577] hover:border-[#006BFF] hover:text-[#006BFF]'}">
-              ${ico('scale', 'w-[19px] h-[19px]')}
+              ${ico('compare', 'w-[19px] h-[19px]')}
             </button>
             <button onclick="toggleWishlist('${prod.id}')" title="${isWished ? 'Sevimlilardan olish' : 'Sevimlilarga qo‘shish'}" aria-label="Sevimlilar" aria-pressed="${isWished}" class="w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isWished ? 'wish-btn-active' : 'border-[#E4E8EF] bg-white text-[#586577] wish-btn-idle'}">
               ${ico('heart', 'w-[19px] h-[19px]', isWished ? 'currentColor' : 'none')}
@@ -6066,14 +6066,14 @@
                   <span>${digitalCtaLabel}</span>
                 </button>
                 <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-12 rounded-xl tn-blue tn-blue-hover active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] flex items-center justify-center gap-2 transition-all">
-                  ${ico('cart', 'w-[19px] h-[19px]')}
+                  ${ico('basket', 'w-[19px] h-[19px]')}
                   <span>${cartItem ? `Savatchada (${cartItem.qty} ta) · O‘tish` : 'Savatchaga qo‘shish'}</span>
                 </button>
               </div>
             ` : `
               <div class="space-y-2.5">
                 <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="w-full h-[52px] rounded-xl bg-[#006BFF] hover:bg-[#0057D6] active:scale-[0.99] text-white font-bold text-[15px] flex items-center justify-center gap-2 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
-                  ${ico('cart', 'w-5 h-5')}
+                  ${ico('basket', 'w-5 h-5')}
                   <span>${cartItem ? `Savatchada (${cartItem.qty} ta) · O‘tish` : 'Savatchaga qo‘shish'}</span>
                 </button>
                 <button type="button" onclick="openQuickBuy('cash')" class="w-full h-12 rounded-xl tn-blue tn-blue-hover active:scale-[0.99] text-[#006BFF] font-bold text-[14.5px] transition-all">
@@ -6354,7 +6354,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                           <button type="button" onclick="${cartItem ? 'openCartPage()' : `addAltLaptopToCart('${alt.id}')`}" class="flex-1 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-[13px] inline-flex items-center justify-center gap-1.5 transition-colors">
-                            ${ico('cart', 'w-4 h-4')}
+                            ${ico('basket', 'w-4 h-4')}
                             <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
                           </button>
                           <button type="button" onclick="openQuickBuyAltLaptop('${alt.id}')" class="h-10 px-3.5 rounded-xl bg-[#EDF4FF] hover:bg-[#DCEBFF] text-[#006BFF] font-bold text-[13px] transition-colors shrink-0">
@@ -6537,7 +6537,7 @@
               </div>
 
               <button type="button" onclick="addBundleToCart()" class="bnd-cta">
-                ${ico('cart', 'w-4 h-4')}
+                ${ico('basket', 'w-4 h-4')}
                 <span>To‘plamni savatchaga qo‘shish</span>
               </button>
             </div>
@@ -6729,7 +6729,7 @@
           ${state.cart.length === 0 ? `
             <div class="surface-card rounded-2xl py-16 px-6 text-center">
               <div class="w-16 h-16 rounded-2xl tn-neutral text-[#64748B] flex items-center justify-center mx-auto mb-4">
-                ${ico('cart', 'w-8 h-8')}
+                ${ico('basket', 'w-8 h-8')}
               </div>
               <h2 class="text-lg font-extrabold text-[#0F172A]">Savatchangiz hozircha bo‘sh</h2>
               <p class="text-xs sm:text-sm text-[#64748B] mt-1.5 max-w-md mx-auto">Mahsulotlarni savatchaga qo‘shing va naqd yoki qulay muddatli to‘lov asosida rasmiylashtiring.</p>
@@ -7197,7 +7197,7 @@
             <!-- Bo‘sh holat (Savatcha bilan bir xil toza tuzilma) -->
             <div class="surface-card rounded-2xl py-16 px-6 text-center">
               <div class="w-16 h-16 rounded-2xl tn-neutral text-[#64748B] flex items-center justify-center mx-auto mb-4">
-                ${ico('scale', 'w-8 h-8')}
+                ${ico('compare', 'w-8 h-8')}
               </div>
               <h2 class="text-lg font-extrabold text-[#0F172A]">Taqqoslash ro‘yxati hozircha bo‘sh</h2>
               <p class="text-xs sm:text-sm text-[#64748B] mt-1.5 max-w-md mx-auto">Eng yaxshi tanlovni topish uchun kamida 2 ta mahsulotni qo‘shing — narx, keshbek, nasiya va xususiyatlar bir jadvalda solishtiriladi.</p>
@@ -7294,7 +7294,7 @@
                                 </button>
                               ` : `
                                 <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="cmp-mob-cta bg-[#006BFF] text-white">
-                                  ${ico('cart', 'w-3.5 h-3.5')}
+                                  ${ico('basket', 'w-3.5 h-3.5')}
                                   <span>${cartItem ? pl(`Savatda (${cartItem.qty})`, `В корзине (${cartItem.qty})`) : pl('Savatchaga', 'В корзину')}</span>
                                 </button>
                               `}
@@ -7397,7 +7397,7 @@
                                 </button>
                               ` : `
                                 <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="flex-1 h-9 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
-                                  ${ico('cart', 'w-3.5 h-3.5')}
+                                  ${ico('basket', 'w-3.5 h-3.5')}
                                   <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
                                 </button>
                                 <button onclick="openQuickBuyFor('${k}', 'installment')" title="Bo‘lib to‘lashga olish" class="h-9 px-2.5 rounded-xl tn-orange tn-orange-hover text-[#C2410C] font-bold text-[11px] transition-colors shrink-0">
@@ -7573,7 +7573,7 @@
 
                 <div class="flex items-center gap-2 pt-1">
                   <button onclick="toggleCompare('${k}')" class="h-8 px-2.5 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors ${isCompared ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] text-[#475569] hover:border-[#006BFF] hover:text-[#006BFF]'}">
-                    ${ico('scale', 'w-3.5 h-3.5')}
+                    ${ico('compare', 'w-3.5 h-3.5')}
                     <span>${isCompared ? 'Taqqoslashda' : 'Taqqoslash'}</span>
                   </button>
                   <button onclick="togglePriceWatchFor('${k}')" class="h-8 px-2.5 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors ${isWatched ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] text-[#475569] hover:border-[#006BFF] hover:text-[#006BFF]'}">
@@ -7611,7 +7611,7 @@
                     </button>
                   ` : `
                     <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="w-full h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
-                      ${ico('cart', 'w-4 h-4')}
+                      ${ico('basket', 'w-4 h-4')}
                       <span>${cartItem ? `Savatchada (${cartItem.qty}) · O‘tish` : 'Savatchaga qo‘shish'}</span>
                     </button>
                     <button onclick="openQuickBuyFor('${k}', 'installment')" class="w-full h-9 rounded-xl tn-orange tn-orange-hover text-[#C2410C] font-bold text-xs transition-colors">
@@ -7656,7 +7656,7 @@
                   </button>
                 ` : `
                   <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="w-full h-[38px] rounded-[10px] bg-[#006BFF] text-white font-bold text-[12.5px] inline-flex items-center justify-center gap-1.5">
-                    ${ico('cart', 'w-3.5 h-3.5')}
+                    ${ico('basket', 'w-3.5 h-3.5')}
                     <span>${cartItem ? pl(`Savatda (${cartItem.qty})`, `В корзине (${cartItem.qty})`) : pl('Savatchaga', 'В корзину')}</span>
                   </button>
                 `}
@@ -7677,7 +7677,7 @@
                   ${ico('heart', 'w-4 h-4', 'currentColor')}
                 </button>
                 <button onclick="toggleCompare('${k}')" title="${isCompared ? 'Taqqoslashda' : 'Taqqoslashga qo‘shish'}" aria-label="Taqqoslash" class="w-8 h-8 rounded-xl border flex items-center justify-center shadow-xs transition-colors ${isCompared ? 'bg-[#EDF4FF] border-[#006BFF] text-[#006BFF]' : 'bg-white/95 border-[#E4E8EF] text-[#64748B] hover:border-[#006BFF] hover:text-[#006BFF]'}">
-                  ${ico('scale', 'w-4 h-4')}
+                  ${ico('compare', 'w-4 h-4')}
                 </button>
                 <button onclick="togglePriceWatchFor('${k}')" title="${isWatched ? 'Narx kuzatilmoqda' : 'Narxi tushsa xabar berish'}" aria-label="Narx kuzatuvi" class="w-8 h-8 rounded-xl border flex items-center justify-center shadow-xs transition-colors ${isWatched ? 'bg-[#EDF4FF] border-[#006BFF] text-[#006BFF]' : 'bg-white/95 border-[#E4E8EF] text-[#64748B] hover:border-[#006BFF] hover:text-[#006BFF]'}">
                   ${ico('bell', 'w-4 h-4')}
@@ -7740,7 +7740,7 @@
                     </button>
                   ` : `
                     <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="flex-1 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
-                      ${ico('cart', 'w-4 h-4')}
+                      ${ico('basket', 'w-4 h-4')}
                       <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
                     </button>
                     <button onclick="openQuickBuyFor('${k}', 'installment')" class="h-10 px-3 rounded-xl tn-orange tn-orange-hover text-[#C2410C] font-bold text-xs transition-colors shrink-0">
@@ -7824,7 +7824,7 @@
               </div>
 
               <button onclick="addAllWishlistToCart()" class="${isMobile ? 'w-full' : ''} h-11 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 transition-colors shadow-sm">
-                ${ico('cart', 'w-4 h-4')}
+                ${ico('basket', 'w-4 h-4')}
                 <span>Barchasini savatchaga qo‘shish (${filtered.length})</span>
               </button>
             </div>
@@ -7968,7 +7968,7 @@
               ${pricing.oldPrice ? `<div class="text-xs text-[#64748B] line-through">${formatPrice(pricing.oldPrice)}</div>` : ''}
             </div>
             <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="px-5 h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors">
-              ${ico('cart', 'w-[18px] h-[18px]')}
+              ${ico('basket', 'w-[18px] h-[18px]')}
               <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
             </button>
           `}
@@ -8023,7 +8023,7 @@
                     : `<div class="text-[11px] font-medium text-[#64748B] truncate">To‘liq to‘lov</div>`}
               </div>
               <button onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" class="mob-dock-cta bg-[#006BFF] text-white shadow-[0_6px_16px_-6px_rgba(0,107,255,0.45)]">
-                ${ico('cart', 'w-4 h-4')}
+                ${ico('basket', 'w-4 h-4')}
                 <span>${cartItem ? pl(`Savatchada (${cartItem.qty})`, `В корзине (${cartItem.qty})`) : pl('Savatchaga', 'В корзину')}</span>
               </button>
             `}
@@ -8090,7 +8090,7 @@
               </button>
               ${!isMobile && !compactItems.has(item.id) ? `
                 <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="sku-compare w-8 h-8 rounded-full bg-white border border-[#E6EAF0] shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
-                  ${ico('scale', 'w-[16px] h-[16px]')}
+                  ${ico('compare', 'w-[16px] h-[16px]')}
                 </button>
               ` : ''}
             </div>
@@ -8142,7 +8142,7 @@
                   <span class="sku-long">${pl('Hoziroq xarid qilish','Купить сейчас')}</span><span class="sku-short">${pl('Xarid qilish','Купить')}</span>
                 </button>
                 <button type="button" class="sku-cart" aria-label="${pl('Savatchaga qo‘shish','В корзину')} — ${item.title}" title="${pl('Savatchaga qo‘shish','В корзину')}" onclick="addHomeItemToCart('${item.id}')">
-                  ${ico('cart','w-5 h-5')}
+                  ${ico('basket','w-5 h-5')}
                 </button>
               `}
             </div>
@@ -8971,7 +8971,7 @@
             </button>
             <button type="button" aria-current="${isCart?'page':'false'}" onclick="openCartPage()" class="flex flex-col items-center justify-center gap-0.5 py-0.5 ${isCart ? 'text-[#006BFF]' : 'text-[#64748B]'}">
               <span class="mob-tab-ico">
-                ${ico('cart', 'w-[21px] h-[21px]', 'none', isCart)}
+                ${ico('basket', 'w-[21px] h-[21px]', 'none', isCart)}
                 ${cartCount > 0 ? `<span class="mob-tab-badge bg-[#006BFF] text-white">${cartCount}</span>` : ''}
               </span>
               <span>Savatcha</span>
@@ -9270,7 +9270,7 @@
                 ${plusOffer()}
                 <div class="space-y-2">
                   <button type="button" class="w-full h-12 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors" onclick="${qty ? 'openCartPage()' : `addHomeItemToCart('${i.id}')`}">
-                    ${ico('cart', 'w-[18px] h-[18px]')}
+                    ${ico('basket', 'w-[18px] h-[18px]')}
                     <span>${qty ? pl('Savatchaga o‘tish', 'Перейти в корзину') + ' (' + qty + ')' : pl('Savatchaga qo‘shish', 'Добавить в корзину')}</span>
                   </button>
                   <div class="flex items-center gap-2">

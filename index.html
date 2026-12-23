@@ -1939,7 +1939,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.114</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.115</span>
       </div>
 
       <div class="demo-controls">
@@ -3570,8 +3570,6 @@
         ],
         editions: [
           { id: 'uz-lat', label: 'O‘zbekcha (lotin)',  pill: 'O‘zbek (lotin)',  shortLabel: 'Lotin',     audioLabel: 'O‘zbekcha', deltaPaper: 0,     deltaDigital: 0 },
-          { id: 'uz-cyr', label: 'O‘zbekcha (kirill)', pill: 'O‘zbek (kirill)', shortLabel: 'Kirill',    audioLabel: null,        deltaPaper: 0,     deltaDigital: 0 },
-          { id: 'ru',     label: 'Rus tilida',         pill: 'Ruscha',          shortLabel: 'Ruscha',    audioLabel: 'Ruscha',    deltaPaper: 10000, deltaDigital: 5000 },
         ],
         keySpecs: [
           { label: 'Muallif', value: 'Nikolas Sparks' },
@@ -3849,7 +3847,7 @@
             ['Sahifalar soni', '288 bet'],
             ['Muqova turi', 'Qattiq muqova'],
             ['Qog‘oz sifati', 'Ofset, krem rangli'],
-            ['Til va yozuv', 'O‘zbekcha (Lotin)'],
+            ['Til va yozuv', 'Rus tilida'],
             ['Nashr yili', '2025-yil'],
             ['ISBN', '978-9943-8922-1-4'],
             ['Og‘irligi', '310 g'],
@@ -4225,33 +4223,33 @@
       };
 
       const BOOK_EDITIONS_MASTER = {
-        'uz-lat': { id: 'uz-lat', label: 'O‘zbekcha (lotin)',  pill: 'O‘zbek (lotin)',  shortLabel: 'Lotin',     audioLabel: 'O‘zbekcha', deltaPaper: 0,     deltaDigital: 0 },
-        'uz-cyr': { id: 'uz-cyr', label: 'O‘zbekcha (kirill)', pill: 'O‘zbek (kirill)', shortLabel: 'Kirill',    audioLabel: null,        deltaPaper: 0,     deltaDigital: 0 },
-        'ru':     { id: 'ru',     label: 'Rus tilida',         pill: 'Ruscha',          shortLabel: 'Ruscha',    audioLabel: 'Ruscha',    deltaPaper: 10000, deltaDigital: 5000 },
-        'en':     { id: 'en',     label: 'Ingliz tilida',      pill: 'Inglizcha',       shortLabel: 'Inglizcha', audioLabel: 'Inglizcha', deltaPaper: 26000, deltaDigital: 10000 },
+        'uz-lat': { id: 'uz-lat', label: 'O‘zbekcha (lotin)',  pill: 'O‘zbek (lotin)',  shortLabel: 'Lotin',     audioLabel: 'O‘zbekcha', deltaPaper: 0, deltaDigital: 0 },
+        'uz-cyr': { id: 'uz-cyr', label: 'O‘zbekcha (kirill)', pill: 'O‘zbek (kirill)', shortLabel: 'Kirill',    audioLabel: 'O‘zbekcha', deltaPaper: 0, deltaDigital: 0 },
+        'ru':     { id: 'ru',     label: 'Rus tilida',         pill: 'Ruscha',          shortLabel: 'Ruscha',    audioLabel: 'Ruscha',    deltaPaper: 0, deltaDigital: 0 },
+        'en':     { id: 'en',     label: 'Ingliz tilida',      pill: 'Inglizcha',       shortLabel: 'Inglizcha', audioLabel: 'Inglizcha', deltaPaper: 0, deltaDigital: 0 },
       };
       const BOOK_EDITORIAL_MAP = {
         'home-book-xotira': {
           title: 'Nikolas Sparks: Xotira kundaligi',
           formats: ['hardcover', 'audio', 'ebook'],
-          editions: ['uz-lat', 'ru'],
+          editions: ['ru'],
         },
         'cat-book-atom-odatlar': {
           title: 'Jeyms Klir: Atom odatlar',
           formats: ['hardcover', 'audio', 'ebook'],
-          editions: ['uz-lat', 'uz-cyr', 'en'],
+          editions: ['uz-lat'],
         },
         'cat-book-mamlakatlar': {
           title: 'Mamlakatlar tanazzuli sabablari',
           subtitle: 'Qudrat, farovonlik va kambag‘allik manbalari',
           breadcrumb: 'Mamlakatlar tanazzuli sabablari',
           formats: ['hardcover', 'audio', 'ebook'],
-          editions: ['uz-lat', 'uz-cyr'],
+          editions: ['uz-cyr'],
         },
         'cat-book-ibratli-imlo': {
           title: 'Orif Tolib: Ibratli imlo',
           formats: ['hardcover', 'ebook'],
-          editions: ['uz-lat', 'uz-cyr'],
+          editions: ['uz-lat'],
         },
         'cat-book-katta-qizlar': {
           title: 'Javlon Jovliyev: Katta qizlar',
@@ -4262,7 +4260,7 @@
         },
         'cat-bookset-2026': {
           title: '«Asaxiy yil bestsellerlari 2026» to‘plami',
-          editions: ['uz-lat', 'uz-cyr'],
+          editions: ['uz-lat'],
         },
         'cat-bookset-hbr-3': {
           title: 'Harvard Business Review: 10 o‘qilishi shart maqola',
@@ -4380,7 +4378,7 @@
 
         if (isBook) {
           baseEntry.singleVariant = false;
-          const edIds = bookEdit?.editions || ['uz-lat', 'uz-cyr'];
+          const edIds = bookEdit?.editions || ['uz-lat'];
           baseEntry.editions = edIds.map(id => BOOK_EDITIONS_MASTER[id]).filter(Boolean);
           if (isBookSet) {
             baseEntry.formats = [
@@ -10005,7 +10003,7 @@
     const productKeys=Object.keys(PRODUCTS);
     const catalogVariants=new Map(HOME_CATALOG.filter(item=>!compactItems.has(item.id)).map(item=>{
       const prod=PRODUCTS[item.pdpKey];
-      if(prod?.category==='book')return [item.id,`${item.pdpKey}-hardcover-${prod.editions?.length?'uz-lat':'std'}`];
+      if(prod?.category==='book')return [item.id,`${item.pdpKey}-hardcover-${prod.editions?.[0]?.id||'std'}`];
       if(prod?.isExtraCatalog)return [item.id,`${item.pdpKey}-${prod.colors[0].id}-${getDefaultStorageId(prod)}`];
       return [item.id,[item.pdpKey,item.color,item.storage].join('-')];
     }));
@@ -10299,7 +10297,8 @@
           `).join('')}
         </nav>`;
 
-      const isInstallmentTab = !prod.outOfStock && !getPricing().isDigital && state.buyMode === 'installment';
+      const pricingNow = getPricing();
+      const isAlignedRow = !pricingNow.isDigital && (prod.outOfStock || state.buyMode !== 'installment');
       const pdpGridHtml = isMobile ? `
         <!-- MOBIL KONVERSIYA TARTIBI: Sarlavha/Reyting -> Ixcham Galereya -> Variantlar -> Narx/Yetkazish/Xarid -> Xususiyatlar/Brend -->
         <div class="space-y-3">
@@ -10311,7 +10310,7 @@
         </div>
       ` : `
         <!-- PLANSHET (2 USTUN: 768–1023px) VA KENG DESKTOP (3 USTUN: 1024px+) -->
-        <div class="pdp-hero-grid ${isInstallmentTab ? '' : 'is-aligned-row'} grid grid-cols-1 md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:grid-cols-[minmax(0,1.24fr)_minmax(0,1fr)_minmax(0,0.96fr)] gap-6 items-start">
+        <div class="pdp-hero-grid ${isAlignedRow ? 'is-aligned-row' : ''} grid grid-cols-1 md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:grid-cols-[minmax(0,1.24fr)_minmax(0,1fr)_minmax(0,0.96fr)] gap-6 items-start">
           <div class="pdp-gallery-col pdp-sticky-col min-w-0 md:col-start-1 md:row-start-1 lg:col-start-1 lg:row-start-1 lg:sticky lg:top-[138px]">
             ${renderGallery()}
           </div>

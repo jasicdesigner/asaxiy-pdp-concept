@@ -285,9 +285,9 @@ const AsaxiyIcons = (() => {
     }),
     store: Object.freeze({
       palette: 'blue',
-      back: '<rect x="14" y="21" width="36" height="31" rx="7.5" fill="#006BFF"/>',
-      front: '<path d="M15.5 12H48.5C50.7 12 52.7 13.5 53.3 15.6L55 22.5A7.67 7.2 0 0 1 39.67 22.5A7.67 7.2 0 0 1 24.33 22.5A7.67 7.2 0 0 1 9 22.5L10.7 15.6C11.3 13.5 13.3 12 15.5 12Z"/>',
-      details: '<path d="M25.6 15.4L24.4 21.8M38.4 15.4L39.6 21.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.92"/><rect x="22" y="36" width="20" height="10.5" rx="3.4" fill="#FFFFFF" opacity="0.96"/>',
+      back: '<path d="M16 12H25.4L24.2 23.2A7.6 7 0 0 1 9 23.2L11.2 15.6C11.9 13.4 13.8 12 16 12Z" fill="#006BFF"/><path d="M38.6 12H48C50.2 12 52.1 13.4 52.8 15.6L55 23.2A7.6 7 0 0 1 39.8 23.2L38.6 12Z" fill="#006BFF"/><rect x="19.5" y="33" width="25" height="13" rx="6.5" fill="#006BFF"/>',
+      front: '<path d="M25.4 12H38.6L39.8 24.5H45C48.3 24.5 50.5 26.7 50.5 30V44.5C50.5 48.6 47.1 52 43 52H21C16.9 52 13.5 48.6 13.5 44.5V30C13.5 26.7 15.7 24.5 19 24.5H24.2L25.4 12Z"/>',
+      details: '<path d="M24.2 23.6A7.8 5.8 0 0 0 39.8 23.6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/><path d="M23.8 38.2C26.4 43 37.6 43 40.2 38.2" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>',
     }),
     truck: Object.freeze({
       palette: 'blue',

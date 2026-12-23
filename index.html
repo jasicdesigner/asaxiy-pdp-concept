@@ -238,7 +238,7 @@
       left: 0;
       right: 16px;
       top: 0;
-      height: 40px;
+      height: 44px;
       border-radius: 12px;
       background: #EDF4FF;
       pointer-events: none;
@@ -250,22 +250,65 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      min-height: 40px;
-      padding: 8px 14px;
+      min-height: 44px;
+      padding: 10px 14px;
       border-radius: 12px;
       text-align: left;
-      font-size: 15px;
-      font-weight: 600;
+      font-family: 'Asaxiy Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
       display: flex;
       align-items: center;
       gap: 12px;
-      color: #334155;
+      color: #0F172A;
       transition: color 0.08s ease;
     }
-    .mega-cat-btn:hover { color: #0F172A; }
-    .mega-cat-btn .mega-cat-ico { color: #94A3B8; flex-shrink: 0; transition: color 0.08s ease; }
-    .mega-cat-btn.is-active { color: #006BFF; }
+    .mega-cat-btn:hover { color: #006BFF; }
+    .mega-cat-btn .mega-cat-ico {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      flex-shrink: 0;
+      transition: color 0.08s ease;
+    }
+    .mega-cat-btn .mega-cat-ico .ui-icon { width: 24px; height: 24px; }
+    .mega-cat-btn.is-active { color: #006BFF; font-weight: 500; }
     .mega-cat-btn.is-active .mega-cat-ico { color: #006BFF; }
+    .mega-pane-title {
+      font-family: 'Asaxiy Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+    }
+    .mega-col-title {
+      font-family: 'Asaxiy Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #0F172A;
+      margin-bottom: 12px;
+    }
+    .mega-sub-link {
+      font-family: 'Asaxiy Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.38;
+      font-weight: 400;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      transition: color 0.14s ease, transform 0.14s ease;
+    }
+    .mega-sub-link:hover { color: #006BFF; transform: translateX(2px); }
     .mega-pane { display: none; }
     @keyframes megaPaneIn {
       from { opacity: 0.72; transform: translate3d(4px, 0, 0); }
@@ -1940,7 +1983,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.116</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.117</span>
       </div>
 
       <div class="demo-controls">
@@ -5910,20 +5953,20 @@
     function renderMegaCatalogContent(activeCat, isActive = true) {
       return `
         <div class="mega-pane${isActive ? ' is-active' : ''} space-y-6 py-1" data-pane-id="${activeCat.id}" role="tabpanel" aria-label="${activeCat.label}">
-          <!-- Faol bo‘limning yirik sarlavhasi (Ozon referensidek) -->
+          <!-- Faol bo‘limning yirik sarlavhasi (Ozon / Wildberries standarti) -->
           <div class="flex items-center justify-between gap-4">
-            <h2 class="text-[26px] leading-tight font-extrabold text-[#0F172A] tracking-[-0.02em]">${activeCat.label}</h2>
+            <h2 class="mega-pane-title">${activeCat.label}</h2>
           </div>
 
           <!-- Ichki kategoriyalar ustunlari (to‘liq kenglikda, toza va o‘qishli) -->
           <div class="grid grid-cols-3 gap-x-10 gap-y-8 content-start">
             ${activeCat.columns.map(col => `
               <div>
-                <div class="text-[15.5px] font-extrabold text-[#0F172A] mb-3 leading-snug">${col.title}</div>
+                <div class="mega-col-title">${col.title}</div>
                 <ul class="space-y-2.5">
                   ${col.items.map(it => `
                     <li>
-                      <button onclick="searchFromMenu(this.dataset.term)" data-term="${safeQuery(it.label)}" class="text-[14.5px] text-[#475569] hover:text-[#006BFF] hover:translate-x-0.5 transition-all duration-150 inline-flex items-center gap-2 text-left leading-snug">
+                      <button onclick="searchFromMenu(this.dataset.term)" data-term="${safeQuery(it.label)}" class="mega-sub-link">
                         <span>${it.label}</span>
                         ${it.hot ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold shrink-0">TOP</span>` : ''}
                       </button>
@@ -6133,8 +6176,8 @@
                       const isActive = state.activeCatalogId === cat.id;
                       return `
                         <button type="button" role="tab" aria-selected="${isActive}" data-cat-id="${cat.id}" data-cat-idx="${idx}" class="mega-cat-btn${isActive ? ' is-active' : ''}">
-                          <span class="mega-cat-ico">${ico(cat.icon, 'w-5 h-5')}</span>
-                          <span class="leading-snug">${cat.label}</span>
+                          <span class="mega-cat-ico">${ico(cat.icon, 'w-6 h-6')}</span>
+                          <span>${cat.label}</span>
                         </button>`;
                     }).join('')}
                   </div>
@@ -9704,9 +9747,9 @@
                   <button type="button" onclick="openMobileCatalogCat('${cat.id}')" class="w-full py-3 px-2 flex items-center justify-between gap-3 text-left active:bg-[#F5F7FA] rounded-lg">
                     <span class="inline-flex items-center gap-3 min-w-0">
                       <span class="w-9 h-9 rounded-xl bg-[#F5F7FA] text-[#475569] flex items-center justify-center shrink-0">
-                        ${ico(cat.icon, 'w-[19px] h-[19px]')}
+                        ${ico(cat.icon, 'w-[22px] h-[22px]')}
                       </span>
-                      <span class="text-[14px] font-semibold text-[#0F172A] leading-snug">${cat.label}</span>
+                      <span class="text-[15px] font-medium text-[#0F172A] leading-snug">${cat.label}</span>
                     </span>
                     ${ico('chevronRight', 'w-4 h-4 text-[#94A3B8] shrink-0')}
                   </button>

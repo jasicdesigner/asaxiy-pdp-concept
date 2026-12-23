@@ -1919,7 +1919,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.107</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.108</span>
       </div>
 
       <div class="demo-controls">
@@ -2253,6 +2253,37 @@
       'Asosiy ko‘rinish': 'Основной вид',
       'Qo‘shimcha ko‘rinish': 'Дополнительный вид',
       'Yaqindan tafsilotlar': 'Детали крупным планом',
+      'Ekran diagonali:': 'Диагональ экрана:',
+      'Yuklash hajmi:': 'Загрузка:',
+      'Hajmi:': 'Объём:',
+      'Quvvati:': 'Мощность:',
+      'Mos model:': 'Совместимость:',
+      'Klaviatura tartibi:': 'Раскладка:',
+      'To‘plam:': 'Комплектация:',
+      'Versiya:': 'Версия:',
+      'Quvvatlash qutisi:': 'Зарядный кейс:',
+      'Tasma:': 'Ремешок:',
+      'Standart to‘plam': 'Стандартный набор',
+      'Sovg‘a qutida': 'В подарочной коробке',
+      'Qora': 'Чёрный',
+      'Oq': 'Белый',
+      'Kumush': 'Серебристый',
+      'Ko‘k': 'Синий',
+      'Binafsha': 'Фиолетовый',
+      'Kulrang': 'Серый',
+      'Pushti': 'Розовый',
+      'Zumrad': 'Изумрудный',
+      'Sariq-nikel': 'Жёлтый никель',
+      'Titan kumush': 'Титановый серебристый',
+      'Ko‘k-oq': 'Сине-белый',
+      'Krem': 'Кремовый',
+      'Silikon': 'Силикон',
+      'Charm': 'Кожа',
+      'Stilus': 'Стилус',
+      'Stilus + 4 uch': 'Стилус + 4 наконечника',
+      '4 dona': '4 шт.',
+      '8 dona': '8 шт.',
+      '2 TB + 2-geympad': '2 TB + 2-й геймпад',
       'Kattalashtirish uchun bosing': 'Нажмите, чтобы увеличить',
       'Kichraytirish uchun bosing': 'Нажмите, чтобы уменьшить',
       'Kattalashtirish': 'Увеличить',
@@ -3880,12 +3911,301 @@
         smartphones: 'Smartfonlar', tablets: 'Planshetlar', laptops: 'Noutbuklar',
         tv: 'Televizorlar', appliances: 'Maishiy texnika', books: 'Kitoblar', accessories: 'Aksessuarlar',
       };
+      const makeTier = (id, label, basePrice, baseOld, delta) => ({
+        id,
+        label,
+        price: Math.max(10000, basePrice + delta),
+        oldPrice: baseOld ? Math.max(10000, baseOld + delta) : null,
+      });
+      const buildElectronicsVariants = (it) => {
+        const p = it.price, o = it.oldPrice;
+        const map = {
+          'home-macbook-m3': {
+            modelName: 'MacBook Air 13 (M3)',
+            baseTitleOverride: 'Apple MacBook Air 13″ M3',
+            titleMode: 'apple',
+            colorImages: {
+              starlight: ['images/macbook-starlight-0.webp', 'images/macbook-starlight-1.webp', 'images/macbook-starlight-2.webp'],
+              midnight:  ['images/macbook-midnight-0.webp',  'images/macbook-midnight-1.webp',  'images/macbook-midnight-2.webp'],
+              silver:    ['images/macbook-silver-0.webp',    'images/macbook-silver-1.webp',    'images/macbook-silver-2.png'],
+            },
+            colors: [
+              { id: 'starlight', name: 'Starlight', hex: '#E5DEC9' },
+              { id: 'midnight',  name: 'Midnight',  hex: '#1E293B' },
+              { id: 'silver',    name: 'Silver',    hex: '#D1D5DB' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('256', '16/256 GB', p, o, 0), makeTier('512', '16/512 GB', p, o, 2600000)],
+          },
+          'home-macbook-15-m4': {
+            modelName: 'MacBook Air 15 (M4)',
+            baseTitleOverride: 'Apple MacBook Air 15″ M4',
+            titleMode: 'apple',
+            colorImages: {
+              silver:    ['images/macbook-silver-0.webp',    'images/macbook-silver-1.webp',    'images/macbook-silver-2.png'],
+              starlight: ['images/macbook-starlight-0.webp', 'images/macbook-starlight-1.webp', 'images/macbook-starlight-2.webp'],
+              midnight:  ['images/macbook-midnight-0.webp',  'images/macbook-midnight-1.webp',  'images/macbook-midnight-2.webp'],
+            },
+            colors: [
+              { id: 'silver',    name: 'Silver',    hex: '#D1D5DB' },
+              { id: 'starlight', name: 'Starlight', hex: '#E5DEC9' },
+              { id: 'midnight',  name: 'Midnight',  hex: '#1E293B' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('512', '16/512 GB', p, o, 0), makeTier('24-512', '24/512 GB', p, o, 2700000)],
+          },
+          'cat-macbook-air-m5': {
+            modelName: 'MacBook Air 13 (M5)',
+            colors: [
+              { id: 'sky',      name: 'Sky Blue', hex: '#C6D8E8' },
+              { id: 'midnight', name: 'Midnight', hex: '#1E293B' },
+              { id: 'silver',   name: 'Silver',   hex: '#D1D5DB' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('512', '16/512 GB', p, o, 0), makeTier('24-512', '24/512 GB', p, o, 2400000)],
+          },
+          'cat-dell-nb15': {
+            modelName: 'Inspiron 15 (3520)',
+            colors: [
+              { id: 'black',  name: 'Qora',   hex: '#1F2937' },
+              { id: 'silver', name: 'Kumush', hex: '#CBD5E1' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('8-512', '8/512 GB', p, o, 0), makeTier('16-512', '16/512 GB', p, o, 1100000)],
+          },
+          'cat-samsung-s26-ultra': {
+            modelName: 'Galaxy S26 Ultra 5G',
+            colors: [
+              { id: 'black',  name: 'Qora',         hex: '#1E293B' },
+              { id: 'silver', name: 'Titan kumush', hex: '#CBD5E1' },
+              { id: 'blue',   name: 'Ko‘k',         hex: '#476B8C' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('256', '12/256 GB', p, o, 0), makeTier('512', '12/512 GB', p, o, 2100000), makeTier('1024', '12/1 TB', p, o, 4300000)],
+          },
+          'cat-pixel-10a': {
+            modelName: 'Google Pixel 10a',
+            colors: [
+              { id: 'obsidian',  name: 'Obsidian',  hex: '#1F2937' },
+              { id: 'porcelain', name: 'Porcelain', hex: '#E7E5E4' },
+              { id: 'bay',       name: 'Bay Blue',  hex: '#60A5FA' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('128', '8/128 GB', p, o, 0), makeTier('256', '8/256 GB', p, o, 950000)],
+          },
+          'cat-samsung-a57': {
+            modelName: 'Galaxy A57 5G',
+            colors: [
+              { id: 'black',  name: 'Qora',     hex: '#1E293B' },
+              { id: 'violet', name: 'Binafsha', hex: '#9F8FEF' },
+              { id: 'white',  name: 'Oq',       hex: '#F1F5F9' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('128', '8/128 GB', p, o, 0), makeTier('256', '8/256 GB', p, o, 700000)],
+          },
+          'cat-honor-x9e-pro': {
+            modelName: 'Honor X9e Pro 5G',
+            colors: [
+              { id: 'black',   name: 'Qora',   hex: '#1E293B' },
+              { id: 'emerald', name: 'Zumrad', hex: '#1D6F63' },
+              { id: 'silver',  name: 'Kumush', hex: '#CBD5E1' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('256', '12/256 GB', p, o, 0), makeTier('512', '12/512 GB', p, o, 850000)],
+          },
+          'cat-ipad-pro-13-m5': {
+            modelName: 'iPad Pro 13″ (M5)',
+            colors: [
+              { id: 'space-black', name: 'Space Black', hex: '#1E293B' },
+              { id: 'silver',      name: 'Silver',      hex: '#D1D5DB' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('256', '256 GB', p, o, 0), makeTier('512', '512 GB', p, o, 2600000), makeTier('1024', '1 TB', p, o, 5400000)],
+          },
+          'cat-ipad-11-a16': {
+            modelName: 'iPad 11″ (A16)',
+            colors: [
+              { id: 'silver', name: 'Silver', hex: '#D1D5DB' },
+              { id: 'blue',   name: 'Blue',   hex: '#7AA7D9' },
+              { id: 'pink',   name: 'Pink',   hex: '#E8A6B8' },
+            ],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('128', '128 GB', p, o, 0), makeTier('256', '256 GB', p, o, 1450000)],
+          },
+          'cat-tcl-65-qled': {
+            modelName: 'TCL 65C655 QLED 4K',
+            colors: [{ id: 'black', name: 'Qora', hex: '#1E293B' }],
+            optionLabel: 'Ekran diagonali',
+            defaultStorage: '65',
+            storages: [makeTier('55', '55″', p, o, -1800000), makeTier('65', '65″', p, o, 0), makeTier('75', '75″', p, o, 3400000)],
+          },
+          'cat-artel-32-android': {
+            modelName: 'Artel UA32H3200',
+            colors: [{ id: 'black', name: 'Qora', hex: '#1E293B' }],
+            optionLabel: 'Ekran diagonali',
+            storages: [makeTier('32', '32″', p, o, 0), makeTier('43', '43″', p, o, 1150000)],
+          },
+          'cat-smart-tv-55': {
+            modelName: 'LG 55QNED876RA',
+            colors: [{ id: 'black', name: 'Qora', hex: '#1E293B' }],
+            optionLabel: 'Ekran diagonali',
+            storages: [makeTier('55', '55″', p, o, 0), makeTier('65', '65″', p, o, 3200000)],
+          },
+          'cat-samsung-washer-8kg': {
+            modelName: 'WW80AG6S28AE',
+            colors: [
+              { id: 'white',  name: 'Oq',     hex: '#F8FAFC' },
+              { id: 'silver', name: 'Kumush', hex: '#CBD5E1' },
+            ],
+            optionLabel: 'Yuklash hajmi',
+            defaultStorage: '8kg',
+            storages: [makeTier('7kg', '7 kg', p, o, -650000), makeTier('8kg', '8 kg', p, o, 0), makeTier('9kg', '9 kg', p, o, 850000)],
+          },
+          'cat-samsung-fridge': {
+            modelName: 'RB29FERNDWW',
+            colors: [
+              { id: 'white',  name: 'Oq',     hex: '#F8FAFC' },
+              { id: 'silver', name: 'Kumush', hex: '#CBD5E1' },
+            ],
+            optionLabel: 'Hajmi',
+            storages: [makeTier('290', '290 L', p, o, 0), makeTier('340', '340 L', p, o, 1250000)],
+          },
+          'cat-samsung-microwave': {
+            modelName: 'MS23K3614AW/UZ',
+            colors: [
+              { id: 'white', name: 'Oq',   hex: '#F8FAFC' },
+              { id: 'black', name: 'Qora', hex: '#1E293B' },
+            ],
+            optionLabel: 'Hajmi',
+            defaultStorage: '23',
+            storages: [makeTier('20', '20 L', p, o, -220000), makeTier('23', '23 L', p, o, 0)],
+          },
+          'cat-xiaomi-airfryer': {
+            modelName: 'Dual Zone Air Fryer 10L',
+            colors: [
+              { id: 'black', name: 'Qora', hex: '#1E293B' },
+              { id: 'white', name: 'Oq',   hex: '#F8FAFC' },
+            ],
+            optionLabel: 'Hajmi',
+            defaultStorage: '10',
+            storages: [makeTier('65', '6.5 L', p, o, -490000), makeTier('10', '10 L', p, o, 0)],
+          },
+          'cat-dyson-v12': {
+            modelName: 'Dyson V12 Absolute',
+            colors: [
+              { id: 'nickel', name: 'Sariq-nikel', hex: '#D4A72C' },
+              { id: 'violet', name: 'Binafsha',    hex: '#7C3AED' },
+            ],
+            optionLabel: 'To‘plam',
+            storages: [makeTier('abs', 'Absolute', p, o, 0), makeTier('slim', 'Detect Slim', p, o, -450000)],
+          },
+          'cat-delonghi-eletta': {
+            modelName: 'Eletta Explore ECAM450.65.S',
+            colors: [
+              { id: 'silver', name: 'Kumush', hex: '#CBD5E1' },
+              { id: 'black',  name: 'Qora',   hex: '#1E293B' },
+            ],
+            optionLabel: 'Versiya',
+            storages: [makeTier('cold', 'Explore (Cold Brew)', p, o, 0), makeTier('std', 'Standart', p, o, -950000)],
+          },
+          'cat-gree-clivia-12': {
+            modelName: 'Gree Clivia Inverter',
+            colors: [
+              { id: 'black', name: 'Qora', hex: '#1E293B' },
+              { id: 'white', name: 'Oq',   hex: '#F8FAFC' },
+            ],
+            optionLabel: 'Quvvati',
+            defaultStorage: '12',
+            storages: [makeTier('09', '09 (25 m²)', p, o, -900000), makeTier('12', '12 (35 m²)', p, o, 0), makeTier('18', '18 (50 m²)', p, o, 1850000)],
+          },
+          'home-pad7-keyboard': {
+            modelName: 'Pad 7 Keyboard Cover',
+            colors: [
+              { id: 'black', name: 'Qora',    hex: '#1E293B' },
+              { id: 'gray',  name: 'Kulrang', hex: '#94A3B8' },
+            ],
+            optionLabel: 'Klaviatura tartibi',
+            storages: [makeTier('eng-ru', 'ENG / RU', p, o, 0), makeTier('eng', 'ENG', p, o, 0)],
+          },
+          'home-magsafe-case': {
+            modelName: 'MagSafe Silicone Case',
+            colors: [
+              { id: 'burgundy', name: 'Burgundy',       hex: '#6D283A' },
+              { id: 'glacier',  name: 'Glacier Blue',   hex: '#A6C0DA' },
+              { id: 'silver',   name: 'Natural Silver', hex: '#D1D5DB' },
+            ],
+            optionLabel: 'Mos model',
+            storages: [makeTier('18pro', 'iPhone 18 Pro', p, o, 0), makeTier('18max', 'iPhone 18 Pro Max', p, o, 30000)],
+          },
+          'home-focus-pen': {
+            modelName: 'Xiaomi Focus Pen',
+            colors: [
+              { id: 'white', name: 'Oq',   hex: '#F8FAFC' },
+              { id: 'black', name: 'Qora', hex: '#1E293B' },
+            ],
+            optionLabel: 'To‘plam',
+            storages: [makeTier('pen', 'Stilus', p, o, 0), makeTier('pen-tips', 'Stilus + 4 uch', p, o, 95000)],
+          },
+          'home-apple-20w': {
+            modelName: 'Apple 20W USB-C',
+            colors: [{ id: 'white', name: 'Oq', hex: '#F8FAFC' }],
+            optionLabel: 'Quvvati',
+            storages: [makeTier('20w', '20 Vt', p, o, 0), makeTier('30w', '30 Vt', p, o, 180000)],
+          },
+          'cat-ps5-pro-2tb': {
+            modelName: 'PlayStation 5 Pro',
+            colors: [{ id: 'white', name: 'Oq', hex: '#F8FAFC' }],
+            optionLabel: 'Doimiy xotira',
+            storages: [makeTier('2tb', '2 TB SSD', p, o, 0), makeTier('2tb-dual', '2 TB + 2-geympad', p, o, 1090000)],
+          },
+          'cat-airpods-pro-3': {
+            modelName: 'AirPods Pro 3',
+            colors: [{ id: 'white', name: 'Oq', hex: '#F8FAFC' }],
+            optionLabel: 'Quvvatlash qutisi',
+            storages: [makeTier('usbc', 'USB-C MagSafe', p, o, 0)],
+          },
+          'cat-xiaomi-band-10': {
+            modelName: 'Xiaomi Smart Band 10',
+            colors: [
+              { id: 'black',  name: 'Qora',   hex: '#1E293B' },
+              { id: 'silver', name: 'Kumush', hex: '#CBD5E1' },
+              { id: 'pink',   name: 'Pushti', hex: '#E9A8B8' },
+            ],
+            optionLabel: 'Tasma',
+            storages: [makeTier('silicone', 'Silikon', p, o, 0), makeTier('sport', 'Sport', p, o, 65000)],
+          },
+          'cat-honor-watch-2i': {
+            modelName: 'Honor Choice Watch 2i',
+            colors: [
+              { id: 'black',  name: 'Qora',   hex: '#1E293B' },
+              { id: 'silver', name: 'Kumush', hex: '#CBD5E1' },
+            ],
+            optionLabel: 'Tasma',
+            storages: [makeTier('silicone', 'Silikon', p, o, 0), makeTier('leather', 'Charm', p, o, 120000)],
+          },
+          'home-book-bookmark': {
+            modelName: 'Magnitli xatcho‘p to‘plami',
+            colors: [
+              { id: 'blue',  name: 'Ko‘k-oq', hex: '#006BFF' },
+              { id: 'cream', name: 'Krem',    hex: '#E5DEC9' },
+            ],
+            optionLabel: 'To‘plam',
+            storages: [makeTier('4pcs', '4 dona', p, o, 0), makeTier('8pcs', '8 dona', p, o, 18000)],
+          },
+        };
+        return map[it.id] || {
+          colors: [{ id: 'default', name: 'Asosiy', hex: '#1E293B' }],
+          optionLabel: 'To‘plam',
+          storages: [makeTier('std', 'Standart', p, o, 0)],
+        };
+      };
+
       extraList.forEach(it => {
         it.pdpKey = it.id;
-        const isBook = it.category === 'books';
-        const isBookSet = !!it.isBookSet;
         const isBookAccessory = !!it.isBookAccessory;
-        const brandName = it.brand || (isBook ? 'Asaxiy Books' : 'Asaxiy');
+        const isBook = it.category === 'books' && !isBookAccessory;
+        const isBookSet = !!it.isBookSet;
+        const brandName = it.brand || (isBook || isBookAccessory ? 'Asaxiy Books' : 'Asaxiy');
         const emblem = brandEmblems[brandName] || brandName.slice(0, 2).toUpperCase();
         const specs = Array.isArray(it.specs) && it.specs.length ? it.specs : [['Kafolat muddati', '1 yil']];
         const cleanBaseTitle = it.title.replace(/\s*\((Lotin alifbosida|Kirill alifbosida)\)\s*/i, '').trim();
@@ -3898,22 +4218,21 @@
         const colonIdx = it.title.indexOf(':');
         const authorName = isBookSet
           ? 'Asaxiy Books to‘plami'
-          : isBookAccessory
-            ? 'Asaxiy Books'
-            : (colonIdx > 2 && colonIdx < 42 ? it.title.slice(0, colonIdx).trim() : 'Asaxiy Books');
+          : (colonIdx > 2 && colonIdx < 42 ? it.title.slice(0, colonIdx).trim() : 'Asaxiy Books');
         const publisherSpec = specs.find(([k]) => /nashriyot/i.test(k));
-        const publisherName = publisherSpec ? publisherSpec[1] : (isBook ? 'Asaxiy Books' : brandName);
+        const publisherName = publisherSpec ? publisherSpec[1] : (isBook || isBookAccessory ? 'Asaxiy Books' : brandName);
         const warrantySpec = specs.find(([k]) => /kafolat/i.test(k));
         const warrantyShort = warrantySpec ? warrantySpec[1] : '1 yil';
 
-        PRODUCT_IMAGES[it.id] = { default: it.images };
+        const elecCfg = !isBook ? buildElectronicsVariants(it) : null;
+        PRODUCT_IMAGES[it.id] = elecCfg?.colorImages ? elecCfg.colorImages : { default: it.images };
         GALLERY_LABELS[it.id] = it.images.map((_, n) =>
           n === 0 ? 'Asosiy ko‘rinish' : n === 1 ? 'Qo‘shimcha ko‘rinish' : 'Yaqindan tafsilotlar'
         );
 
         const defaultBundle = Array.isArray(it.customBundle)
           ? it.customBundle
-          : isBook && !isBookSet && !isBookAccessory
+          : isBook && !isBookSet
             ? [{ id: 'b-bk-2', meta: 'Asaxiy Books · Aksessuar', name: 'Asaxiy Books magnitli xatcho‘p to‘plami', price: 24000 }]
             : it.category === 'smartphones'
               ? [
@@ -3933,9 +4252,10 @@
           isBookSet,
           isBookAccessory,
           category: isBook ? 'book' : 'electronics',
-          breadcrumbs: ['Bosh sahifa', catLabels[it.category] || 'Katalog', brandName, shortModel],
-          baseTitle: it.bookFormats && !isBookSet ? cleanBaseTitle : it.title,
-          modelName: shortModel,
+          breadcrumbs: ['Bosh sahifa', catLabels[it.category] || 'Katalog', brandName, elecCfg?.modelName || shortModel],
+          baseTitle: elecCfg?.baseTitleOverride || (it.bookFormats && !isBookSet ? cleanBaseTitle : it.title),
+          titleMode: elecCfg?.titleMode || null,
+          modelName: elecCfg?.modelName || shortModel,
           authorName,
           publisherName,
           warrantyShort,
@@ -3979,25 +4299,27 @@
         };
 
         if (isBook) {
-          if (it.bookFormats && !isBookSet && !isBookAccessory) {
-            baseEntry.singleVariant = false;
+          baseEntry.singleVariant = false;
+          if (isBookSet) {
+            baseEntry.formats = [
+              { id: 'hardcover', label: 'Standart to‘plam', icon: 'book', sub: publisherName, price: it.price, oldPrice: it.oldPrice, digital: false },
+              { id: 'giftbox',   label: 'Sovg‘a qutida',    icon: 'gift', sub: 'Sovg‘a qadoq bilan', price: it.price + 25000, oldPrice: it.oldPrice ? it.oldPrice + 25000 : null, digital: false },
+            ];
+            baseEntry.editions = PRODUCTS.book.editions.filter(e => e.id === 'uz-lat' || e.id === 'uz-cyr');
+          } else {
             baseEntry.formats = [
               { id: 'hardcover', label: 'Qog‘oz',   icon: 'book',       sub: `${publisherName}`,        price: it.price, oldPrice: it.oldPrice, digital: false },
               { id: 'audio',     label: 'Audio',    icon: 'headphones', sub: 'Asaxiy Books ilovasida',  price: Math.max(25000, round100(it.price * 0.55)), oldPrice: null, digital: true },
               { id: 'ebook',     label: 'Elektron', icon: 'smartphone', sub: 'Darhol o‘qish · App',     price: Math.max(19000, round100(it.price * 0.42)), oldPrice: null, digital: true },
             ];
             baseEntry.editions = PRODUCTS.book.editions;
-          } else {
-            baseEntry.singleVariant = true;
-            baseEntry.formats = [
-              { id: 'hardcover', label: isBookAccessory ? 'Aksessuar' : 'Kitob to‘plami', icon: 'book', sub: publisherName, price: it.price, oldPrice: it.oldPrice, digital: false },
-            ];
-            baseEntry.editions = [];
           }
         } else {
-          baseEntry.singleVariant = true;
-          baseEntry.colors = [{ id: 'default', name: 'Asosiy', hex: '#1E293B' }];
-          baseEntry.storages = [{ id: 'std', label: 'Standart', price: it.price, oldPrice: it.oldPrice }];
+          baseEntry.singleVariant = false;
+          baseEntry.optionLabel = elecCfg.optionLabel;
+          baseEntry.defaultStorage = elecCfg.defaultStorage || elecCfg.storages[0].id;
+          baseEntry.colors = elecCfg.colors;
+          baseEntry.storages = elecCfg.storages;
         }
 
         PRODUCTS[it.id] = baseEntry;
@@ -4715,12 +5037,16 @@
       return ed;
     }
 
+    function getDefaultStorageId(prod) {
+      return prod?.defaultStorage || prod?.storages?.[0]?.id || 'std';
+    }
+
     function getSkuInfo(productKey = state.productKey) {
       const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
       const map = SKU_MATRIX[prod.id] || {};
       if (prod.category === 'electronics') {
         const colId = state.selectedColor[prod.id] || prod.colors[0].id;
-        const stId = state.selectedStorage[prod.id] || prod.storages[0].id;
+        const stId = state.selectedStorage[prod.id] || getDefaultStorageId(prod);
         const entry = map[`${colId}-${stId}`];
         return {
           artikul: entry ? entry.artikul : prod.artikul,
@@ -4809,7 +5135,7 @@
       const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
       if (prod.category === 'electronics') {
         const col = prod.colors.find(c => c.id === state.selectedColor[prod.id]) || prod.colors[0];
-        const st = prod.storages.find(s => s.id === state.selectedStorage[prod.id]) || prod.storages[0];
+        const st = prod.storages.find(s => s.id === (state.selectedStorage[prod.id] || getDefaultStorageId(prod))) || prod.storages[0];
         const price = st.price;
         const oldPrice = st.oldPrice;
         const discountPct = oldPrice ? Math.round((1 - price / oldPrice) * 100) : 0;
@@ -4821,7 +5147,7 @@
           cashback,
           isDigital: false,
           variantKey: `${prod.id}-${col.id}-${st.id}`,
-          variantLabel: prod.singleVariant ? prod.brand.name : `${col.name}, ${st.label}`,
+          variantLabel: `${col.name}, ${st.label}`,
         };
       } else {
         const fmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
@@ -4850,6 +5176,11 @@
 
     function getTitleFor(productKey) {
       const prod = PRODUCTS[productKey] || PRODUCTS[state.productKey];
+      if (prod.titleMode === 'apple') {
+        const col = prod.colors.find(c => c.id === state.selectedColor[prod.id]) || prod.colors[0];
+        const st = prod.storages.find(s => s.id === (state.selectedStorage[prod.id] || getDefaultStorageId(prod))) || prod.storages[0];
+        return `${prod.baseTitle} ${st.label} ${col.name}`;
+      }
       if (prod.isExtraCatalog) {
         if (prod.category === 'book' && !prod.singleVariant) {
           const fmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
@@ -5790,7 +6121,7 @@
             ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg sale-badge text-xs font-extrabold tracking-wide inline-flex items-center"><span>${pl('CHEGIRMA', 'СКИДКА')}</span></span>`
             : '';
 
-      const newBadgeHtml = prod.category === 'book'
+      const newBadgeHtml = (prod.category === 'book' || prod.isBookAccessory)
         ? `<span class="absolute ${isMobile ? 'top-3 right-3' : 'top-4 right-4'} z-10 px-3 py-1 rounded-full tn-teal text-[#007C7C] text-xs font-bold inline-flex items-center gap-1.5">${ico('shieldCheck', 'w-3.5 h-3.5 text-[#007C7C]')}<span>${prod.isBookSet ? pl('Kitob to‘plami', 'Набор книг') : prod.isBookAccessory ? 'Asaxiy Books' : 'Asaxiy Books nashri'}</span></span>`
         : '';
 
@@ -5822,7 +6153,7 @@
                   ${renderProductSVG(state.productKey, state.activeThumb, false)}
                 </div>
 
-                ${prod.category === 'electronics' ? `
+                ${prod.category === 'electronics' && !prod.isBookAccessory ? `
                   <!-- Pastki chap: Rasmiy kafolat pill (Asaxiy.uz uslubi) -->
                   <div onclick="event.stopPropagation()" class="absolute ${isMobile ? 'bottom-3 left-3 h-8 pl-1 pr-3 text-xs' : 'bottom-4 left-4 h-9 pl-1.5 pr-3.5 text-[13px]'} z-10 rounded-full bg-white border border-[#D4EFEA] shadow-[0_6px_18px_-6px_rgba(0,143,122,0.22)] inline-flex items-center gap-2 pointer-events-auto">
                     <span class="${isMobile ? 'w-6 h-6' : 'w-[26px] h-[26px]'} rounded-full bg-[#00A878] text-white flex items-center justify-center shrink-0">
@@ -5969,13 +6300,17 @@
 
     function renderVariantSelectorBlock(prod) {
       if (prod.singleVariant) return '';
-      return prod.category === 'electronics' ? `
+      if (prod.category === 'electronics') {
+        const activeColor = prod.colors.find(c => c.id === state.selectedColor[prod.id]) || prod.colors[0];
+        const activeStorageId = state.selectedStorage[prod.id] || getDefaultStorageId(prod);
+        const optLabel = prod.optionLabel || 'Doimiy xotira';
+        return `
         <div class="space-y-4">
           <div>
-            <div class="text-[13.5px] text-[#64748B] mb-2.5">Rangi: <span class="font-bold text-[#0F172A]">${(prod.colors.find(c => c.id === state.selectedColor[prod.id]) || prod.colors[0]).name}</span></div>
+            <div class="text-[13.5px] text-[#64748B] mb-2.5">Rangi: <span class="font-bold text-[#0F172A]">${activeColor.name}</span></div>
             <div class="flex items-center gap-2.5" role="group" aria-label="Rangi">
               ${prod.colors.map(c => {
-                const active = state.selectedColor[prod.id] === c.id;
+                const active = activeColor.id === c.id;
                 return `
                   <button onclick="selectColor('${c.id}')" aria-label="${c.name}" aria-pressed="${active}" title="${c.name}" class="w-10 h-10 rounded-full p-0.5 border-2 transition-all ${active ? 'border-[#006BFF] scale-105' : 'border-transparent hover:border-slate-300'}">
                     <span class="block w-full h-full rounded-full border border-black/15" style="background:${c.hex}"></span>
@@ -5985,10 +6320,10 @@
           </div>
 
           <div>
-            <div class="text-[13.5px] text-[#64748B] mb-2.5">Doimiy xotira:</div>
-            <div class="flex items-center flex-wrap gap-2" role="group" aria-label="Doimiy xotira">
+            <div class="text-[13.5px] text-[#64748B] mb-2.5">${optLabel}:</div>
+            <div class="flex items-center flex-wrap gap-2" role="group" aria-label="${optLabel}">
               ${prod.storages.map(s => {
-                const active = state.selectedStorage[prod.id] === s.id;
+                const active = activeStorageId === s.id;
                 return `
                   <button onclick="selectStorage('${s.id}')" aria-pressed="${active}" class="px-4 h-10 rounded-xl text-sm font-bold border transition-all ${active ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-slate-300'}">
                     ${s.label}
@@ -5997,7 +6332,9 @@
             </div>
           </div>
         </div>
-      ` : (() => {
+      `;
+      }
+      return (() => {
         const activeFmt = prod.formats.find(f => f.id === state.selectedFormat) || prod.formats[0];
         const isAudio = activeFmt.id === 'audio';
         const activeEd = getBookEdition(prod);
@@ -6009,7 +6346,7 @@
             <!-- 1. Format tanlagichi (Ikonka tepada, matn ostida — O‘zb/Rus bir xil) -->
             <div>
               <div class="text-[13.5px] text-[#64748B] mb-2.5">Format: <span class="font-bold text-[#0F172A]">${activeFmt.label}</span></div>
-              <div class="format-choice grid grid-cols-3 gap-2" role="group" aria-label="Kitob turi">
+              <div class="format-choice grid ${prod.formats.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2" role="group" aria-label="Kitob turi">
                 ${prod.formats.map(f => {
                   const active = activeFmt.id === f.id;
                   return `
@@ -6041,9 +6378,6 @@
     }
 
     function renderQuickMetaBlock(prod, skuInfo, deliv) {
-      const extraMetaRows = prod.singleVariant && Array.isArray(prod.keySpecs)
-        ? prod.keySpecs.filter(s => !/^(brend|model|muallif|nashriyot|ishlab chiqaruvchi)$/i.test(s.label)).slice(0, 5)
-        : [];
       return `
         <div class="space-y-3 text-sm">
           ${prod.category === 'electronics' || prod.isBookAccessory ? `
@@ -6069,13 +6403,6 @@
               <span class="font-bold text-[#0F172A] text-right">${prod.publisherName}</span>
             </div>
           `}
-          ${extraMetaRows.map(s => `
-            <div class="flex items-baseline gap-1">
-              <span class="text-[#64748B] shrink-0">${s.label}:</span>
-              <span class="dot-leader"></span>
-              <span class="font-semibold text-[#0F172A] text-right truncate max-w-[58%]" title="${s.value}">${s.value}</span>
-            </div>
-          `).join('')}
         </div>
         <div class="mt-4 pt-3.5 border-t border-[#F1F5F9] flex items-center">
           <button onclick="jumpToFullSpecs()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#006BFF] hover:text-[#0052CC] transition-colors group">
@@ -9577,7 +9904,7 @@
     function selection(k) {
       const p = PRODUCTS[k];
       if (p?.category === 'book') return [state.selectedFormat, state.selectedBookEdition];
-      return [state.selectedColor[k] || p?.colors?.[0]?.id || 'default', state.selectedStorage[k] || p?.storages?.[0]?.id || 'std'];
+      return [state.selectedColor[k] || p?.colors?.[0]?.id || 'default', state.selectedStorage[k] || getDefaultStorageId(p)];
     }
     function selectVariant(k, pair) {
       if (!Array.isArray(pair)) return;
@@ -9596,7 +9923,7 @@
     const catalogVariants=new Map(HOME_CATALOG.filter(item=>!compactItems.has(item.id)).map(item=>{
       const prod=PRODUCTS[item.pdpKey];
       if(prod?.category==='book')return [item.id,`${item.pdpKey}-hardcover-${prod.editions?.length?'uz-lat':'std'}`];
-      if(prod?.isExtraCatalog)return [item.id,`${item.pdpKey}-default-std`];
+      if(prod?.isExtraCatalog)return [item.id,`${item.pdpKey}-${prod.colors[0].id}-${getDefaultStorageId(prod)}`];
       return [item.id,[item.pdpKey,item.color,item.storage].join('-')];
     }));
     const cartIdentity=key=>catalogVariants.get(key)||key;
@@ -10529,7 +10856,8 @@
 
     function selectFormat(formatId) {
       state.selectedFormat = formatId;
-      const fmt = PRODUCTS.book.formats.find(f => f.id === formatId);
+      const prod = PRODUCTS[state.productKey] || PRODUCTS.book;
+      const fmt = (prod.formats || PRODUCTS.book.formats).find(f => f.id === formatId);
       if (fmt && fmt.digital) {
         state.buyMode = 'cash';
       }

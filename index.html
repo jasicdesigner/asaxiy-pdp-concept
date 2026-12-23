@@ -1919,7 +1919,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.108</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.109</span>
       </div>
 
       <div class="demo-controls">
@@ -4033,7 +4033,7 @@
             storages: [makeTier('128', '128 GB', p, o, 0), makeTier('256', '256 GB', p, o, 1450000)],
           },
           'cat-tcl-65-qled': {
-            modelName: 'TCL 65C655 QLED 4K',
+            modelName: 'TCL 65T6D QLED 4K',
             colors: [{ id: 'black', name: 'Qora', hex: '#1E293B' }],
             optionLabel: 'Ekran diagonali',
             defaultStorage: '65',
@@ -4676,8 +4676,8 @@
       {
         id: 'home-macbook-m3',
         pdpKey: 'home-macbook-m3',
-        color: 'default',
-        storage: 'std',
+        color: 'starlight',
+        storage: '256',
         category: 'laptops',
         title: 'Apple MacBook Air 13″ M3 16/256 GB Starlight',
         price: 14890000,
@@ -4735,8 +4735,8 @@
       {
         id: 'home-macbook-15-m4',
         pdpKey: 'home-macbook-15-m4',
-        color: 'default',
-        storage: 'std',
+        color: 'silver',
+        storage: '512',
         category: 'laptops',
         title: 'Apple MacBook Air 15″ M4 16/512 GB Silver',
         price: 19290000,
@@ -4750,8 +4750,8 @@
       {
         id: 'home-pad7-keyboard',
         pdpKey: 'home-pad7-keyboard',
-        color: 'default',
-        storage: 'std',
+        color: 'black',
+        storage: 'eng-ru',
         category: 'accessories',
         title: 'Xiaomi Pad 7 magnitli klaviatura-g‘ilof',
         price: 890000,
@@ -4795,8 +4795,8 @@
       {
         id: 'home-magsafe-case',
         pdpKey: 'home-magsafe-case',
-        color: 'default',
-        storage: 'std',
+        color: 'burgundy',
+        storage: '18pro',
         category: 'accessories',
         title: 'Apple MagSafe silikon g‘ilof (Burgundy)',
         price: 441000,
@@ -4810,8 +4810,8 @@
       {
         id: 'home-focus-pen',
         pdpKey: 'home-focus-pen',
-        color: 'default',
-        storage: 'std',
+        color: 'white',
+        storage: 'pen',
         category: 'accessories',
         title: 'Xiaomi Focus Pen original stilus',
         price: 675000,
@@ -4852,8 +4852,8 @@
       {
         id: 'home-apple-20w',
         pdpKey: 'home-apple-20w',
-        color: 'default',
-        storage: 'std',
+        color: 'white',
+        storage: '20w',
         category: 'accessories',
         title: 'Apple 20W USB-C original quvvatlagich',
         price: 288000,
@@ -6302,7 +6302,10 @@
       if (prod.singleVariant) return '';
       if (prod.category === 'electronics') {
         const activeColor = prod.colors.find(c => c.id === state.selectedColor[prod.id]) || prod.colors[0];
-        const activeStorageId = state.selectedStorage[prod.id] || getDefaultStorageId(prod);
+        const activeStorage = prod.storages.find(s => s.id === state.selectedStorage[prod.id])
+          || prod.storages.find(s => s.id === getDefaultStorageId(prod))
+          || prod.storages[0];
+        const activeStorageId = activeStorage.id;
         const optLabel = prod.optionLabel || 'Doimiy xotira';
         return `
         <div class="space-y-4">
@@ -10483,10 +10486,11 @@
         state.selectedFormat = 'hardcover';
         state.selectedBookEdition = 'uz-lat';
       }
-      if (item.color && state.selectedColor[item.pdpKey] !== undefined) {
+      const targetProd = PRODUCTS[item.pdpKey];
+      if (item.color && targetProd?.colors?.some(c => c.id === item.color)) {
         state.selectedColor[item.pdpKey] = item.color;
       }
-      if (item.storage && state.selectedStorage[item.pdpKey] !== undefined) {
+      if (item.storage && targetProd?.storages?.some(s => s.id === item.storage)) {
         state.selectedStorage[item.pdpKey] = item.storage;
       }
       switchProduct(item.pdpKey);

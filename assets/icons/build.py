@@ -12,7 +12,7 @@ data = json.loads(subprocess.check_output(['node', '-e', """
 const {outline, solid, glass, labels, metrics, svg, glassSvg} = require('./assets/icons/asaxiy-icons.js');
 const render = (paths, filled) => Object.fromEntries(Object.keys(paths).map(k=>[k,svg(k,filled)]));
 const renderGlass = (uid) => Object.fromEntries(Object.keys(glass).map(k=>[k,glassSvg(k,64,uid)]));
-const glassFiles = Object.fromEntries(Object.entries(glass).map(([k,v])=>[k,v.file]));
+const glassFiles = Object.fromEntries(Object.entries(glass).filter(([,v])=>v.file).map(([k,v])=>[k,v.file]));
 console.log(JSON.stringify({labels,metrics,Outline:render(outline,false),Solid:render(solid,true),Glass:renderGlass(''),GlassSheet:renderGlass('sh'),glassFiles}));
 """], cwd=root))
 m = data['metrics']
@@ -78,7 +78,7 @@ for i,name in enumerate(solid):
     if x.is_integer():
         x=int(x)
     sheet+=f'''<path id="solid-{name}" transform="translate({x} {y}) scale(1.35) translate(-12 -12)" d="{paths['Solid',name]}" fill="{m['brand']}" fill-rule="evenodd"/>\n'''
-sheet+=f'''<rect x="36" y="{glass_top}" width="1128" height="{glass_height}" rx="20" fill="#f3f6fa"/><text x="65" y="{glass_top+45}" font-size="18" font-weight="700">Kategoriyalar va aksiyalar · Shishali (64 × 64 px)</text><text x="1135" y="{glass_top+45}" font-size="15" text-anchor="end" fill="{m['brand']}">{len(glass)} ta shishali ikonka</text>\n'''
+sheet+=f'''<rect x="36" y="{glass_top}" width="1128" height="{glass_height}" rx="20" fill="#f3f6fa"/><text x="65" y="{glass_top+45}" font-size="18" font-weight="700">Kategoriyalar va xizmatlar · Shishali (64 × 64 px)</text><text x="1135" y="{glass_top+45}" font-size="15" text-anchor="end" fill="{m['brand']}">{len(glass)} ta shishali ikonka</text>\n'''
 for i,name in enumerate(glass):
     col,row=i%7,i//7
     cx=128+157*col

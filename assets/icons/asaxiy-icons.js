@@ -283,6 +283,30 @@ const AsaxiyIcons = (() => {
       front: '<rect x="11" y="21" width="42" height="34" rx="7.5"/>',
       details: '<rect x="11.5" y="29.5" width="41" height="3" rx="1.5" fill="#FFFFFF" opacity="0.92"/><circle cx="32" cy="31" r="3" fill="#FFFFFF"/>',
     }),
+    store: Object.freeze({
+      palette: 'blue',
+      back: '<path d="M13 11H51C53.2 11 55.1 12.5 55.6 14.6L57 21.5C57.5 24.4 55.3 27 52.3 27H11.7C8.7 27 6.5 24.4 7 21.5L8.4 14.6C8.9 12.5 10.8 11 13 11Z" fill="#006BFF"/><rect x="33" y="31" width="14" height="23" rx="4.5" fill="#006BFF"/>',
+      front: '<rect x="11" y="22" width="42" height="32" rx="7.5"/>',
+      details: '<rect x="17" y="31" width="12" height="9.5" rx="3" stroke="#FFFFFF" stroke-width="2.6" fill="none"/><path d="M35.5 53.5V35.5C35.5 33 37.5 31 40 31H41.5C44 31 46 33 46 35.5V53.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="42.5" cy="43.5" r="1.6" fill="#FFFFFF"/>',
+    }),
+    truck: Object.freeze({
+      palette: 'blue',
+      back: '<path d="M35 21H48.2C50.7 21 52.9 22.5 53.9 24.8L56.6 31.2C57.1 32.3 57.3 33.5 57.3 34.7V42.5C57.3 45 55.3 47 52.8 47H35V21Z" fill="#006BFF"/><circle cx="20" cy="47.5" r="6.2" fill="#006BFF"/><circle cx="46.5" cy="47.5" r="6.2" fill="#006BFF"/>',
+      front: '<rect x="7" y="15" width="35" height="31" rx="7"/>',
+      details: '<rect x="13.5" y="23" width="16" height="2.8" rx="1.4" fill="#FFFFFF"/><rect x="13.5" y="29" width="11" height="2.8" rx="1.4" fill="#FFFFFF" opacity="0.92"/><path d="M44.5 25.5H49.8C50.9 25.5 51.9 26.2 52.4 27.2L53.7 30.2C54 31 53.4 31.8 52.6 31.8H44.5C43.7 31.8 43 31.1 43 30.3V27C43 26.2 43.7 25.5 44.5 25.5Z" fill="#FFFFFF" opacity="0.95"/><circle cx="20" cy="47.5" r="2.2" fill="#FFFFFF"/><circle cx="46.5" cy="47.5" r="2.2" fill="#FFFFFF"/>',
+    }),
+    creditCard: Object.freeze({
+      palette: 'blue',
+      back: '<rect x="17" y="10" width="38" height="26" rx="6.5" transform="rotate(10 36 23)" fill="#006BFF"/>',
+      front: '<rect x="8" y="22" width="44" height="30" rx="7.5"/>',
+      details: '<rect x="14.5" y="29" width="9.5" height="7" rx="2.2" fill="#FFFFFF"/><rect x="14.5" y="42.5" width="13" height="2.8" rx="1.4" fill="#FFFFFF" opacity="0.95"/><rect x="30.5" y="42.5" width="8.5" height="2.8" rx="1.4" fill="#FFFFFF" opacity="0.88"/><circle cx="43.5" cy="32.5" r="2.8" fill="#FFFFFF" opacity="0.92"/>',
+    }),
+    shieldCheck: Object.freeze({
+      palette: 'blue',
+      back: '<path d="M36 8.5C41.5 11.5 47.5 12.8 53 13.3C54.4 13.4 55.5 14.6 55.5 16V27.5C55.5 38.2 47.4 45.4 37.6 49.2C36.6 49.6 35.4 49.6 34.4 49.2C24.6 45.4 16.5 38.2 16.5 27.5V16C16.5 14.6 17.6 13.4 19 13.3C24.5 12.8 30.5 11.5 36 8.5Z" fill="#006BFF"/>',
+      front: '<path d="M29 14.5C34.5 17.5 40.5 18.8 46 19.3C47.4 19.4 48.5 20.6 48.5 22V33.5C48.5 44.2 40.4 51.4 30.6 55.2C29.6 55.6 28.4 55.6 27.4 55.2C17.6 51.4 9.5 44.2 9.5 33.5V22C9.5 20.6 10.6 19.4 12 19.3C17.5 18.8 23.5 17.5 29 14.5Z"/>',
+      details: '<path d="M21.5 35.5L26.8 40.8L37.2 29.8" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    }),
   });
 
   function glassSvg(name, size = 64, uid = '') {

@@ -285,9 +285,9 @@ const AsaxiyIcons = (() => {
     }),
     store: Object.freeze({
       palette: 'blue',
-      back: '<path d="M19 20H45C48.3 20 51 22.7 51 26V46.5C51 50.6 47.6 54 43.5 54H38.5V43.5C38.5 39.9 35.6 37 32 37C28.4 37 25.5 39.9 25.5 43.5V54H20.5C16.4 54 13 50.6 13 46.5V26C13 22.7 15.7 20 19 20Z" fill="#006BFF"/>',
-      front: '<path d="M14.5 10H49.5C51.9 10 54 11.6 54.7 13.9L57 21.8A8.33 8 0 0 1 40.33 21.8A8.33 8 0 0 1 23.67 21.8A8.33 8 0 0 1 7 21.8L9.3 13.9C10 11.6 12.1 10 14.5 10Z"/>',
-      details: '<path d="M25.2 13.8L23.8 21.2M38.8 13.8L40.2 21.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.92"/>',
+      back: '<rect x="14" y="21" width="36" height="31" rx="7.5" fill="#006BFF"/>',
+      front: '<path d="M15.5 12H48.5C50.7 12 52.7 13.5 53.3 15.6L55 22.5A7.67 7.2 0 0 1 39.67 22.5A7.67 7.2 0 0 1 24.33 22.5A7.67 7.2 0 0 1 9 22.5L10.7 15.6C11.3 13.5 13.3 12 15.5 12Z"/>',
+      details: '<path d="M25.6 15.4L24.4 21.8M38.4 15.4L39.6 21.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.92"/><rect x="22" y="36" width="20" height="10.5" rx="3.4" fill="#FFFFFF" opacity="0.96"/>',
     }),
     truck: Object.freeze({
       palette: 'blue',

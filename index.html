@@ -281,9 +281,26 @@
       #mega-cat-pill { transition: none; }
     }
 
-    /* Skroll paytida yuqorida qoladigan asosiy logo qatori: chiziqsiz mayin soya */
-    #site-sticky-header.is-stuck {
-      box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.16);
+    /* Skroll paytida yuqorida qoladigan asosiy logo qatori: 100% GPU opacity soyasi (0 repaint) */
+    #site-sticky-header {
+      background: #fff;
+      contain: layout style;
+      transform: translateZ(0);
+    }
+    #site-sticky-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -14px;
+      height: 14px;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0));
+      opacity: 0;
+      transition: opacity .18s ease;
+    }
+    #site-sticky-header.is-stuck::after {
+      opacity: 1;
     }
     /* Ixcham yagona oq header (WB/Ozon ritmiga yaqin 124px, yuqoridan nafas + WCAG 2.5.8 >= 24px) */
     .hdr-util-row {height:30px;min-height:30px;padding-top:6px;font-size:12.5px}
@@ -729,7 +746,7 @@
       .shelf:not(.compact):has(.shelf-tabs) .shelf-controls {grid-area:1/4;margin-bottom:14px}
     }
     .shelf-track,.shelf-controls button {scroll-margin-top:145px}
-    #prototype-bar {overflow-x:auto;scrollbar-width:thin;scrollbar-color:#475569 #0f172a}
+    #prototype-bar {overflow:hidden;contain:layout style;transform:translateZ(0)}
     #prototype-bar .demo-row {display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);align-items:center;gap:14px;width:100%;height:100%;padding:0 20px}
     .demo-brand {display:flex;gap:9px;align-items:center;font-weight:750;letter-spacing:.035em;justify-self:start;white-space:nowrap}
     .demo-controls {display:flex;align-items:center;justify-content:center;gap:12px;justify-self:center}
@@ -744,6 +761,7 @@
       .demo-row button {padding-inline:7px}
     }
     @media(max-width:1240px){
+      #prototype-bar {overflow-x:auto;scrollbar-width:thin;scrollbar-color:#475569 #0f172a}
       #prototype-bar .demo-row {display:flex;min-width:max-content}
       .demo-brand {margin-right:auto}
     }
@@ -767,12 +785,11 @@
     body.proto-hidden .mobile-viewport-shell {height:min(844px,calc(100vh - 32px))}
     #prototype-toggle-btn {
       position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
-      height:38px;padding:0 14px;border-radius:999px;background:rgba(15,23,42,.88);
-      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;
+      height:38px;padding:0 14px;border-radius:999px;background:rgba(15,23,42,.92);color:#fff;
       border:1px solid rgba(148,163,184,.28);font-size:12.5px;font-weight:650;
       box-shadow:0 8px 22px -8px rgba(15,23,42,.35);cursor:pointer;
       opacity:.42;
-      transition:opacity .2s ease,background .16s ease,transform .16s ease,box-shadow .16s ease;
+      transition:opacity .2s ease,background .16s ease,transform .16s ease;
     }
     #prototype-toggle-btn:hover,#prototype-toggle-btn:focus-visible {
       opacity:1;background:#0f172a;transform:translateY(-1px);
@@ -1024,7 +1041,7 @@
     .hero-track {display:flex;width:100%;height:100%;transition:transform .42s cubic-bezier(.22,1,.36,1)}
     .hero-carousel.is-dragging .hero-track,.hero-carousel.is-animating .hero-track {will-change:transform}
     .hero-track.no-anim {transition:none !important}
-    .hero-slide {flex:0 0 100%;width:100%;height:100% !important;min-height:0 !important;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;backface-visibility:hidden}
+    .hero-slide {flex:0 0 100%;width:100%;height:100% !important;min-height:0 !important;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px}
     .hero-carousel:not(.is-dragging):not(.is-animating) .hero-slide[aria-hidden="true"] {visibility:hidden}
     .hero-slide.pl-hero:not(.small) {padding-bottom:32px}
     .hero-slide.hero-img-slide {padding:0 !important}
@@ -1085,8 +1102,8 @@
     .sku-action .sku-cart:hover {background:#d6e9ff}
     .sku-action button {transition:background-color .16s}
     .sku-action button:active {transform:scale(.98)}
-    [data-home-card][data-size=wide] .sku-stage-desk {aspect-ratio:1/.84;padding:10px 14px 6px}
-    [data-home-card][data-size=small] .sku-stage-mob {aspect-ratio:1/.86;padding:10px 10px 4px}
+    [data-home-card][data-size=wide] .sku-stage-desk {aspect-ratio:1/.84;padding:10px 14px 6px;isolation:isolate;contain:paint}
+    [data-home-card][data-size=small] .sku-stage-mob {aspect-ratio:1/.86;padding:10px 10px 4px;isolation:isolate;contain:paint}
     [data-home-card][data-size=small] .sku-tools {gap:0;right:6px;top:6px}
     [data-home-card][data-size=small] .sku-tools button,
     .sku-ghost-heart {
@@ -1925,7 +1942,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.92</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.93</span>
       </div>
 
       <div class="demo-controls">
@@ -1991,14 +2008,14 @@
   <!-- ===================================================================== -->
   <!-- ASOSIY SAHIFA KONTEYNERI                                              -->
   <!-- ===================================================================== -->
-  <div id="viewport-wrapper" class="w-full min-h-screen transition-all duration-300">
+  <div id="viewport-wrapper" class="w-full min-h-screen">
     <div id="app-root"></div>
   </div>
 
   <!-- ===================================================================== -->
   <!-- DESKTOP STICKY SKROL PANELI (Asosiy logo qatori ostidan silliq chiqadi) -->
   <!-- ===================================================================== -->
-  <div id="desktop-sticky-bar" class="fixed left-0 right-0 z-[35] bg-white border-b border-[#E2E8F0] transform -translate-y-full opacity-0 pointer-events-none transition-all duration-200">
+  <div id="desktop-sticky-bar" class="hidden fixed left-0 right-0 z-[35] bg-white border-b border-[#E2E8F0] transform -translate-y-full opacity-0 pointer-events-none transition-all duration-200">
     <div id="sticky-bar-content" class="max-w-[1370px] mx-auto px-4 lg:px-6 h-[60px] flex items-center justify-between gap-4"></div>
   </div>
 
@@ -5369,7 +5386,7 @@
         `}
 
         <!-- 2-QATLAM: STICKY ASOSIY LOGO VA HARAKAT PANELI (Skroll qilinganda tepada saqlanib turadi) -->
-        <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white transition-shadow duration-200">
+        <header id="site-sticky-header" data-size="${isMobile ? 'small' : 'wide'}" class="sticky ${stickyTopCls} bg-white">
           <div class="${isMobile ? 'px-3.5 pt-1.5 pb-1.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 hdr-main-row'} flex items-center justify-between gap-3 lg:gap-5">
             <!-- Chap: Real Asaxiy logosi va Bo‘limlar Mega-Menyu tugmasi -->
             <div class="flex items-center gap-3.5 shrink-0">
@@ -8417,7 +8434,7 @@
 
       return `
             <div id="home-hero-banner" role="region" aria-roledescription="carousel" aria-label="${pl('Asosiy aksiyalar banneri','Главный баннер акций')}" data-slide-count="${count}" data-active-idx="${activeIdx}" data-track-pos="${trackPos}" class="hero-carousel relative ${isMobile ? 'rounded-2xl hero-banner-mob' : 'rounded-[22px] hero-banner-stage'} overflow-hidden shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)]">
-              <div class="hero-track no-anim" style="transform:translate3d(${-trackPos * 100}%,0,0)">
+              <div class="hero-track no-anim" style="transform:translateX(${-trackPos * 100}%)">
                 ${trackSlides}
               </div>
 
@@ -9695,7 +9712,7 @@
                 : productMainInner;
 
       if (simulatedMobile) {
-        stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        stickyBar.classList.add('hidden', '-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = `w-full mobile-stage-wrap ${state.theme === 'newyear' ? 'bg-[#DCE8F8]' : 'bg-[#E2E8F0]'}`;
         root.innerHTML = `
           <div class="mobile-viewport-shell">
@@ -9710,14 +9727,18 @@
             <div id="mobile-overlay-host"></div>
           </div>`;
       } else if (isMobile) {
-        stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        stickyBar.classList.add('hidden', '-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
         root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${mobileDock(prod,pricing)}${renderMobileCatalogDrawer()}`;
       } else {
         wrapper.className = 'w-full min-h-screen overflow-x-clip';
         root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}`;
-        if (state.page === 'product') renderStickyBar();
-        else stickyBar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        if (state.page === 'product') {
+          stickyBar.classList.remove('hidden');
+          renderStickyBar();
+        } else {
+          stickyBar.classList.add('hidden', '-translate-y-full', 'opacity-0', 'pointer-events-none');
+        }
       }
 
       mountOverlaysAfterRender(simulatedMobile);
@@ -9730,7 +9751,7 @@
       if (mobileScroll && simulatedMobile && sameView) document.querySelector('.mobile-scroll-area').scrollTop = mobileScroll;
       if (state.catalogOpen) initMegaCatalogCache(state.activeCatalogId);
       else megaNavCache = null;
-      updateStickyScrollUI();
+      updateStickyScrollUI(true);
     }
 
     // -------------------------------------------------------------------------
@@ -9970,7 +9991,7 @@
       else if (pos === count + 1) pos = 1;
       else return;
       track.classList.add('no-anim');
-      track.style.transform = `translate3d(${-pos * 100}%,0,0)`;
+      track.style.transform = `translateX(${-pos * 100}%)`;
       banner.dataset.trackPos = String(pos);
       void track.offsetWidth;
     }
@@ -9980,6 +10001,12 @@
       if (heroAnimTimer) { clearTimeout(heroAnimTimer); heroAnimTimer = null; }
       if (!banner) return;
       normalizeHeroTrack(banner);
+      const track = banner.querySelector('.hero-track');
+      const pos = Number(banner.dataset.trackPos) || 0;
+      if (track) {
+        track.classList.add('no-anim');
+        track.style.transform = `translateX(${-pos * 100}%)`;
+      }
       banner.classList.remove('is-animating');
     }
 
@@ -10008,7 +10035,7 @@
       const finalPos = (!useAnim && count > 1 && (targetPos === 0 || targetPos === count + 1))
         ? (targetPos === 0 ? count : 1)
         : targetPos;
-      track.style.transform = `translate3d(${-finalPos * 100}%,0,0)`;
+      track.style.transform = useAnim ? `translate3d(${-finalPos * 100}%,0,0)` : `translateX(${-finalPos * 100}%)`;
       syncHeroBannerUI(banner, activeIdx, finalPos);
       syncRoute();
     }
@@ -11999,19 +12026,34 @@
       stickyHeader.classList.toggle('is-stuck', scroller.scrollTop > 32);
     }
 
-    function updateStickyScrollUI() {
+    let lastStickyHeaderStuck = null;
+    let lastStickyBarShown = null;
+    function updateStickyScrollUI(force = false) {
+      const isForce = force === true;
       const stickyHeader = document.getElementById('site-sticky-header');
       if (stickyHeader && !isSimulatedMobile()) {
-        stickyHeader.classList.toggle('is-stuck', window.scrollY > 72);
+        const stuck = window.scrollY > 72;
+        if (isForce || stuck !== lastStickyHeaderStuck) {
+          lastStickyHeaderStuck = stuck;
+          stickyHeader.classList.toggle('is-stuck', stuck);
+        }
       }
       const bar = document.getElementById('desktop-sticky-bar');
       if (!bar) return;
       if (isCompactMobile() || state.page !== 'product') {
-        bar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        if (isForce || lastStickyBarShown !== false) {
+          lastStickyBarShown = false;
+          bar.classList.add('hidden', '-translate-y-full', 'opacity-0', 'pointer-events-none');
+        }
         return;
       }
-      if (window.scrollY > 700) bar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
-      else bar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+      const showBar = window.scrollY > 700;
+      if (isForce || showBar !== lastStickyBarShown) {
+        lastStickyBarShown = showBar;
+        bar.classList.remove('hidden');
+        if (showBar) bar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        else bar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+      }
     }
 
     window.addEventListener('scroll', updateStickyScrollUI, { passive: true });
@@ -12064,7 +12106,7 @@
       document.body.classList.toggle('proto-hidden', next);
       syncPrototypeToggleUI();
       try { sessionStorage.setItem('asaxiy_proto_hidden', next ? '1' : '0'); } catch (_) {}
-      updateStickyScrollUI();
+      updateStickyScrollUI(true);
     }
 
     // Dastlabki render

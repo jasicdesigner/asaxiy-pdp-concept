@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 48" preserveAspectRatio="xMaxYMid slice" fill="none">
   <defs>
-    <!-- Exact Bo'limlar snow cap palette (#F2F8FF -> #DCECFD -> #BBD8FA, stroke #9AC4F6) -->
-    <radialGradient id="mistR" cx="72%" cy="42%" r="54%">
+    <linearGradient id="edgeFillR" x1="288" y1="0" x2="176" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CBE2FC" stop-opacity="0.96"/>
+      <stop offset="68%" stop-color="#D7E9FD" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#DCECFD" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="mistR" cx="72%" cy="46%" r="54%">
       <stop offset="0%" stop-color="#BBD8FA" stop-opacity="0.62"/>
-      <stop offset="42%" stop-color="#DCECFD" stop-opacity="0.34"/>
-      <stop offset="76%" stop-color="#F2F8FF" stop-opacity="0.10"/>
+      <stop offset="44%" stop-color="#DCECFD" stop-opacity="0.34"/>
+      <stop offset="78%" stop-color="#F2F8FF" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="driftR1" x1="210" y1="0" x2="48" y2="28" gradientUnits="userSpaceOnUse">
@@ -28,14 +32,15 @@
       <stop offset="100%" stop-color="#F2F8FF" stop-opacity="0.24"/>
     </linearGradient>
   </defs>
-  <!-- Seamless frosted glow extending cleanly behind Qidirish button (zero hard seam!) -->
+  <!-- Full-height continuous ice-blue fill behind Qidirish right rim (eliminates white notch!) -->
+  <rect x="176" y="0" width="112" height="48" fill="url(#edgeFillR)"/>
   <rect width="288" height="48" fill="url(#mistR)"/>
   <!-- Silky sculpted ice-frost drifts matching Bo'limlar & Qidirish snow cap -->
   <path d="M288 0H52C82 3.2 110 5.4 138 4.2C164 3 182 9.4 204 13C224 16 254 14 288 18V0Z" fill="url(#driftR1)"/>
   <path d="M288 48H92C118 45 140 43 162 44C182 45 198 39.5 214 35C232 30 258 32 288 30V48Z" fill="url(#driftR2)"/>
   <!-- Soft feathered frost plumes hugging the edge beside Qidirish -->
   <path d="M198.0 6.0Q187.8 5.5 178.2 11.4Q192.4 11.7 198.0 6.0ZM188.0 3.5Q179.8 4.5 172.9 10.7Q184.1 8.9 188.0 3.5ZM172.0 2.8Q165.3 2.6 159.0 6.9Q168.2 6.7 172.0 2.8ZM194.0 15.0Q188.3 18.8 186.3 28.1Q192.9 21.6 194.0 15.0ZM192.0 26.0Q185.4 23.7 177.8 26.0Q187.1 28.7 192.0 26.0ZM198.0 43.0Q192.2 37.6 181.1 37.3Q190.2 43.2 198.0 43.0ZM184.0 45.0Q180.1 40.2 171.8 38.9Q178.1 44.4 184.0 45.0ZM160.0 45.8Q156.6 42.4 150.0 42.1Q155.4 45.9 160.0 45.8ZM144.0 5.0Q138.3 5.6 133.4 9.9Q141.2 8.7 144.0 5.0ZM118.0 4.0Q113.3 3.7 108.8 6.7Q115.3 6.7 118.0 4.0Z" fill="url(#plumeR)" stroke="#9AC4F6" stroke-width="0.45" stroke-opacity="0.58"/>
-  <!-- Graceful calligraphic winter frost swirls (morozniy uzor) -->
+  <!-- Graceful calligraphic winter frost swirls -->
   <path d="M206 14C190 4.5 168 2.2 144 4.2C124 5.8 108 2.5 88 4C74 5 66 9.2 71 12.6C74.5 15 81 13.8 80 10.6" stroke="url(#swirlR)" stroke-width="1.2" stroke-linecap="round"/>
   <path d="M206 14C190 4.5 168 2.2 144 4.2C124 5.8 108 2.5 88 4" stroke="#FFFFFF" stroke-width="0.72" stroke-linecap="round" opacity="0.9" transform="translate(0 -0.7)"/>
   <path d="M196 22C182 17.5 168 20.5 157 26.5C148 31.4 139 30.2 140 25.5" stroke="url(#swirlR)" stroke-width="1.0" stroke-linecap="round" opacity="0.86"/>

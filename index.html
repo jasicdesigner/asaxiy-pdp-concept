@@ -281,31 +281,16 @@
       #mega-cat-pill { transition: none; }
     }
 
-    /* Skroll paytida yuqorida qoladigan asosiy logo qatori: 100% GPU opacity soyasi (0 repaint) */
+    /* Skroll paytida yuqorida qoladigan asosiy logo qatori: soyasiz toza oq sirt (Ozon ritmi) */
     #site-sticky-header {
       background: #fff;
       contain: layout style;
       transform: translateZ(0);
     }
-    #site-sticky-header::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -14px;
-      height: 14px;
-      pointer-events: none;
-      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0));
-      opacity: 0;
-      transition: opacity .18s ease;
-    }
-    #site-sticky-header.is-stuck::after {
-      opacity: 1;
-    }
-    /* Ixcham yagona oq header (WB/Ozon ritmiga yaqin 124px, yuqoridan nafas + WCAG 2.5.8 >= 24px) */
+    /* Ixcham yagona oq header (Ozon logo bloki balandligi 72px, yuqoridan nafas + WCAG 2.5.8 >= 24px) */
     .hdr-util-row {height:30px;min-height:30px;padding-top:6px;font-size:12.5px}
     .ny-strip .hdr-util-row {height:32px;min-height:32px;padding-top:0}
-    .hdr-main-row {height:62px}
+    .hdr-main-row {height:72px}
     .hdr-util-row :is(a,button):not(.hdr-lang-btn):not(.hdr-util-social),.hdr-util-mob :is(a,button):not(.hdr-lang-btn) {min-height:24px}
     .hdr-util-mob {min-height:32px;font-size:11.5px}
     .hdr-util-social {width:24px;height:24px}
@@ -764,14 +749,15 @@
       .demo-row button {min-height:34px;padding-inline:10px}
       .demo-row .demo-brand {font-size:10px;flex-direction:column;align-items:start;gap:1px}
     }
-    /* Desktop sticky mahsulot skrol paneli: asosiy 62px logo paneliga 0px yopishib turadi */
-    #desktop-sticky-bar {top:110px}
+    /* Desktop sticky mahsulot skrol paneli: asosiy 72px logo paneliga 0px yopishib turadi */
+    #desktop-sticky-bar {top:120px}
+    #mega-catalog-panel {min-height:calc(100vh - 120px);max-height:calc(100vh - 120px)}
     /* Konsept panelini yashirish / ko‘rsatish rejimi (yagona suzuvchi tugma) */
     body.proto-hidden #prototype-bar {display:none}
     body.proto-hidden #site-sticky-header {top:0 !important}
-    body.proto-hidden #desktop-sticky-bar {top:62px !important}
-    body.proto-hidden #mega-catalog-panel {min-height:calc(100vh - 62px) !important;max-height:calc(100vh - 62px) !important}
-    body.proto-hidden .pdp-sticky-col {top:78px !important}
+    body.proto-hidden #desktop-sticky-bar {top:72px !important}
+    body.proto-hidden #mega-catalog-panel {min-height:calc(100vh - 72px) !important;max-height:calc(100vh - 72px) !important}
+    body.proto-hidden .pdp-sticky-col {top:88px !important}
     body.proto-hidden .mobile-viewport-shell {height:min(844px,calc(100vh - 32px))}
     #prototype-toggle-btn {
       position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
@@ -1933,7 +1919,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.105</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.106</span>
       </div>
 
       <div class="demo-controls">
@@ -11982,24 +11968,11 @@
       });
     }
 
-    function updateMobileShellScrollUI(scroller) {
-      const stickyHeader = document.getElementById('site-sticky-header');
-      if (!stickyHeader || !scroller) return;
-      stickyHeader.classList.toggle('is-stuck', scroller.scrollTop > 32);
-    }
+    function updateMobileShellScrollUI() {}
 
-    let lastStickyHeaderStuck = null;
     let lastStickyBarShown = null;
     function updateStickyScrollUI(force = false) {
       const isForce = force === true;
-      const stickyHeader = document.getElementById('site-sticky-header');
-      if (stickyHeader && !isSimulatedMobile()) {
-        const stuck = window.scrollY > 72;
-        if (isForce || stuck !== lastStickyHeaderStuck) {
-          lastStickyHeaderStuck = stuck;
-          stickyHeader.classList.toggle('is-stuck', stuck);
-        }
-      }
       const bar = document.getElementById('desktop-sticky-bar');
       if (!bar) return;
       if (isCompactMobile() || state.page !== 'product') {

@@ -1933,7 +1933,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.103</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.104</span>
       </div>
 
       <div class="demo-controls">
@@ -5311,7 +5311,7 @@
           <div class="${isNY ? 'ny-strip' : 'bg-white'} relative z-30">
             <div class="max-w-[1370px] mx-auto px-4 lg:px-6 hdr-util-row flex items-center ${isNY ? 'justify-between' : 'justify-end'} gap-4 text-[#475569]">
               ${isNY ? `
-                <button type="button" onclick="openHomePage(); setHomeCategory('discount', true)" class="inline-flex items-center gap-2 text-[#0B3C9E] hover:text-[#006BFF] font-semibold whitespace-nowrap transition-colors">
+                <button type="button" onclick="runSearch('', { sale: true }, false)" class="inline-flex items-center gap-2 text-[#0B3C9E] hover:text-[#006BFF] font-semibold whitespace-nowrap transition-colors">
                   <span class="w-5 h-5 rounded-full bg-white border border-[#BFDBFE] text-[#006BFF] flex items-center justify-center shrink-0">
                     ${ico('gift', 'w-3 h-3')}
                   </span>
@@ -8273,7 +8273,7 @@
           title: state.lang === 'ru' ? 'Новогодние <em>подарки</em>' : 'Yangi yil <em>sovg‘alari</em>',
           sub: state.lang === 'ru' ? 'Скидки до 24%' : '24% gacha chegirma',
           cta: 'Sovg‘alarni tanlash',
-          action: "setHomeCategory('discount', true)",
+          action: "runSearch('', { sale: true }, false)",
         },
 
         {
@@ -8514,11 +8514,14 @@
       const categories = HOME_QUICK_CATS.map(({id, label}) =>
         isNY && id === 'discount' ? {id, label:'Sovg‘alar', art:'gifts'} : {id, label, art:id}
       );
-      const selectedCategory = categories.find(cat => cat.id === state.homeCategory);
+      if (!isMobile && state.homeCategory !== 'all' && state.homeCategory !== 'personal') {
+        state.homeCategory = 'all';
+      }
+      const selectedCategory = isMobile ? categories.find(cat => cat.id === state.homeCategory) : null;
       const picks=personalizedItems();
       if(state.homeCategory==='personal' && !picks.length)state.homeCategory='all';
       const filteredCatalog = state.homeCategory==='personal'?picks:HOME_CATALOG.filter(it => {
-        if (state.homeCategory === 'all') return true;
+        if (!isMobile || state.homeCategory === 'all') return true;
         if (state.homeCategory === 'discount') return !!it.oldPrice;
         if (state.homeCategory === 'appliances_tv') return it.category === 'appliances' || it.category === 'tv';
         return it.category === state.homeCategory;
@@ -9526,7 +9529,7 @@
     function restoreRoute(r) {
       if (!r?.pdp || !productKeys.includes(r.productKey) || (r.page==='detail'&&!compactItems.has(r.catalogId))) return;
       Object.assign(state,{page:r.page,productKey:r.productKey,catalogId:r.catalogId,
-        homeCategory:r.homeCategory,homeSlide:r.homeSlide,activeThumb:0,catalogOpen:false,
+        homeCategory:isCompactMobile() ? (r.homeCategory || 'all') : 'all',homeSlide:r.homeSlide,activeThumb:0,catalogOpen:false,
         mobileCatalogOpen:false,profileMenuOpen:false,lightboxOpen:false,sharePopoverOpen:false});
       if(r.page==='search')searchState={...searchDefaults,...r.search};
       if(r.page==='product') selectVariant(r.productKey,r.variant);
@@ -9760,6 +9763,7 @@
     function switchViewport(vp) {
       DIALOG_IDS.forEach(id => { const d = document.getElementById(id); if (d && d.open) d.close(); });
       state.viewport = vp;
+      if (vp === 'desktop') state.homeCategory = 'all';
       state.catalogOpen = false;
       state.mobileCatalogOpen = false;
       state.mobileCatalogCatId = null;
@@ -9878,6 +9882,7 @@
 
     function openHomePage() {
       state.page = 'home';
+      state.homeCategory = 'all';
       state.catalogOpen = false;
       state.mobileCatalogOpen = false;
       state.mobileCatalogCatId = null;

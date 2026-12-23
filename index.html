@@ -1018,12 +1018,14 @@
     }
     .hero-banner-stage {aspect-ratio:2000/690;width:100%;height:auto;isolation:isolate;z-index:0}
     .hero-banner-mob {aspect-ratio:1400/800;width:100%;height:auto;isolation:isolate;z-index:0}
-    .hero-carousel {cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+    .hero-carousel {cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;contain:layout paint}
     .hero-carousel.is-dragging,.hero-carousel.is-dragging * {cursor:grabbing !important}
     .hero-carousel img {-webkit-user-drag:none;user-select:none}
-    .hero-track {display:flex;width:100%;height:100%;will-change:transform;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+    .hero-track {display:flex;width:100%;height:100%;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+    .hero-carousel.is-dragging .hero-track,.hero-carousel.is-animating .hero-track {will-change:transform}
     .hero-track.no-anim {transition:none !important}
-    .hero-slide {flex:0 0 100%;width:100%;height:100% !important;min-height:0 !important;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .hero-slide {flex:0 0 100%;width:100%;height:100% !important;min-height:0 !important;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;backface-visibility:hidden}
+    .hero-carousel:not(.is-dragging):not(.is-animating) .hero-slide[aria-hidden="true"] {visibility:hidden}
     .hero-slide.pl-hero:not(.small) {padding-bottom:32px}
     .hero-slide.hero-img-slide {padding:0 !important}
     .hero-img-link {display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:inherit}
@@ -1036,18 +1038,18 @@
     .hero-arrows-mob {bottom:8px;right:10px}
     .hero-arrow-btn {border-radius:999px;background:rgba(15,23,42,.42);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .16s ease}
     .hero-arrow-btn:hover {background:rgba(15,23,42,.62)}
-    .hero-deal-card {padding:16px;gap:8px;height:100%;contain:layout style paint}
+    .hero-deal-card {padding:16px;gap:8px;height:100%;contain:layout style paint;isolation:isolate}
     .hero-deal-card .deal-cta {height:42px}
     .deal-badge {background:#d9005b;color:#fff;box-shadow:0 3px 8px -2px rgba(217,0,91,.35)}
-    .deal-stage {position:relative;flex:1 1 124px;min-height:108px;max-height:136px;border-radius:16px;background:#fff;overflow:hidden}
+    .deal-stage {position:relative;flex:1 1 124px;min-height:108px;max-height:136px;border-radius:16px;background:#fff;overflow:hidden;isolation:isolate;contain:layout paint}
     .deal-stage-trigger {width:100%;height:100%;padding:6px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:16px}
     .deal-stage-trigger:focus-visible,.deal-focus:focus-visible {outline:2px solid #005bd9;outline-offset:2px;border-radius:12px}
     .deal-stage-badge {position:absolute;top:4px;left:2px;z-index:10;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2;pointer-events:none}
     .deal-stage-dots {position:absolute;bottom:0;right:2px;z-index:20;display:flex;align-items:center;gap:6px}
     .deal-mob-dots {display:flex;align-items:center;gap:6px}
     .deal-mob-badge {position:absolute;top:4px;left:4px;z-index:10;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.15;pointer-events:none}
-    .deal-timer {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:84px;padding:4px 9px;border-radius:999px;background:#fff0f6;color:#c80054;font-size:11.5px;font-weight:750;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"pnum" 0,"kern" 1;letter-spacing:.01em;border:0;line-height:1.2;contain:layout style paint}
-    .deal-timer-sm {min-width:76px;padding:3px 8px;font-size:11px;gap:5px}
+    .deal-timer {display:inline-flex;align-items:center;justify-content:center;gap:6px;width:90px;height:22px;padding:0 9px;border-radius:999px;background:#fff0f6;color:#c80054;font-size:11.5px;font-weight:750;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"pnum" 0,"kern" 1;letter-spacing:.01em;border:0;line-height:1;contain:strict;transform:translateZ(0);backface-visibility:hidden}
+    .deal-timer-sm {width:78px;height:20px;padding:0 7px;font-size:11px;gap:5px}
     .deal-timer::before {content:"";width:6px;height:6px;border-radius:50%;background:#ff006b;flex:none}
     .deal-dot-btn {min-width:0;padding:8px 0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer}
     .deal-dot-btn span {display:block;height:6px;width:6px;border-radius:999px;background:#94a3b8;transition:width .2s ease,background-color .2s ease}
@@ -1923,7 +1925,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.91</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.92</span>
       </div>
 
       <div class="demo-controls">
@@ -8297,7 +8299,7 @@
           mobileImg: 'images/book-hayot-0.webp',
           visual: `
             <div class="relative w-full h-full flex items-center justify-center">
-              <div class="absolute w-52 h-52 rounded-full bg-[#FDE68A]/20 blur-2xl"></div>
+              <div class="absolute w-72 h-72 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(253,230,138,.24) 0%,rgba(253,230,138,.07) 48%,transparent 72%)"></div>
               <img src="images/bundle-bk-1.webp" alt="Xotira kundaligi" class="relative z-10 h-[228px] object-contain -rotate-6 translate-x-6 rounded-lg shadow-2xl" />
               <img src="images/book-hayot-0.webp" alt="Hayot qadri" class="relative z-20 h-[252px] object-contain rotate-3 -translate-x-4 rounded-lg shadow-2xl" />
             </div>`,
@@ -8322,7 +8324,7 @@
           mobileImg: 'images/iphone-burgundy-0.webp',
           visual: `
             <div class="relative w-full h-full flex items-center justify-center">
-              <div class="absolute w-60 h-60 rounded-full bg-white/15 blur-2xl"></div>
+              <div class="absolute w-72 h-72 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 48%,transparent 72%)"></div>
               <div class="relative z-10 bg-white rounded-[22px] p-3 shadow-[0_24px_48px_-14px_rgba(0,25,80,0.45)] ring-1 ring-white/50 -rotate-6 translate-x-5">
                 <img src="images/iphone-glacier-0.webp" alt="iPhone 18 Pro Glacier Blue" class="h-[200px] w-[168px] object-contain" />
               </div>
@@ -8343,7 +8345,7 @@
           mobileImg: 'images/book-hayot-0.webp',
           visual: `
             <div class="relative w-full h-full flex items-center justify-center">
-              <div class="absolute w-52 h-52 rounded-full bg-[#F26500]/20 blur-2xl"></div>
+              <div class="absolute w-72 h-72 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(242,101,0,.28) 0%,rgba(242,101,0,.08) 48%,transparent 72%)"></div>
               <img src="images/bundle-bk-1.webp" alt="Xotira kundaligi" class="relative z-10 h-[228px] object-contain -rotate-6 translate-x-6 rounded-lg shadow-2xl" />
               <img src="images/book-hayot-0.webp" alt="Hayot qadri" class="relative z-20 h-[252px] object-contain rotate-3 -translate-x-4 rounded-lg shadow-2xl" />
             </div>`,
@@ -9973,6 +9975,14 @@
       void track.offsetWidth;
     }
 
+    let heroAnimTimer = null;
+    function finishHeroAnimation(banner) {
+      if (heroAnimTimer) { clearTimeout(heroAnimTimer); heroAnimTimer = null; }
+      if (!banner) return;
+      normalizeHeroTrack(banner);
+      banner.classList.remove('is-animating');
+    }
+
     function moveHeroToTrackPos(banner, targetPos, animate = true) {
       const count = Number(banner.dataset.slideCount) || 1;
       const track = banner.querySelector('.hero-track');
@@ -9983,13 +9993,17 @@
         : 0;
       state.homeSlide = activeIdx;
       const useAnim = animate && !reduceMotion;
+      if (heroAnimTimer) { clearTimeout(heroAnimTimer); heroAnimTimer = null; }
       if (useAnim) {
+        banner.classList.add('is-animating');
         if (track.classList.contains('no-anim')) {
           void track.offsetWidth;
           track.classList.remove('no-anim');
         }
+        heroAnimTimer = setTimeout(() => finishHeroAnimation(banner), 480);
       } else {
         track.classList.add('no-anim');
+        banner.classList.remove('is-animating');
       }
       const finalPos = (!useAnim && count > 1 && (targetPos === 0 || targetPos === count + 1))
         ? (targetPos === 0 ? count : 1)
@@ -10020,7 +10034,7 @@
 
       track.addEventListener('transitionend', e => {
         if (e.target !== track || e.propertyName !== 'transform') return;
-        normalizeHeroTrack(banner);
+        finishHeroAnimation(banner);
       });
 
       banner.addEventListener('dragstart', e => e.preventDefault());
@@ -10035,6 +10049,8 @@
       banner.addEventListener('pointerdown', e => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         if (e.target.closest('.hero-arrows, .hero-dots')) return;
+        if (heroAnimTimer) { clearTimeout(heroAnimTimer); heroAnimTimer = null; }
+        banner.classList.remove('is-animating');
         normalizeHeroTrack(banner);
         pointerId = e.pointerId;
         startX = lastX = e.clientX;
@@ -12018,10 +12034,11 @@
       }
     });
 
-    // Kun mahsuloti taymeri (sahifani qayta chizmasdan faqat matnni yangilaydi)
+    // Kun mahsuloti taymeri (faqat Home sahifasi ko‘rinayotganda izolyatsiyalangan qatlamda yangilanadi)
     setInterval(() => {
       if (state.homeDealSeconds > 0) {
         state.homeDealSeconds -= 1;
+        if (document.hidden || state.page !== 'home') return;
         const el = document.getElementById('home-deal-timer');
         if (el) el.textContent = formatDealCountdown(state.homeDealSeconds);
       }

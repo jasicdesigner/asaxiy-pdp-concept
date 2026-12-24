@@ -262,13 +262,17 @@ h1, h2, h3, h4, p { margin: 0; }
 .pcard-badge.new { background: var(--asaxiy-blue); }
 .pcard-actions { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; gap: 6px; }
 .pcard-act-btn {
-  width: 32px; height: 32px; border-radius: 999px; border: 1px solid #E2E8F0; background: #fff;
+  width: 34px; height: 34px; border-radius: 999px; border: 1px solid #E2E8F0; background: #fff;
   color: #475569; display: inline-flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 6px rgba(15,23,42,.06); transition: all .15s ease;
 }
-.pcard-live.is-mob .pcard-act-btn { width: 28px; height: 28px; }
+.pcard-live.is-mob .pcard-act-btn {
+  width: 32px; height: 32px; border: 0; background: transparent; box-shadow: none; color: #64748B;
+}
+.pcard-live.is-mob .pcard-act-btn .ui-icon { width: 20px; height: 20px; }
 .pcard-act-btn:hover { border-color: #CBD5E1; color: var(--asaxiy-blue); }
 .pcard-act-btn.is-heart-on { border-color: transparent; background: var(--tonal-pink); color: var(--asaxiy-magenta); box-shadow: none; }
+.pcard-live.is-mob .pcard-act-btn.is-heart-on { background: transparent; color: var(--asaxiy-magenta); }
 .pcard-act-btn.is-cmp-on { border-color: transparent; background: var(--tonal-blue); color: var(--asaxiy-blue); box-shadow: none; }
 .pcard-dots { display: flex; align-items: center; justify-content: center; gap: 4px; height: 10px; margin-bottom: 6px; }
 .pcard-dot { width: 4px; height: 4px; border-radius: 999px; background: #CBD5E1; }
@@ -280,30 +284,33 @@ h1, h2, h3, h4, p { margin: 0; }
 .pcard-old { font-size: 12px; color: var(--asaxiy-muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
 .pcard-inst {
   display: inline-block; align-self: flex-start; border: 1px solid var(--asaxiy-orange);
-  color: var(--asaxiy-installment); font-size: 11.5px; font-weight: 700; padding: 2px 8px;
-  border-radius: 6px; margin-top: 6px; line-height: 1.25;
+  color: var(--asaxiy-orange); font-size: 11.5px; font-weight: 700; padding: 2px 8px;
+  border-radius: 6px; margin-top: 6px; line-height: 1.25; white-space: nowrap;
 }
-.pcard-live.is-mob .pcard-inst { font-size: 10.5px; padding: 1px 6px; }
+.pcard-live.is-mob .pcard-inst { font-size: 10.5px; padding: 2px 6px; }
 .pcard-title {
   font-size: 13.5px; font-weight: 500; color: #152239; line-height: 1.35; margin: 7px 0 6px;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 36px;
 }
-.pcard-live.is-mob .pcard-title { font-size: 12.5px; min-height: 33px; }
-.pcard-rate { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--asaxiy-muted); margin-bottom: 10px; min-height: 18px; }
+.pcard-live.is-mob .pcard-title { font-size: 12.5px; height: 33px; }
+.pcard-rate { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--asaxiy-muted); margin-bottom: 10px; min-height: 18px; }
+.pcard-rate .ui-icon { width: 14px; height: 14px; }
 .pcard-rate b { color: var(--asaxiy-ink); font-weight: 700; }
 .pcard-cta-row { display: flex; gap: 8px; margin-top: auto; }
 .pcard-cta-btn {
-  flex: 1; height: 40px; border-radius: 12px; border: 0; background: var(--asaxiy-blue); color: #fff;
-  font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  flex: 1; height: 44px; border-radius: 11px; border: 0; background: #0063EC; color: #fff;
+  font-size: 13.5px; font-weight: 650; display: inline-flex; align-items: center; justify-content: center;
 }
-.pcard-cta-btn:hover { background: var(--asaxiy-blue-hover); }
+.pcard-cta-btn:hover { background: #0051C9; }
 .pcard-cart-btn {
-  width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--tonal-blue); color: var(--asaxiy-blue);
+  width: 44px; height: 44px; border-radius: 11px; border: 0; background: var(--tonal-blue); color: #005FDF;
   display: inline-flex; align-items: center; justify-content: center; flex: none;
 }
-.pcard-cart-btn:hover { background: var(--tonal-blue-h); }
-.pcard-live.is-mob .pcard-cta-btn { height: 36px; border-radius: 10px; font-size: 12.5px; }
-.pcard-live.is-mob .pcard-cart-btn { width: 36px; height: 36px; border-radius: 10px; }
+.pcard-cart-btn .ui-icon { width: 20px; height: 20px; }
+.pcard-cart-btn:hover { background: #D6E9FF; }
+.pcard-live.is-mob .pcard-cta-btn { height: 38px; border-radius: 10px; font-size: 12.5px; }
+.pcard-live.is-mob .pcard-cart-btn { width: 38px; height: 38px; border-radius: 10px; }
+.pcard-live.is-mob .pcard-cart-btn .ui-icon { width: 18px; height: 18px; }
 
 /* Deal of the Day Card */
 .deal-card { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; }
@@ -317,9 +324,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .deal-cta { height: 32px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--asaxiy-magenta); color: #fff; font-size: 12px; font-weight: 700; }
 
 /* Block Previews */
-.blocks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.blocks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; align-items: start; }
 .block-stage { background: var(--asaxiy-canvas); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.block-cap { font-size: 12px; font-weight: 700; color: var(--asaxiy-muted); }
+.block-cap { font-size: 12px; font-weight: 700; color: var(--asaxiy-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Deliv Tray */
 .deliv-demo { background: var(--tonal-neutral); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -330,17 +337,23 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Bottom Nav Demo */
 .mob-nav-demo {
   background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(20px);
-  border-top: 1px solid rgba(226,232,240,.9); border-radius: 16px; padding: 6px 4px;
+  border-top: 1px solid rgba(226,232,240,.9); border-radius: 16px; padding: 6px 4px 10px;
   display: grid; grid-template-columns: repeat(5, 1fr); box-shadow: var(--shadow-card);
+  position: relative;
 }
-.mob-nav-it { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--asaxiy-muted); padding: 4px 0; border: 0; background: transparent; min-height: 48px; }
+.mob-nav-demo::after {
+  content: ''; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  width: 96px; height: 3.5px; border-radius: 999px; background: #CBD5E1;
+}
+.mob-nav-it { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--asaxiy-muted); padding: 4px 0 6px; border: 0; background: transparent; min-height: 48px; }
+.mob-nav-it .ui-icon { width: 22px; height: 22px; }
 .mob-nav-it.is-on { color: var(--asaxiy-blue); font-weight: 700; }
 .mob-nav-it.is-wish.is-on { color: var(--asaxiy-magenta); }
-.mob-nav-pill { position: relative; width: 46px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; transition: background .16s ease; }
+.mob-nav-pill { position: relative; width: 46px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; transition: background .16s ease, color .16s ease; }
 .mob-nav-it.is-on .mob-nav-pill { background: var(--tonal-blue); color: var(--asaxiy-blue); }
 .mob-nav-it.is-wish.is-on .mob-nav-pill { background: var(--tonal-pink); color: var(--asaxiy-magenta); }
 .mob-nav-badge {
-  position: absolute; top: -3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px;
+  position: absolute; top: -4px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px;
   border-radius: 999px; font-size: 9.5px; font-weight: 800; color: #fff; background: var(--asaxiy-blue);
   display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff;
 }
@@ -719,7 +732,7 @@ h1, h2, h3, h4, p { margin: 0; }
 
         <!-- Card 2: Desktop Active / Hover + TOP + Compare + Dots + Rating -->
         <div class="pcard-stage">
-          <div class="block-cap" data-t="Desktop · Faol / Hover (TOP + Taqqoslash + Reyting)|Desktop · Актив / Hover (TOP + Сравнение + Рейтинг)"></div>
+          <div class="block-cap" data-t="Desktop · Faol / Hover (TOP + Reyting)|Desktop · Актив / Hover (TOP + Рейтинг)"></div>
           <article class="pcard-live">
             <div class="pcard-img-box">
               <span class="pcard-badge top">TOP</span>
@@ -860,12 +873,13 @@ h1, h2, h3, h4, p { margin: 0; }
         <div class="block-stage">
           <div class="block-cap" data-t="Doimiy Mobil Pastki Menyu (nav[data-thumb-nav])|Постоянная нижняя навигация (nav[data-thumb-nav])"></div>
           <div class="mob-nav-demo" role="tablist">
-            <button type="button" class="mob-nav-it is-on" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico-solid="home"></span></span><span data-t="Asosiy|Главная"></span></button>
-            <button type="button" class="mob-nav-it" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="grid"></span></span><span data-t="Katalog|Каталог"></span></button>
-            <button type="button" class="mob-nav-it" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="basket"></span><span class="mob-nav-badge">1</span></span><span data-t="Savatcha|Корзина"></span></button>
-            <button type="button" class="mob-nav-it is-wish" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="heart"></span><span class="mob-nav-badge pink">4</span></span><span data-t="Sevimlilar|Избранное"></span></button>
-            <button type="button" class="mob-nav-it" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="user"></span></span><span data-t="Jasur|Jasur"></span></button>
+            <button type="button" class="mob-nav-it is-on" data-nav-ico="home" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico-solid="home"></span></span><span data-t="Asosiy|Главная"></span></button>
+            <button type="button" class="mob-nav-it" data-nav-ico="grid" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="grid"></span></span><span data-t="Katalog|Каталог"></span></button>
+            <button type="button" class="mob-nav-it" data-nav-ico="basket" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="basket"></span></span><span data-t="Savatcha|Корзина"></span></button>
+            <button type="button" class="mob-nav-it is-wish" data-nav-ico="heart" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="heart"></span><span class="mob-nav-badge pink">4</span></span><span data-t="Sevimlilar|Избранное"></span></button>
+            <button type="button" class="mob-nav-it" data-nav-ico="user" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="user"></span></span><span data-t="Jasur|Jasur"></span></button>
           </div>
+          <p style="margin:2px 0 0;font-size:11.5px;color:#64748B" data-t="Har bir tabni bosib faol (solid) holatini sinab ko‘ring.|Нажмите на любую вкладку, чтобы проверить активное (solid) состояние."></p>
           <ul style="margin:4px 0 0;padding-left:18px;font-size:12px;color:#475569;line-height:1.65">
             <li data-t="Barcha mobil ekranlarda (Bosh sahifa, Katalog, Savatcha, Sevimlilar, Profil, PDP) doimiy ko‘rinib turadi.|Всегда видна на всех мобильных экранах (Главная, Каталог, Корзина, Избранное, Профиль, PDP)."></li>
             <li data-t="5 ta tab, min-height 48px, faol kapsula 46×28px (#EAF3FF ko‘k / #FFF0F6 Sevimlilar).|5 вкладок, min-height 48px, активная капсула 46×28px (#EAF3FF синий / #FFF0F6 Избранное)."></li>
@@ -1011,12 +1025,12 @@ const RADII = [
 
 const CARD_SPECS = [
   { z: ['1. Chap yuqori burchak (Badge)', '1. Левый верхний угол (Бейдж)'], s: ['Bir vaqtda bitta badge: −24% (#F8703F), TOP (#0F172A), Yangi (#006BFF)', 'Один бейдж за раз: −24% (#F8703F), TOP (#0F172A), Новый (#006BFF)'], d: '11px · 999px pill', m: '10.5px · 999px pill' },
-  { z: ['2. O‘ng yuqori tugmalar', '2. Кнопки справа сверху'], s: ['Sevimli (faol: #FFF0F6 + #E0005E solid, border’siz). Taqqoslash faqat Desktop’da ostida (gap 6px)', 'Избранное (актив: #FFF0F6 + #E0005E solid). Сравнение только на Desktop ниже (gap 6px)'], d: '32×32px · 2 tugma', m: '28–30px · faqat Yurak' },
-  { z: ['3. Rasm va slayd nuqtalari', '3. Фото и точки слайдов'], s: ['Markazlangan object-fit: contain. Ko‘p rasmli tovarda faol 12×4px (#006BFF), nofaol 4×4px (#CBD5E1)', 'По центру object-fit: contain. Активная 12×4px (#006BFF), неактивная 4×4px (#CBD5E1)'], d: '160–180px balandlik', m: '126px balandlik' },
-  { z: ['4. Narx va eski narx', '4. Цена и старая цена'], s: ['tabular-nums; chegirmada eski narx (#64748B, chizilgan) yonida turadi', 'tabular-nums; при скидке старая цена (#64748B, зачёркнутая) рядом'], d: '18–19px (800) / 12.5px', m: '15px (800) / 11.5px' },
-  { z: ['5. Nasiya kapsulasi', '5. Чип рассрочки'], s: ['1px solid #F8703F, #F26500 matn, 6px radius — "2 324 000 so‘m × 12 oy"', '1px solid #F8703F, текст #F26500, радиус 6px — "2 324 000 сум × 12 мес."'], d: '11.5–12px · 6px', m: '10.5px · 6px' },
-  { z: ['6. Sarlavha va reyting', '6. Заголовок и рейтинг'], s: ['Qat’iy 2 qator (line-clamp: 2). Sharh bo‘lsa ★ 5.0 (1), bo‘lmasa "Sharhlar yo‘q" (#64748B)', 'Строго 2 строки (line-clamp: 2). Есть отзывы: ★ 5.0 (1), нет: "Нет отзывов" (#64748B)'], d: '13.5–14px · min-h 36px', m: '12.5px · min-h 33px' },
-  { z: ['7. Pastki CTA qatori', '7. Нижняя строка CTA'], s: ['Asosiy ko‘k CTA + o‘ngda #EAF3FF tonal Savatcha (border’siz)', 'Основной синий CTA + справа тональная Корзина #EAF3FF (без рамки)'], d: 'Hoziroq xarid qilish · 40px', m: 'Sotib olish · 36px' },
+  { z: ['2. O‘ng yuqori tugmalar', '2. Кнопки справа сверху'], s: ['Desktop: 34×34px oq doira (faol Sevimli: #FFF0F6 + #E0005E solid), ostida Taqqoslash. Mobil: fonsiz toza yurak (border’siz)', 'Desktop: круг 34×34px (актив: #FFF0F6 + #E0005E solid), ниже Сравнение. Mobile: чистое сердце без круга'], d: '34×34px · 2 tugma', m: '32×32px · ghost Yurak' },
+  { z: ['3. Rasm va slayd nuqtalari', '3. Фото и точки слайдов'], s: ['Markazlangan object-fit: contain. Ko‘p rasmli tovarda faol 12×4px (#006BFF), nofaol 4×4px (#CBD5E1)', 'По центру object-fit: contain. Активная 12×4px (#006BFF), неактивная 4×4px (#CBD5E1)'], d: 'aspect 1/.84', m: 'aspect 1/.86' },
+  { z: ['4. Narx va eski narx', '4. Цена и старая цена'], s: ['tabular-nums; chegirmada eski narx (#64748B, chizilgan) yonida turadi', 'tabular-nums; при скидке старая цена (#64748B, зачёркнутая) рядом'], d: '18–19px (800) / 12px', m: '15px (800) / 11px' },
+  { z: ['5. Nasiya kapsulasi', '5. Чип рассрочки'], s: ['1px solid #F8703F, #F8703F apelsin matn, 6px radius, 1 qator (nowrap)', '1px solid #F8703F, оранжевый текст #F8703F, радиус 6px, в 1 строку'], d: '11.5px · 6px', m: '10.5px · 6px' },
+  { z: ['6. Sarlavha va reyting', '6. Заголовок и рейтинг'], s: ['Qat’iy 2 qator (line-clamp: 2). Sharh bo‘lsa ★ (#F59E0B) 5.0 (1), bo‘lmasa "Sharhlar yo‘q"', 'Строго 2 строки (line-clamp: 2). Есть отзывы: ★ (#F59E0B) 5.0 (1), нет: "Нет отзывов"'], d: '13.5–14px · h 36px', m: '12.5px · h 33px' },
+  { z: ['7. Pastki CTA qatori', '7. Нижняя строка CTA'], s: ['Asosiy #0063EC CTA + o‘ngda #EAF3FF tonal Savatcha (#005FDF, border’siz)', 'Основной CTA #0063EC + справа тональная Корзина #EAF3FF (#005FDF, без рамки)'], d: 'Hoziroq xarid qilish · 44px', m: 'Sotib olish · 38px' },
 ];
 
 function renderSwatches(id, list) {
@@ -1045,7 +1059,7 @@ function renderAll() {
     if (AI.ico) el.innerHTML = AI.ico(el.dataset.ico, 'ui-icon');
   });
   document.querySelectorAll('[data-ico-solid]').forEach(el => {
-    if (AI.ico) el.innerHTML = AI.ico(el.dataset.icoSolid, 'ui-icon', true);
+    if (AI.ico) el.innerHTML = AI.ico(el.dataset.icoSolid, 'ui-icon', 'none', true);
   });
 
   document.getElementById('card-spec-rows').innerHTML = CARD_SPECS.map(row => `
@@ -1169,7 +1183,7 @@ function pickDemoDd(id, label, btn) {
 
 function toggleCardHeart(btn) {
   const on = btn.classList.toggle('is-heart-on');
-  btn.innerHTML = AI.ico ? AI.ico('heart', 'ui-icon', on) : '';
+  btn.innerHTML = AI.ico ? AI.ico('heart', 'ui-icon', 'none', on) : '';
   toast(on ? t('Sevimlilarga qo‘shildi', 'Добавлено в избранное') : t('Sevimlilardan olib tashlandi', 'Удалено из избранного'));
 }
 
@@ -1179,8 +1193,16 @@ function toggleCardCmp(btn) {
 }
 
 function pickNav(btn) {
-  btn.parentElement.querySelectorAll('.mob-nav-it').forEach(b => b.classList.remove('is-on'));
-  btn.classList.add('is-on');
+  const nav = btn.parentElement;
+  nav.querySelectorAll('.mob-nav-it').forEach(b => {
+    const on = b === btn;
+    b.classList.toggle('is-on', on);
+    const name = b.dataset.navIco;
+    const slot = b.querySelector('.mob-nav-pill > span:first-child');
+    if (name && slot && AI.ico) {
+      slot.innerHTML = AI.ico(name, 'ui-icon', 'none', on);
+    }
+  });
 }
 
 document.addEventListener('click', e => {

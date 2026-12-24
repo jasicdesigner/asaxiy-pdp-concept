@@ -89,3 +89,4 @@ button.pl-row:hover,a.pl-row:hover{color:#005fdc}
 .pl-hero.small .pl-art{right:-6%;width:46%}
 #plus-dialog .pl-back h2{max-width:68%}
 .pl-benefit:focus-visible,.pl-link:focus-visible,.pl-brand:focus-visible,#plus-dialog :focus-visible{outline:3px solid #5ea8ff;outline-offset:2px}
+@supports (corner-shape: squircle){.pl-benefit,.pl-card,.pl-hero,.pl-plan,.pl-cta,.pl-tile,.pl-faq-item,#plus-dialog .pl-sheet{corner-shape:squircle}}

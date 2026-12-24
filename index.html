@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="fonts/asaxiy-sans/web_woff2/asaxiy-sans.css" />
 
   <link rel="stylesheet" href="assets/market.css" />
-  <link rel="stylesheet" href="assets/plus/plus.css?v=7" />
+  <link rel="stylesheet" href="assets/plus/plus.css?v=8" />
   <link rel="stylesheet" href="assets/account.css?v=4" />
   <script src="assets/icons/asaxiy-icons.js?v=15b79811ba"></script>
   <script src="assets/plus/plus.js?v=28"></script>
@@ -2265,6 +2265,27 @@
       [data-home-card] .sku-tools button {width:38px;height:38px}
       [data-home-card] .sku-tools button::after {content:'';position:absolute;inset:-4px}
     }
+    /* Apple G2 Continuous Corners (Squircle / Superellipse) — Web & Mobile Progressive Enhancement */
+    @supports (corner-shape: squircle) {
+      .surface-card, .surface-card-interactive,
+      [data-home-card], [data-home-card] > div,
+      .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl,
+      [class*="rounded-["]:not(.rounded-full),
+      #site-sticky-header [data-catalog], #site-sticky-header form, #site-sticky-header form button[type=submit],
+      .hdr-lang-menu, .hdr-lang-opt, .hdr-profile-menu, .hdr-photo-btn,
+      .sku-action > button, .sku-action > div, .deal-cta, .sku-instalment,
+      .deliv-tray, .pl-benefit, .inst-inv-strip, .inst-sheet,
+      .wish-mob-cta, .wish-sort-btn, .wish-sort-menu, .wish-sort-opt, .wish-summary-card,
+      .empty-compact-card, .mob-hdr-login, .acct-lang-row, .acct-lang-pill,
+      .mp-hero, .mp-fin-card, .mp-plus-strip, .mp-quick-tile, .mp-group, .mp-logout-btn, .mp-back-btn,
+      .feature-tile, .visit-item, .pl-digital, #toast-container > div,
+      .reach-bar button, [data-product-dock] button, .mob-back-chip {
+        corner-shape: squircle;
+      }
+      .rounded-full, .mp-avatar, .mob-tab-ico, .mob-tab-badge, .hdr-act-badge, .sku-tools button, .sku-discount {
+        corner-shape: round;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#F1F4F9] text-[#0F172A] font-sans antialiased selection:bg-[#006BFF]/15 selection:text-[#006BFF]">
@@ -2275,7 +2296,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.150</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.151</span>
       </div>
 
       <div class="demo-controls">

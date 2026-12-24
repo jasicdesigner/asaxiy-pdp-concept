@@ -393,14 +393,14 @@ h1, h2, h3, h4, p { margin: 0; }
   .surface-card, .ds-toc, .pcard-live, .deal-card, .mob-nav-demo { border: 1px solid CanvasText; box-shadow: none; }
 }
 @supports (corner-shape: superellipse(1.4)) {
-  .ds-hero, .surface-card, .ds-toc, .ds-toc a, .ds-nav-link, .ds-lang-seg, .ds-lang-seg button,
-  .do-card, .do-demo, .swatch, .swatch-chip, .type-play, .type-stage, .space-box, .rad-card, .rad-demo,
-  .elev-sample, .logo-tile, .pay-chip, .ico-cell, .btn-demo, .chip-var, .stepper-demo,
-  .demo-dd-btn, .demo-dd-menu, .demo-dd-opt, .pcard-stage, .pcard-live, .pcard-cta-btn, .pcard-cart-btn,
-  .pcard-inst, .deal-card, .deal-cta, .block-stage, .deliv-demo, .mob-nav-demo, .code-box, #ds-toast {
-    corner-shape: superellipse(1.4);
+  *, *::before, *::after { corner-shape: superellipse(1.4); }
+  .ds-ver, .do-tag, .swatch-badge, .space-bar, .pcard-badge, .pcard-act-btn, .pcard-dot,
+  .deal-timer, .deal-timer::before, .deal-badge, .mob-nav-demo::after, .mob-nav-pill,
+  .mob-nav-badge, .rad-demo.is-round,
+  [style*="border-radius:999px"], [style*="border-radius: 999px"],
+  [style*="border-radius:50%"], [style*="border-radius: 50%"] {
+    corner-shape: round;
   }
-  .rad-demo.is-round { corner-shape: round; }
 }
 </style>
 </head>
@@ -411,7 +411,7 @@ h1, h2, h3, h4, p { margin: 0; }
       <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
       <span class="ds-brand-sep" aria-hidden="true"></span>
       <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
-      <span class="ds-ver">V2.8.152</span>
+      <span class="ds-ver">V2.8.153</span>
     </a>
     <div class="ds-hdr-actions">
       <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
@@ -975,6 +975,12 @@ h1, h2, h3, h4, p { margin: 0; }
   --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 6px 20px -12px rgba(15,23,42,.08);
   --shadow-card-hover: 0 4px 10px rgba(15,23,42,.06), 0 14px 28px -14px rgba(15,23,42,.14);
   --shadow-popover: 0 12px 30px -10px rgba(15,23,42,.18), 0 2px 6px rgba(15,23,42,.05);
+}
+
+/* Global Apple G2 Continuous Corners (100% Web & Mobile) */
+@supports (corner-shape: superellipse(1.4)) {
+  *, *::before, *::after { corner-shape: superellipse(1.4); }
+  .rounded-full, [data-pill], [data-circle] { corner-shape: round; }
 }</pre>
     </section>
   </main>

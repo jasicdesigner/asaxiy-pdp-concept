@@ -564,6 +564,63 @@
     }
     .acct-lang-pill:hover {color:#0F172A}
     .acct-lang-pill.is-active {background:#FFFFFF;color:#006BFF;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+    .hdr-photo-btn {
+      position:relative;z-index:10;width:36px;height:36px;border-radius:9px;border:0;
+      background:transparent;color:#64748B;flex-shrink:0;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;
+      transition:background-color .15s ease,color .15s ease;
+    }
+    .hdr-photo-btn:hover {background:#EAF3FF;color:#006BFF}
+    .hdr-photo-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
+    .hdr-photo-btn .ui-icon {width:20px;height:20px}
+    #site-sticky-header[data-size=small] .hdr-photo-btn {width:34px;height:34px;border-radius:9px}
+    #site-sticky-header[data-size=small] .hdr-photo-btn .ui-icon {width:19px;height:19px}
+    #photo-search-modal {
+      margin:auto;width:min(440px,92vw);max-height:86dvh;border:0;border-radius:22px;
+      padding:0;background:#fff;color:#0F172A;overflow:hidden;
+      box-shadow:0 24px 56px -16px rgba(15,23,42,.26);
+    }
+    #photo-search-modal::backdrop {background:rgba(15,23,42,.48);backdrop-filter:blur(4px)}
+    #photo-search-modal.small {width:calc(100% - 20px);max-width:360px;border-radius:20px}
+    .mobile-viewport-shell #photo-search-modal[open] {
+      position:absolute;inset:auto 10px 14px 10px;margin:0;width:auto;max-width:none;z-index:70;
+    }
+    .photo-dlg-hdr {
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:16px 18px 12px;
+    }
+    .photo-dlg-ico {
+      width:36px;height:36px;border-radius:11px;background:#EAF3FF;color:#006BFF;
+      display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .photo-dlg-close {
+      width:34px;height:34px;border-radius:10px;border:0;background:#F3F6FA;color:#475569;
+      display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+      transition:background-color .15s ease,color .15s ease;
+    }
+    .photo-dlg-close:hover {background:#EAF0F8;color:#0F172A}
+    .photo-dlg-body {padding:4px 18px 18px;display:flex;flex-direction:column;gap:14px}
+    .photo-drop {
+      border-radius:16px;background:#F3F6FA;padding:22px 16px;text-align:center;
+      display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;
+      transition:background-color .15s ease;
+    }
+    .photo-drop:hover,.photo-drop.is-drag {background:#EAF3FF}
+    .photo-drop-cta {
+      margin-top:4px;height:38px;padding:0 16px;border-radius:11px;
+      background:#006BFF;color:#fff;font-size:13px;font-weight:700;
+      display:inline-flex;align-items:center;gap:7px;
+    }
+    .photo-samples {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .photo-sample-btn {
+      border:0;border-radius:13px;background:#F3F6FA;padding:8px 6px 7px;
+      display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;
+      transition:background-color .15s ease,transform .12s ease;
+    }
+    .photo-sample-btn:hover {background:#EAF3FF}
+    .photo-sample-btn:active {transform:scale(.97)}
+    .photo-sample-btn img {width:46px;height:46px;object-fit:contain;mix-blend-mode:multiply}
+    .photo-sample-btn span {font-size:11px;font-weight:600;color:#334155;line-height:1.2;text-align:center}
     @media (max-width:344px) {
       .hdr-util-mob {padding-inline:9px;gap:6px}
       .hdr-util-mob .hdr-lang-btn {min-width:86px;padding-inline:5px;gap:4px;font-size:11.5px}
@@ -2006,7 +2063,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.125</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.126</span>
       </div>
 
       <div class="demo-controls">
@@ -6157,6 +6214,9 @@
                   ${isNY ? nySearchBtnSnow : ''}
                   <span class="relative z-10 pl-4 text-[#94A3B8] flex items-center">${ico('search', 'w-5 h-5')}</span>
                   <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" aria-label="${pl('Mahsulot qidirish','Поиск товара')}" type="search" placeholder="${isNY ? pl('Yangi yil sovg‘alari, mahsulot yoki brend', 'Новогодние подарки, товар или бренд') : 'Mahsulot, brend yoki artikul'}" class="relative z-10 flex-1 h-full px-3 bg-transparent text-[15px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none min-w-0" autocomplete="off" />
+                  <button type="button" onclick="openPhotoSearch()" aria-label="${pl('Rasm orqali qidiruv','Поиск по фото')}" title="${pl('Rasm orqali qidiruv','Поиск по фото')}" class="hdr-photo-btn">
+                    ${ico('camera', 'w-5 h-5')}
+                  </button>
                   <button type="submit" class="relative z-10 h-full px-6 bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm tracking-wide transition-colors shrink-0">
                     Qidirish
                   </button>
@@ -6224,6 +6284,9 @@
               <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="${isNY ? 'ny-search-form ' : ''}flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
                 ${isNY ? nySearchFrost : ''}
                 <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" type="search" autocomplete="off" enterkeyhint="search" placeholder="${isNY ? pl('Yangi yil sovg‘alari, mahsulot yoki brend', 'Новогодние подарки, товар или бренд') : 'Mahsulot, brend yoki artikul'}" aria-label="Mahsulot yoki artikul qidirish" class="relative z-10 flex-1 h-full px-3 bg-transparent min-w-0 focus:outline-none" />
+                <button type="button" onclick="openPhotoSearch()" aria-label="${pl('Rasm orqali qidiruv','Поиск по фото')}" title="${pl('Rasm orqali qidiruv','Поиск по фото')}" class="hdr-photo-btn">
+                  ${ico('camera', 'w-5 h-5')}
+                </button>
                 <button type="submit" aria-label="${pl('Qidirish','Поиск')}" class="relative z-10">${ico('search','w-5 h-5')}</button>
               </form>
               ${searchPanel()}
@@ -10297,8 +10360,8 @@
       area.scrollTo({top:e.state.y||0,behavior:'instant'});
     });
 
-    const OVERLAY_IDS = ['quickbuy-modal', 'pricewatch-modal', 'plus-dialog', 'invest-modal', 'question-modal', 'review-modal', 'excerpt-modal', 'personal-panel', 'book-room', 'lightbox-modal', 'toast-container'];
-    const DIALOG_IDS = ['quickbuy-modal', 'plus-dialog', 'invest-modal', 'personal-panel', 'book-room'];
+    const OVERLAY_IDS = ['quickbuy-modal', 'pricewatch-modal', 'plus-dialog', 'invest-modal', 'question-modal', 'review-modal', 'excerpt-modal', 'personal-panel', 'book-room', 'photo-search-modal', 'lightbox-modal', 'toast-container'];
+    const DIALOG_IDS = ['quickbuy-modal', 'plus-dialog', 'invest-modal', 'personal-panel', 'book-room', 'photo-search-modal'];
 
     function syncSimBackdrop() {
       const host = document.getElementById('mobile-overlay-host');
@@ -11476,6 +11539,85 @@
       runSearch(label,{},false);
     }
     const searchInput=()=>document.getElementById('header-search-input');
+    function photoSearchDialog() {
+      let d = document.getElementById('photo-search-modal');
+      if (!d) {
+        d = document.createElement('dialog');
+        d.id = 'photo-search-modal';
+        d.setAttribute('aria-labelledby', 'photo-search-title');
+        d.addEventListener('click', e => { if (e.target === d) d.close(); });
+        d.addEventListener('close', () => syncSimBackdrop());
+        document.body.appendChild(d);
+      }
+      return d;
+    }
+
+    function openPhotoSearch() {
+      closeSearchDropdown();
+      const d = photoSearchDialog();
+      d.classList.toggle('small', isCompactMobile());
+      const samples = [
+        { label: 'iPhone 18', query: 'iPhone', cat: 'smartphones', img: PRODUCTS.iphone.colors[0].images[0] },
+        { label: 'MacBook', query: 'MacBook', cat: 'laptops', img: PRODUCTS.macbook.colors[0].images[0] },
+        { label: 'Xiaomi Pad', query: 'Pad', cat: 'tablets', img: PRODUCTS.pad7.colors[0].images[0] },
+        { label: pl('Kitoblar', 'Книги'), query: 'Sparks', cat: 'books', img: PRODUCTS.book.colors[0].images[0] },
+      ];
+      d.innerHTML = `
+        <div class="photo-dlg-hdr">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="photo-dlg-ico">${ico('camera', 'w-5 h-5')}</span>
+            <div class="min-w-0">
+              <h2 id="photo-search-title" class="text-sm font-extrabold text-[#0F172A] leading-tight" style="font-size:15px">${pl('Rasm orqali qidiruv', 'Поиск по фото')}</h2>
+              <p class="text-xs text-[#64748B] truncate">${pl('Mahsulot rasmini yuklang — o‘xshashini topamiz', 'Загрузите фото товара — найдём похожие')}</p>
+            </div>
+          </div>
+          <button type="button" class="photo-dlg-close" aria-label="${pl('Yopish', 'Закрыть')}" onclick="photoSearchDialog().close()">${ico('x', 'w-4 h-4')}</button>
+        </div>
+        <div class="photo-dlg-body">
+          <label class="photo-drop" ondragover="event.preventDefault();this.classList.add('is-drag')" ondragleave="this.classList.remove('is-drag')" ondrop="event.preventDefault();this.classList.remove('is-drag');handlePhotoSearchFile(event.dataTransfer?.files?.[0])">
+            <input type="file" accept="image/*" capture="environment" class="sr-only" onchange="handlePhotoSearchFile(this.files?.[0])" />
+            <span class="w-11 h-11 rounded-2xl bg-white text-[#006BFF] inline-flex items-center justify-center shadow-sm">${ico('camera', 'w-5 h-5')}</span>
+            <div class="text-sm font-bold text-[#0F172A]">${pl('Rasmni tanlang yoki shu yerga tashlang', 'Выберите фото или перетащите сюда')}</div>
+            <div class="text-xs text-[#64748B]">JPG, PNG, WebP · ${pl('10 MB gacha', 'до 10 МБ')}</div>
+            <span class="photo-drop-cta">${ico('camera', 'w-4 h-4')}<span>${pl('Rasm yuklash', 'Загрузить фото')}</span></span>
+          </label>
+          <div>
+            <div class="text-xs font-bold text-[#64748B] mb-2">${pl('Yoki namuna rasm bilan sinab ko‘ring:', 'Или попробуйте с примером фото:')}</div>
+            <div class="photo-samples">
+              ${samples.map(s => `
+                <button type="button" class="photo-sample-btn" onclick="runPhotoSampleSearch('${s.query}','${s.cat}','${s.label}')">
+                  <img src="${s.img}" alt="${s.label}" />
+                  <span>${s.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>`;
+      presentDialog(d);
+    }
+
+    function runPhotoSampleSearch(query, cat, label) {
+      const d = document.getElementById('photo-search-modal');
+      if (d?.open) d.close();
+      runSearch(query, { category: cat }, false);
+      showToast(pl(`Rasm bo‘yicha topildi: ${label}`, `Найдено по фото: ${label}`));
+    }
+
+    function handlePhotoSearchFile(file) {
+      if (!file) return;
+      const d = document.getElementById('photo-search-modal');
+      if (d?.open) d.close();
+      const name = String(file.name || '').toLowerCase();
+      let q = '', cat = 'all';
+      if (/iphone|phone|smart|galaxy|samsung|pixel|redmi|poco/.test(name)) { q = ''; cat = 'smartphones'; }
+      else if (/mac|laptop|nout|book.*pro|air|lenovo|asus/.test(name)) { q = ''; cat = 'laptops'; }
+      else if (/kitob|book|roman|sparks/.test(name)) { q = ''; cat = 'books'; }
+      else if (/pad|tab|planshet/.test(name)) { q = ''; cat = 'tablets'; }
+      else if (/tv|televiz|tcl/.test(name)) { q = ''; cat = 'tv'; }
+      runSearch(q, { category: cat }, false);
+      showToast(pl('Rasm tahlil qilindi — o‘xshash mahsulotlar ko‘rsatildi', 'Фото обработано — показаны похожие товары'));
+    }
+
     function submitHeaderSearch(){runSearch(searchInput().value)}
     function chooseHit(id){
       rememberSearch(cleanQuery(searchInput().value));

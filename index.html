@@ -1241,7 +1241,7 @@
     .sale-badge {background:var(--brand-orange);color:white}
     [data-home-card] .sku-discount {display:inline-flex;align-items:center;padding:3px 8px;line-height:1.2;font-size:11px;font-weight:750;border-radius:20px;box-shadow:0 2px 5px #f8703f26}
     [data-home-card] .sku-tools button {width:34px;height:34px;border-radius:999px;opacity:1;background:transparent;border:0;box-shadow:none;transition:background-color .16s ease,color .16s ease,transform .14s cubic-bezier(.22,1,.36,1),opacity .16s ease}
-    [data-home-card] .sku-tools button .ui-icon {width:20px;height:20px;filter:drop-shadow(0 1px 2px rgba(255,255,255,.92))}
+    [data-home-card] .sku-tools button .ui-icon {width:20px;height:20px;filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 1px 2px rgba(255,255,255,.9))}
     [data-home-card] .sku-tools button[aria-pressed=false]:not(:hover) {color:#64748B}
     [data-home-card] .sku-tools button:active {transform:scale(.86)}
     @media (hover:hover) {
@@ -1755,7 +1755,7 @@
       display:inline-flex;align-items:center;justify-content:center;
       transition:color .15s ease,transform .16s cubic-bezier(.22,1,.36,1);
     }
-    .wish-card-act .ui-icon {width:20px;height:20px;filter:drop-shadow(0 1px 2px rgba(255,255,255,.92))}
+    .wish-card-act .ui-icon {width:20px;height:20px;filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 1px 2px rgba(255,255,255,.9))}
     .wish-card-act:hover {transform:scale(1.12)}
     .wish-card-act:active {transform:scale(.86)}
     .wish-filter-chip {
@@ -2311,7 +2311,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.154</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.155</span>
       </div>
 
       <div class="demo-controls">
@@ -8768,7 +8768,7 @@
 
               <!-- O‘ng yuqori tezkor tugmalar (Pure Ghost — ramkasiz va qutisiz) -->
               <div class="absolute top-2.5 right-2.5 z-10 flex flex-col gap-1">
-                <button onclick="toggleWishlist('${k}')" title="Sevimlilardan olish" aria-label="Sevimlilardan olish" class="wish-card-act text-[#E0005E]">
+                <button onclick="toggleWishlist('${k}')" title="Sevimlilardan olish" aria-label="Sevimlilardan olish" class="wish-card-act wish-active">
                   ${ico('heart', 'w-5 h-5', 'currentColor')}
                 </button>
                 <button onclick="toggleCompare('${k}')" title="${isCompared ? 'Taqqoslashda' : 'Taqqoslashga qo‘shish'}" aria-label="Taqqoslash" class="wish-card-act ${isCompared ? 'text-[#006BFF]' : 'text-[#64748B] hover:text-[#006BFF]'}">
@@ -9024,7 +9024,7 @@
                           <button onclick="openProductFromCart('${k}')" class="text-left text-xs font-bold text-[#0F172A] hover:text-[#006BFF] line-clamp-2">${getTitleFor(k)}</button>
                           <div class="mt-1 text-xs font-extrabold text-[#0F172A]">${formatPrice(p.price)}</div>
                         </div>
-                        <button onclick="toggleWishlist('${k}')" title="Sevimlilarga qo‘shish" aria-label="Sevimlilarga qo‘shish" class="wish-card-act text-[#64748B] hover:text-[#E0005E] shrink-0">
+                        <button onclick="toggleWishlist('${k}')" title="Sevimlilarga qo‘shish" aria-label="Sevimlilarga qo‘shish" class="wish-card-act text-[#64748B] wish-hover shrink-0">
                           ${ico('heart', 'w-5 h-5')}
                         </button>
                       </div>`;
@@ -9559,7 +9559,7 @@
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
                     <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0F172A]">
-                      ${isNY ? ico('gift', 'w-4 h-4 text-[#E0005E]') : ''}
+                      ${isNY ? ico('gift', 'w-4 h-4 wish-active') : ''}
                       <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
                     </h2>
                     <div class="deal-mob-dots" role="group" aria-label="${pl('Kun takliflari','Предложения дня')}">
@@ -9593,7 +9593,7 @@
               <aside id="home-deal-card" aria-labelledby="home-deal-heading" class="relative overflow-hidden surface-card rounded-[22px] hero-deal-card flex flex-col justify-between">
                 <div class="flex items-center justify-between gap-2">
                   <h2 id="home-deal-heading" class="inline-flex items-center gap-1.5 text-[14.5px] font-extrabold text-[#0F172A]">
-                    ${isNY ? ico('gift', 'w-4 h-4 text-[#E0005E]') : ''}
+                    ${isNY ? ico('gift', 'w-4 h-4 wish-active') : ''}
                     <span>${isNY ? 'Bayram taklifi' : 'Kun mahsuloti'}</span>
                   </h2>
                   <span id="home-deal-timer" role="timer" aria-live="off" aria-label="${pl('Aksiya tugashigacha qolgan vaqt','До окончания акции')}" class="deal-timer">${formatDealCountdown(state.homeDealSeconds)}</span>
@@ -13405,6 +13405,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=9"></script>
+  <script src="assets/account.js?v=10"></script>
 </body>
 </html>

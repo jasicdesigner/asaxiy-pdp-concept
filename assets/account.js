@@ -1023,7 +1023,7 @@
             ${ACCOUNT_STATE.searchTags.length ? ACCOUNT_STATE.searchTags.map(t => `
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full tn-neutral text-xs font-semibold text-[#0F172A]">
                 <button type="button" onclick="runSearch('${esc(t)}')">${esc(t)}</button>
-                <button type="button" onclick="acctRemoveSearchTag('${esc(t)}')" aria-label="${pl('O‘chirish', 'Удалить')} ${esc(t)}" class="text-[#64748B] hover:text-[#E0005E]">×</button>
+                <button type="button" onclick="acctRemoveSearchTag('${esc(t)}')" aria-label="${pl('O‘chirish', 'Удалить')} ${esc(t)}" class="text-[#64748B] wish-hover">×</button>
               </span>
             `).join('') : `<span class="text-xs text-[#64748B]">${pl('Qidiruv tarixi bo‘sh', 'История поиска пуста')}</span>`}
           </div>

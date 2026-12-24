@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asaxiy · Dizayn tizimi (Design System)</title>
+<link rel="stylesheet" href="../fonts/asaxiy-sans/web_woff2/asaxiy-sans.css">
+<script src="../assets/icons/asaxiy-icons.js?v=15b79811ba"></script>
+<style>
+:root {
+  --asaxiy-blue: #006BFF;
+  --asaxiy-blue-hover: #0052CC;
+  --asaxiy-navy: #13306A;
+  --asaxiy-orange: #F8703F;
+  --asaxiy-inst: #F26500;
+  --asaxiy-magenta: #E0005E;
+  --asaxiy-deal: #FF006B;
+  --asaxiy-teal: #007C7C;
+  --asaxiy-plus: #7C3AED;
+  --asaxiy-canvas: #F1F4F9;
+  --asaxiy-surface: #FFFFFF;
+  --asaxiy-ink: #0F172A;
+  --asaxiy-ink-2: #475569;
+  --asaxiy-muted: #64748B;
+  --asaxiy-line: #E2E8F0;
+  --tonal-neutral: #F3F6FA;
+  --tonal-neutral-h: #EAF0F8;
+  --tonal-blue: #EAF3FF;
+  --tonal-blue-h: #DCEBFF;
+  --tonal-plus: #F4F1FF;
+  --tonal-plus-h: #ECE6FF;
+  --tonal-teal: #EDF8F6;
+  --tonal-teal-h: #E1F4F0;
+  --tonal-orange: #FFF1E6;
+  --tonal-orange-h: #FFE3CC;
+  --tonal-pink: #FFF0F6;
+  --tonal-pink-h: #FFE2EE;
+  --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 6px 20px -12px rgba(15,23,42,.08);
+  --shadow-card-h: 0 4px 10px rgba(15,23,42,.06), 0 14px 28px -14px rgba(15,23,42,.14);
+  --shadow-pop: 0 12px 30px -10px rgba(15,23,42,.18), 0 2px 6px rgba(15,23,42,.05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--asaxiy-canvas);
+  color: var(--asaxiy-ink);
+  font: 14px/1.5 "Asaxiy Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, a, select { font: inherit; color: inherit; }
+button, a { cursor: pointer; text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--asaxiy-blue); outline-offset: 2px; }
+h1, h2, h3, h4, p { margin: 0; }
+.ui-icon { width: 18px; height: 18px; flex: none; display: inline-block; }
+
+/* Header */
+.ds-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--asaxiy-line);
+}
+.ds-wrap { max-width: 1370px; margin: auto; padding: 0 24px; }
+.ds-hdr-row { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.ds-brand { display: inline-flex; align-items: center; gap: 14px; min-width: 0; }
+.ds-brand img { height: 30px; width: auto; display: block; }
+.ds-brand-sep { width: 1px; height: 22px; background: #DCE3EE; flex: none; }
+.ds-brand-lbl { font-size: 14px; font-weight: 700; color: var(--asaxiy-ink); white-space: nowrap; }
+.ds-ver { font-size: 11px; font-weight: 700; color: var(--asaxiy-blue); background: var(--tonal-blue); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.ds-hdr-actions { display: flex; align-items: center; gap: 8px; }
+.ds-nav-link {
+  height: 36px; padding: 0 13px; border-radius: 10px; border: 0;
+  background: var(--tonal-neutral); color: #334155; font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px; transition: background-color .15s, color .15s;
+}
+.ds-nav-link:hover { background: var(--tonal-blue); color: var(--asaxiy-blue); }
+.ds-nav-link.primary { background: var(--asaxiy-blue); color: #fff; }
+.ds-nav-link.primary:hover { background: var(--asaxiy-blue-hover); color: #fff; }
+
+/* Language Segmented */
+.ds-lang-seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--tonal-neutral); gap: 2px; }
+.ds-lang-seg button {
+  height: 30px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent;
+  color: var(--asaxiy-muted); font-size: 12px; font-weight: 700; transition: all .15s;
+}
+.ds-lang-seg button.is-active { background: #fff; color: var(--asaxiy-blue); box-shadow: 0 1px 3px rgba(15,23,42,.1); }
+
+/* Layout */
+.ds-shell {
+  max-width: 1370px; margin: 26px auto 72px; padding: 0 24px;
+  display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 26px; align-items: start;
+}
+.ds-toc {
+  position: sticky; top: 88px;
+  background: #fff; border-radius: 20px; padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+.ds-toc-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--asaxiy-muted); padding: 4px 10px 8px; }
+.ds-toc a {
+  display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 10px; border-radius: 10px;
+  font-size: 13.5px; font-weight: 600; color: #334155; transition: background-color .14s, color .14s;
+}
+.ds-toc a:hover { background: var(--tonal-neutral); color: var(--asaxiy-ink); }
+.ds-toc a.is-active { background: var(--tonal-blue); color: var(--asaxiy-blue); font-weight: 700; }
+.ds-toc-div { height: 1px; background: #F1F5F9; margin: 8px 6px; }
+
+/* Sections & Cards */
+.ds-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.surface-card { background: #fff; border-radius: 20px; box-shadow: var(--shadow-card); padding: 24px; }
+.ds-hero {
+  background: linear-gradient(135deg, #07193B 0%, #0E347A 58%, #006BFF 100%);
+  color: #fff; border-radius: 22px; padding: 30px 32px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  box-shadow: 0 18px 36px -22px rgba(7,25,59,.55);
+}
+.ds-hero h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.ds-hero p { margin-top: 8px; color: rgba(255,255,255,.82); max-width: 620px; font-size: 14.5px; }
+.ds-hero-kpis { display: flex; gap: 10px; flex-wrap: wrap; }
+.ds-hero-kpi { background: rgba(255,255,255,.13); backdrop-filter: blur(8px); border-radius: 14px; padding: 10px 14px; min-width: 106px; }
+.ds-hero-kpi b { display: block; font-size: 19px; font-weight: 800; line-height: 1.15; }
+.ds-hero-kpi span { font-size: 11.5px; color: rgba(255,255,255,.8); }
+
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.sec-eyebrow { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--asaxiy-blue); margin-bottom: 4px; }
+.sec-title { font-size: 21px; font-weight: 800; letter-spacing: -.025em; color: var(--asaxiy-ink); }
+.sec-sub { font-size: 13.5px; color: var(--asaxiy-muted); margin-top: 4px; }
+.sub-h3 { font-size: 14px; font-weight: 800; color: var(--asaxiy-ink); margin: 20px 0 10px; }
+.sub-h3:first-of-type { margin-top: 0; }
+
+/* Do / Don't */
+.do-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.do-card { border-radius: 16px; padding: 16px; background: var(--tonal-neutral); }
+.do-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+.do-tag.ok { background: var(--tonal-teal); color: var(--asaxiy-teal); }
+.do-tag.no { background: var(--tonal-pink); color: var(--asaxiy-magenta); }
+.do-demo { background: #fff; border-radius: 14px; padding: 14px; box-shadow: var(--shadow-card); }
+.do-note { font-size: 12.5px; color: var(--asaxiy-ink-2); margin-top: 10px; }
+
+/* Color Swatches */
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
+.swatch {
+  border: 0; padding: 0; border-radius: 14px; background: var(--tonal-neutral); overflow: hidden;
+  text-align: left; display: flex; flex-direction: column; transition: transform .14s, box-shadow .14s;
+}
+.swatch:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-h); }
+.swatch-chip { height: 64px; width: 100%; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 8px 10px; }
+.swatch-chip.bordered { box-shadow: inset 0 0 0 1px rgba(15,23,42,.08); }
+.swatch-badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.88); color: #0F172A; }
+.swatch-body { padding: 10px 11px 11px; }
+.swatch-name { font-size: 12.5px; font-weight: 700; color: var(--asaxiy-ink); }
+.swatch-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 3px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11.5px; color: var(--asaxiy-muted); }
+
+/* Typography */
+.type-play { background: var(--tonal-neutral); border-radius: 16px; padding: 16px; margin-bottom: 18px; }
+.type-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.type-input {
+  flex: 1; min-width: 200px; height: 40px; padding: 0 12px; border-radius: 11px;
+  border: 1px solid var(--asaxiy-line); background: #fff; font-size: 14px; font-weight: 500;
+}
+.type-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 10px; background: #fff; border: 1px solid var(--asaxiy-line); }
+.type-seg button { height: 32px; padding: 0 10px; border-radius: 7px; border: 0; background: transparent; font-size: 12px; font-weight: 700; color: var(--asaxiy-muted); }
+.type-seg button.is-active { background: var(--tonal-blue); color: var(--asaxiy-blue); }
+.type-stage { background: #fff; border-radius: 14px; padding: 18px 20px; min-height: 76px; display: flex; align-items: center; overflow-wrap: anywhere; }
+.type-table { width: 100%; border-collapse: collapse; }
+.type-table th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--asaxiy-muted); padding: 8px 10px; border-bottom: 1px solid var(--asaxiy-line); }
+.type-table td { padding: 12px 10px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+.type-table tr:last-child td { border-bottom: 0; }
+.mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: var(--asaxiy-ink-2); }
+
+/* Spacing & Radius */
+.space-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 10px; }
+.space-box { background: var(--tonal-neutral); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.space-bar { height: 10px; border-radius: 999px; background: var(--asaxiy-blue); }
+.rad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.rad-card { background: var(--tonal-neutral); padding: 14px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.rad-demo { width: 72px; height: 48px; background: #fff; border: 2px solid var(--asaxiy-blue); }
+.elev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.elev-card { background: var(--asaxiy-canvas); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.elev-sample { background: #fff; border-radius: 16px; padding: 16px; min-height: 76px; display: flex; flex-direction: column; justify-content: center; transition: box-shadow .18s, transform .18s; }
+.elev-sample.s1 { box-shadow: var(--shadow-card); }
+.elev-sample.s2 { box-shadow: var(--shadow-card); cursor: pointer; }
+.elev-sample.s2:hover { box-shadow: var(--shadow-card-h); transform: translateY(-2px); }
+.elev-sample.s3 { box-shadow: var(--shadow-pop); border: 1px solid rgba(226,232,240,.9); }
+
+/* Logos */
+.logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.logo-tile { border-radius: 16px; padding: 18px; background: var(--tonal-neutral); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; min-height: 122px; }
+.logo-tile.dark { background: #0B1933; color: #fff; }
+.logo-tile img { max-height: 40px; max-width: 160px; object-fit: contain; }
+.pay-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.pay-chip { height: 48px; padding: 0 16px; border-radius: 12px; background: var(--tonal-neutral); display: inline-flex; align-items: center; justify-content: center; }
+.pay-chip img { max-height: 24px; max-width: 96px; object-fit: contain; }
+
+/* Icons preview */
+.ico-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ico-cell { background: var(--tonal-neutral); border-radius: 12px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--asaxiy-ink-2); text-align: center; }
+.ico-cell svg { width: 24px; height: 24px; color: var(--asaxiy-ink); }
+.ico-cell.solid svg { color: var(--asaxiy-blue); }
+.ico-cell.glass svg { width: 38px; height: 38px; }
+
+/* Interactive Controls Showcase */
+.ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.btn-demo { height: 42px; padding: 0 18px; border-radius: 12px; border: 0; font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: all .15s; }
+.btn-prim { background: var(--asaxiy-blue); color: #fff; }
+.btn-prim:hover { background: var(--asaxiy-blue-hover); }
+.btn-sec { background: var(--tonal-blue); color: var(--asaxiy-blue); }
+.btn-sec:hover { background: var(--tonal-blue-h); }
+.btn-inst { background: var(--asaxiy-inst); color: #fff; }
+.btn-inst:hover { background: #D95700; }
+.btn-deal { background: var(--asaxiy-magenta); color: #fff; }
+.btn-deal:hover { background: #C20050; }
+.btn-danger { background: var(--tonal-pink); color: var(--asaxiy-magenta); }
+.btn-danger:hover { background: var(--tonal-pink-h); }
+.btn-ghost { background: #fff; border: 1px solid #E4E8EF; color: var(--asaxiy-ink-2); }
+.btn-ghost:hover { border-color: var(--asaxiy-blue); color: var(--asaxiy-blue); }
+.chip-var { height: 38px; padding: 0 14px; border-radius: 11px; border: 1.5px solid #E4E8EF; background: #fff; font-size: 13px; font-weight: 600; color: #334155; }
+.chip-var.is-on { border-color: var(--asaxiy-blue); background: var(--tonal-blue); color: var(--asaxiy-blue); font-weight: 700; }
+.stepper { height: 40px; padding: 3px; border-radius: 11px; background: var(--tonal-blue); display: inline-flex; align-items: center; gap: 4px; color: var(--asaxiy-blue); }
+.stepper button { width: 32px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--asaxiy-blue); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.stepper button:hover { background: #fff; }
+.stepper b { min-width: 42px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* Live Dropdown Demos */
+.demo-dd-wrap { position: relative; display: inline-flex; }
+.demo-dd-btn {
+  height: 38px; padding: 0 12px; border-radius: 11px; border: 1px solid #E4E8EF; background: #fff;
+  display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--asaxiy-ink);
+}
+.demo-dd-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 170px; padding: 5px;
+  border-radius: 14px; background: #fff; border: 1px solid rgba(226,232,240,.9);
+  box-shadow: var(--shadow-pop); display: none; flex-direction: column; gap: 2px; z-index: 30;
+}
+.demo-dd-wrap.is-open .demo-dd-menu { display: flex; }
+.demo-dd-opt {
+  height: 34px; padding: 0 10px; border-radius: 9px; border: 0; background: transparent;
+  display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: #334155;
+}
+.demo-dd-opt:hover { background: var(--tonal-neutral); }
+.demo-dd-opt.is-active { background: var(--tonal-blue); color: var(--asaxiy-blue); font-weight: 700; }
+
+/* Block Previews */
+.blocks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.block-stage { background: var(--asaxiy-canvas); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.block-cap { font-size: 12px; font-weight: 700; color: var(--asaxiy-muted); }
+
+/* Mini Product Card */
+.mini-pcard { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 12px; max-width: 230px; }
+.mini-pcard-img { position: relative; height: 138px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.mini-pcard-img img { max-height: 122px; max-width: 85%; object-fit: contain; }
+.mini-badge { position: absolute; top: 0; left: 0; background: var(--asaxiy-orange); color: #fff; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.mini-inst { display: inline-block; border: 1px solid var(--asaxiy-orange); color: var(--asaxiy-orange); font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; margin-top: 4px; }
+
+/* Deliv Tray */
+.deliv-demo { background: var(--tonal-neutral); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.deliv-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.deliv-split > div:last-child { border-left: 1px solid #DFE6F0; padding-left: 10px; }
+.deliv-ret { border-top: 1px solid #DFE6F0; padding-top: 9px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: #334155; }
+
+/* Bottom Nav Demo */
+.mob-nav-demo { background: #fff; border-top: 1px solid var(--asaxiy-line); border-radius: 16px; padding: 6px 4px; display: grid; grid-template-columns: repeat(5, 1fr); box-shadow: var(--shadow-card); }
+.mob-nav-it { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--asaxiy-muted); padding: 4px 0; border: 0; background: transparent; }
+.mob-nav-it.is-on { color: var(--asaxiy-blue); }
+.mob-nav-pill { width: 42px; height: 26px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; }
+.mob-nav-it.is-on .mob-nav-pill { background: var(--tonal-blue); color: var(--asaxiy-blue); }
+
+/* Code Block */
+.code-box {
+  background: #0B1933; color: #E2E8F0; border-radius: 14px; padding: 16px 18px;
+  font: 12px/1.6 ui-monospace, SFMono-Regular, monospace; overflow-x: auto; margin: 0;
+}
+
+/* Toast */
+#ds-toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 90;
+  background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 12px;
+  font-size: 13px; font-weight: 600; box-shadow: 0 12px 28px rgba(15,23,42,.28);
+  opacity: 0; transform: translateY(8px); pointer-events: none; transition: all .2s ease;
+}
+#ds-toast.is-show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ds-shell { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ds-toc { position: static; display: flex; overflow-x: auto; gap: 4px; padding: 8px; border-radius: 14px; }
+  .ds-toc-title, .ds-toc-div { display: none; }
+  .ds-toc a { white-space: nowrap; flex: none; height: 34px; padding: 0 12px; }
+  .elev-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .ds-wrap, .ds-shell { padding: 0 14px; }
+  .ds-hdr-row { height: 60px; }
+  .ds-brand-sep, .ds-brand-lbl, .ds-ver, .ds-hide-mob { display: none; }
+  .ds-hero { padding: 22px 18px; }
+  .surface-card { padding: 18px 16px; border-radius: 16px; }
+  .do-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .surface-card, .ds-toc, .mini-pcard, .mob-nav-demo { border: 1px solid CanvasText; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<header class="ds-header">
+  <div class="ds-wrap ds-hdr-row">
+    <a href="../" class="ds-brand">
+      <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
+      <span class="ds-brand-sep" aria-hidden="true"></span>
+      <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
+      <span class="ds-ver">V2.8</span>
+    </a>
+    <div class="ds-hdr-actions">
+      <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
+        <span data-ico="grid"></span>
+        <span data-t="Ikonkalar katalogi|Каталог иконок"></span>
+      </a>
+      <a href="../" class="ds-nav-link primary ds-hide-mob">
+        <span data-ico="arrowRight"></span>
+        <span data-t="Jonli konsept|Живой концепт"></span>
+      </a>
+      <div class="ds-lang-seg" role="group" aria-label="Language">
+        <button type="button" id="lang-uz" class="is-active" onclick="setDsLang(0)" translate="no">O‘zb</button>
+        <button type="button" id="lang-ru" onclick="setDsLang(1)" translate="no">Рус</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ds-shell">
+  <nav class="ds-toc" aria-label="Bo‘limlar">
+    <div class="ds-toc-title" data-t="Bo‘limlar|Разделы"></div>
+    <a href="#principles" class="is-active"><span data-ico="shieldCheck"></span><span data-t="Tamoyillar|Принципы"></span></a>
+    <a href="#colors"><span data-ico="sparkles"></span><span data-t="Ranglar|Цвета"></span></a>
+    <a href="#typography"><span data-ico="book"></span><span data-t="Tipografika|Типографика"></span></a>
+    <a href="#layout"><span data-ico="grid"></span><span data-t="O‘lcham va Grid|Размеры и сетка"></span></a>
+    <a href="#logos"><span data-ico="gem"></span><span data-t="Logolar va to‘lovlar|Логотипы и оплаты"></span></a>
+    <a href="#icons"><span data-ico="star"></span><span data-t="Ikonka tizimi|Система иконок"></span></a>
+    <a href="#controls"><span data-ico="zap"></span><span data-t="Tugma va boshqaruv|Кнопки и контролы"></span></a>
+    <a href="#blocks"><span data-ico="package"></span><span data-t="UI bloklar|UI-блоки"></span></a>
+    <a href="#a11y"><span data-ico="check"></span><span data-t="WCAG va sifat|WCAG и качество"></span></a>
+    <div class="ds-toc-div"></div>
+    <a href="#tokens"><span data-ico="copy"></span><span data-t="CSS tokenlar|CSS-токены"></span></a>
+  </nav>
+
+  <main class="ds-main">
+    <!-- HERO -->
+    <section class="ds-hero">
+      <div>
+        <h1 data-t="Asaxiy.uz Dizayn Tizimi|Дизайн-система Asaxiy.uz"></h1>
+        <p data-t="Web va Mobile interfeyslar uchun yagona rang, shrift, o‘lcham, ikonka va komponentlar qo‘llanmasi. Har bir rang yoki tokenni bosib nusxa olishingiz mumkin.|Единое руководство по цветам, типографике, отступам, иконкам и компонентам для Web и Mobile. Нажмите на любой цвет или токен, чтобы скопировать."></p>
+      </div>
+      <div class="ds-hero-kpis">
+        <div class="ds-hero-kpi"><b>Asaxiy Sans</b><span data-t="Brend shrifti|Фирменный шрифт"></span></div>
+        <div class="ds-hero-kpi"><b id="kpi-icons">120</b><span data-t="Vektor ikonkalar|Векторных иконок"></span></div>
+        <div class="ds-hero-kpi"><b>WCAG 2.2</b><span data-t="AA / High Contrast|AA / Контрастность"></span></div>
+      </div>
+    </section>
+
+    <!-- 1. PRINCIPLES -->
+    <section id="principles" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="01 · Asosiy qoida|01 · Базовое правило"></div>
+          <h2 class="sec-title" data-t="Yoki Fon, Yoki Chiziq — Ikkalasi Birga Emas|Либо фон, либо рамка — не оба сразу"></h2>
+          <p class="sec-sub" data-t="Oq karta ichidagi tusli (tonal) bloklarga tashqi 1px border qo‘yilmaydi; chiziq faqat oq-ustida-oq interaktiv elementlar va faol holatlar uchun ishlatiladi.|Внутренним тональным блокам внутри белой карточки не добавляется внешняя рамка 1px; рамка сохраняется только для белых интерактивных контролов на белом фоне и активных состояний."></p>
+        </div>
+      </div>
+      <div class="do-grid">
+        <div class="do-card">
+          <span class="do-tag ok" data-t="✓ To‘g‘ri (Borderless Tonal)|✓ Правильно (Borderless Tonal)"></span>
+          <div class="do-demo">
+            <div style="background:#F3F6FA;border-radius:12px;padding:12px 14px;font-weight:600;color:#0F172A" data-t="Yetkazib berish: Toshkent 24 soat ichida|Доставка: Ташкент в течение 24 ч."></div>
+            <div style="margin-top:8px;background:#F4F1FF;border-radius:12px;padding:10px 14px;font-weight:700;color:#5B21B6" data-t="Asaxiy Plus bilan +94 380 so‘m keshbek|С Asaxiy Plus кешбэк +94 380 сум"></div>
+          </div>
+          <p class="do-note" data-t="Tonal fon oq yuzadan 4–6% farq qiladi, tashqi border yo‘q — ko‘zga yengil va zamonaviy.|Тональный фон отличается от белого на 4–6%, без внешней рамки — чисто и современно."></p>
+        </div>
+        <div class="do-card">
+          <span class="do-tag no" data-t="✕ Noto‘g‘ri (Double Framing)|✕ Неправильно (Двойная рамка)"></span>
+          <div class="do-demo" style="border:1px solid #CBD5E1">
+            <div style="background:#F3F6FA;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;font-weight:600;color:#0F172A" data-t="Ramka ichida yana ramka — vizual shovqin|Рамка внутри рамки — визуальный шум"></div>
+            <div style="margin-top:8px;background:#F4F1FF;border:1px solid #C4B5FD;border-radius:12px;padding:10px 14px;font-weight:700;color:#5B21B6" data-t="Tonal fonga ortiqcha 1px border qo‘shilgan|Лишняя рамка 1px поверх тонального фона"></div>
+          </div>
+          <p class="do-note" data-t="Fon va border birga ishlatilganda interfeys og‘irlashadi va arzon ko‘rinadi.|Сочетание фона и внешней рамки перегружает интерфейс."></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COLORS -->
+    <section id="colors" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="02 · Rang tizimi|02 · Цветовая система"></div>
+          <h2 class="sec-title" data-t="Brend, Neytral va Tonal Ranglar|Брендовые, нейтральные и тональные цвета"></h2>
+          <p class="sec-sub" data-t="Istalgan rang kartasini bosing — HEX kodi darhol buferga nusxalanadi.|Нажмите на любую карточку цвета — HEX-код сразу скопируется в буфер."></p>
+        </div>
+      </div>
+      <h3 class="sub-h3" data-t="Brend va Aksentlar|Бренд и акценты"></h3>
+      <div class="swatch-grid" id="swatches-brand"></div>
+      <h3 class="sub-h3" data-t="Tonal ichki yuzalar (Borderless)|Тональные внутренние поверхности (Borderless)"></h3>
+      <div class="swatch-grid" id="swatches-tonal"></div>
+      <h3 class="sub-h3" data-t="Matn, Fon va Ajratuvchi chiziqlar|Текст, фоны и разделители"></h3>
+      <div class="swatch-grid" id="swatches-neutral"></div>
+    </section>
+
+    <!-- 3. TYPOGRAPHY -->
+    <section id="typography" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="03 · Tipografika|03 · Типографика"></div>
+          <h2 class="sec-title" data-t="Asaxiy Sans — Shrift va Shkala|Asaxiy Sans — Шрифт и типографическая шкала"></h2>
+          <p class="sec-sub" data-t="Asosiy shrift: Asaxiy Sans (fallback: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif). Narx va taymerlarda tabular-nums qo‘llaniladi.|Основной шрифт: Asaxiy Sans. Для цен и таймеров обязательно используется tabular-nums."></p>
+        </div>
+      </div>
+      <div class="type-play">
+        <div class="type-controls">
+          <input id="type-sample" class="type-input" value="Asaxiy.uz — 20 209 000 so‘m · Yangi avlod tajribasi">
+          <div class="type-seg" id="type-weights">
+            <button type="button" data-w="400">400</button>
+            <button type="button" data-w="500">500</button>
+            <button type="button" data-w="600">600</button>
+            <button type="button" data-w="700" class="is-active">700</button>
+            <button type="button" data-w="800">800</button>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569">
+            <span id="type-sz-lbl">22px</span>
+            <input id="type-sz" type="range" min="12" max="40" value="22">
+          </label>
+        </div>
+        <div id="type-preview" class="type-stage" style="font-size:22px;font-weight:700;letter-spacing:-.02em">Asaxiy.uz — 20 209 000 so‘m · Yangi avlod tajribasi</div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="type-table">
+          <thead>
+            <tr>
+              <th data-t="Rol|Роль"></th>
+              <th data-t="Namuna|Пример"></th>
+              <th data-t="O‘lcham / Qator|Размер / Интерлиньяж"></th>
+              <th data-t="Vazn|Начертание"></th>
+              <th data-t="Qo‘llanilishi|Применение"></th>
+            </tr>
+          </thead>
+          <tbody id="type-scale-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. LAYOUT, SPACING, RADII & ELEVATION -->
+    <section id="layout" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="04 · O‘lchamlar, Grid va Soyalar|04 · Отступы, сетка и тени"></div>
+          <h2 class="sec-title" data-t="4px/8px Ritm, Radiuslar va Elevation|Ритм 4px/8px, радиусы и тени"></h2>
+          <p class="sec-sub" data-t="Desktop konteyner: max-width 1370px (px-4 / lg:px-6), Sticky header: 72px, Mobil padding: 14px (px-3.5).|Контейнер Desktop: max-width 1370px, Sticky header: 72px, отступы Mobile: 14px."></p>
+        </div>
+      </div>
+      <h3 class="sub-h3" data-t="Oraliq shkalasi (Spacing)|Шкала отступов (Spacing)"></h3>
+      <div class="space-list" id="space-list"></div>
+      <h3 class="sub-h3" data-t="Burchak radiuslari (Border Radius)|Радиусы скругления (Border Radius)"></h3>
+      <div class="rad-grid" id="rad-grid"></div>
+      <h3 class="sub-h3" data-t="Ko‘tarilish soyalari (Elevation Tokens)|Тени и уровни возвышения (Elevation)"></h3>
+      <div class="elev-grid">
+        <div class="elev-card">
+          <div class="elev-sample s1" onclick="copyText('0 1px 2px rgba(15,23,42,0.04), 0 6px 20px -12px rgba(15,23,42,0.08)')">
+            <b>.surface-card</b>
+            <span class="mono" style="margin-top:4px" data-t="Statik bloklar (nusxa olish)|Статичные блоки (копировать)"></span>
+          </div>
+        </div>
+        <div class="elev-card">
+          <div class="elev-sample s2" onclick="copyText('0 4px 10px rgba(15,23,42,0.06), 0 14px 28px -14px rgba(15,23,42,0.14)')">
+            <b>.surface-card-interactive</b>
+            <span class="mono" style="margin-top:4px" data-t="Hoverda ko‘tariladi (ustiga olib boring)|Поднимается при hover"></span>
+          </div>
+        </div>
+        <div class="elev-card">
+          <div class="elev-sample s3" onclick="copyText('0 12px 30px -10px rgba(15,23,42,0.18), 0 2px 6px rgba(15,23,42,0.05)')">
+            <b>Popover / Dropdown</b>
+            <span class="mono" style="margin-top:4px" data-t="Til, saralash va profil menyulari|Меню языка, сортировки, профиля"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOGOS & PAYMENTS -->
+    <section id="logos" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="05 · Brend va Rasmiy Belgilar|05 · Бренд и официальные знаки"></div>
+          <h2 class="sec-title" data-t="Logotiplar, Ekotizim va To‘lov Tizimlari|Логотипы, экосистема и платёжные системы"></h2>
+          <p class="sec-sub" data-t="Asaxiy logosi Desktop’da 38px, Mobil’da 26px balandlikda ishlatiladi. Rasmiy logotiplar vektor chizmasini o‘zgartirmang.|Высота логотипа Asaxiy: 38px на Desktop, 26px на Mobile. Не искажайте официальные логотипы."></p>
+        </div>
+      </div>
+      <div class="logo-grid">
+        <div class="logo-tile">
+          <img src="../images/asaxiy-logo.svg" alt="Asaxiy Logo">
+          <span class="mono">images/asaxiy-logo.svg · 38px / 26px</span>
+        </div>
+        <div class="logo-tile">
+          <div style="display:flex;align-items:center;gap:10px">
+            <img src="../assets/plus/plus.svg" alt="Asaxiy Plus" style="height:34px">
+            <span style="font-size:17px;font-weight:800;color:#5B21B6">Asaxiy Plus</span>
+          </div>
+          <span class="mono">assets/plus/plus.svg</span>
+        </div>
+        <div class="logo-tile">
+          <div style="display:flex;align-items:center;gap:10px">
+            <img src="../assets/plus/medallion.svg" alt="Asaxiy Invest" style="height:34px">
+            <span style="font-size:16px;font-weight:800;color:#007C7C">Invest · Havaskor</span>
+          </div>
+          <span class="mono">assets/plus/medallion.svg</span>
+        </div>
+      </div>
+      <h3 class="sub-h3" data-t="To‘lov tizimlari logotiplari|Логотипы платёжных систем"></h3>
+      <div class="pay-grid">
+        <div class="pay-chip"><img src="../assets/payments/uzcard-humo.svg" alt="Uzcard Humo"></div>
+        <div class="pay-chip"><img src="../assets/payments/master-visa.svg" alt="Visa Mastercard"></div>
+        <div class="pay-chip"><img src="../assets/payments/payme.svg" alt="Payme"></div>
+        <div class="pay-chip"><img src="../assets/payments/xazna.png" alt="Xazna"></div>
+        <div class="pay-chip"><img src="../assets/payments/uzum-bank.svg" alt="Uzum Bank"></div>
+        <div class="pay-chip"><img src="../assets/payments/click.png" alt="Click"></div>
+        <div class="pay-chip"><img src="../assets/payments/paynet.svg" alt="Paynet"></div>
+      </div>
+    </section>
+
+    <!-- 6. ICONS -->
+    <section id="icons" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="06 · Asaxiy UI Icons|06 · Иконки Asaxiy UI"></div>
+          <h2 class="sec-title" data-t="Yagona Vektor Ikonka Tizimi|Единая векторная система иконок"></h2>
+          <p class="sec-sub" id="ico-summary"></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a href="Asaxiy-UI-Icons.html" class="ds-nav-link primary"><span data-t="To‘liq katalogni ochish|Открыть полный каталог"></span></a>
+          <a href="../assets/icons/Asaxiy-UI-Icons.zip" download class="ds-nav-link"><span data-t="ZIP yuklash|Скачать ZIP"></span></a>
+        </div>
+      </div>
+      <h3 class="sub-h3" data-t="Konturli (Outline · 24×24 · 1.8px)|Контурные (Outline · 24×24 · 1.8px)"></h3>
+      <div class="ico-strip" id="ico-outline-demo"></div>
+      <h3 class="sub-h3" data-t="To‘ldirilgan (Solid · Faol holat)|Сплошные (Solid · Активное состояние)"></h3>
+      <div class="ico-strip" id="ico-solid-demo"></div>
+      <h3 class="sub-h3" data-t="Shishali (Glass · 64×64 · Duotone)|Стеклянные (Glass · 64×64 · Duotone)"></h3>
+      <div class="ico-strip" id="ico-glass-demo"></div>
+    </section>
+
+    <!-- 7. CONTROLS -->
+    <section id="controls" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="07 · Interaktiv Boshqaruv|07 · Интерактивные контролы"></div>
+          <h2 class="sec-title" data-t="Tugmalar, Chiplar, Stepper va Dropdownlar|Кнопки, чипы, степпер и выпадающие меню"></h2>
+          <p class="sec-sub" data-t="Barcha tugmalar haqiqiy interaktiv holatda — bosib sinab ko‘rishingiz mumkin.|Все контролы полностью интерактивны — нажимайте, чтобы проверить состояния."></p>
+        </div>
+      </div>
+
+      <h3 class="sub-h3" data-t="Asosiy va ikkilamchi tugmalar (42px / 38px)|Основные и вторичные кнопки"></h3>
+      <div class="ctrl-row">
+        <button type="button" class="btn-demo btn-prim" onclick="toast(t('Asosiy ko‘k tugma (#006BFF)','Основная синяя кнопка (#006BFF)'))"><span data-ico="basket"></span><span data-t="Savatchaga qo‘shish|В корзину"></span></button>
+        <button type="button" class="btn-demo btn-sec" onclick="toast(t('Ikkilamchi tonal tugma (#EAF3FF)','Вторичная тональная кнопка (#EAF3FF)'))"><span data-t="Hoziroq xarid qilish|Купить сейчас"></span></button>
+        <button type="button" class="btn-demo btn-inst" onclick="toast(t('Muddatli to‘lov tugmasi (#F26500)','Кнопка рассрочки (#F26500)'))"><span data-t="Bo‘lib to‘lash|В рассрочку"></span></button>
+        <button type="button" class="btn-demo btn-deal" onclick="toast(t('Kun mahsuloti aksenti (#E0005E)','Акцент товара дня (#E0005E)'))"><span data-t="Kun mahsuloti|Товар дня"></span></button>
+        <button type="button" class="btn-demo btn-danger" onclick="toast(t('Xavfsiz chiqish (#FFF0F6 / #E0005E)','Безопасный выход (#FFF0F6 / #E0005E)'))"><span data-ico="logOut"></span><span data-t="Chiqish|Выйти"></span></button>
+        <button type="button" class="btn-demo btn-ghost" onclick="toast(t('Oq konturli tugma (WCAG 1.4.11)','Белая кнопка с рамкой (WCAG 1.4.11)'))"><span data-ico="share"></span><span data-t="Ulashish|Поделиться"></span></button>
+      </div>
+
+      <h3 class="sub-h3" data-t="Variant chiplari va Savat Stepperi|Чипы вариантов и степпер корзины"></h3>
+      <div class="ctrl-row">
+        <button type="button" class="chip-var is-on" onclick="pickChip(this)">256 GB</button>
+        <button type="button" class="chip-var" onclick="pickChip(this)">512 GB</button>
+        <button type="button" class="chip-var" onclick="pickChip(this)">1 TB</button>
+        <div class="stepper" role="group" aria-label="Miqdor">
+          <button type="button" onclick="stepDemo(-1)" aria-label="Kamaytirish"><span data-ico="minus"></span></button>
+          <b id="step-val">1 ta</b>
+          <button type="button" onclick="stepDemo(1)" aria-label="Ko‘paytirish"><span data-ico="plus"></span></button>
+        </div>
+      </div>
+
+      <h3 class="sub-h3" data-t="Bayroqsiz Globusli Til va Maxsus Saralash Dropdownlari|Меню языка (без флагов) и кастомная сортировка"></h3>
+      <div class="ctrl-row">
+        <div class="demo-dd-wrap" id="demo-dd-lang">
+          <button type="button" class="demo-dd-btn" onclick="toggleDemoDd('demo-dd-lang')">
+            <span data-ico="globe" style="color:#006BFF"></span>
+            <span id="demo-dd-lang-lbl" translate="no">O‘zbekcha</span>
+            <span data-ico="chevronDown" style="color:#64748B"></span>
+          </button>
+          <div class="demo-dd-menu" role="menu">
+            <button type="button" class="demo-dd-opt is-active" onclick="pickDemoDd('demo-dd-lang','O‘zbekcha',this)" translate="no"><span>O‘zbekcha</span><span data-ico="check"></span></button>
+            <button type="button" class="demo-dd-opt" onclick="pickDemoDd('demo-dd-lang','Русский',this)" translate="no"><span>Русский</span></button>
+          </div>
+        </div>
+
+        <div class="demo-dd-wrap" id="demo-dd-sort">
+          <button type="button" class="demo-dd-btn" onclick="toggleDemoDd('demo-dd-sort')">
+            <span data-ico="list" style="color:#64748B"></span>
+            <span id="demo-dd-sort-lbl" data-t="Saralash: Ommabop|Сортировка: Популярные"></span>
+            <span data-ico="chevronDown" style="color:#64748B"></span>
+          </button>
+          <div class="demo-dd-menu" role="menu">
+            <button type="button" class="demo-dd-opt is-active" onclick="pickDemoDd('demo-dd-sort',this.textContent,this)"><span data-t="Saralash: Ommabop|Сортировка: Популярные"></span><span data-ico="check"></span></button>
+            <button type="button" class="demo-dd-opt" onclick="pickDemoDd('demo-dd-sort',this.textContent,this)"><span data-t="Avval arzonroq|Сначала дешевле"></span></button>
+            <button type="button" class="demo-dd-opt" onclick="pickDemoDd('demo-dd-sort',this.textContent,this)"><span data-t="Katta chegirma|Большая скидка"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. UI BLOCKS -->
+    <section id="blocks" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="08 · Komponent Bloklar|08 · Готовые UI-блоки"></div>
+          <h2 class="sec-title" data-t="Asosiy Sahifa va Mobil Komponentlari|Ключевые блоки Web и Mobile"></h2>
+          <p class="sec-sub" data-t="Konseptda ishlatilgan tayyor bloklarning jonli namunalari.|Живые примеры ключевых компонентов, используемых в концепте."></p>
+        </div>
+      </div>
+      <div class="blocks-grid">
+        <div class="block-stage">
+          <div class="block-cap" data-t="Tovar kartochkasi (Mobile 2-col)|Карточка товара (Mobile 2-col)"></div>
+          <article class="mini-pcard">
+            <div class="mini-pcard-img">
+              <span class="mini-badge">−24%</span>
+              <img src="../images/iphone-burgundy-0.webp" alt="iPhone 18 Pro">
+            </div>
+            <div style="font-size:15px;font-weight:800;font-variant-numeric:tabular-nums">20 209 000 so‘m</div>
+            <span class="mini-inst">2 324 000 so‘m × 12 oy</span>
+            <div style="font-size:12.5px;color:#152239;margin:6px 0 8px;line-height:1.3">Apple iPhone 18 Pro 256 GB Burgundy</div>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn-demo btn-prim" style="flex:1;height:36px;font-size:12.5px;border-radius:10px" onclick="toast(t('Sotib olish bosildi','Нажата кнопка Купить'))"><span data-t="Sotib olish|Купить"></span></button>
+              <button type="button" class="btn-demo btn-sec" style="width:36px;height:36px;padding:0;border-radius:10px" aria-label="Savatcha" onclick="toast(t('Savatchaga qo‘shildi','Добавлено в корзину'))"><span data-ico="basket"></span></button>
+            </div>
+          </article>
+        </div>
+
+        <div class="block-stage">
+          <div class="block-cap" data-t="Yetkazib berish va Plus bloklari (Borderless)|Доставка и Asaxiy Plus (Borderless)"></div>
+          <div style="background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:10px">
+            <div class="deliv-demo">
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0F172A"><span data-ico="truck" style="color:#006BFF"></span><span data-t="Yetkazib berish vaqti|Срок доставки"></span></div>
+              <div class="deliv-split">
+                <div><div style="font-size:11px;color:#64748B" data-t="Toshkent|Ташкент"></div><b style="font-size:12.5px" data-t="24 soat ichida|За 24 часа"></b></div>
+                <div><div style="font-size:11px;color:#64748B" data-t="Viloyatlar|Области"></div><b style="font-size:12.5px" data-t="3–5 kun ichida|3–5 дней"></b></div>
+              </div>
+              <div class="deliv-ret"><span data-t="10 kun ichida qaytarish|Возврат в течение 10 дней"></span><span data-ico="chevronRight"></span></div>
+            </div>
+            <div style="background:#F4F1FF;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:#5B21B6">
+              <span data-t="Plus bilan +404 180 so‘m keshbek|С Plus кешбэк +404 180 сум"></span>
+              <span data-ico="chevronRight"></span>
+            </div>
+            <div style="background:#EDF8F6;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:#007C7C">
+              <span data-t="Asaxiy Invest · Havaskor chegirmasi|Asaxiy Invest · Скидка Любителя"></span>
+              <span data-ico="chevronRight"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="block-stage">
+          <div class="block-cap" data-t="Doimiy Mobil Navigatsiya (5 tab)|Постоянная мобильная навигация (5 вкладок)"></div>
+          <div class="mob-nav-demo" role="tablist">
+            <button type="button" class="mob-nav-it is-on" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="home"></span></span><span data-t="Asosiy|Главная"></span></button>
+            <button type="button" class="mob-nav-it" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="grid"></span></span><span data-t="Katalog|Каталог"></span></button>
+            <button type="button" class="mob-nav-it" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="basket"></span></span><span data-t="Savatcha|Корзина"></span></button>
+            <button type="button" class="mob-nav-it" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="heart"></span></span><span data-t="Sevimlilar|Избранное"></span></button>
+            <button type="button" class="mob-nav-it" onclick="pickNav(this)"><span class="mob-nav-pill"><span data-ico="user"></span></span><span data-t="Profil|Профиль"></span></button>
+          </div>
+          <div style="background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:var(--shadow-card)">
+            <div style="width:40px;height:40px;border-radius:12px;background:#F3F6FA;color:#64748B;display:inline-flex;align-items:center;justify-content:center;margin-bottom:6px"><span data-ico="basket"></span></div>
+            <div style="font-size:13.5px;font-weight:800" data-t="Ixcham bo‘sh holat kartasi|Компактная карточка пустого состояния"></div>
+            <div style="font-size:11.5px;color:#64748B;margin-top:2px" data-t="Ostidan unikal tavsiya kartochkalari chiqadi|Ниже выводятся уникальные рекомендации"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. WCAG & QUALITY -->
+    <section id="a11y" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="09 · Kirishimlik va Sifat|09 · Доступность и качество"></div>
+          <h2 class="sec-title" data-t="WCAG 2.2 AA va Core Web Vitals Qoidalari|Стандарты WCAG 2.2 AA и Core Web Vitals"></h2>
+        </div>
+      </div>
+      <div class="do-grid">
+        <div class="do-card">
+          <h3 class="sub-h3" style="margin-top:0" data-t="WCAG 2.2 AA majburiy mezonlar|Обязательные критерии WCAG 2.2 AA"></h3>
+          <ul style="margin:8px 0 0;padding-left:18px;color:#334155;font-size:13px;line-height:1.7">
+            <li data-t="Matn kontrasti: normal matn ≥ 4.5:1, yirik matn va chegaralar ≥ 3:1.|Контраст текста: обычный ≥ 4.5:1, крупный и границы ≥ 3:1."></li>
+            <li data-t="Tegish maydoni: mobil tugmalar ≥ 40–48px, yonma-yon tugmalar to‘qnashmaydi.|Зона касания: мобильные кнопки ≥ 40–48px без перекрытий."></li>
+            <li data-t="Klaviatura va fokus: har bir amal Tab/Enter/Escape bilan ishlaydi, focus-visible aniq.|Клавиатура и фокус: полная поддержка Tab/Enter/Escape и focus-visible."></li>
+            <li data-t="High Contrast va Reduced Motion: forced-colors va prefers-reduced-motion qo‘llab-quvvatlanadi.|Поддержка forced-colors и prefers-reduced-motion."></li>
+          </ul>
+        </div>
+        <div class="do-card">
+          <h3 class="sub-h3" style="margin-top:0" data-t="Ikki tillilik va Samaradorlik|Двуязычность и производительность"></h3>
+          <ul style="margin:8px 0 0;padding-left:18px;color:#334155;font-size:13px;line-height:1.7">
+            <li data-t="100% O‘zbekcha va Русский qo‘llab-quvvatlash; til nomlari (O‘zbekcha / Русский) endonimda qoladi.|100% поддержка O‘zbekcha и Русский; названия языков всегда в эндонимах."></li>
+            <li data-t="LCP < 2.5s, INP < 200ms, CLS < 0.05 — rasmlarda aniq aspect-ratio va loading=lazy.|LCP < 2.5s, INP < 200ms, CLS < 0.05 — явные aspect-ratio и loading=lazy."></li>
+            <li data-t="Toast va overlaylar bo‘sh paytda pointer-events: none bo‘lishi shart.|Toast и оверлеи в скрытом состоянии строго pointer-events: none."></li>
+            <li data-t="Mobil’da bitta ekranda bitta asosiy CTA (Single Primary CTA) tamoyili.|Принцип одного основного CTA на мобильном экране (Single Primary CTA)."></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CSS TOKENS EXPORT -->
+    <section id="tokens" class="surface-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow" data-t="10 · Dasturchilar uchun eksport|10 · Экспорт для разработчиков"></div>
+          <h2 class="sec-title" data-t="Tayyor CSS Tokenlar (:root)|Готовые CSS-токены (:root)"></h2>
+        </div>
+        <button type="button" class="ds-nav-link primary" onclick="copyTokens()">
+          <span data-ico="copy"></span>
+          <span data-t="Barcha tokenlarni nusxalash|Скопировать все токены"></span>
+        </button>
+      </div>
+      <pre class="code-box" id="css-tokens-code">:root {
+  /* Brand & Accents */
+  --asaxiy-blue: #006BFF;
+  --asaxiy-blue-hover: #0052CC;
+  --asaxiy-navy: #13306A;
+  --asaxiy-orange: #F8703F;
+  --asaxiy-installment: #F26500;
+  --asaxiy-magenta: #E0005E;
+  --asaxiy-deal: #FF006B;
+  --asaxiy-teal: #007C7C;
+  --asaxiy-plus: #7C3AED;
+
+  /* Canvas, Surfaces & Text */
+  --asaxiy-canvas: #F1F4F9;
+  --asaxiy-surface: #FFFFFF;
+  --asaxiy-ink: #0F172A;
+  --asaxiy-ink-secondary: #475569;
+  --asaxiy-muted: #64748B;
+  --asaxiy-divider: #E2E8F0;
+
+  /* Borderless Tonal Surfaces (border: 0) */
+  --tonal-neutral: #F3F6FA;   /* hover: #EAF0F8 */
+  --tonal-blue: #EAF3FF;      /* hover: #DCEBFF */
+  --tonal-plus: #F4F1FF;      /* hover: #ECE6FF */
+  --tonal-teal: #EDF8F6;      /* hover: #E1F4F0 */
+  --tonal-orange: #FFF1E6;    /* hover: #FFE3CC */
+  --tonal-pink: #FFF0F6;      /* hover: #FFE2EE */
+
+  /* Typography & Elevation */
+  --font-sans: "Asaxiy Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 6px 20px -12px rgba(15,23,42,.08);
+  --shadow-card-hover: 0 4px 10px rgba(15,23,42,.06), 0 14px 28px -14px rgba(15,23,42,.14);
+  --shadow-popover: 0 12px 30px -10px rgba(15,23,42,.18), 0 2px 6px rgba(15,23,42,.05);
+}</pre>
+    </section>
+  </main>
+</div>
+
+<div id="ds-toast" role="status" aria-live="polite"></div>
+
+<script>
+const AI = window.AsaxiyIcons || {};
+let dsLang = 0;
+let stepCount = 1;
+const t = (uz, ru) => dsLang ? ru : uz;
+
+const BRAND_SWATCHES = [
+  { name: ['Asaxiy Blue', 'Asaxiy Blue'], hex: '#006BFF', note: 'Primary CTA', dark: true },
+  { name: ['Blue Hover', 'Blue Hover'], hex: '#0052CC', note: 'Hover / Active', dark: true },
+  { name: ['Asaxiy Navy', 'Asaxiy Navy'], hex: '#13306A', note: 'Logotip', dark: true },
+  { name: ['Brand Orange', 'Brand Orange'], hex: '#F8703F', note: 'Chegirma / Super narx', dark: true },
+  { name: ['Installment Orange', 'Оранжевый рассрочки'], hex: '#F26500', note: 'Bo‘lib to‘lash', dark: true },
+  { name: ['Deal Magenta', 'Малиновый акции'], hex: '#E0005E', note: 'Kun tovari / Sevimli', dark: true },
+  { name: ['Invest Teal', 'Бирюзовый Invest'], hex: '#007C7C', note: 'Asaxiy Invest / Bepul', dark: true },
+  { name: ['Plus Purple', 'Фиолетовый Plus'], hex: '#7C3AED', note: 'Asaxiy Plus', dark: true },
+];
+const TONAL_SWATCHES = [
+  { name: ['Neytral Tonal', 'Нейтральный тонал'], hex: '#F3F6FA', note: 'Hover #EAF0F8', bordered: true },
+  { name: ['Ko‘k Tonal', 'Синий тонал'], hex: '#EAF3FF', note: 'Hover #DCEBFF', bordered: true },
+  { name: ['Plus Tonal', 'Тонал Plus'], hex: '#F4F1FF', note: 'Hover #ECE6FF', bordered: true },
+  { name: ['Invest Tonal', 'Тонал Invest'], hex: '#EDF8F6', note: 'Hover #E1F4F0', bordered: true },
+  { name: ['Nasiya Tonal', 'Тонал рассрочки'], hex: '#FFF1E6', note: 'Hover #FFE3CC', bordered: true },
+  { name: ['Pushti Tonal', 'Розовый тонал'], hex: '#FFF0F6', note: 'Hover #FFE2EE', bordered: true },
+];
+const NEUTRAL_SWATCHES = [
+  { name: ['Asosiy matn', 'Основной текст'], hex: '#0F172A', note: 'AAA 17.4:1', dark: true },
+  { name: ['Ikkilamchi matn', 'Вторичный текст'], hex: '#475569', note: 'AA 7.6:1', dark: true },
+  { name: ['Yordamchi matn', 'Вспомогательный'], hex: '#64748B', note: 'AA 4.8:1', dark: true },
+  { name: ['Ajratuvchi chiziq', 'Разделитель'], hex: '#E2E8F0', note: 'Hairline', bordered: true },
+  { name: ['Sahifa foni', 'Фон страницы'], hex: '#F1F4F9', note: 'Canvas', bordered: true },
+  { name: ['Karta yuzasi', 'Поверхность карты'], hex: '#FFFFFF', note: 'Surface', bordered: true },
+];
+
+const TYPE_SCALE = [
+  { role: ['Hero / Display', 'Hero / Заголовок'], sample: ['Yangi yil sovg‘alari', 'Новогодние подарки'], size: '28–36px / 1.18', w: '800', use: ['Banner va asosiy sarlavha', 'Баннеры и главные заголовки'], st: 'font-size:26px;font-weight:800;letter-spacing:-.03em' },
+  { role: ['Sahifa H1', 'Заголовок H1'], sample: ['Ommabop tovarlar', 'Популярные товары'], size: '21–24px / 1.25', w: '800', use: ['Bo‘lim va sahifa sarlavhasi', 'Заголовки разделов и страниц'], st: 'font-size:21px;font-weight:800;letter-spacing:-.02em' },
+  { role: ['Mahsulot narxi', 'Цена товара'], sample: ['20 209 000 so‘m', '20 209 000 сум'], size: '19px (Mob 15px) / 1.2', w: '800', use: ['tabular-nums, Buy Box & Karta', 'tabular-nums, Buy Box и карточка'], st: 'font-size:19px;font-weight:800;font-variant-numeric:tabular-nums' },
+  { role: ['Katalog / Menyu', 'Каталог / Меню'], sample: ['Telefonlar va gadjetlar', 'Телефоны и гаджеты'], size: '16px / 1.28', w: '400 / 500', use: ['Mega-katalog Ozon standarti', 'Мега-каталог стандарт Ozon'], st: 'font-size:16px;font-weight:500' },
+  { role: ['Asosiy matn', 'Основной текст'], sample: ['Apple iPhone 18 Pro 256 GB Burgundy', 'Apple iPhone 18 Pro 256 GB Burgundy'], size: '14px (Mob 12.5px) / 1.35', w: '400 / 600', use: ['Tovar nomi, ta’rif, tugmalar', 'Название товара, описание, кнопки'], st: 'font-size:14px;font-weight:400' },
+  { role: ['Meta / Chip', 'Мета / Чип'], sample: ['2 324 000 so‘m × 12 oy', '2 324 000 сум × 12 мес.'], size: '11.5–12px / 1.3', w: '600 / 700', use: ['Nasiya, artikul, yetkazish', 'Рассрочка, артикул, доставка'], st: 'font-size:12px;font-weight:700;color:#F8703F' },
+];
+
+const SPACING = [4, 6, 8, 10, 12, 14, 16, 20, 24, 32];
+const RADII = [
+  { r: 6, lbl: ['Nasiya chipi', 'Чип рассрочки'] },
+  { r: 10, lbl: ['Ichki tugma', 'Внутр. кнопка'] },
+  { r: 12, lbl: ['Tugma / Input', 'Кнопка / Поле'] },
+  { r: 16, lbl: ['Ichki karta', 'Внутр. карточка'] },
+  { r: 20, lbl: ['Surface karta', 'Surface-карта'] },
+  { r: 999, lbl: ['Pill / Badge', 'Капсула / Бейдж'] },
+];
+
+function renderSwatches(id, list) {
+  document.getElementById(id).innerHTML = list.map(s => `
+    <button type="button" class="swatch" onclick="copyText('${s.hex}')" title="${t('HEX nusxa olish','Копировать HEX')}">
+      <div class="swatch-chip ${s.bordered ? 'bordered' : ''}" style="background:${s.hex}">
+        <span class="swatch-badge">${s.note}</span>
+      </div>
+      <div class="swatch-body">
+        <div class="swatch-name">${s.name[dsLang]}</div>
+        <div class="swatch-meta"><span>${s.hex}</span><span>${t('Nusxa','Коп.')}</span></div>
+      </div>
+    </button>
+  `).join('');
+}
+
+function renderAll() {
+  document.documentElement.lang = dsLang ? 'ru' : 'uz';
+  document.getElementById('lang-uz').classList.toggle('is-active', !dsLang);
+  document.getElementById('lang-ru').classList.toggle('is-active', Boolean(dsLang));
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const [u, r] = el.dataset.t.split('|');
+    el.textContent = dsLang ? (r || u) : u;
+  });
+  document.querySelectorAll('[data-ico]').forEach(el => {
+    if (AI.ico) el.innerHTML = AI.ico(el.dataset.ico, 'ui-icon');
+  });
+
+  renderSwatches('swatches-brand', BRAND_SWATCHES);
+  renderSwatches('swatches-tonal', TONAL_SWATCHES);
+  renderSwatches('swatches-neutral', NEUTRAL_SWATCHES);
+
+  document.getElementById('type-scale-rows').innerHTML = TYPE_SCALE.map(row => `
+    <tr>
+      <td><b>${row.role[dsLang]}</b></td>
+      <td><span style="${row.st}">${row.sample[dsLang]}</span></td>
+      <td class="mono">${row.size}</td>
+      <td class="mono">${row.w}</td>
+      <td style="font-size:12.5px;color:#64748B">${row.use[dsLang]}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('space-list').innerHTML = SPACING.map(px => `
+    <div class="space-box">
+      <div class="space-bar" style="width:${Math.min(100, px * 3)}px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <b>${px}px</b><span class="mono">${(px/4).toFixed(px%4?1:0)}×</span>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('rad-grid').innerHTML = RADII.map(x => `
+    <div class="rad-card">
+      <div class="rad-demo" style="border-radius:${x.r}px"></div>
+      <div><b>${x.r === 999 ? '999px' : x.r + 'px'}</b><div style="font-size:11.5px;color:#64748B">${x.lbl[dsLang]}</div></div>
+    </div>
+  `).join('');
+
+  if (AI.outline && AI.solid && AI.glass) {
+    const oCnt = Object.keys(AI.outline).length;
+    const sCnt = Object.keys(AI.solid).length;
+    const gCnt = Object.keys(AI.glass).length;
+    document.getElementById('kpi-icons').textContent = String(oCnt + sCnt + gCnt);
+    document.getElementById('ico-summary').textContent = t(
+      `${oCnt} ta konturli, ${sCnt} ta to‘ldirilgan va ${gCnt} ta shishali brend ikonkasi — barchasi bitta vektor manbadan.`,
+      `${oCnt} контурных, ${sCnt} сплошных и ${gCnt} стеклянных брендовых иконок из единого векторного источника.`
+    );
+    const sampleOutline = ['home','grid','basket','heart','compare','user','search','camera','messageSquare','truck','shieldCheck','globe'];
+    const sampleSolid = ['home','grid','basket','heart','compare','user','star','badgePercent'];
+    const sampleGlass = Object.keys(AI.glass).slice(0, 8);
+    document.getElementById('ico-outline-demo').innerHTML = sampleOutline.filter(k => AI.outline[k]).map(k =>
+      `<div class="ico-cell">${AI.svg(k, false)}<span>${(AI.labels?.[k]?.[dsLang]) || k}</span></div>`
+    ).join('');
+    document.getElementById('ico-solid-demo').innerHTML = sampleSolid.filter(k => AI.solid[k]).map(k =>
+      `<div class="ico-cell solid">${AI.svg(k, true)}<span>${(AI.labels?.[k]?.[dsLang]) || k}</span></div>`
+    ).join('');
+    document.getElementById('ico-glass-demo').innerHTML = sampleGlass.map(k =>
+      `<div class="ico-cell glass">${AI.glassSvg(k, 40, 'ds')}<span>${(AI.labels?.[k]?.[dsLang]) || k}</span></div>`
+    ).join('');
+  }
+  document.getElementById('step-val').textContent = `${stepCount} ${t('ta', 'шт.')}`;
+}
+
+function setDsLang(l) { dsLang = l; renderAll(); }
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('ds-toast');
+  el.textContent = msg;
+  el.classList.add('is-show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-show'), 2000);
+}
+
+function copyText(val) {
+  navigator.clipboard?.writeText(val).catch(() => {});
+  toast(`${t('Nusxalandi','Скопировано')}: ${val}`);
+}
+
+function copyTokens() {
+  const txt = document.getElementById('css-tokens-code').textContent;
+  navigator.clipboard?.writeText(txt).catch(() => {});
+  toast(t('Barcha CSS tokenlar nusxalandi!', 'Все CSS-токены скопированы!'));
+}
+
+function pickChip(btn) {
+  btn.parentElement.querySelectorAll('.chip-var').forEach(b => b.classList.remove('is-on'));
+  btn.classList.add('is-on');
+}
+
+function stepDemo(d) {
+  stepCount = Math.max(1, Math.min(99, stepCount + d));
+  document.getElementById('step-val').textContent = `${stepCount} ${t('ta', 'шт.')}`;
+}
+
+function toggleDemoDd(id) {
+  document.querySelectorAll('.demo-dd-wrap').forEach(w => {
+    if (w.id !== id) w.classList.remove('is-open');
+  });
+  document.getElementById(id).classList.toggle('is-open');
+}
+
+function pickDemoDd(id, label, btn) {
+  const wrap = document.getElementById(id);
+  wrap.querySelectorAll('.demo-dd-opt').forEach(o => {
+    o.classList.remove('is-active');
+    const chk = o.querySelector('[data-ico="check"]');
+    if (chk) chk.remove();
+  });
+  btn.classList.add('is-active');
+  const sp = document.createElement('span');
+  sp.dataset.ico = 'check';
+  if (AI.ico) sp.innerHTML = AI.ico('check', 'ui-icon');
+  btn.appendChild(sp);
+  document.getElementById(id + '-lbl').textContent = label.trim();
+  wrap.classList.remove('is-open');
+}
+
+function pickNav(btn) {
+  btn.parentElement.querySelectorAll('.mob-nav-it').forEach(b => b.classList.remove('is-on'));
+  btn.classList.add('is-on');
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.demo-dd-wrap')) {
+    document.querySelectorAll('.demo-dd-wrap.is-open').forEach(w => w.classList.remove('is-open'));
+  }
+});
+
+// Typography live playground
+const typeInput = document.getElementById('type-sample');
+const typePrev = document.getElementById('type-preview');
+const typeSz = document.getElementById('type-sz');
+typeInput.addEventListener('input', () => { typePrev.textContent = typeInput.value || 'Asaxiy Sans'; });
+typeSz.addEventListener('input', () => {
+  typePrev.style.fontSize = typeSz.value + 'px';
+  document.getElementById('type-sz-lbl').textContent = typeSz.value + 'px';
+});
+document.querySelectorAll('#type-weights button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#type-weights button').forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    typePrev.style.fontWeight = b.dataset.w;
+  });
+});
+
+// Active TOC highlight on scroll
+const tocLinks = [...document.querySelectorAll('.ds-toc a[href^="#"]')];
+const secs = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id));
+  });
+}, { rootMargin: '-20% 0px -65% 0px' });
+secs.forEach(s => io.observe(s));
+
+renderAll();
+</script>
+</body>
+</html>

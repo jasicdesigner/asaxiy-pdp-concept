@@ -1696,6 +1696,39 @@
     .mobile-viewport-shell .empty-feed-sec {margin-top:14px}
     .mobile-viewport-shell .empty-feed-title {font-size:16.5px;margin-bottom:10px}
     .mobile-viewport-shell .empty-feed-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    /* Sevimlilar (Wishlist) — Mobil va Desktop dizayn tizimi */
+    .wish-mob-cta {
+      width:100%;height:38px;border-radius:10px;border:0;
+      background:#006BFF;color:#fff;font-size:12.5px;font-weight:700;
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+      transition:background-color .15s ease,transform .12s ease;
+    }
+    .wish-mob-cta:hover {background:#0052CC}
+    .wish-mob-cta:active {transform:scale(.98)}
+    .wish-mob-cta.is-in-cart {background:#EAF3FF;color:#006BFF}
+    .wish-mob-cta.is-in-cart:hover {background:#DCEBFF}
+    .wish-mob-cta.is-oos {background:#F3F6FA;color:#334155}
+    .wish-mob-cta.is-alert {background:#EDF8F6;color:#007C7C}
+    .wish-sort-wrap {position:relative;display:flex;align-items:center}
+    .wish-sort-select {
+      width:100%;height:40px;padding:0 34px 0 34px;border-radius:12px;
+      background:#fff;border:1px solid #E4E8EF;color:#0F172A;
+      font-size:13px;font-weight:600;line-height:1.2;
+      appearance:none;-webkit-appearance:none;cursor:pointer;
+      transition:border-color .15s ease,box-shadow .15s ease;
+    }
+    .wish-sort-select:focus {outline:none;border-color:#006BFF;box-shadow:0 0 0 3px rgba(0,107,255,.12)}
+    .wish-sort-ico-l {position:absolute;left:11px;color:#64748B;pointer-events:none;display:inline-flex}
+    .wish-sort-ico-r {position:absolute;right:11px;color:#64748B;pointer-events:none;display:inline-flex}
+    .wish-filter-chip {
+      height:34px;padding:0 12px;border-radius:10px;border:0;
+      background:#fff;color:#475569;font-size:12px;font-weight:700;
+      white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;
+      box-shadow:0 1px 2px rgba(15,23,42,.05);transition:background-color .15s ease,color .15s ease;
+    }
+    .wish-filter-chip.is-active {background:#006BFF;color:#fff;box-shadow:0 4px 10px -4px rgba(0,107,255,.45)}
+    .wish-filter-chip.is-sale {background:#FFF1E6;color:#C2410C;box-shadow:none}
+    .wish-filter-chip.is-sale.is-active {background:#F26500;color:#fff}
 
     /* Apple HIG + Ozon iOS: gorizontal skroll o‘ng chetida silliq parda (keskin kesilishni yo‘qotadi) */
     .mob-scroll-fade {
@@ -2212,7 +2245,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.135</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.136</span>
       </div>
 
       <div class="demo-controls">
@@ -8646,12 +8679,12 @@
                   </button>
                 </div>
                 ${prod.outOfStock ? `
-                  <button onclick="toggleRestockAlert('${k}')" class="w-full h-[38px] rounded-[10px] ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'tn-neutral text-[#334155]'} font-bold text-[12.5px] inline-flex items-center justify-center gap-1.5">
+                  <button type="button" onclick="toggleRestockAlert('${k}')" class="wish-mob-cta ${state.restockAlerts.has(k) ? 'is-alert' : 'is-oos'}">
                     ${ico(state.restockAlerts.has(k) ? 'check' : 'bell', 'w-3.5 h-3.5')}
                     <span>${state.restockAlerts.has(k) ? pl('Yoqildi', 'Включено') : pl('Xabar olish', 'Сообщить')}</span>
                   </button>
                 ` : `
-                  <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="w-full h-[38px] rounded-[10px] bg-[#006BFF] text-white font-bold text-[12.5px] inline-flex items-center justify-center gap-1.5">
+                  <button type="button" onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="wish-mob-cta ${cartItem ? 'is-in-cart' : ''}">
                     ${ico('basket', 'w-3.5 h-3.5')}
                     <span>${cartItem ? pl(`Savatda (${cartItem.qty})`, `В корзине (${cartItem.qty})`) : pl('Savatchaga', 'В корзину')}</span>
                   </button>
@@ -8799,14 +8832,14 @@
             ${renderEmptyRecoFeed('wishlist')}
           ` : `
             <!-- Yuqori qiymat va Asaxiy Invest xulosasi + Ommaviy harakat -->
-            <div class="surface-card rounded-2xl ${isMobile ? 'p-3.5 mb-3 space-y-3' : 'p-4 sm:px-6 sm:py-5 mb-4 flex items-center justify-between flex-wrap gap-4'}">
-              <div class="${isMobile ? 'grid grid-cols-2 gap-3' : 'flex items-center flex-wrap gap-x-6 gap-y-2.5'}">
-                <div class="${isMobile ? 'col-span-2' : ''}">
+            <div class="surface-card rounded-2xl ${isMobile ? 'p-3.5 mb-3 space-y-2.5' : 'p-4 sm:px-6 sm:py-5 mb-4 flex items-center justify-between flex-wrap gap-4'}">
+              <div class="${isMobile ? 'flex items-end justify-between gap-2 flex-wrap' : 'flex items-center flex-wrap gap-x-6 gap-y-2.5'}">
+                <div>
                   <div class="text-[11px] font-medium text-[#64748B]">Saqlanganlar umumiy qiymati</div>
                   <div class="mt-0.5 ${isMobile ? 'text-lg' : 'text-xl'} font-extrabold text-[#0F172A]">${formatPrice(totalPrice)}</div>
                 </div>
                 ${totalSavings > 0 ? `
-                  <div class="${isMobile ? '' : 'pl-0 sm:pl-6 sm:border-l sm:border-[#EEF2F6]'}">
+                  <div class="${isMobile ? 'text-right' : 'pl-0 sm:pl-6 sm:border-l sm:border-[#EEF2F6]'}">
                     <div class="text-[11px] font-medium text-[#64748B]">Faol chegirmalar</div>
                     <div class="mt-0.5 text-sm font-extrabold text-[#C2410C]">−${formatPrice(totalSavings)}</div>
                   </div>
@@ -8822,7 +8855,7 @@
                 ` : ''}
               </div>
 
-              <button onclick="addAllWishlistToCart()" class="${isMobile ? 'w-full' : ''} h-11 px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 transition-colors shadow-sm">
+              <button onclick="addAllWishlistToCart()" class="${isMobile ? 'w-full h-10' : 'h-11'} px-5 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 transition-colors shadow-sm">
                 ${ico('basket', 'w-4 h-4')}
                 <span>Barchasini savatchaga qo‘shish (${filtered.length})</span>
               </button>
@@ -8830,34 +8863,38 @@
 
             <!-- Filtr, saralash va ko‘rinish paneli -->
             <div class="flex items-center justify-between flex-wrap gap-2.5 ${isMobile ? 'mb-3' : 'mb-4'}">
-              <div class="flex items-center gap-1.5 ${isMobile ? 'w-full overflow-x-auto no-scrollbar mob-scroll-fade' : 'flex-wrap'}">
-                <button onclick="setWishlistFilter('all')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${state.wishlistFilter === 'all' ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1]'}">
+              <div class="flex items-center gap-1.5 ${isMobile ? 'w-full overflow-x-auto no-scrollbar mob-scroll-fade py-0.5' : 'flex-wrap'}">
+                <button type="button" onclick="setWishlistFilter('all')" class="wish-filter-chip ${state.wishlistFilter === 'all' ? 'is-active' : ''}">
                   Barchasi (${wishedAll.length})
                 </button>
                 ${elecCount > 0 ? `
-                  <button onclick="setWishlistFilter('electronics')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${state.wishlistFilter === 'electronics' ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1]'}">
+                  <button type="button" onclick="setWishlistFilter('electronics')" class="wish-filter-chip ${state.wishlistFilter === 'electronics' ? 'is-active' : ''}">
                     Elektronika (${elecCount})
                   </button>
                 ` : ''}
                 ${bookCount > 0 ? `
-                  <button onclick="setWishlistFilter('book')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${state.wishlistFilter === 'book' ? 'bg-[#0F172A] text-white' : 'bg-white border border-[#E4E8EF] text-[#475569] hover:border-[#CBD5E1]'}">
+                  <button type="button" onclick="setWishlistFilter('book')" class="wish-filter-chip ${state.wishlistFilter === 'book' ? 'is-active' : ''}">
                     Kitoblar (${bookCount})
                   </button>
                 ` : ''}
                 ${discCount > 0 ? `
-                  <button onclick="setWishlistFilter('discount')" class="h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-all ${state.wishlistFilter === 'discount' ? 'bg-[#F26500] text-white' : 'tn-orange tn-orange-hover text-[#C2410C]'}">
+                  <button type="button" onclick="setWishlistFilter('discount')" class="wish-filter-chip is-sale ${state.wishlistFilter === 'discount' ? 'is-active' : ''}">
                     <span>Chegirmadagilar (${discCount})</span>
                   </button>
                 ` : ''}
               </div>
 
               <div class="${isMobile ? 'w-full' : ''} flex items-center gap-2">
-                <select onchange="setWishlistSort(this.value)" aria-label="Saralash" class="${isMobile ? 'w-full h-10 text-[13.5px]' : 'h-9 text-xs'} px-3 rounded-xl bg-white border border-[#E4E8EF] font-semibold text-[#0F172A] focus:outline-none focus:border-[#006BFF]">
-                  <option value="default" ${state.wishlistSort === 'default' ? 'selected' : ''}>Saralash: Ommabop</option>
-                  <option value="price_asc" ${state.wishlistSort === 'price_asc' ? 'selected' : ''}>Avval arzonroq</option>
-                  <option value="price_desc" ${state.wishlistSort === 'price_desc' ? 'selected' : ''}>Avval qimmatroq</option>
-                  <option value="discount" ${state.wishlistSort === 'discount' ? 'selected' : ''}>Katta chegirma</option>
-                </select>
+                <div class="wish-sort-wrap ${isMobile ? 'w-full' : ''}">
+                  <span class="wish-sort-ico-l" aria-hidden="true">${ico('list', 'w-4 h-4')}</span>
+                  <select onchange="setWishlistSort(this.value)" aria-label="Saralash" class="wish-sort-select" style="${!isMobile ? 'height:36px;font-size:12.5px;min-width:196px' : ''}">
+                    <option value="default" ${state.wishlistSort === 'default' ? 'selected' : ''}>Saralash: Ommabop</option>
+                    <option value="price_asc" ${state.wishlistSort === 'price_asc' ? 'selected' : ''}>Avval arzonroq</option>
+                    <option value="price_desc" ${state.wishlistSort === 'price_desc' ? 'selected' : ''}>Avval qimmatroq</option>
+                    <option value="discount" ${state.wishlistSort === 'discount' ? 'selected' : ''}>Katta chegirma</option>
+                  </select>
+                  <span class="wish-sort-ico-r" aria-hidden="true">${ico('chevronDown', 'w-4 h-4')}</span>
+                </div>
 
                 ${!isMobile ? `
                   <div class="flex items-center bg-white border border-[#E4E8EF] rounded-xl p-0.5">

@@ -406,10 +406,64 @@
   // 3. 10 TA BO‘LIMLI SHAXSIY KABINET SAHIFASI
   // --------------------------------------------------------------------------
   function renderOverviewTab() {
+    const isMobile = isCompactMobile();
     const isInvestor = state.userMode === 'investor';
     const addr = state.lang === 'ru' ? ACCOUNT_STATE.addressRu : ACCOUNT_STATE.addressUz;
     const cashbackVal = isInvestor ? formatPrice(85980) : hasPlus() ? formatPrice(48500) : pl('0.00 so‘m', '0.00 сум');
     const tierName = isInvestor ? pl('INVESTOR · HAVASKOR', 'ИНВЕСТОР · ЛЮБИТЕЛЬ') : ACCOUNT_STATE.tier;
+
+    if (isMobile) {
+      return `
+        <section class="surface-card rounded-2xl p-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="mp-avatar ${hasPlus() ? 'pl-avatar' : ''}">${esc(ACCOUNT_STATE.firstName.charAt(0).toUpperCase())}</div>
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-[#0F172A] flex items-center gap-1.5 flex-wrap">
+                <span>${esc(ACCOUNT_STATE.fullName)}</span>
+                ${isInvestor ? HAVASKOR_MEDALLION(15) : ''}
+              </div>
+              <div class="text-xs text-[#64748B] mt-0.5">ID: ${esc(ACCOUNT_STATE.userId)} · ${tierName}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-[#F1F5F9]">
+            <div>
+              <div class="acct-meta-lbl">${pl('Telefon', 'Телефон')}</div>
+              <div class="acct-meta-val">${esc(ACCOUNT_STATE.phone)}</div>
+            </div>
+            <div>
+              <div class="acct-meta-lbl">Email</div>
+              <div class="acct-meta-val">${esc(ACCOUNT_STATE.email)}</div>
+            </div>
+            <div>
+              <div class="acct-meta-lbl">${pl('Pasport seriyasi', 'Серия паспорта')}</div>
+              <div class="acct-meta-val">${esc(ACCOUNT_STATE.passport)}</div>
+            </div>
+            <div>
+              <div class="acct-meta-lbl">${pl('Tug‘ilgan kun', 'Дата рождения')}</div>
+              <div class="acct-meta-val">${esc(ACCOUNT_STATE.birthDate)}</div>
+            </div>
+            <div>
+              <div class="acct-meta-lbl">${pl('Jins', 'Пол')}</div>
+              <div class="acct-meta-val">${pl(ACCOUNT_STATE.gender, 'Мужской')}</div>
+            </div>
+            <div>
+              <div class="acct-meta-lbl">${pl('Keshbek', 'Кешбэк')}</div>
+              <div class="acct-meta-val text-[#007C7C]">${cashbackVal}</div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#F1F5F9]">
+            <div class="acct-meta-lbl">${pl('Yetkazib berish manzili', 'Адрес доставки')}</div>
+            <div class="acct-meta-val">${esc(addr)}</div>
+          </div>
+
+          <button type="button" onclick="openAccountModal('edit')" class="w-full h-11 rounded-xl tn-blue tn-blue-hover text-[#006BFF] text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors">
+            ${ico('pen', 'w-4 h-4')}
+            <span>${pl('Ma’lumotlarni tahrirlash', 'Редактировать данные')}</span>
+          </button>
+        </section>`;
+    }
 
     return `
       <div class="acct-head">

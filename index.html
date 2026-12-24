@@ -1613,20 +1613,27 @@
     [data-thumb-nav] button[aria-current=page] .mob-tab-ico {background:#EAF3FF;color:#006BFF}
     [data-thumb-nav] button.wish-active[aria-current=page] {color:#E0005E}
     [data-thumb-nav] button.wish-active[aria-current=page] .mob-tab-ico {background:#FFF0F6;color:#E0005E}
-    .reach-bar,[data-product-dock] {display:flex;align-items:center;gap:10px;bottom:0;left:0;right:0;z-index:35;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:9px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(226,232,240,.9);font-size:14px}
+    .reach-bar,[data-product-dock] {display:flex;align-items:center;gap:10px;bottom:0;left:0;right:0;z-index:35;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:7px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(226,232,240,.9);font-size:14px}
     .reach-bar {flex-wrap:wrap}
     .reach-bar b {font-size:15px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
-    .reach-main {flex:1;background:#006BFF;border-radius:13px;font-weight:700;min-height:44px;color:white;font-size:13.5px;transition:transform .12s ease,background-color .15s ease}
+    .reach-main {flex:1;background:#006BFF;border-radius:12px;font-weight:700;min-height:40px;color:white;font-size:13.5px;transition:transform .12s ease,background-color .15s ease}
     .reach-main:active {transform:scale(.98)}
-    [data-product-dock] {flex-direction:column;align-items:stretch;gap:0;padding:9px 12px calc(8px + env(safe-area-inset-bottom))}
+    [data-product-dock] {flex-direction:column;align-items:stretch;gap:0;padding:7px 12px calc(6px + env(safe-area-inset-bottom))}
     .mob-dock-row {display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
-    .mob-dock-cta {flex:1;min-height:44px;border-radius:13px;padding:0 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:transform .12s ease,background-color .15s ease}
+    .mob-dock-cta {flex:1;min-height:40px;border-radius:12px;padding:0 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:transform .12s ease,background-color .15s ease}
     .mob-dock-cta:active {transform:scale(.98)}
-    .mob-home-bar {margin:7px auto 0;width:124px;height:4.5px;border-radius:999px;background:rgba(15,23,42,.22);flex:none}
+    .mob-home-bar {margin:5px auto 0;width:124px;height:4.5px;border-radius:999px;background:rgba(15,23,42,.22);flex:none}
     .reach-bar:has(nav),[data-product-dock]:has(nav) {padding-bottom:0}
     .reach-bar [data-thumb-nav],[data-product-dock] [data-thumb-nav] {position:static;width:calc(100% + 24px);flex:0 0 calc(100% + 24px);margin-inline:-12px}
-    [data-product-dock] [data-thumb-nav] {margin-top:8px}
-    .mobile-scroll-area:has(~.reach-bar nav),.mobile-scroll-area:has(~[data-product-dock] nav),#viewport-wrapper:has(.reach-bar.fixed nav),#viewport-wrapper:has([data-product-dock].fixed nav) {padding-bottom:calc(156px + env(safe-area-inset-bottom))}
+    [data-product-dock] [data-thumb-nav] {margin-top:6px}
+    .reach-bar [data-thumb-nav] button,[data-product-dock] [data-thumb-nav] button {min-height:44px}
+    .mobile-scroll-area:has(~.reach-bar nav),.mobile-scroll-area:has(~[data-product-dock] nav),#viewport-wrapper:has(.reach-bar.fixed nav),#viewport-wrapper:has([data-product-dock].fixed nav) {padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+    .mob-back-chip {
+      display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px 0 6px;
+      border-radius:999px;border:0;background:#fff;color:#334155;font-size:12px;font-weight:700;
+      box-shadow:0 1px 2px rgba(15,23,42,.06);margin-bottom:8px;transition:color .15s ease,background-color .15s ease;
+    }
+    .mob-back-chip:hover {color:#006BFF;background:#F8FAFC}
 
     /* Apple HIG + Ozon iOS: gorizontal skroll o‘ng chetida silliq parda (keskin kesilishni yo‘qotadi) */
     .mob-scroll-fade {
@@ -2143,7 +2150,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.128</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.129</span>
       </div>
 
       <div class="demo-controls">
@@ -6358,8 +6365,8 @@
             </div>
           </div>
 
-          ${isMobile ? `
-            <!-- Mobil qidiruv qatori (Logo bilan birga tepada saqlanadi) -->
+          ${isMobile ? (['home', 'search', 'product', 'detail'].includes(state.page) ? `
+            <!-- Mobil qidiruv qatori (Faqat vitrina/qidiruv/mahsulot sahifalarida; Profil/Savatcha/Sevimlilar/Taqqoslashda toza ixcham header) -->
             <div class="px-3.5 pb-2 relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
               <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="${isNY ? 'ny-search-form ' : ''}flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
                 ${isNY ? nySearchFrost : ''}
@@ -6371,7 +6378,7 @@
               </form>
               ${searchPanel()}
             </div>
-          ` : `
+          ` : '') : `
             <!-- INTERAKTIV MEGA-MENYU (0ms kechikishsiz, GPU-kompozit, barcha panellar oldindan tayyor) -->
             ${state.catalogOpen ? `
               <div id="mega-catalog-panel" onclick="event.stopPropagation()" class="mega-panel-enter absolute left-0 right-0 top-full z-40 bg-white border-t border-[#E4E8EF] shadow-[0_24px_48px_-16px_rgba(15,23,42,0.16)] min-h-[calc(100vh-122px)] max-h-[calc(100vh-122px)] overflow-y-auto no-scrollbar">
@@ -6397,8 +6404,8 @@
           `}
         </header>
 
-        <!-- 3-QATLAM: GORIZONTAL KATEGORIYA MENYUSI (Skroll qilinganda logo qatori ostiga kirib vaqtincha yashirinadi; Mobil Profil sahifasida toza ko‘rinish uchun yashiriladi) -->
-        ${isMobile ? (state.page === 'account' ? '' : `
+        <!-- 3-QATLAM: GORIZONTAL KATEGORIYA MENYUSI (Mobil’da faqat Bosh sahifada ko‘rinadi; ichki sahifalarda ekran maydoni tejaladi) -->
+        ${isMobile ? (state.page !== 'home' ? '' : `
           <nav aria-label="Asosiy kategoriyalar" class="bg-white px-3.5 py-1.5">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mob-scroll-fade">
               ${HEADER_CATEGORIES.map(c => {
@@ -7614,19 +7621,21 @@
       const cartAsaxiyStd = calcAsaxiyInstallment(totals.finalSum, state.cartMonths, false);
 
       return `
-        <main class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
-          <!-- Breadcrumbs va Mahsulotga qaytish -->
-          <div class="flex items-center justify-between gap-2 ${isMobile ? 'mb-2.5' : 'mb-4'} flex-wrap">
-            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
-              <button onclick="openHomePage()" class="hover:text-[#006BFF]">Bosh sahifa</button>
-              <span class="text-slate-300">/</span>
-              <span class="text-[#0F172A] font-semibold">Savatcha</span>
-            </nav>
-            <button onclick="openProductPage()" class="inline-flex items-center gap-1 text-xs font-bold text-[#006BFF] hover:underline">
-              ${ico('arrowLeft', 'w-3.5 h-3.5')}
-              <span>${isMobile ? pl('Mahsulotga', 'К товару') : 'Mahsulot sahifasiga qaytish'}</span>
-            </button>
-          </div>
+        <main class="${isMobile ? 'px-3.5 py-2.5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
+          ${!isMobile ? `
+            <!-- Breadcrumbs va Mahsulotga qaytish (Desktop) -->
+            <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
+                <button onclick="openHomePage()" class="hover:text-[#006BFF]">Bosh sahifa</button>
+                <span class="text-slate-300">/</span>
+                <span class="text-[#0F172A] font-semibold">Savatcha</span>
+              </nav>
+              <button onclick="openProductPage()" class="inline-flex items-center gap-1 text-xs font-bold text-[#006BFF] hover:underline">
+                ${ico('arrowLeft', 'w-3.5 h-3.5')}
+                <span>Mahsulot sahifasiga qaytish</span>
+              </button>
+            </div>
+          ` : ''}
 
           <div class="flex items-center gap-2 ${isMobile ? 'mb-3' : 'mb-4'}">
             <h1 class="${isMobile ? 'text-[19px]' : 'text-2xl'} font-extrabold text-[#0F172A] tracking-[-0.02em]">Savatcha</h1>
@@ -8047,19 +8056,21 @@
       };
 
       return `
-        <main class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
-          <!-- Breadcrumbs va qaytish -->
-          <div class="flex items-center justify-between gap-2 ${isMobile ? 'mb-2.5' : 'mb-4'} flex-wrap">
-            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
-              <button onclick="openHomePage()" class="hover:text-[#006BFF]">Bosh sahifa</button>
-              <span class="text-slate-300">/</span>
-              <span class="text-[#0F172A] font-semibold">Taqqoslash</span>
-            </nav>
-            <button onclick="openProductPage()" class="inline-flex items-center gap-1 text-xs font-bold text-[#006BFF] hover:underline">
-              ${ico('arrowLeft', 'w-3.5 h-3.5')}
-              <span>${isMobile ? pl('Mahsulotga', 'К товару') : 'Mahsulot sahifasiga qaytish'}</span>
-            </button>
-          </div>
+        <main class="${isMobile ? 'px-3.5 py-2.5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
+          ${!isMobile ? `
+            <!-- Breadcrumbs va qaytish (Desktop) -->
+            <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
+                <button onclick="openHomePage()" class="hover:text-[#006BFF]">Bosh sahifa</button>
+                <span class="text-slate-300">/</span>
+                <span class="text-[#0F172A] font-semibold">Taqqoslash</span>
+              </nav>
+              <button onclick="openProductPage()" class="inline-flex items-center gap-1 text-xs font-bold text-[#006BFF] hover:underline">
+                ${ico('arrowLeft', 'w-3.5 h-3.5')}
+                <span>Mahsulot sahifasiga qaytish</span>
+              </button>
+            </div>
+          ` : ''}
 
           <!-- Sahifa sarlavhasi -->
           ${isMobile ? `
@@ -8661,19 +8672,21 @@
       };
 
       return `
-        <main class="${isMobile ? 'px-3.5 py-2.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
-          <!-- Breadcrumbs va qaytish -->
-          <div class="flex items-center justify-between gap-2 ${isMobile ? 'mb-2.5' : 'mb-4'} flex-wrap">
-            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
-              <button onclick="openHomePage()" class="hover:text-[#006BFF]">Bosh sahifa</button>
-              <span class="text-slate-300">/</span>
-              <span class="text-[#0F172A] font-semibold">Sevimlilar</span>
-            </nav>
-            <button onclick="openProductPage()" class="inline-flex items-center gap-1 text-xs font-bold text-[#006BFF] hover:underline">
-              ${ico('arrowLeft', 'w-3.5 h-3.5')}
-              <span>${isMobile ? pl('Mahsulotga', 'К товару') : 'Mahsulot sahifasiga qaytish'}</span>
-            </button>
-          </div>
+        <main class="${isMobile ? 'px-3.5 py-2.5 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16'}">
+          ${!isMobile ? `
+            <!-- Breadcrumbs va qaytish (Desktop) -->
+            <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
+                <button onclick="openHomePage()" class="hover:text-[#006BFF]">Bosh sahifa</button>
+                <span class="text-slate-300">/</span>
+                <span class="text-[#0F172A] font-semibold">Sevimlilar</span>
+              </nav>
+              <button onclick="openProductPage()" class="inline-flex items-center gap-1 text-xs font-bold text-[#006BFF] hover:underline">
+                ${ico('arrowLeft', 'w-3.5 h-3.5')}
+                <span>Mahsulot sahifasiga qaytish</span>
+              </button>
+            </div>
+          ` : ''}
 
           <!-- Sahifa sarlavhasi -->
           <div class="flex items-center justify-between gap-2 ${isMobile ? 'mb-3' : 'flex-wrap gap-3 mb-5'}">
@@ -9532,6 +9545,7 @@
 
     function renderSiteFooter() {
       const isMobile = isCompactMobile();
+      if (isMobile && state.page !== 'home') return '';
       const pillars = [
         {
           icon: 'store',
@@ -10522,8 +10536,13 @@
       const root = document.getElementById('app-root');
       const stickyBar = document.getElementById('desktop-sticky-bar');
 
-      const breadcrumbsHtml = `
-        <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-[13px] text-[#64748B] ${isMobile ? 'mb-3' : 'mb-4'}">
+      const breadcrumbsHtml = isMobile ? `
+        <button type="button" onclick="handleBreadcrumbClick(${prod.breadcrumbs.length > 2 ? 1 : 0})" class="mob-back-chip">
+          ${ico('chevronLeft', 'w-3.5 h-3.5 text-[#006BFF]')}
+          <span>${prod.breadcrumbs[1] || prod.breadcrumbs[0]}</span>
+        </button>
+      ` : `
+        <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-[13px] text-[#64748B] mb-4">
           ${prod.breadcrumbs.map((b, i) => `
             ${i > 0 ? '<span class="text-slate-300" aria-hidden="true">/</span>' : ''}
             ${i === prod.breadcrumbs.length - 1
@@ -11761,7 +11780,7 @@
       const allowedCats=shelfConf?.cats?['all',...shelfConf.cats]:Object.keys(searchCategories);
       const showCatChips=allowedCats.length>2;
       return `<main class="find-page ${isCompactMobile()?'narrow':''}">
-        <button class="find-home" onclick="openHomePage()">${ico('arrowLeft','inline-arrow')} ${pl('Bosh sahifa','Главная')}</button>
+        ${!isCompactMobile() ? `<button class="find-home" onclick="openHomePage()">${ico('arrowLeft','inline-arrow')} ${pl('Bosh sahifa','Главная')}</button>` : ''}
         <h1>${heading}</h1>
         ${hits[0]?.corrected?`<p>${pl('Aniq moslik yo‘q. Yaqin natijalar ko‘rsatildi.','Точных совпадений нет. Показаны похожие товары.')}</p>`:''}
         ${showCatChips?`<div class="find-cats">${allowedCats.map(id=>{
@@ -13086,6 +13105,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=7"></script>
+  <script src="assets/account.js?v=8"></script>
 </body>
 </html>

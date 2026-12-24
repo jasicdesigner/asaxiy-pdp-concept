@@ -1232,10 +1232,16 @@
     :root {--brand-orange:#F8703F}
     .sale-badge {background:var(--brand-orange);color:white}
     [data-home-card] .sku-discount {display:inline-flex;align-items:center;padding:3px 8px;line-height:1.2;font-size:11px;font-weight:750;border-radius:20px;box-shadow:0 2px 5px #f8703f26}
-    [data-home-card] .sku-tools button {width:34px;height:34px;opacity:1;background:#ffffffed;box-shadow:0 1px 4px #162c4f0b;border:1px solid #e9edf3}
-    [data-home-card] .sku-tools button[aria-pressed=false]:not(:hover) {color:#65758c}
-    [data-home-card] .sku-tools button[aria-pressed=true] {border-color:transparent;background:#edf5ff}
-    [data-home-card] .sku-tools button[aria-pressed=true]:first-child {background:#fff0f6;color:#e0005e}
+    [data-home-card] .sku-tools button {width:34px;height:34px;border-radius:999px;opacity:1;background:transparent;border:0;box-shadow:none;transition:background-color .16s ease,color .16s ease,transform .14s cubic-bezier(.22,1,.36,1),opacity .16s ease}
+    [data-home-card] .sku-tools button .ui-icon {width:20px;height:20px;filter:drop-shadow(0 1px 2px rgba(255,255,255,.92))}
+    [data-home-card] .sku-tools button[aria-pressed=false]:not(:hover) {color:#64748B}
+    [data-home-card] .sku-tools button:active {transform:scale(.86)}
+    @media (hover:hover) {
+      [data-home-card] .sku-tools button:first-child:hover {background:rgba(255,240,246,.92);color:#e0005e}
+      [data-home-card] .sku-tools .sku-compare:hover {background:rgba(234,243,255,.92);color:#006bff}
+    }
+    [data-home-card] .sku-tools button[aria-pressed=true] {background:transparent;color:#006bff}
+    [data-home-card] .sku-tools button[aria-pressed=true]:first-child {background:transparent;color:#e0005e}
     /* Sevimlilar (Wishlist) — Kun mahsuloti aksenti (#E0005E, WCAG AA 4.85:1) bilan uyg‘un palitra */
     .wish-badge {background:#e0005e;color:#fff}
     .wish-pill {background:#fff0f6;color:#c80054}
@@ -1307,7 +1313,7 @@
     .sku-instalment {align-self:flex-start;max-width:100%;border-radius:6px;border:1px solid currentColor;background:#fff;color:var(--brand-orange);font-size:12px;font-weight:650;line-height:16px;padding:2px 7px;margin-top:6px}
     aside[aria-labelledby="home-deal-heading"] .sku-instalment {border-color:#d9521e;color:#c84414}
     @media (hover:hover) and (pointer:fine) {
-      [data-home-card]:not(:hover) .sku-tools .sku-compare:not(:focus-visible) {opacity:0;pointer-events:none}
+      [data-home-card]:not(:hover) .sku-tools .sku-compare:not(:focus-visible):not([aria-pressed=true]) {opacity:0;pointer-events:none}
     }
     .sku-instalment.unavailable {visibility:hidden;min-height:22px}
     [data-home-card] .sku-title {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;width:100%;margin-top:7px;font-size:14px;font-weight:400;line-height:1.32;height:2.64em;color:#152239}
@@ -2244,7 +2250,7 @@
     .profile-actions>.acct-logout-btn:is(:hover,:focus-visible)>.ui-icon {color:#C80054}
     [data-thumb-nav] .ui-icon {width:23px;height:23px}
     [data-thumb-nav] button {min-height:48px}
-    [data-home-card] .sku-tools .ui-icon {width:18px;height:18px}
+    [data-home-card] .sku-tools .ui-icon {width:20px;height:20px}
     [data-home-card] .sku-tools button {position:relative}
     @media(pointer:coarse){
       [data-home-card] .sku-tools {gap:6px}
@@ -2261,7 +2267,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.145</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.146</span>
       </div>
 
       <div class="demo-controls">
@@ -9152,14 +9158,14 @@
           <div class="relative ${isMobile ? 'sku-stage-mob' : 'sku-stage-desk'} bg-white flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage(this, '${item.id}', 0)">
             ${topBadgeHtml ? `<div class="absolute ${isMobile ? 'top-2 left-2' : 'top-2.5 left-2.5'} z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
 
-            <!-- Sevimlilar (Mobil: toza ghost ikonka; Desktop: Sevimlilar + hover Taqqoslash) -->
-            <div class="sku-tools absolute ${isMobile ? 'top-1.5 right-1.5' : 'top-2.5 right-2.5'} z-20 flex flex-col gap-1.5" onclick="event.stopPropagation()">
-              <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="${isMobile ? '' : 'w-8 h-8 rounded-full bg-white border border-[#E6EAF0] shadow-sm'} flex items-center justify-center transition-all ${isWished ? 'wish-active' : 'text-[#64748B] wish-hover'}">
-                ${ico('heart', isMobile ? 'w-5 h-5' : 'w-[17px] h-[17px]', isWished ? 'currentColor' : 'none')}
+            <!-- Sevimlilar va Taqqoslash (Frameless Ghost + Hover Tonal Halo: Ozon/WB/Apple standarti) -->
+            <div class="sku-tools absolute ${isMobile ? 'top-1.5 right-1.5' : 'top-2 right-2'} z-20 flex flex-col gap-1" onclick="event.stopPropagation()">
+              <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="rounded-full flex items-center justify-center ${isWished ? 'wish-active' : 'text-[#64748B] wish-hover'}">
+                ${ico('heart', 'w-5 h-5', isWished ? 'currentColor' : 'none')}
               </button>
               ${!isMobile && !compactItems.has(item.id) ? `
-                <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="sku-compare w-8 h-8 rounded-full bg-white border border-[#E6EAF0] shadow-sm flex items-center justify-center transition-all ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
-                  ${ico('compare', 'w-[16px] h-[16px]')}
+                <button type="button" onclick="toggleCompare('${item.pdpKey}')" aria-label="Taqqoslash" aria-pressed="${isCompared}" title="Taqqoslash" class="sku-compare rounded-full flex items-center justify-center ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
+                  ${ico('compare', 'w-5 h-5', isCompared ? 'currentColor' : 'none')}
                 </button>
               ` : ''}
             </div>

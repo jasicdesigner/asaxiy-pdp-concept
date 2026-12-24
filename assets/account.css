@@ -152,10 +152,11 @@
 .acct-bento { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 16px; margin-top: 16px; align-items: start; }
 .acct-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .acct-mini-card { padding: 18px; border-radius: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 122px; }
-.acct-ico-tile { width: 42px; height: 42px; border-radius: 13px; background: #EAF3FF; color: #006BFF; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-.acct-ico-tile.is-pink { background: #FFF0F6; color: #E0005E; }
-.acct-ico-tile.is-teal { background: #EDF8F6; color: #007C7C; }
-.acct-ico-tile.is-plus { background: #F4F1FF; color: #6D3BFF; }
+.acct-ico-tile { width: 26px; height: 26px; border-radius: 0; background: transparent; color: #006BFF; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.acct-ico-tile .ui-icon { width: 24px; height: 24px; }
+.acct-ico-tile.is-pink { background: transparent; color: #E0005E; }
+.acct-ico-tile.is-teal { background: transparent; color: #007C7C; }
+.acct-ico-tile.is-plus { background: transparent; color: #6D3BFF; }
 .acct-link-inline { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: #006BFF; }
 .acct-link-inline:hover { text-decoration: underline; }
 

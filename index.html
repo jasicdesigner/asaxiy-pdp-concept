@@ -14,7 +14,7 @@
 
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=10" />
-  <link rel="stylesheet" href="assets/account.css?v=4" />
+  <link rel="stylesheet" href="assets/account.css?v=5" />
   <script src="assets/icons/asaxiy-icons.js?v=15b79811ba"></script>
   <script src="assets/plus/plus.js?v=28"></script>
   <script src="assets/catalog-extra.js?v=3"></script>
@@ -374,7 +374,7 @@
       transition:background-color .14s ease,color .14s ease;
     }
     .hdr-lang-opt:hover {background:#F3F6FA;color:#0F172A}
-    .hdr-lang-opt.is-active {background:#EAF3FF;color:#006BFF;font-weight:700}
+    .hdr-lang-opt.is-active {background:transparent;color:#006BFF;font-weight:700}
     .hdr-lang-opt .ui-icon {width:14px;height:14px;flex:none}
     .hdr-util-mob .hdr-lang-btn {min-width:92px;min-height:30px;padding:0 8px;font-size:12px}
     .hdr-util-mob .hdr-lang-btn::after {content:'';position:absolute;inset:-7px 0}
@@ -1441,8 +1441,8 @@
     .inst-hero-total {margin-top:7px;display:flex;align-items:baseline;gap:6px;font-size:13px;color:#64748b}
     .inst-hero-total b {font-weight:700;color:#334155}
     .inst-hero-total b.invest {color:#007c7c}
-    .inst-info-btn {width:34px;height:34px;border-radius:999px;background:#f8fafc;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s,color .15s}
-    .inst-info-btn:hover {background:#edf4ff;color:#006bff}
+    .inst-info-btn {width:34px;height:34px;border-radius:999px;background:transparent;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;transition:color .15s,transform .15s}
+    .inst-info-btn:hover {background:transparent;color:#006bff;transform:scale(1.1)}
     .inst-terms {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .inst-terms button {height:40px;border-radius:10px;border:1px solid #e4e8ef;background:#fff;font-size:13.5px;font-weight:650;color:#334155;transition:all .15s}
     .inst-terms button:hover {border-color:#cbd5e1;color:#0f172a}
@@ -1749,7 +1749,15 @@
       transition:background-color .14s ease,color .14s ease;
     }
     .wish-sort-opt:hover {background:#F3F6FA;color:#0F172A}
-    .wish-sort-opt.is-active {background:#EAF3FF;color:#006BFF;font-weight:700}
+    .wish-sort-opt.is-active {background:transparent;color:#006BFF;font-weight:700}
+    .wish-card-act {
+      width:32px;height:32px;border:0;background:transparent;box-shadow:none;
+      display:inline-flex;align-items:center;justify-content:center;
+      transition:color .15s ease,transform .16s cubic-bezier(.22,1,.36,1);
+    }
+    .wish-card-act .ui-icon {width:20px;height:20px;filter:drop-shadow(0 1px 2px rgba(255,255,255,.92))}
+    .wish-card-act:hover {transform:scale(1.12)}
+    .wish-card-act:active {transform:scale(.86)}
     .wish-filter-chip {
       height:34px;padding:0 12px;border-radius:10px;border:0;
       background:#fff;color:#475569;font-size:12px;font-weight:700;
@@ -2303,7 +2311,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.153</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.154</span>
       </div>
 
       <div class="demo-controls">
@@ -8758,16 +8766,16 @@
             <div class="relative h-[212px] bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/75 border-b border-[#EEF2F6] p-4 flex items-center justify-center overflow-hidden">
               ${badge ? `<div class="absolute top-3 left-3 z-10">${badge}</div>` : ''}
 
-              <!-- O‘ng yuqori tezkor tugmalar (Sevimli / Taqqoslash / Narx kuzatuvi) -->
-              <div class="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
-                <button onclick="toggleWishlist('${k}')" title="Sevimlilardan olish" aria-label="Sevimlilardan olish" class="w-8 h-8 rounded-xl border wish-btn-active flex items-center justify-center shadow-xs transition-colors">
-                  ${ico('heart', 'w-4 h-4', 'currentColor')}
+              <!-- O‘ng yuqori tezkor tugmalar (Pure Ghost — ramkasiz va qutisiz) -->
+              <div class="absolute top-2.5 right-2.5 z-10 flex flex-col gap-1">
+                <button onclick="toggleWishlist('${k}')" title="Sevimlilardan olish" aria-label="Sevimlilardan olish" class="wish-card-act text-[#E0005E]">
+                  ${ico('heart', 'w-5 h-5', 'currentColor')}
                 </button>
-                <button onclick="toggleCompare('${k}')" title="${isCompared ? 'Taqqoslashda' : 'Taqqoslashga qo‘shish'}" aria-label="Taqqoslash" class="w-8 h-8 rounded-xl border flex items-center justify-center shadow-xs transition-colors ${isCompared ? 'bg-[#EDF4FF] border-[#006BFF] text-[#006BFF]' : 'bg-white/95 border-[#E4E8EF] text-[#64748B] hover:border-[#006BFF] hover:text-[#006BFF]'}">
-                  ${ico('compare', 'w-4 h-4')}
+                <button onclick="toggleCompare('${k}')" title="${isCompared ? 'Taqqoslashda' : 'Taqqoslashga qo‘shish'}" aria-label="Taqqoslash" class="wish-card-act ${isCompared ? 'text-[#006BFF]' : 'text-[#64748B] hover:text-[#006BFF]'}">
+                  ${ico('compare', 'w-5 h-5', isCompared ? 'currentColor' : 'none')}
                 </button>
-                <button onclick="togglePriceWatchFor('${k}')" title="${isWatched ? 'Narx kuzatilmoqda' : 'Narxi tushsa xabar berish'}" aria-label="Narx kuzatuvi" class="w-8 h-8 rounded-xl border flex items-center justify-center shadow-xs transition-colors ${isWatched ? 'bg-[#EDF4FF] border-[#006BFF] text-[#006BFF]' : 'bg-white/95 border-[#E4E8EF] text-[#64748B] hover:border-[#006BFF] hover:text-[#006BFF]'}">
-                  ${ico('bell', 'w-4 h-4')}
+                <button onclick="togglePriceWatchFor('${k}')" title="${isWatched ? 'Narx kuzatilmoqda' : 'Narxi tushsa xabar berish'}" aria-label="Narx kuzatuvi" class="wish-card-act ${isWatched ? 'text-[#006BFF]' : 'text-[#64748B] hover:text-[#006BFF]'}">
+                  ${ico('bell', 'w-5 h-5')}
                 </button>
               </div>
 
@@ -8972,12 +8980,13 @@
                 })()}
 
                 ${!isMobile ? `
-                  <div class="flex items-center bg-white border border-[#E4E8EF] rounded-xl p-0.5">
-                    <button onclick="setWishlistView('grid')" title="Kartochkalar ko‘rinishi" aria-label="Kartochkalar ko‘rinishi" class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${state.wishlistView === 'grid' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">
-                      ${ico('grid', 'w-4 h-4')}
+                  <div class="flex items-center bg-white border border-[#E4E8EF] rounded-xl px-1 h-9 gap-0.5">
+                    <button onclick="setWishlistView('grid')" title="Kartochkalar ko‘rinishi" aria-label="Kartochkalar ko‘rinishi" class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${state.wishlistView === 'grid' ? 'text-[#006BFF]' : 'text-[#94A3B8] hover:text-[#0F172A]'}">
+                      ${ico('grid', 'w-[18px] h-[18px]', 'none', state.wishlistView === 'grid')}
                     </button>
-                    <button onclick="setWishlistView('list')" title="Ro‘yxat ko‘rinishi" aria-label="Ro‘yxat ko‘rinishi" class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${state.wishlistView === 'list' ? 'bg-[#EDF4FF] text-[#006BFF]' : 'text-[#64748B] hover:text-[#0F172A]'}">
-                      ${ico('list', 'w-4 h-4')}
+                    <span class="w-px h-4 bg-[#E4E8EF]" aria-hidden="true"></span>
+                    <button onclick="setWishlistView('list')" title="Ro‘yxat ko‘rinishi" aria-label="Ro‘yxat ko‘rinishi" class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${state.wishlistView === 'list' ? 'text-[#006BFF]' : 'text-[#94A3B8] hover:text-[#0F172A]'}">
+                      ${ico('list', 'w-[18px] h-[18px]')}
                     </button>
                   </div>
                 ` : ''}
@@ -9008,15 +9017,15 @@
                     const p = getPricingFor(k);
                     return `
                       <div class="p-3.5 rounded-xl tn-neutral flex items-center gap-3">
-                        <button onclick="openProductFromCart('${k}')" class="w-16 h-16 rounded-xl bg-white border border-[#EEF2F6] p-1.5 flex items-center justify-center shrink-0">
+                        <button onclick="openProductFromCart('${k}')" class="w-16 h-16 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
                           ${renderProductSVG(k, 0, true)}
                         </button>
                         <div class="min-w-0 flex-1">
                           <button onclick="openProductFromCart('${k}')" class="text-left text-xs font-bold text-[#0F172A] hover:text-[#006BFF] line-clamp-2">${getTitleFor(k)}</button>
                           <div class="mt-1 text-xs font-extrabold text-[#0F172A]">${formatPrice(p.price)}</div>
                         </div>
-                        <button onclick="toggleWishlist('${k}')" title="Sevimlilarga qo‘shish" class="w-9 h-9 rounded-xl bg-white border border-[#E4E8EF] text-[#64748B] wish-btn-idle flex items-center justify-center shrink-0 transition-colors">
-                          ${ico('heart', 'w-4 h-4')}
+                        <button onclick="toggleWishlist('${k}')" title="Sevimlilarga qo‘shish" aria-label="Sevimlilarga qo‘shish" class="wish-card-act text-[#64748B] hover:text-[#E0005E] shrink-0">
+                          ${ico('heart', 'w-5 h-5')}
                         </button>
                       </div>`;
                   }).join('')}
@@ -9923,8 +9932,8 @@
                   <div class="text-[15px] font-extrabold text-[#0F172A] mb-2.5">Yetkazib berish va do‘konlar</div>
                   ${storeActions.map(a => `
                     <button type="button" onclick="showToast('${a.label}')" class="w-full h-12 px-3.5 rounded-xl tn-neutral active:bg-[#EAF2FF] flex items-center justify-between gap-2.5 text-left">
-                      <span class="inline-flex items-center gap-2.5 text-[13.5px] font-bold text-[#0F172A]">
-                        <span class="w-8 h-8 rounded-lg bg-white text-[#006BFF] flex items-center justify-center shrink-0">${ico(a.icon, 'w-4 h-4')}</span>
+                      <span class="inline-flex items-center gap-3 text-[13.5px] font-bold text-[#0F172A]">
+                        ${ico(a.icon, 'w-5 h-5 text-[#006BFF] shrink-0')}
                         <span>${a.label}</span>
                       </span>
                       ${ico('chevronRight', 'w-4 h-4 text-[#64748B] shrink-0')}
@@ -10033,9 +10042,7 @@
                       ${storeActions.map(a => `
                         <button type="button" onclick="showToast('${a.label}')" class="group w-full h-[52px] px-4 rounded-[14px] tn-neutral tn-blue-hover flex items-center justify-between gap-3 text-left transition-all">
                           <span class="inline-flex items-center gap-3 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)] text-[#1E293B] group-hover:text-[#006BFF] flex items-center justify-center shrink-0 transition-colors">
-                              ${ico(a.icon, 'w-[19px] h-[19px]')}
-                            </span>
+                            ${ico(a.icon, 'w-5 h-5 text-[#334155] group-hover:text-[#006BFF] shrink-0 transition-colors')}
                             <span class="text-[14.5px] font-bold text-[#0F172A] group-hover:text-[#006BFF] truncate transition-colors">${a.label}</span>
                           </span>
                           ${ico('chevronRight', 'w-[18px] h-[18px] text-[#64748B] group-hover:text-[#006BFF] group-hover:translate-x-0.5 shrink-0 transition-all')}
@@ -13398,6 +13405,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=8"></script>
+  <script src="assets/account.js?v=9"></script>
 </body>
 </html>

@@ -732,7 +732,7 @@
         <!-- 3. IXCHAM EKOTIZIM ESLATMASI -->
         <div class="surface-card plp-eco-bar">
           <div class="flex items-center gap-3 min-w-0">
-            <span class="acct-ico-tile is-teal" style="width:36px;height:36px;border-radius:11px">${ico('gem', 'w-4 h-4')}</span>
+            <span class="acct-ico-tile is-teal">${ico('gem', 'w-[22px] h-[22px]')}</span>
             <div class="min-w-0">
               <div class="text-xs sm:text-[13px] font-bold text-[#0F172A]">${pl('Asaxiy Invest investorlariga Asaxiy Plus avtomatik bepul ulanadi', 'Для инвесторов Asaxiy Invest подписка Asaxiy Plus подключается бесплатно')}</div>
               <div class="text-[11.5px] text-[#64748B]">${pl('Web, iOS, Android va Asaxiy Books ilovalarida bir vaqtda ishlaydi', 'Работает одновременно на сайте и в приложениях Asaxiy')}</div>

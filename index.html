@@ -350,9 +350,9 @@
     .hdr-util-row .hdr-lang-btn {margin-right:-8px}
     .hdr-lang-btn .hdr-lang-globe {width:15px;height:15px;flex:none;color:#64748B;transition:color .16s ease}
     .hdr-lang-btn .hdr-lang-chev {width:13px;height:13px;flex:none;color:#94A3B8;transition:transform .18s ease,color .16s ease}
-    .hdr-lang-wrap:hover .hdr-lang-btn,.hdr-lang-wrap.is-open .hdr-lang-btn {color:#0F172A;background:#F3F6FA}
-    .hdr-lang-wrap:hover .hdr-lang-globe,.hdr-lang-wrap.is-open .hdr-lang-globe {color:#006BFF}
-    .hdr-lang-wrap:hover .hdr-lang-chev,.hdr-lang-wrap.is-open .hdr-lang-chev {transform:rotate(180deg);color:#006BFF}
+    .hdr-lang-wrap:not(.is-dismissed):hover .hdr-lang-btn,.hdr-lang-wrap.is-open .hdr-lang-btn {color:#0F172A;background:#F3F6FA}
+    .hdr-lang-wrap:not(.is-dismissed):hover .hdr-lang-globe,.hdr-lang-wrap.is-open .hdr-lang-globe {color:#006BFF}
+    .hdr-lang-wrap:not(.is-dismissed):hover .hdr-lang-chev,.hdr-lang-wrap.is-open .hdr-lang-chev {transform:rotate(180deg);color:#006BFF}
     .hdr-lang-btn:active {background:#EAF0F8}
     .hdr-lang-btn:focus-visible,.hdr-lang-opt:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
     .hdr-lang-menu {
@@ -364,7 +364,7 @@
       transition:opacity .15s cubic-bezier(.16,1,.3,1),transform .15s cubic-bezier(.16,1,.3,1),visibility .15s;
     }
     .hdr-lang-menu::before {content:'';position:absolute;top:-10px;left:0;right:0;height:10px}
-    .hdr-lang-wrap:hover .hdr-lang-menu,.hdr-lang-wrap:focus-within .hdr-lang-menu,.hdr-lang-wrap.is-open .hdr-lang-menu {
+    .hdr-lang-wrap:not(.is-dismissed):hover .hdr-lang-menu,.hdr-lang-wrap.is-open .hdr-lang-menu {
       opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
     }
     .hdr-lang-opt {
@@ -2261,7 +2261,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.137</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.138</span>
       </div>
 
       <div class="demo-controls">
@@ -6261,7 +6261,7 @@
       const ru = state.lang === 'ru';
       const current = ru ? 'Русский' : 'O‘zbekcha';
       const label = pl('Tilni tanlash', 'Выбор языка');
-      return `<div class="hdr-lang-wrap ${state.langMenuOpen ? 'is-open' : ''}" onclick="event.stopPropagation()">
+      return `<div class="hdr-lang-wrap ${state.langMenuOpen ? 'is-open' : ''}" onmouseleave="this.classList.remove('is-dismissed')" onclick="event.stopPropagation()">
         <button type="button" class="hdr-lang-btn" lang="${state.lang}" translate="no"
           aria-haspopup="menu" aria-expanded="${Boolean(state.langMenuOpen)}" aria-label="${label}: ${current}"
           onclick="toggleLangMenu()">
@@ -11721,21 +11721,21 @@
     }
 
     function toggleLangMenu() {
+      const wrap = document.querySelector('.hdr-lang-wrap');
+      if (wrap) wrap.classList.remove('is-dismissed');
       state.langMenuOpen = !state.langMenuOpen;
       renderApp();
     }
 
     function setLang(code) {
       state.langMenuOpen = false;
-      if (!['uz','ru'].includes(code) || state.lang === code) {
-        renderApp();
-        return;
-      }
-      const restoreFocus = document.activeElement?.closest?.('.hdr-lang-wrap');
-      state.lang = code;
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      const changed = ['uz','ru'].includes(code) && state.lang !== code;
+      if (changed) state.lang = code;
       renderApp();
-      if (restoreFocus) document.querySelector('.hdr-lang-btn')?.focus({preventScroll:true});
-      showToast(code === 'uz' ? 'Interfeys tili: O‘zbekcha' : 'Язык интерфейса: Русский');
+      const wrap = document.querySelector('.hdr-lang-wrap');
+      if (wrap) wrap.classList.add('is-dismissed');
+      if (changed) showToast(code === 'uz' ? 'Interfeys tili: O‘zbekcha' : 'Язык интерфейса: Русский');
     }
 
     function handleProfileTrigger() {

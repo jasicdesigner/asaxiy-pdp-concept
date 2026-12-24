@@ -348,11 +348,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .mob-nav-it .ui-icon { width: 22px; height: 22px; }
 .mob-nav-it.is-on { color: var(--asaxiy-blue); font-weight: 700; }
 .mob-nav-it.is-wish.is-on { color: var(--asaxiy-magenta); }
-.mob-nav-pill { position: relative; width: 46px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; transition: background .16s ease, color .16s ease; }
-.mob-nav-it.is-on .mob-nav-pill { background: var(--tonal-blue); color: var(--asaxiy-blue); }
-.mob-nav-it.is-wish.is-on .mob-nav-pill { background: var(--tonal-pink); color: var(--asaxiy-magenta); }
+.mob-nav-pill { position: relative; width: 34px; height: 26px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: transparent; transition: color .16s ease, transform .16s ease; }
+.mob-nav-it.is-on .mob-nav-pill { background: transparent; color: var(--asaxiy-blue); }
+.mob-nav-it.is-wish.is-on .mob-nav-pill { background: transparent; color: var(--asaxiy-magenta); }
 .mob-nav-badge {
-  position: absolute; top: -4px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px;
+  position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px;
   border-radius: 999px; font-size: 9.5px; font-weight: 800; color: #fff; background: var(--asaxiy-blue);
   display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff;
 }
@@ -401,7 +401,7 @@ h1, h2, h3, h4, p { margin: 0; }
       <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
       <span class="ds-brand-sep" aria-hidden="true"></span>
       <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
-      <span class="ds-ver">V2.8.148</span>
+      <span class="ds-ver">V2.8.149</span>
     </a>
     <div class="ds-hdr-actions">
       <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
@@ -881,7 +881,7 @@ h1, h2, h3, h4, p { margin: 0; }
           <p style="margin:2px 0 0;font-size:11.5px;color:#64748B" data-t="Har bir tabni bosib faol (solid) holatini sinab ko‘ring.|Нажмите на любую вкладку, чтобы проверить активное (solid) состояние."></p>
           <ul style="margin:4px 0 0;padding-left:18px;font-size:12px;color:#475569;line-height:1.65">
             <li data-t="Barcha mobil ekranlarda (Bosh sahifa, Katalog, Savatcha, Sevimlilar, Profil, PDP) doimiy ko‘rinib turadi.|Всегда видна на всех мобильных экранах (Главная, Каталог, Корзина, Избранное, Профиль, PDP)."></li>
-            <li data-t="5 ta tab, min-height 48px, faol kapsula 46×28px (#EAF3FF ko‘k / #FFF0F6 Sevimlilar).|5 вкладок, min-height 48px, активная капсула 46×28px (#EAF3FF синий / #FFF0F6 Избранное)."></li>
+            <li data-t="5 ta tab, min-height 48px, kapsulasiz toza iOS/Ozon uslubi: faol holatda solid ikonka + brend rang (#006BFF / #E0005E) + 700 matn.|5 вкладок, min-height 48px, чистый стиль iOS/Ozon без капсулы: в активе solid-иконка + цвет бренда (#006BFF / #E0005E) + вес 700."></li>
             <li data-t="Shishali fon: rgba(255,255,255,.9) + backdrop-filter: blur(20px) + safe-area-inset-bottom.|Стеклянный фон: rgba(255,255,255,.9) + backdrop-filter: blur(20px) + safe-area-inset-bottom."></li>
           </ul>
         </div>

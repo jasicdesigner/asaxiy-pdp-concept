@@ -269,8 +269,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .pcard-act-btn .ui-icon { width: 20px; height: 20px; filter: drop-shadow(0 1px 2px rgba(255,255,255,.92)); }
 .pcard-live.is-mob .pcard-act-btn { width: 32px; height: 32px; }
 .pcard-act-btn:active { transform: scale(.86); }
-.pcard-act-btn:first-child:hover { background: rgba(255,240,246,.92); color: var(--asaxiy-magenta); }
-.pcard-act-btn:nth-child(2):hover { background: rgba(234,243,255,.92); color: var(--asaxiy-blue); }
+.pcard-act-btn:first-child:hover { background: transparent; color: var(--asaxiy-magenta); transform: scale(1.12); }
+.pcard-act-btn:nth-child(2):hover { background: transparent; color: var(--asaxiy-blue); transform: scale(1.12); }
 .pcard-act-btn.is-heart-on { background: transparent; color: var(--asaxiy-magenta); }
 .pcard-act-btn.is-cmp-on { background: transparent; color: var(--asaxiy-blue); }
 .pcard-dots { display: flex; align-items: center; justify-content: center; gap: 4px; height: 10px; margin-bottom: 6px; }
@@ -401,7 +401,7 @@ h1, h2, h3, h4, p { margin: 0; }
       <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
       <span class="ds-brand-sep" aria-hidden="true"></span>
       <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
-      <span class="ds-ver">V2.8.147</span>
+      <span class="ds-ver">V2.8.148</span>
     </a>
     <div class="ds-hdr-actions">
       <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
@@ -1024,7 +1024,7 @@ const RADII = [
 
 const CARD_SPECS = [
   { z: ['1. Chap yuqori burchak (Badge)', '1. Левый верхний угол (Бейдж)'], s: ['Bir vaqtda bitta badge: −24% (#F8703F), TOP (#0F172A), Yangi (#006BFF)', 'Один бейдж за раз: −24% (#F8703F), TOP (#0F172A), Новый (#006BFF)'], d: '11px · 999px pill', m: '10.5px · 999px pill' },
-  { z: ['2. O‘ng yuqori tugmalar', '2. Кнопки справа сверху'], s: ['Frameless Ghost (doirasiz toza 20px ikonka + oq halo). Hoverda tonal aylana (#FFF0F6 / #EAF3FF). Faol: solid #E0005E / #006BFF', 'Frameless Ghost (чистая иконка 20px без круга + белый ореол). При hover тональный круг (#FFF0F6 / #EAF3FF). Актив: solid #E0005E / #006BFF'], d: '34×34px · Yurak + Taqqoslash', m: '32×32px · faqat Yurak' },
+  { z: ['2. O‘ng yuqori tugmalar', '2. Кнопки справа сверху'], s: ['Pure Ghost (doirasiz toza 20px ikonka + oq halo). Hoverda fonsiz rang + scale(1.12) (#E0005E / #006BFF). Faol: solid #E0005E / #006BFF', 'Pure Ghost (чистая иконка 20px без круга + белый ореол). При hover цвет + scale(1.12) без фона. Актив: solid #E0005E / #006BFF'], d: '34×34px · Yurak + Taqqoslash', m: '32×32px · faqat Yurak' },
   { z: ['3. Rasm va slayd nuqtalari', '3. Фото и точки слайдов'], s: ['Markazlangan object-fit: contain. Ko‘p rasmli tovarda faol 12×4px (#006BFF), nofaol 4×4px (#CBD5E1)', 'По центру object-fit: contain. Активная 12×4px (#006BFF), неактивная 4×4px (#CBD5E1)'], d: 'aspect 1/.84', m: 'aspect 1/.86' },
   { z: ['4. Narx va eski narx', '4. Цена и старая цена'], s: ['tabular-nums; chegirmada eski narx (#64748B, chizilgan) yonida turadi', 'tabular-nums; при скидке старая цена (#64748B, зачёркнутая) рядом'], d: '18–19px (800) / 12px', m: '15px (800) / 11px' },
   { z: ['5. Nasiya kapsulasi', '5. Чип рассрочки'], s: ['1px solid #F8703F, #F8703F apelsin matn, 6px radius, 1 qator (nowrap)', '1px solid #F8703F, оранжевый текст #F8703F, радиус 6px, в 1 строку'], d: '11.5px · 6px', m: '10.5px · 6px' },

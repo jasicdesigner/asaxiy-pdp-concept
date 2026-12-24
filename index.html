@@ -1659,6 +1659,41 @@
       box-shadow:0 1px 2px rgba(15,23,42,.06);margin-bottom:8px;transition:color .15s ease,background-color .15s ease;
     }
     .mob-back-chip:hover {color:#006BFF;background:#F8FAFC}
+    /* Bo‘sh Savatcha / Sevimlilar — Ixcham holat kartasi + Cheksiz tavsiyalar lentasi */
+    .empty-compact-card {border-radius:18px;padding:20px 16px;text-align:center}
+    .empty-compact-ico {
+      width:48px;height:48px;border-radius:14px;margin:0 auto 10px;
+      display:inline-flex;align-items:center;justify-content:center;
+      background:#F3F6FA;color:#64748B;
+    }
+    .empty-compact-ico.is-wish {background:#FFF0F6;color:#E0005E}
+    .empty-compact-cta {
+      margin-top:14px;height:40px;padding:0 20px;border-radius:12px;border:0;
+      background:#006BFF;color:#fff;font-size:13px;font-weight:700;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;
+      transition:background-color .15s ease;
+    }
+    .empty-compact-cta:hover {background:#0052CC}
+    .empty-feed-sec {margin-top:18px}
+    .empty-feed-title {font-size:17px;font-weight:800;color:#0F172A;letter-spacing:-.02em;margin-bottom:12px}
+    .empty-feed-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .empty-feed-sentinel {height:32px;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:12px;font-weight:600;margin-top:8px}
+    @media (min-width:640px) {
+      .empty-compact-card {border-radius:20px;padding:28px 24px}
+      .empty-feed-sec {margin-top:26px}
+      .empty-feed-title {font-size:21px;margin-bottom:16px}
+      .empty-feed-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    }
+    @media (min-width:1024px) {
+      .empty-feed-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    }
+    @media (min-width:1280px) {
+      .empty-feed-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+    }
+    .mobile-viewport-shell .empty-compact-card {border-radius:18px;padding:20px 16px}
+    .mobile-viewport-shell .empty-feed-sec {margin-top:18px}
+    .mobile-viewport-shell .empty-feed-title {font-size:17px;margin-bottom:12px}
+    .mobile-viewport-shell .empty-feed-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
     /* Apple HIG + Ozon iOS: gorizontal skroll o‘ng chetida silliq parda (keskin kesilishni yo‘qotadi) */
     .mob-scroll-fade {
@@ -2175,7 +2210,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.131</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.132</span>
       </div>
 
       <div class="demo-controls">
@@ -7681,16 +7716,17 @@
           </div>
 
           ${state.cart.length === 0 ? `
-            <div class="surface-card rounded-2xl py-16 px-6 text-center">
-              <div class="w-16 h-16 rounded-2xl tn-neutral text-[#64748B] flex items-center justify-center mx-auto mb-4">
-                ${ico('basket', 'w-8 h-8')}
+            <div class="surface-card empty-compact-card">
+              <div class="empty-compact-ico">
+                ${ico('basket', 'w-6 h-6')}
               </div>
-              <h2 class="text-lg font-extrabold text-[#0F172A]">Savatchangiz hozircha bo‘sh</h2>
-              <p class="text-xs sm:text-sm text-[#64748B] mt-1.5 max-w-md mx-auto">Mahsulotlarni savatchaga qo‘shing va naqd yoki qulay muddatli to‘lov asosida rasmiylashtiring.</p>
-              <button onclick="openProductPage()" class="mt-5 px-6 h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm transition-colors">
+              <h2 class="${isMobile ? 'text-base' : 'text-lg'} font-extrabold text-[#0F172A]">Savatchangiz hozircha bo‘sh</h2>
+              <p class="text-xs text-[#64748B] mt-1 max-w-sm mx-auto leading-relaxed">Mahsulotlarni savatchaga qo‘shing va naqd yoki qulay muddatli to‘lov asosida rasmiylashtiring.</p>
+              <button type="button" onclick="openHomePage()" class="empty-compact-cta">
                 Xaridni davom ettirish
               </button>
             </div>
+            ${renderEmptyRecoFeed('cart')}
           ` : `
             ${!eligible.length ? `<section class="pl-digital">${plusBadge(24)}<h2>${pl('Bu kitoblar obunangizga kiradi','Книги входят в подписку')}</h2>
             ${state.cart.map((item,idx)=>`<div class="pl-row"><span>${item.title}<small>${item.variant}</small></span><button aria-label="O‘chirish" class="p-2" style="margin-left:auto" onclick="removeCartItem(${idx})">${ico('trash')}</button></div>`).join('')}
@@ -8745,17 +8781,18 @@
           </div>
 
           ${wishedAll.length === 0 ? `
-            <!-- Bo‘sh holat (Savatcha bilan bir xil toza tuzilma) -->
-            <div class="surface-card rounded-2xl py-16 px-6 text-center">
-              <div class="w-16 h-16 rounded-2xl tn-neutral text-[#64748B] flex items-center justify-center mx-auto mb-4">
-                ${ico('heart', 'w-8 h-8')}
+            <!-- Bo‘sh holat (Ixcham karta + Cheksiz tavsiyalar lentasi) -->
+            <div class="surface-card empty-compact-card">
+              <div class="empty-compact-ico is-wish">
+                ${ico('heart', 'w-6 h-6')}
               </div>
-              <h2 class="text-lg font-extrabold text-[#0F172A]">Sevimlilar ro‘yxati bo‘sh</h2>
-              <p class="text-xs sm:text-sm text-[#64748B] mt-1.5 max-w-md mx-auto">Yoqqan mahsulotlarni yurakcha orqali saqlab qo‘ying — ularning narxi tushganda birinchilardan bo‘lib xabar olasiz.</p>
-              <button onclick="openProductPage()" class="mt-5 px-6 h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm transition-colors">
+              <h2 class="${isMobile ? 'text-base' : 'text-lg'} font-extrabold text-[#0F172A]">Sevimlilar ro‘yxati bo‘sh</h2>
+              <p class="text-xs text-[#64748B] mt-1 max-w-sm mx-auto leading-relaxed">Yoqqan mahsulotlarni yurakcha orqali saqlab qo‘ying — narxi tushganda birinchilardan bo‘lib xabar olasiz.</p>
+              <button type="button" onclick="openHomePage()" class="empty-compact-cta">
                 Xaridni davom ettirish
               </button>
             </div>
+            ${renderEmptyRecoFeed('wishlist')}
           ` : `
             <!-- Yuqori qiymat va Asaxiy Invest xulosasi + Ommaviy harakat -->
             <div class="surface-card rounded-2xl ${isMobile ? 'p-3.5 mb-3 space-y-3' : 'p-4 sm:px-6 sm:py-5 mb-4 flex items-center justify-between flex-wrap gap-4'}">
@@ -9465,6 +9502,64 @@
                 </button>
               </aside>
             `;
+    }
+
+    let emptyFeedObserver = null;
+    let emptyFeedCursor = 0;
+
+    function getEmptyFeedPool(kind) {
+      const avail = HOME_CATALOG.filter(i => !i.outOfStock);
+      const pool = avail.length ? avail : HOME_CATALOG;
+      if (kind === 'wishlist') {
+        const shift = Math.min(4, Math.floor(pool.length / 4));
+        return [...pool.slice(shift), ...pool.slice(0, shift)];
+      }
+      return pool;
+    }
+
+    function renderEmptyRecoFeed(kind) {
+      const isMobile = isCompactMobile();
+      const pool = getEmptyFeedPool(kind);
+      const initialCount = isMobile ? 8 : 10;
+      emptyFeedCursor = initialCount;
+      const heading = kind === 'wishlist'
+        ? pl('Tavsiya qilamiz', 'Вам может понравиться')
+        : pl('Siz uchun tavsiyalar', 'Рекомендуем для вас');
+      const cards = Array.from({ length: initialCount }, (_, i) => renderHomeProductCard(pool[i % pool.length])).join('');
+      return `
+        <section class="empty-feed-sec" data-empty-feed="${kind}" aria-label="${heading}">
+          <h2 class="empty-feed-title">${heading}</h2>
+          <div id="empty-feed-grid" class="empty-feed-grid">${cards}</div>
+          <div id="empty-feed-sentinel" class="empty-feed-sentinel" aria-hidden="true">${pl('Yuklanmoqda…', 'Загрузка…')}</div>
+        </section>`;
+    }
+
+    function initEmptyFeedInfinite() {
+      if (emptyFeedObserver) {
+        emptyFeedObserver.disconnect();
+        emptyFeedObserver = null;
+      }
+      const sec = document.querySelector('[data-empty-feed]');
+      const grid = document.getElementById('empty-feed-grid');
+      const sentinel = document.getElementById('empty-feed-sentinel');
+      if (!sec || !grid || !sentinel || typeof IntersectionObserver === 'undefined') return;
+      const kind = sec.dataset.emptyFeed;
+      const pool = getEmptyFeedPool(kind);
+      const batchSize = isCompactMobile() ? 8 : 10;
+      const scrollRoot = isSimulatedMobile() ? document.querySelector('.mobile-scroll-area') : null;
+      emptyFeedObserver = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        const fragHtml = Array.from({ length: batchSize }, (_, i) => {
+          const item = pool[(emptyFeedCursor + i) % pool.length];
+          return renderHomeProductCard(item);
+        }).join('');
+        emptyFeedCursor += batchSize;
+        const wrap = document.createElement('div');
+        wrap.innerHTML = fragHtml;
+        while (wrap.firstElementChild) grid.appendChild(wrap.firstElementChild);
+        if (state.lang === 'ru') applyGlobalLanguage();
+      }, { root: scrollRoot, rootMargin: '260px 0px' });
+      emptyFeedObserver.observe(sentinel);
     }
 
     function renderHomePage() {
@@ -10672,6 +10767,7 @@
       applyGlobalLanguage();
       initShelves(savedRails);
       initHeroCarousel();
+      initEmptyFeedInfinite();
       if(visitScroll&&sameView&&root.querySelector('.visit-track'))root.querySelector('.visit-track').scrollLeft=visitScroll;
       if (mobileScroll && simulatedMobile && sameView) document.querySelector('.mobile-scroll-area').scrollTop = mobileScroll;
       if (state.catalogOpen) initMegaCatalogCache(state.activeCatalogId);

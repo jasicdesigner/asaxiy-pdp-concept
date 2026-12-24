@@ -20,8 +20,9 @@ button,input,a{font:inherit;color:inherit}
 button,a{border:0;background:none;cursor:pointer;text-decoration:none;font-weight:600;justify-content:center}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #006bff;outline-offset:2px}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;background:#fff;color:#005dd5}
+.tonal{background:#eaf3ff;color:#005dd5}
 .primary{background:#006bff;color:white}
-.btn:hover{background:#e0edff}.primary:hover{background:#0054cc}
+.btn:hover{background:#e0edff}.tonal:hover{background:#dcebff}.primary:hover{background:#0054cc}
 .hero{margin:36px 0 26px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.2}
@@ -63,7 +64,7 @@ aside button.btn{background:#eaf3ff}
 #empty{grid-column:1/-1;margin-top:32px}
 @media(max-width:960px){.wrap{padding:0 16px}.layout{grid-template-columns:minmax(0,1fr) 280px;gap:14px}.hero{margin:24px 0}.search{flex-basis:100%}}
 @media(max-width:700px){
-header .row{height:60px}.brand-text{display:none}.brand{width:100px}
+header .row{height:60px}.brand-text{display:none}.brand{width:100px}header .btn{min-height:38px;padding:0 11px;font-size:13px}
 .hero{gap:16px}.hero .actions{width:100%}.hero .btn{flex:1;font-size:13px;padding:0 9px}
 .layout{display:block;margin-bottom:175px}aside{position:fixed;top:auto;bottom:0;left:0;right:0;border-radius:18px 18px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -5px 25px #0e21451a;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
 #stage{position:absolute;top:12px;left:16px;width:48px;height:48px;border-radius:10px}
@@ -77,8 +78,11 @@ header .row{height:60px}.brand-text{display:none}.brand{width:100px}
 </head>
 <body>
 <header><div class="wrap row">
-<a href="../"><img class="brand" src="../images/asaxiy-logo.svg" alt="Asaxiy"><span class="brand-text" data-t="Dizayn tizimi|Дизайн-система"></span></a>
+<a href="../"><img class="brand" src="../images/asaxiy-logo.svg" alt="Asaxiy"><span class="brand-text" data-t="Ikonkalar katalogi|Каталог иконок"></span></a>
+<div class="actions">
+<a id="back-ds" class="btn tonal" href="Asaxiy-Design-System.html"><span data-t="Dizayn tizimi|Дизайн-система"></span></a>
 <button id="lang" class="btn" lang="ru">Русский</button>
+</div>
 </div></header>
 <main class="wrap">
 <div class="row hero">
@@ -177,6 +181,7 @@ function localize(){
   render();
 }
 $('query').before(Object.assign(document.createElement('span'),{innerHTML:ico('search')}));
+$('back-ds').insertAdjacentHTML('afterbegin',ico('arrowLeft'));
 $('copy').insertAdjacentHTML('afterbegin',ico('copy'));
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(vector);$('status').textContent=t('SVG kodi nusxalandi','Код SVG скопирован')}

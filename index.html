@@ -1659,28 +1659,28 @@
       box-shadow:0 1px 2px rgba(15,23,42,.06);margin-bottom:8px;transition:color .15s ease,background-color .15s ease;
     }
     .mob-back-chip:hover {color:#006BFF;background:#F8FAFC}
-    /* Bo‘sh Savatcha / Sevimlilar — Ixcham holat kartasi + Cheksiz tavsiyalar lentasi */
-    .empty-compact-card {border-radius:18px;padding:20px 16px;text-align:center}
+    /* Bo‘sh Savatcha / Sevimlilar — Ixcham holat kartasi + Barcha katalog tavsiyalari */
+    .empty-compact-card {border-radius:18px;padding:16px 14px;text-align:center}
     .empty-compact-ico {
-      width:48px;height:48px;border-radius:14px;margin:0 auto 10px;
+      width:44px;height:44px;border-radius:13px;margin:0 auto 8px;
       display:inline-flex;align-items:center;justify-content:center;
       background:#F3F6FA;color:#64748B;
     }
     .empty-compact-ico.is-wish {background:#FFF0F6;color:#E0005E}
     .empty-compact-cta {
-      margin-top:14px;height:40px;padding:0 20px;border-radius:12px;border:0;
+      margin-top:11px;height:38px;padding:0 18px;border-radius:11px;border:0;
       background:#006BFF;color:#fff;font-size:13px;font-weight:700;cursor:pointer;
       display:inline-flex;align-items:center;justify-content:center;
       transition:background-color .15s ease;
     }
     .empty-compact-cta:hover {background:#0052CC}
-    .empty-feed-sec {margin-top:18px}
-    .empty-feed-title {font-size:17px;font-weight:800;color:#0F172A;letter-spacing:-.02em;margin-bottom:12px}
+    .empty-feed-sec {margin-top:14px}
+    .empty-feed-title {font-size:16.5px;font-weight:800;color:#0F172A;letter-spacing:-.02em;margin-bottom:10px}
     .empty-feed-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .empty-feed-sentinel {height:32px;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:12px;font-weight:600;margin-top:8px}
+    .empty-feed-sentinel {min-height:36px;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:12px;font-weight:600;margin-top:10px}
     @media (min-width:640px) {
-      .empty-compact-card {border-radius:20px;padding:28px 24px}
-      .empty-feed-sec {margin-top:26px}
+      .empty-compact-card {border-radius:20px;padding:24px 20px}
+      .empty-feed-sec {margin-top:24px}
       .empty-feed-title {font-size:21px;margin-bottom:16px}
       .empty-feed-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
     }
@@ -1690,9 +1690,9 @@
     @media (min-width:1280px) {
       .empty-feed-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
     }
-    .mobile-viewport-shell .empty-compact-card {border-radius:18px;padding:20px 16px}
-    .mobile-viewport-shell .empty-feed-sec {margin-top:18px}
-    .mobile-viewport-shell .empty-feed-title {font-size:17px;margin-bottom:12px}
+    .mobile-viewport-shell .empty-compact-card {border-radius:18px;padding:16px 14px}
+    .mobile-viewport-shell .empty-feed-sec {margin-top:14px}
+    .mobile-viewport-shell .empty-feed-title {font-size:16.5px;margin-bottom:10px}
     .mobile-viewport-shell .empty-feed-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
     /* Apple HIG + Ozon iOS: gorizontal skroll o‘ng chetida silliq parda (keskin kesilishni yo‘qotadi) */
@@ -2210,7 +2210,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.132</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.133</span>
       </div>
 
       <div class="demo-controls">
@@ -9133,10 +9133,10 @@
                   </button>
                 </div>
               ` : `
-                <button type="button" class="sku-buy" onclick="buyCatalogItem('${item.id}')" aria-label="${pl('Hoziroq xarid qilish','Купить сейчас')} — ${item.title}">
+                <button type="button" class="sku-buy" onclick="event.stopPropagation();buyCatalogItem('${item.id}')" aria-label="${pl('Hoziroq xarid qilish','Купить сейчас')} — ${item.title}">
                   <span class="sku-long">${pl('Hoziroq xarid qilish','Купить сейчас')}</span><span class="sku-short">${pl('Sotib olish','Купить')}</span>
                 </button>
-                <button type="button" class="sku-cart" aria-label="${pl('Savatchaga qo‘shish','В корзину')} — ${item.title}" title="${pl('Savatchaga qo‘shish','В корзину')}" onclick="addHomeItemToCart('${item.id}')">
+                <button type="button" class="sku-cart" aria-label="${pl('Savatchaga qo‘shish','В корзину')} — ${item.title}" title="${pl('Savatchaga qo‘shish','В корзину')}" onclick="event.stopPropagation();addHomeItemToCart('${item.id}')">
                   ${ico('basket','w-5 h-5')}
                 </button>
               `}
@@ -9508,29 +9508,37 @@
     let emptyFeedCursor = 0;
 
     function getEmptyFeedPool(kind) {
-      const avail = HOME_CATALOG.filter(i => !i.outOfStock);
-      const pool = avail.length ? avail : HOME_CATALOG;
-      if (kind === 'wishlist') {
-        const shift = Math.min(4, Math.floor(pool.length / 4));
-        return [...pool.slice(shift), ...pool.slice(0, shift)];
+      const seen = new Set();
+      const unique = [];
+      for (const item of HOME_CATALOG) {
+        if (!item || item.outOfStock || seen.has(item.id)) continue;
+        seen.add(item.id);
+        unique.push(item);
       }
-      return pool;
+      if (kind === 'wishlist' && unique.length > 4) {
+        const shift = Math.min(4, Math.floor(unique.length / 4));
+        return [...unique.slice(shift), ...unique.slice(0, shift)];
+      }
+      return unique;
     }
 
     function renderEmptyRecoFeed(kind) {
       const isMobile = isCompactMobile();
       const pool = getEmptyFeedPool(kind);
-      const initialCount = isMobile ? 8 : 10;
+      const initialCount = Math.min(isMobile ? 8 : 10, pool.length);
       emptyFeedCursor = initialCount;
       const heading = kind === 'wishlist'
         ? pl('Tavsiya qilamiz', 'Вам может понравиться')
         : pl('Siz uchun tavsiyalar', 'Рекомендуем для вас');
-      const cards = Array.from({ length: initialCount }, (_, i) => renderHomeProductCard(pool[i % pool.length])).join('');
+      const cards = pool.slice(0, initialCount).map(renderHomeProductCard).join('');
+      const hasMore = initialCount < pool.length;
       return `
         <section class="empty-feed-sec" data-empty-feed="${kind}" aria-label="${heading}">
           <h2 class="empty-feed-title">${heading}</h2>
           <div id="empty-feed-grid" class="empty-feed-grid">${cards}</div>
-          <div id="empty-feed-sentinel" class="empty-feed-sentinel" aria-hidden="true">${pl('Yuklanmoqda…', 'Загрузка…')}</div>
+          <div id="empty-feed-sentinel" class="empty-feed-sentinel" aria-hidden="true">
+            ${hasMore ? pl('Yuklanmoqda…', 'Загрузка…') : pl(`Barcha ${pool.length} ta mahsulot ko‘rsatildi`, `Показаны все ${pool.length} товаров`)}
+          </div>
         </section>`;
     }
 
@@ -9545,19 +9553,28 @@
       if (!sec || !grid || !sentinel || typeof IntersectionObserver === 'undefined') return;
       const kind = sec.dataset.emptyFeed;
       const pool = getEmptyFeedPool(kind);
+      if (emptyFeedCursor >= pool.length) return;
       const batchSize = isCompactMobile() ? 8 : 10;
       const scrollRoot = isSimulatedMobile() ? document.querySelector('.mobile-scroll-area') : null;
       emptyFeedObserver = new IntersectionObserver(entries => {
         if (!entries.some(e => e.isIntersecting)) return;
-        const fragHtml = Array.from({ length: batchSize }, (_, i) => {
-          const item = pool[(emptyFeedCursor + i) % pool.length];
-          return renderHomeProductCard(item);
-        }).join('');
-        emptyFeedCursor += batchSize;
+        const slice = pool.slice(emptyFeedCursor, emptyFeedCursor + batchSize);
+        if (!slice.length) {
+          emptyFeedObserver.disconnect();
+          emptyFeedObserver = null;
+          sentinel.textContent = pl(`Barcha ${pool.length} ta mahsulot ko‘rsatildi`, `Показаны все ${pool.length} товаров`);
+          return;
+        }
+        emptyFeedCursor += slice.length;
         const wrap = document.createElement('div');
-        wrap.innerHTML = fragHtml;
+        wrap.innerHTML = slice.map(renderHomeProductCard).join('');
         while (wrap.firstElementChild) grid.appendChild(wrap.firstElementChild);
         if (state.lang === 'ru') applyGlobalLanguage();
+        if (emptyFeedCursor >= pool.length) {
+          emptyFeedObserver.disconnect();
+          emptyFeedObserver = null;
+          sentinel.textContent = pl(`Barcha ${pool.length} ta mahsulot ko‘rsatildi`, `Показаны все ${pool.length} товаров`);
+        }
       }, { root: scrollRoot, rootMargin: '260px 0px' });
       emptyFeedObserver.observe(sentinel);
     }
@@ -13078,7 +13095,7 @@
       const box = document.getElementById('toast-container');
       const el = document.createElement('div');
       const finalMsg = state.lang === 'ru' ? translateTextToRu(msg) : msg;
-      el.className = 'toast-enter pointer-events-auto px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-semibold shadow-xl border border-slate-700 flex items-center gap-2';
+      el.className = 'toast-enter pointer-events-none px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-semibold shadow-xl border border-slate-700 flex items-center gap-2';
       el.innerHTML = `${ico('check', 'w-3.5 h-3.5 text-[#08C4B6]')}<span>${finalMsg}</span>`;
       box.appendChild(el);
       setTimeout(() => {

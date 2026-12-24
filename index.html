@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="fonts/asaxiy-sans/web_woff2/asaxiy-sans.css" />
 
   <link rel="stylesheet" href="assets/market.css" />
-  <link rel="stylesheet" href="assets/plus/plus.css?v=8" />
+  <link rel="stylesheet" href="assets/plus/plus.css?v=9" />
   <link rel="stylesheet" href="assets/account.css?v=4" />
   <script src="assets/icons/asaxiy-icons.js?v=15b79811ba"></script>
   <script src="assets/plus/plus.js?v=28"></script>
@@ -2265,8 +2265,8 @@
       [data-home-card] .sku-tools button {width:38px;height:38px}
       [data-home-card] .sku-tools button::after {content:'';position:absolute;inset:-4px}
     }
-    /* Apple G2 Continuous Corners (Squircle / Superellipse) — Web & Mobile Progressive Enhancement */
-    @supports (corner-shape: squircle) {
+    /* Apple G2 Continuous Corners (superellipse(1.4) ≈ Figma 60% smoothing) — Web & Mobile Progressive Enhancement */
+    @supports (corner-shape: superellipse(1.4)) {
       .surface-card, .surface-card-interactive,
       [data-home-card], [data-home-card] > div,
       .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl,
@@ -2280,7 +2280,7 @@
       .mp-hero, .mp-fin-card, .mp-plus-strip, .mp-quick-tile, .mp-group, .mp-logout-btn, .mp-back-btn,
       .feature-tile, .visit-item, .pl-digital, #toast-container > div,
       .reach-bar button, [data-product-dock] button, .mob-back-chip {
-        corner-shape: squircle;
+        corner-shape: superellipse(1.4);
       }
       .rounded-full, .mp-avatar, .mob-tab-ico, .mob-tab-badge, .hdr-act-badge, .sku-tools button, .sku-discount {
         corner-shape: round;
@@ -2296,7 +2296,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.151</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.152</span>
       </div>
 
       <div class="demo-controls">

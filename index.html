@@ -404,15 +404,16 @@
       font-weight:500;
       line-height:1.15;
       white-space:nowrap;
-      transition:background-color .16s ease, color .16s ease;
+      transition:color .16s ease;
     }
-    .hdr-act-btn:hover {background:#F3F6FA;color:#006BFF}
-    .hdr-act-btn.is-active {background:#EDF4FF;color:#006BFF;font-weight:600}
-    .hdr-act-btn.is-wish:hover {background:#FFF0F6;color:#E0005E}
-    .hdr-act-btn.is-wish.is-active {background:#FFF0F6;color:#E0005E;font-weight:600}
-    .hdr-act-btn[aria-expanded=true] {background:#F3F6FA;color:#006BFF;font-weight:600}
-    .hdr-act-btn.is-plus:hover,.hdr-act-btn.is-plus[aria-expanded=true] {background:#F4F1FF;color:#6D3BFF}
-    .hdr-act-btn.is-investor:hover,.hdr-act-btn.is-investor[aria-expanded=true] {background:#EDF8F6;color:#007C7C}
+    .hdr-act-btn:hover {background:transparent;color:#006BFF}
+    .hdr-act-btn:hover .hdr-act-ico {transform:translateY(-1px) scale(1.06)}
+    .hdr-act-btn.is-active {background:transparent;color:#006BFF;font-weight:700}
+    .hdr-act-btn.is-wish:hover {background:transparent;color:#E0005E}
+    .hdr-act-btn.is-wish.is-active {background:transparent;color:#E0005E;font-weight:700}
+    .hdr-act-btn[aria-expanded=true] {background:transparent;color:#006BFF;font-weight:700}
+    .hdr-act-btn.is-plus:hover,.hdr-act-btn.is-plus[aria-expanded=true] {background:transparent;color:#6D3BFF}
+    .hdr-act-btn.is-investor:hover,.hdr-act-btn.is-investor[aria-expanded=true] {background:transparent;color:#007C7C}
     .hdr-act-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
     .hdr-act-ico {
       position:relative;
@@ -420,6 +421,9 @@
       height:24px;
       display:inline-flex;
       align-items:center;
+      justify-content:center;
+      transition:transform .16s cubic-bezier(.22,1,.36,1);
+    }
       justify-content:center;
       flex:none;
     }
@@ -564,15 +568,16 @@
     .hdr-profile-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
     .hdr-profile-btn.is-mobile {height:36px;padding:3px 6px;gap:5px}
     .mob-hdr-chat {
-      width:36px;height:36px;border-radius:12px;border:0;
-      background:#F3F6FA;color:#334155;
+      width:40px;height:40px;border-radius:12px;border:0;
+      background:transparent;color:#334155;
       display:inline-flex;align-items:center;justify-content:center;
-      transition:background-color .15s ease,color .15s ease;
+      transition:color .15s ease,transform .14s ease;
     }
-    .mob-hdr-chat:hover {background:#EAF0F8;color:#006BFF}
-    .mob-hdr-chat.is-active {background:#EAF3FF;color:#006BFF}
+    .mob-hdr-chat:hover {background:transparent;color:#006BFF}
+    .mob-hdr-chat:active {transform:scale(.9)}
+    .mob-hdr-chat.is-active {background:transparent;color:#006BFF}
     .mob-hdr-chat:focus-visible,.mob-hdr-login:focus-visible,.acct-lang-pill:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
-    .mob-hdr-chat .ui-icon {width:19px;height:19px}
+    .mob-hdr-chat .ui-icon {width:22px;height:22px}
     .mob-hdr-login {
       height:36px;padding:0 13px;border-radius:12px;border:0;
       background:#EAF3FF;color:#006BFF;font-size:13px;font-weight:700;
@@ -598,11 +603,11 @@
       font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
     }
     .mp-edit-btn {
-      width:38px;height:38px;border-radius:12px;border:0;background:#F3F6FA;color:#334155;
+      width:38px;height:38px;border-radius:12px;border:0;background:transparent;color:#64748B;
       display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-      transition:background-color .15s ease,color .15s ease;
+      transition:color .15s ease,transform .14s ease;
     }
-    .mp-edit-btn:hover {background:#EAF3FF;color:#006BFF}
+    .mp-edit-btn:hover {background:transparent;color:#006BFF;transform:scale(1.08)}
     .mp-fin-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .mp-fin-card {
       border-radius:18px;padding:12px 13px;border:0;text-align:left;
@@ -611,10 +616,11 @@
     .mp-fin-card:active,.mp-quick-tile:active,.mp-plus-strip:active {transform:scale(.98)}
     .mp-fin-top {display:flex;align-items:center;justify-content:space-between;gap:6px}
     .mp-fin-ico {
-      width:30px;height:30px;border-radius:10px;background:#EAF3FF;color:#006BFF;
+      width:24px;height:24px;border-radius:0;background:transparent;color:#006BFF;
       display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
     }
-    .mp-fin-pill {font-size:11px;font-weight:700;color:#006BFF;background:#EAF3FF;border-radius:999px;padding:3px 8px;white-space:nowrap}
+    .mp-fin-ico .ui-icon {width:21px;height:21px}
+    .mp-fin-pill {font-size:12px;font-weight:700;color:#006BFF;background:transparent;border-radius:0;padding:2px 0;white-space:nowrap}
     .mp-fin-val {font-size:15.5px;font-weight:800;color:#0F172A;line-height:1.2;font-variant-numeric:tabular-nums}
     .mp-fin-lbl {font-size:11.5px;font-weight:500;color:#64748B;margin-top:2px}
     .mp-plus-strip {
@@ -627,16 +633,17 @@
     .mp-plus-strip.is-investor:hover {background:#E1F4F0}
     .mp-quick-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
     .mp-quick-tile {
-      border-radius:16px;padding:11px 4px 10px;border:0;
+      border-radius:16px;padding:12px 4px 10px;border:0;
       display:flex;flex-direction:column;align-items:center;gap:6px;
       transition:transform .12s ease;
     }
     .mp-quick-ico {
-      width:38px;height:38px;border-radius:12px;background:#F3F6FA;color:#006BFF;
+      width:30px;height:28px;border-radius:0;background:transparent;color:#006BFF;
       display:inline-flex;align-items:center;justify-content:center;position:relative;
     }
+    .mp-quick-ico .ui-icon {width:23px;height:23px}
     .mp-quick-badge {
-      position:absolute;top:-4px;right:-5px;min-width:17px;height:17px;padding:0 4px;
+      position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;padding:0 4px;
       border-radius:999px;background:#006BFF;color:#fff;font-size:10px;font-weight:800;
       display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;
     }
@@ -644,17 +651,18 @@
     .mp-group-title {font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.04em;padding:0 4px 6px}
     .mp-group {border-radius:18px;overflow:hidden}
     .mp-row {
-      width:100%;min-height:48px;padding:10px 14px;border:0;background:transparent;
+      width:100%;min-height:48px;padding:11px 14px;border:0;background:transparent;
       display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
       transition:background-color .14s ease;
     }
     .mp-row:hover {background:#F8FAFC}
     .mp-row + .mp-row {border-top:1px solid #F1F5F9}
-    .mp-row-left {display:flex;align-items:center;gap:11px;min-width:0;font-size:13.5px;font-weight:600;color:#0F172A}
+    .mp-row-left {display:flex;align-items:center;gap:12px;min-width:0;font-size:14px;font-weight:600;color:#0F172A}
     .mp-row-ico {
-      width:32px;height:32px;border-radius:10px;background:#F3F6FA;color:#475569;
+      width:22px;height:22px;border-radius:0;background:transparent;color:#475569;
       display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
     }
+    .mp-row-ico .ui-icon {width:20px;height:20px}
     .mp-row-badge {font-size:11px;font-weight:700;color:#006BFF;background:#EAF3FF;border-radius:999px;padding:2px 8px;flex-shrink:0}
     .mp-logout-btn {
       width:100%;min-height:48px;border-radius:16px;border:0;background:#FFF0F6;color:#E0005E;
@@ -1222,7 +1230,7 @@
     #site-sticky-header[data-size=small] form:focus-within {background:#fff;border-color:#006BFF}
     #site-sticky-header[data-size=small] form button[type=submit] {display:grid;place-items:center;width:40px;height:100%;padding:0;border-radius:10px}
     #site-sticky-header button:focus-visible,[data-home-card] button:focus-visible {outline:2px solid #005bd9;outline-offset:-2px;opacity:1}
-    #site-sticky-header button[aria-current=page]:not([onclick="openWishlistPage()"]) {color:#0056cb;background:#edf4ff}
+    #site-sticky-header button[aria-current=page]:not([onclick="openWishlistPage()"]) {color:#006BFF;background:transparent}
     @media(min-width:768px) and (max-width:1000px){
       #site-sticky-header[data-size=wide] [data-catalog] {padding-inline:12px}
       #site-sticky-header[data-size=wide] [data-catalog] span {display:none}
@@ -2267,7 +2275,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.149</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.150</span>
       </div>
 
       <div class="demo-controls">
@@ -10152,8 +10160,8 @@
             ` : `
               <span class="text-base font-extrabold text-[#0F172A]">Katalog</span>
             `}
-            <button type="button" onclick="closeMobileCatalog()" aria-label="Yopish" class="w-8 h-8 rounded-lg bg-[#F5F7FA] text-[#475569] flex items-center justify-center shrink-0">
-              ${ico('x', 'w-4 h-4')}
+            <button type="button" onclick="closeMobileCatalog()" aria-label="Yopish" class="w-9 h-9 rounded-lg bg-transparent text-[#475569] hover:text-[#0F172A] flex items-center justify-center shrink-0">
+              ${ico('x', 'w-5 h-5')}
             </button>
           </div>
 
@@ -10178,9 +10186,9 @@
             ` : `
               <div class="divide-y divide-[#F1F5F9]">
                 ${MEGA_CATALOG.map(cat => `
-                  <button type="button" onclick="openMobileCatalogCat('${cat.id}')" class="w-full py-3 px-2 flex items-center justify-between gap-3 text-left active:bg-[#F5F7FA] rounded-lg">
-                    <span class="inline-flex items-center gap-3 min-w-0">
-                      <span class="w-9 h-9 rounded-xl bg-[#F5F7FA] text-[#475569] flex items-center justify-center shrink-0">
+                  <button type="button" onclick="openMobileCatalogCat('${cat.id}')" class="w-full py-3.5 px-2 flex items-center justify-between gap-3 text-left active:bg-[#F5F7FA] rounded-lg">
+                    <span class="inline-flex items-center gap-3.5 min-w-0">
+                      <span class="w-6 h-6 text-[#475569] flex items-center justify-center shrink-0">
                         ${ico(cat.icon, 'w-[22px] h-[22px]')}
                       </span>
                       <span class="text-[15px] font-medium text-[#0F172A] leading-snug">${cat.label}</span>

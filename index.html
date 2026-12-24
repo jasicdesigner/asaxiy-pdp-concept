@@ -2210,7 +2210,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.133</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.134</span>
       </div>
 
       <div class="demo-controls">
@@ -7882,9 +7882,11 @@
                   </div>
                 </div>
 
-                <button onclick="checkoutCart()" ${totals.count === 0 ? 'disabled' : ''} class="w-full h-12 rounded-xl ${state.cartTab === 'installment' ? 'bg-[#F26500] hover:bg-[#DC5A00] shadow-[0_8px_18px_-8px_rgba(242,101,0,0.5)]' : 'bg-[#006BFF] hover:bg-[#0052CC] shadow-sm'} disabled:opacity-50 text-white font-bold text-sm transition-all">
-                  ${state.cartTab === 'installment' ? 'Bo‘lib to‘lashga rasmiylashtirish' : 'Buyurtma berish'}
-                </button>
+                ${!isMobile ? `
+                  <button onclick="checkoutCart()" ${totals.count === 0 ? 'disabled' : ''} class="w-full h-12 rounded-xl ${state.cartTab === 'installment' ? 'bg-[#F26500] hover:bg-[#DC5A00] shadow-[0_8px_18px_-8px_rgba(242,101,0,0.5)]' : 'bg-[#006BFF] hover:bg-[#0052CC] shadow-sm'} disabled:opacity-50 text-white font-bold text-sm transition-all">
+                    ${state.cartTab === 'installment' ? 'Bo‘lib to‘lashga rasmiylashtirish' : 'Buyurtma berish'}
+                  </button>
+                ` : ''}
               </aside>
             </div>
             `}
@@ -10535,12 +10537,24 @@
       if(!detail&&!totals?.count)return renderMobileTabBar();
       const item=detail?compactItems.get(state.catalogId):null;
       const inCart=detail&&state.cart.some(i=>i.key===item.id);
-      const amount=detail?item.price:orderQuote({lines:totals.selected,method:totals.selected.some(i=>!i.digital)?'courier':'digital',
-        payment:state.cartTab==='installment'?'asaxiy':'card',zone:getDeliveryZone(),months:state.cartMonths}).total;
+      const isInst=!detail&&state.cartTab==='installment';
+      const quote=!detail?orderQuote({lines:totals.selected,method:totals.selected.some(i=>!i.digital)?'courier':'digital',
+        payment:isInst?'asaxiy':'card',zone:getDeliveryZone(),months:state.cartMonths}):null;
+      const amount=detail?item.price:quote.total;
       const handler=detail?(inCart?'openCartPage()':`addHomeItemToCart('${item.id}')`):'checkoutCart()';
+      const cartInst=isInst?calcAsaxiyInstallment(totals.finalSum,state.cartMonths,state.userMode==='investor'):null;
+      const leftSummary=detail
+        ? `<b>${formatPrice(amount)}</b>`
+        : `<div class="min-w-0 leading-tight">
+            <b>${isInst&&cartInst?`${formatPrice(cartInst.monthly)}/${pl('oy','мес')}`:formatPrice(amount)}</b>
+            <div class="text-[11px] font-medium text-[#64748B] truncate">${isInst?`${state.cartMonths} ${pl('oyga','мес.')} · ${totals.count} ${pl('ta','шт.')}`:`${totals.count} ${pl('ta mahsulot','товар(а)')}`}</div>
+          </div>`;
+      const ctaLabel=detail
+        ?(inCart?pl('Savatga o‘tish','В корзину'):pl('Savatchaga','Добавить'))
+        :(isInst?pl('Bo‘lib to‘lash','В рассрочку'):pl('Rasmiylashtirish','Оформить'));
       return `<div class="reach-bar ${isSimulatedMobile()?'absolute':'fixed'}">
-        <button class="reach-back" aria-label="${pl('Orqaga','Назад')}" onclick="mobileBack()">${ico('chevronLeft','w-5 h-5')}</button>
-        <b>${formatPrice(amount)}</b><button class="reach-main" onclick="${handler}">${detail?(inCart?pl('Savatga o‘tish','В корзину'):pl('Savatchaga','Добавить')):pl('Rasmiylashtirish','Оформить')}</button>
+        ${detail?`<button class="reach-back" aria-label="${pl('Orqaga','Назад')}" onclick="mobileBack()">${ico('chevronLeft','w-5 h-5')}</button>`:''}
+        ${leftSummary}<button class="reach-main" ${isInst?'style="background:#F26500"':''} onclick="${handler}">${ctaLabel}</button>
         ${renderMobileTabBar()}</div>`;
     }
 

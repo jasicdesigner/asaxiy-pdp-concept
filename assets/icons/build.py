@@ -96,7 +96,8 @@ def version(path):
     return content.encode()
 
 outputs = {'docs/Asaxiy-UI-Icons.svg':sheet.encode(), 'assets/icons/Asaxiy-UI-Icons.zip':archive.getvalue(),
-           'index.html':version('index.html'), 'docs/Asaxiy-UI-Icons.html':version('docs/Asaxiy-UI-Icons.html')}
+           'index.html':version('index.html'), 'docs/Asaxiy-UI-Icons.html':version('docs/Asaxiy-UI-Icons.html'),
+           'docs/Asaxiy-Design-System.html':version('docs/Asaxiy-Design-System.html')}
 for name, filename in glass_files.items():
     outputs[f'images/categories/{filename}.svg'] = glass[name].encode()
 mirror='asaxiy_uz_universal_pdp_asaxiy_invest (1) (1).html'

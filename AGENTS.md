@@ -53,3 +53,9 @@ Sahifa darajasidagi oq kartalar (`Galereya`, `Xususiyatlar`, `Brend kartasi`, `B
 - Yangilangan index.html shu nashr commitiga kirishi shart. Commitdan keyin yangi HEAD bilan `python3 scripts/version.py --check` muvaffaqiyatli o‘tishi kerak. Raqamni qaytadan V2.8 ga tushirmang. HTML raqami tarmoqsiz ham ko‘rinsin.
 - Pages har safar assets/revision.json ichiga aynan e’lon qilingan commit SHA sini qo‘yadi. Bu mexanizm uchun .nojekyll faylini qaytarmang. Panel raqami va qisqa SHA birgalikda nashrni bildiradi.
 - GitHub Pages muvaffaqiyatli tugagach jonli manzilda raqamni, commit belgisini va til almashtirilgandan keyingi holatni tekshiring. Nomuvofiqlik bo‘lsa, bosqichni yakunlangan deb hisoblamang.
+
+## 5. Dizayn tizimi va Ikonkalar katalogini avtomatik sinxronlash — majburiy
+
+- Konseptda har qanday vizual element (rang, shrift, radius, soya, tugma, tovar kartochkasi, menyu, navigatsiya, badge, modal yoki ikonka) o‘zgartirilganda yoki yangi komponent qo‘shilganda, `docs/Asaxiy-Design-System.html` (1:1 ko‘rinish va spetsifikatsiya) hamda `docs/Asaxiy-UI-Icons.html` aynan shu commit ichida birgalikda yangilanishi shart.
+- `python3 scripts/version.py` har bir nashr oldidan avtomatik ravishda `assets/icons/build.py` ni ishga tushirib barcha ikonka aktivlarini (`Asaxiy-UI-Icons.svg`, `Asaxiy-UI-Icons.zip`, `images/categories/*.svg`, `index.html`, `docs/Asaxiy-UI-Icons.html`, `docs/Asaxiy-Design-System.html`) yangilaydi va `docs/Asaxiy-Design-System.html` dagi `.ds-ver` versiya belgisini `index.html` bilan bir xil raqamga sinxronlaydi.
+- `python3 scripts/version.py --check` esa ikkala HTML nusxasi, Dizayn tizimi versiyasi va ikonka katalogining to‘liq mosligini majburiy tekshiradi.

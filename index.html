@@ -336,19 +336,44 @@
     .hdr-util-row :is(a,button):not(.hdr-lang-btn):not(.hdr-util-social),.hdr-util-mob :is(a,button):not(.hdr-lang-btn) {min-height:24px}
     .hdr-util-mob {min-height:32px;font-size:11.5px}
     .hdr-util-social {width:24px;height:24px}
-    /* Til almashtirgich (Apple / Ozon / Yandex ghost-to-capsule standarti, WCAG AAA 9.9:1) */
+    /* Til almashtirgich (Apple / Uzum / Stripe bayroqsiz globusli dropdown, WCAG AAA) */
+    .hdr-util-bar {position:relative;z-index:45;background:#fff}
+    .hdr-lang-wrap {position:relative;display:inline-flex;align-items:center}
     .hdr-lang-btn {
       position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
-      min-width:100px;min-height:24px;padding:0 8px;border-radius:999px;white-space:nowrap;
-      font-size:12.5px;line-height:1.2;font-weight:600;color:#334155;background:transparent;
+      min-height:24px;padding:0 8px;border-radius:999px;white-space:nowrap;border:0;
+      font-size:12.5px;line-height:1.2;font-weight:600;color:#334155;background:transparent;cursor:pointer;
       transition:background-color .16s ease,color .16s ease;
     }
     .hdr-util-row .hdr-lang-btn {margin-right:-8px}
-    .hdr-lang-btn>.ui-icon {width:15px;height:15px;flex:none;color:#64748B;transition:color .16s ease}
-    .hdr-lang-btn:hover {color:#0F172A;background:#EAEFF6}
-    .hdr-lang-btn:hover>.ui-icon {color:#006BFF}
-    .hdr-lang-btn:active {background:#DFE7F2}
-    .hdr-lang-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
+    .hdr-lang-btn .hdr-lang-globe {width:15px;height:15px;flex:none;color:#64748B;transition:color .16s ease}
+    .hdr-lang-btn .hdr-lang-chev {width:13px;height:13px;flex:none;color:#94A3B8;transition:transform .18s ease,color .16s ease}
+    .hdr-lang-wrap:hover .hdr-lang-btn,.hdr-lang-wrap.is-open .hdr-lang-btn {color:#0F172A;background:#F3F6FA}
+    .hdr-lang-wrap:hover .hdr-lang-globe,.hdr-lang-wrap.is-open .hdr-lang-globe {color:#006BFF}
+    .hdr-lang-wrap:hover .hdr-lang-chev,.hdr-lang-wrap.is-open .hdr-lang-chev {transform:rotate(180deg);color:#006BFF}
+    .hdr-lang-btn:active {background:#EAF0F8}
+    .hdr-lang-btn:focus-visible,.hdr-lang-opt:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
+    .hdr-lang-menu {
+      position:absolute;top:calc(100% + 6px);right:-8px;min-width:142px;padding:5px;
+      border-radius:14px;background:#fff;border:1px solid rgba(226,232,240,.9);
+      box-shadow:0 12px 30px -10px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.05);
+      display:flex;flex-direction:column;gap:2px;z-index:60;
+      opacity:0;visibility:hidden;transform:translateY(-4px);pointer-events:none;
+      transition:opacity .15s cubic-bezier(.16,1,.3,1),transform .15s cubic-bezier(.16,1,.3,1),visibility .15s;
+    }
+    .hdr-lang-menu::before {content:'';position:absolute;top:-10px;left:0;right:0;height:10px}
+    .hdr-lang-wrap:hover .hdr-lang-menu,.hdr-lang-wrap:focus-within .hdr-lang-menu,.hdr-lang-wrap.is-open .hdr-lang-menu {
+      opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
+    }
+    .hdr-lang-opt {
+      width:100%;height:34px;padding:0 10px;border-radius:10px;border:0;background:transparent;
+      display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;
+      font-size:13px;font-weight:600;color:#334155;white-space:nowrap;text-align:left;
+      transition:background-color .14s ease,color .14s ease;
+    }
+    .hdr-lang-opt:hover {background:#F3F6FA;color:#0F172A}
+    .hdr-lang-opt.is-active {background:#EAF3FF;color:#006BFF;font-weight:700}
+    .hdr-lang-opt .ui-icon {width:14px;height:14px;flex:none}
     .hdr-util-mob .hdr-lang-btn {min-width:92px;min-height:30px;padding:0 8px;font-size:12px}
     .hdr-util-mob .hdr-lang-btn::after {content:'';position:absolute;inset:-7px 0}
     /* Desktop Header 4-tugmali teng oraliqli harakatlar qatori (Ozon / Yandex / Apple ritmi) */
@@ -2150,7 +2175,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.129</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.130</span>
       </div>
 
       <div class="demo-controls">
@@ -6149,11 +6174,24 @@
     function languageSwitch() {
       const ru = state.lang === 'ru';
       const current = ru ? 'Русский' : 'O‘zbekcha';
-      const action = ru ? 'Переключить на узбекский' : 'Rus tiliga o‘tish';
-      return `<button type="button" class="hdr-lang-btn" lang="${state.lang}" translate="no"
-        title="${action}" aria-label="${current}. ${action}" onclick="setLang('${ru ? 'uz' : 'ru'}')">
-        ${ico('globe','w-4 h-4')}<span>${current}</span>
-      </button>`;
+      const label = pl('Tilni tanlash', 'Выбор языка');
+      return `<div class="hdr-lang-wrap ${state.langMenuOpen ? 'is-open' : ''}" onclick="event.stopPropagation()">
+        <button type="button" class="hdr-lang-btn" lang="${state.lang}" translate="no"
+          aria-haspopup="menu" aria-expanded="${Boolean(state.langMenuOpen)}" aria-label="${label}: ${current}"
+          onclick="toggleLangMenu()">
+          ${ico('globe','hdr-lang-globe')}<span>${current}</span>${ico('chevronDown','hdr-lang-chev')}
+        </button>
+        <div class="hdr-lang-menu" role="menu" aria-label="${label}">
+          <button type="button" role="menuitemradio" aria-checked="${!ru}" lang="uz" translate="no"
+            class="hdr-lang-opt ${!ru ? 'is-active' : ''}" onclick="setLang('uz')">
+            <span>O‘zbekcha</span>${!ru ? ico('check','w-3.5 h-3.5') : ''}
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="${ru}" lang="ru" translate="no"
+            class="hdr-lang-opt ${ru ? 'is-active' : ''}" onclick="setLang('ru')">
+            <span>Русский</span>${ru ? ico('check','w-3.5 h-3.5') : ''}
+          </button>
+        </div>
+      </div>`;
     }
 
     function renderHeader() {
@@ -6233,7 +6271,7 @@
       return `
         <!-- 1-QATLAM: IXCHAM UTILITY STRIP (Oq fon o‘zgarmaydi) -->
         ${!isMobile ? `
-          <div class="bg-white relative z-30">
+          <div class="hdr-util-bar">
             <div class="max-w-[1370px] mx-auto px-4 lg:px-6 hdr-util-row flex items-center justify-end gap-4 text-[#475569]">
               <div class="flex items-center gap-3.5">
               ${!hasPlus() ? `
@@ -11482,9 +11520,18 @@
       showToast(`Yetkazib berish hududi: ${city}`);
     }
 
+    function toggleLangMenu() {
+      state.langMenuOpen = !state.langMenuOpen;
+      renderApp();
+    }
+
     function setLang(code) {
-      if (!['uz','ru'].includes(code) || state.lang === code) return;
-      const restoreFocus = document.activeElement?.classList.contains('hdr-lang-btn');
+      state.langMenuOpen = false;
+      if (!['uz','ru'].includes(code) || state.lang === code) {
+        renderApp();
+        return;
+      }
+      const restoreFocus = document.activeElement?.closest?.('.hdr-lang-wrap');
       state.lang = code;
       renderApp();
       if (restoreFocus) document.querySelector('.hdr-lang-btn')?.focus({preventScroll:true});
@@ -12948,7 +12995,7 @@
     // Popoverlarni tashqarisiga bosganda yopish
     document.addEventListener('click', () => {
       closeSearchDropdown();
-      if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen) {
+      if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen || state.langMenuOpen) {
         state.rewardPopoverOpen = false;
         state.investRatePopoverOpen = false;
         state.installHelpOpen = false;
@@ -12957,6 +13004,7 @@
         state.cityPopoverOpen = false;
         state.profileMenuOpen = false;
         state.deliveryPickerOpen = false;
+        state.langMenuOpen = false;
         renderApp();
       }
     });
@@ -12978,7 +13026,7 @@
         }
         closeSearchDropdown();
         ['quickbuy-modal', 'pricewatch-modal', 'question-modal', 'review-modal', 'excerpt-modal'].forEach(closeModal);
-        if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen) {
+        if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen || state.langMenuOpen) {
           state.rewardPopoverOpen = false;
           state.investRatePopoverOpen = false;
           state.installHelpOpen = false;
@@ -12987,6 +13035,7 @@
           state.cityPopoverOpen = false;
           state.profileMenuOpen = false;
           state.deliveryPickerOpen = false;
+          state.langMenuOpen = false;
           renderApp();
         }
         return;

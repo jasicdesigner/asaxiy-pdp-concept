@@ -143,7 +143,7 @@
     #mobile-overlay-host #quickbuy-modal :is(.co-body, header, footer) { padding-inline: 14px; }
     #mobile-overlay-host #book-room { padding: 0 16px 22px; }
     #mobile-overlay-host #personal-panel { padding: 0 16px 22px; }
-    #mobile-overlay-host > div.fixed {
+    #mobile-overlay-host > div.fixed:not(#toast-container) {
       position: absolute !important;
       inset: 0 !important;
       z-index: 65 !important;
@@ -151,7 +151,7 @@
       padding: 52px 12px 14px !important;
       align-items: flex-end !important;
     }
-    #mobile-overlay-host > div.fixed > div {
+    #mobile-overlay-host > div.fixed:not(#toast-container) > div {
       max-height: 100% !important;
       overflow-y: auto !important;
       border-radius: 22px !important;
@@ -168,6 +168,8 @@
       bottom: 84px !important;
       top: auto !important;
       z-index: 70 !important;
+      padding: 0 !important;
+      pointer-events: none !important;
       align-items: center;
     }
     .mobile-viewport-shell,
@@ -2210,7 +2212,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.134</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.135</span>
       </div>
 
       <div class="demo-controls">

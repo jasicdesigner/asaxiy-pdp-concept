@@ -1372,19 +1372,31 @@
         </nav>
 
         ${isMobile ? `
-          <!-- Mobil ixcham profil qatori + 10 bo‘limli gorizontal pill navigatsiya -->
-          <div class="surface-card rounded-2xl p-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-10 h-10 rounded-full bg-[#EAF3FF] text-[#006BFF] font-extrabold text-sm flex items-center justify-center shrink-0">${esc(ACCOUNT_STATE.firstName.charAt(0))}</span>
-              <div class="min-w-0">
-                <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(ACCOUNT_STATE.fullName)}</div>
-                <div class="text-[11px] text-[#64748B]">ID: ${esc(ACCOUNT_STATE.userId)} · ${formatPrice(ACCOUNT_STATE.balance)}</div>
+          <!-- Mobil ixcham profil qatori + til almashtirgich + 10 bo‘limli gorizontal pill navigatsiya -->
+          <div class="surface-card rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-10 h-10 rounded-full bg-[#EAF3FF] text-[#006BFF] font-extrabold text-sm flex items-center justify-center shrink-0">${esc(ACCOUNT_STATE.firstName.charAt(0))}</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(ACCOUNT_STATE.fullName)}</div>
+                  <div class="text-[11px] text-[#64748B]">ID: ${esc(ACCOUNT_STATE.userId)} · ${formatPrice(ACCOUNT_STATE.balance)}</div>
+                </div>
+              </div>
+              <button type="button" onclick="logoutAccount()" aria-label="${pl('Chiqish', 'Выйти')}" class="h-9 px-3 rounded-xl inline-flex items-center gap-1.5 text-xs font-bold shrink-0" style="background:#FFF0F6;color:#E0005E">
+                ${ico('logOut', 'w-4 h-4')}
+                <span>${pl('Chiqish', 'Выйти')}</span>
+              </button>
+            </div>
+            <div class="acct-lang-row">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569]">
+                ${ico('globe', 'w-4 h-4 text-[#006BFF]')}
+                <span>${pl('Ilova tili', 'Язык')}</span>
+              </span>
+              <div class="inline-flex items-center gap-1" role="group" aria-label="${pl('Interfeys tili', 'Язык интерфейса')}">
+                <button type="button" translate="no" lang="uz" onclick="setLang('uz')" aria-pressed="${state.lang !== 'ru'}" class="acct-lang-pill ${state.lang !== 'ru' ? 'is-active' : ''}">O‘zbekcha</button>
+                <button type="button" translate="no" lang="ru" onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="acct-lang-pill ${state.lang === 'ru' ? 'is-active' : ''}">Русский</button>
               </div>
             </div>
-            <button type="button" onclick="logoutAccount()" aria-label="${pl('Chiqish', 'Выйти')}" class="h-9 px-3 rounded-xl inline-flex items-center gap-1.5 text-xs font-bold shrink-0" style="background:#FFF0F6;color:#E0005E">
-              ${ico('logOut', 'w-4 h-4')}
-              <span>${pl('Chiqish', 'Выйти')}</span>
-            </button>
           </div>
           <nav class="acct-mob-bar no-scrollbar mob-scroll-fade" aria-label="${pl('Profil bo‘limlari', 'Разделы профиля')}">
             ${navItems.map(n => `

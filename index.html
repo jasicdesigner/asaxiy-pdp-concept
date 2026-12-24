@@ -564,6 +564,86 @@
     }
     .acct-lang-pill:hover {color:#0F172A}
     .acct-lang-pill.is-active {background:#FFFFFF;color:#006BFF;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+    /* Mobil Profil — Apple HIG / Ozon / Wildberries Hub-and-Spoke tizimi */
+    .mp-hero {border-radius:20px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .mp-avatar {
+      width:48px;height:48px;border-radius:50%;background:#EAF3FF;color:#006BFF;
+      font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .mp-edit-btn {
+      width:38px;height:38px;border-radius:12px;border:0;background:#F3F6FA;color:#334155;
+      display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+      transition:background-color .15s ease,color .15s ease;
+    }
+    .mp-edit-btn:hover {background:#EAF3FF;color:#006BFF}
+    .mp-fin-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .mp-fin-card {
+      border-radius:18px;padding:12px 13px;border:0;text-align:left;
+      display:flex;flex-direction:column;gap:8px;transition:transform .12s ease;
+    }
+    .mp-fin-card:active,.mp-quick-tile:active,.mp-plus-strip:active {transform:scale(.98)}
+    .mp-fin-top {display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .mp-fin-ico {
+      width:30px;height:30px;border-radius:10px;background:#EAF3FF;color:#006BFF;
+      display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .mp-fin-pill {font-size:11px;font-weight:700;color:#006BFF;background:#EAF3FF;border-radius:999px;padding:3px 8px;white-space:nowrap}
+    .mp-fin-val {font-size:15.5px;font-weight:800;color:#0F172A;line-height:1.2;font-variant-numeric:tabular-nums}
+    .mp-fin-lbl {font-size:11.5px;font-weight:500;color:#64748B;margin-top:2px}
+    .mp-plus-strip {
+      width:100%;border-radius:18px;padding:12px 14px;border:0;background:#F4F1FF;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+      transition:background-color .15s ease,transform .12s ease;
+    }
+    .mp-plus-strip:hover {background:#ECE6FF}
+    .mp-plus-strip.is-investor {background:#EDF8F6}
+    .mp-plus-strip.is-investor:hover {background:#E1F4F0}
+    .mp-quick-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .mp-quick-tile {
+      border-radius:16px;padding:11px 4px 10px;border:0;
+      display:flex;flex-direction:column;align-items:center;gap:6px;
+      transition:transform .12s ease;
+    }
+    .mp-quick-ico {
+      width:38px;height:38px;border-radius:12px;background:#F3F6FA;color:#006BFF;
+      display:inline-flex;align-items:center;justify-content:center;position:relative;
+    }
+    .mp-quick-badge {
+      position:absolute;top:-4px;right:-5px;min-width:17px;height:17px;padding:0 4px;
+      border-radius:999px;background:#006BFF;color:#fff;font-size:10px;font-weight:800;
+      display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;
+    }
+    .mp-quick-lbl {font-size:11px;font-weight:600;color:#1E293B;line-height:1.15;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .mp-group-title {font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.04em;padding:0 4px 6px}
+    .mp-group {border-radius:18px;overflow:hidden}
+    .mp-row {
+      width:100%;min-height:48px;padding:10px 14px;border:0;background:transparent;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+      transition:background-color .14s ease;
+    }
+    .mp-row:hover {background:#F8FAFC}
+    .mp-row + .mp-row {border-top:1px solid #F1F5F9}
+    .mp-row-left {display:flex;align-items:center;gap:11px;min-width:0;font-size:13.5px;font-weight:600;color:#0F172A}
+    .mp-row-ico {
+      width:32px;height:32px;border-radius:10px;background:#F3F6FA;color:#475569;
+      display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .mp-row-badge {font-size:11px;font-weight:700;color:#006BFF;background:#EAF3FF;border-radius:999px;padding:2px 8px;flex-shrink:0}
+    .mp-logout-btn {
+      width:100%;min-height:48px;border-radius:16px;border:0;background:#FFF0F6;color:#E0005E;
+      font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      transition:background-color .15s ease;
+    }
+    .mp-logout-btn:hover {background:#FFE2EE}
+    .mp-sub-bar {display:flex;align-items:center;gap:10px;padding:2px 0 4px}
+    .mp-back-btn {
+      height:36px;padding:0 12px 0 8px;border-radius:11px;border:0;background:#fff;color:#0F172A;
+      font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;
+      box-shadow:0 1px 2px rgba(15,23,42,.06);transition:background-color .15s ease;
+    }
+    .mp-back-btn:hover {background:#F3F6FA}
+    .mp-sub-title {font-size:16px;font-weight:800;color:#0F172A;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .mp-edit-btn:focus-visible,.mp-fin-card:focus-visible,.mp-plus-strip:focus-visible,.mp-quick-tile:focus-visible,.mp-row:focus-visible,.mp-logout-btn:focus-visible,.mp-back-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
     .hdr-photo-btn {
       position:relative;z-index:10;width:36px;height:36px;border-radius:9px;border:0;
       background:transparent;color:#64748B;flex-shrink:0;cursor:pointer;
@@ -2063,7 +2143,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.127</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.128</span>
       </div>
 
       <div class="demo-controls">
@@ -6317,8 +6397,8 @@
           `}
         </header>
 
-        <!-- 3-QATLAM: GORIZONTAL KATEGORIYA MENYUSI (Skroll qilinganda logo qatori ostiga kirib vaqtincha yashirinadi) -->
-        ${isMobile ? `
+        <!-- 3-QATLAM: GORIZONTAL KATEGORIYA MENYUSI (Skroll qilinganda logo qatori ostiga kirib vaqtincha yashirinadi; Mobil Profil sahifasida toza ko‘rinish uchun yashiriladi) -->
+        ${isMobile ? (state.page === 'account' ? '' : `
           <nav aria-label="Asosiy kategoriyalar" class="bg-white px-3.5 py-1.5">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mob-scroll-fade">
               ${HEADER_CATEGORIES.map(c => {
@@ -6331,7 +6411,7 @@
               }).join('')}
             </div>
           </nav>
-        ` : `
+        `) : `
           <nav aria-label="Asosiy kategoriyalar" class="bg-white relative z-20">
             <div class="max-w-[1370px] mx-auto px-4 lg:px-6 hdr-cat-row flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
               ${HEADER_CATEGORIES.map(c => {
@@ -10619,19 +10699,21 @@
     function openCartPage() { openSubPage('cart'); }
     function openComparePage() { openSubPage('compare'); }
     function openWishlistPage() { openSubPage('wishlist'); }
-    function openAccountPage(tab = 'overview') {
+    function openAccountPage(tab) {
       if (!state.isLoggedIn) {
         state.profileMenuOpen = true;
         renderApp();
         return;
       }
-      state.accountTab = tab;
+      state.accountTab = tab || (isCompactMobile() ? 'hub' : 'overview');
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       openSubPage('account');
     }
     function setAccountTab(tab) {
       state.accountTab = tab;
       renderApp();
+      const area = document.querySelector('.mobile-scroll-area');
+      if (area) area.scrollTop = 0;
     }
     function setCompareCategory(cat) { state.compareCategory = cat; renderApp(); }
     function toggleCompareDiffOnly() { state.compareDiffOnly = !state.compareDiffOnly; renderApp(); }
@@ -11392,7 +11474,7 @@
 
     function handleProfileTrigger() {
       if (state.isLoggedIn) {
-        openAccountPage('overview');
+        openAccountPage();
         return;
       }
       if (isCompactMobile()) {
@@ -13004,6 +13086,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=6"></script>
+  <script src="assets/account.js?v=7"></script>
 </body>
 </html>

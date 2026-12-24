@@ -755,7 +755,7 @@ h1, h2, h3, h4, p { margin: 0; }
 <div id="ds-toast" role="status" aria-live="polite"></div>
 
 <script>
-const AI = window.AsaxiyIcons || {};
+const AI = typeof AsaxiyIcons !== 'undefined' ? AsaxiyIcons : (window.AsaxiyIcons || {});
 let dsLang = 0;
 let stepCount = 1;
 const t = (uz, ru) => dsLang ? ru : uz;

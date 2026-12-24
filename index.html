@@ -1709,17 +1709,33 @@
     .wish-mob-cta.is-in-cart:hover {background:#DCEBFF}
     .wish-mob-cta.is-oos {background:#F3F6FA;color:#334155}
     .wish-mob-cta.is-alert {background:#EDF8F6;color:#007C7C}
-    .wish-sort-wrap {position:relative;display:flex;align-items:center}
-    .wish-sort-select {
-      width:100%;height:40px;padding:0 34px 0 34px;border-radius:12px;
+    .wish-sort-wrap {position:relative;display:inline-flex;align-items:center}
+    .wish-sort-btn {
+      width:100%;height:40px;padding:0 12px;border-radius:12px;
       background:#fff;border:1px solid #E4E8EF;color:#0F172A;
-      font-size:13px;font-weight:600;line-height:1.2;
-      appearance:none;-webkit-appearance:none;cursor:pointer;
+      font-size:13px;font-weight:600;line-height:1;cursor:pointer;
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
       transition:border-color .15s ease,box-shadow .15s ease;
     }
-    .wish-sort-select:focus {outline:none;border-color:#006BFF;box-shadow:0 0 0 3px rgba(0,107,255,.12)}
-    .wish-sort-ico-l {position:absolute;left:11px;color:#64748B;pointer-events:none;display:inline-flex}
-    .wish-sort-ico-r {position:absolute;right:11px;color:#64748B;pointer-events:none;display:inline-flex}
+    .wish-sort-btn:hover {border-color:#CBD5E1}
+    .wish-sort-wrap.is-open .wish-sort-btn {border-color:#006BFF;box-shadow:0 0 0 3px rgba(0,107,255,.12)}
+    .wish-sort-btn .wish-sort-chev {color:#64748B;transition:transform .18s ease}
+    .wish-sort-wrap.is-open .wish-sort-chev {transform:rotate(180deg);color:#006BFF}
+    .wish-sort-menu {
+      position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:210px;padding:5px;
+      border-radius:14px;background:#fff;border:1px solid rgba(226,232,240,.9);
+      box-shadow:0 14px 32px -10px rgba(15,23,42,.2),0 2px 6px rgba(15,23,42,.06);
+      display:none;flex-direction:column;gap:2px;z-index:45;
+    }
+    .wish-sort-wrap.is-open .wish-sort-menu {display:flex}
+    .wish-sort-opt {
+      width:100%;height:36px;padding:0 10px;border-radius:10px;border:0;background:transparent;
+      display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;
+      font-size:13px;font-weight:600;color:#334155;text-align:left;
+      transition:background-color .14s ease,color .14s ease;
+    }
+    .wish-sort-opt:hover {background:#F3F6FA;color:#0F172A}
+    .wish-sort-opt.is-active {background:#EAF3FF;color:#006BFF;font-weight:700}
     .wish-filter-chip {
       height:34px;padding:0 12px;border-radius:10px;border:0;
       background:#fff;color:#475569;font-size:12px;font-weight:700;
@@ -2245,7 +2261,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.136</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.137</span>
       </div>
 
       <div class="demo-controls">
@@ -8885,16 +8901,33 @@
               </div>
 
               <div class="${isMobile ? 'w-full' : ''} flex items-center gap-2">
-                <div class="wish-sort-wrap ${isMobile ? 'w-full' : ''}">
-                  <span class="wish-sort-ico-l" aria-hidden="true">${ico('list', 'w-4 h-4')}</span>
-                  <select onchange="setWishlistSort(this.value)" aria-label="Saralash" class="wish-sort-select" style="${!isMobile ? 'height:36px;font-size:12.5px;min-width:196px' : ''}">
-                    <option value="default" ${state.wishlistSort === 'default' ? 'selected' : ''}>Saralash: Ommabop</option>
-                    <option value="price_asc" ${state.wishlistSort === 'price_asc' ? 'selected' : ''}>Avval arzonroq</option>
-                    <option value="price_desc" ${state.wishlistSort === 'price_desc' ? 'selected' : ''}>Avval qimmatroq</option>
-                    <option value="discount" ${state.wishlistSort === 'discount' ? 'selected' : ''}>Katta chegirma</option>
-                  </select>
-                  <span class="wish-sort-ico-r" aria-hidden="true">${ico('chevronDown', 'w-4 h-4')}</span>
-                </div>
+                ${(() => {
+                  const sortOpts = [
+                    { id: 'default', label: pl('Saralash: Ommabop', 'Сортировка: Популярные') },
+                    { id: 'price_asc', label: pl('Avval arzonroq', 'Сначала дешевле') },
+                    { id: 'price_desc', label: pl('Avval qimmatroq', 'Сначала дороже') },
+                    { id: 'discount', label: pl('Katta chegirma', 'Большая скидка') },
+                  ];
+                  const curSort = sortOpts.find(o => o.id === state.wishlistSort) || sortOpts[0];
+                  return `
+                    <div class="wish-sort-wrap ${isMobile ? 'w-full' : ''} ${state.wishlistSortOpen ? 'is-open' : ''}" onclick="event.stopPropagation()">
+                      <button type="button" onclick="toggleWishlistSortMenu()" aria-haspopup="menu" aria-expanded="${Boolean(state.wishlistSortOpen)}" class="wish-sort-btn" style="${!isMobile ? 'height:36px;font-size:12.5px;min-width:204px' : ''}">
+                        <span class="inline-flex items-center gap-2 min-w-0">
+                          ${ico('list', 'w-4 h-4 text-[#64748B] shrink-0')}
+                          <span class="truncate">${curSort.label}</span>
+                        </span>
+                        ${ico('chevronDown', 'w-4 h-4 wish-sort-chev shrink-0')}
+                      </button>
+                      <div class="wish-sort-menu" role="menu" aria-label="${pl('Saralash', 'Сортировка')}">
+                        ${sortOpts.map(o => `
+                          <button type="button" role="menuitemradio" aria-checked="${state.wishlistSort === o.id}" onclick="setWishlistSort('${o.id}')" class="wish-sort-opt ${state.wishlistSort === o.id ? 'is-active' : ''}">
+                            <span>${o.label}</span>
+                            ${state.wishlistSort === o.id ? ico('check', 'w-3.5 h-3.5 shrink-0') : ''}
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>`;
+                })()}
 
                 ${!isMobile ? `
                   <div class="flex items-center bg-white border border-[#E4E8EF] rounded-xl p-0.5">
@@ -10960,7 +10993,8 @@
     }
 
     function setWishlistFilter(f) { state.wishlistFilter = f; renderApp(); }
-    function setWishlistSort(s) { state.wishlistSort = s; renderApp(); }
+    function toggleWishlistSortMenu() { state.wishlistSortOpen = !state.wishlistSortOpen; renderApp(); }
+    function setWishlistSort(s) { state.wishlistSort = s; state.wishlistSortOpen = false; renderApp(); }
     function setWishlistView(v) { state.wishlistView = v; renderApp(); }
     function clearWishlist() {
       state.wishlist.clear();
@@ -13161,7 +13195,7 @@
     // Popoverlarni tashqarisiga bosganda yopish
     document.addEventListener('click', () => {
       closeSearchDropdown();
-      if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen || state.langMenuOpen) {
+      if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen || state.langMenuOpen || state.wishlistSortOpen) {
         state.rewardPopoverOpen = false;
         state.investRatePopoverOpen = false;
         state.installHelpOpen = false;
@@ -13171,6 +13205,7 @@
         state.profileMenuOpen = false;
         state.deliveryPickerOpen = false;
         state.langMenuOpen = false;
+        state.wishlistSortOpen = false;
         renderApp();
       }
     });
@@ -13192,7 +13227,7 @@
         }
         closeSearchDropdown();
         ['quickbuy-modal', 'pricewatch-modal', 'question-modal', 'review-modal', 'excerpt-modal'].forEach(closeModal);
-        if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen || state.langMenuOpen) {
+        if (state.rewardPopoverOpen || state.investRatePopoverOpen || state.installHelpOpen || state.sharePopoverOpen || state.catalogOpen || state.cityPopoverOpen || state.profileMenuOpen || state.deliveryPickerOpen || state.langMenuOpen || state.wishlistSortOpen) {
           state.rewardPopoverOpen = false;
           state.investRatePopoverOpen = false;
           state.installHelpOpen = false;
@@ -13202,6 +13237,7 @@
           state.profileMenuOpen = false;
           state.deliveryPickerOpen = false;
           state.langMenuOpen = false;
+          state.wishlistSortOpen = false;
           renderApp();
         }
         return;

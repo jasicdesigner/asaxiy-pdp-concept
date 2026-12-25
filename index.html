@@ -1832,6 +1832,12 @@
     .wish-card-act .ui-icon {width:20px;height:20px;filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 1px 2px rgba(255,255,255,.9))}
     .wish-card-act:hover {transform:scale(1.12)}
     .wish-card-act:active {transform:scale(.86)}
+    /* Sevimlilar 5 ustunli adaptiv grid (.shelf bilan 1:1 breakpointlar) */
+    .wish-grid-5 {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+    @media(max-width:1160px){.wish-grid-5{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:930px){.wish-grid-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:640px){.wish-grid-5{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+    .wish-grid-5.is-mob {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .wish-filter-chip {
       height:34px;padding:0 12px;border-radius:10px;border:0;
       background:#fff;color:#475569;font-size:12px;font-weight:700;
@@ -2388,7 +2394,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.163</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.164</span>
       </div>
 
       <div class="demo-controls">
@@ -8848,90 +8854,74 @@
             </article>`;
         }
 
-        // Premium Grid Kartochka (Desktop)
-        return `
-          <article class="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col">
-            <!-- Studiya rasm sahnasi -->
-            <div class="relative h-[212px] bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/75 border-b border-[#EEF2F6] p-4 flex items-center justify-center overflow-hidden">
-              ${badge ? `<div class="absolute top-3 left-3 z-10">${badge}</div>` : ''}
+        // 5-ustunli Premium Grid Kartochka (Desktop — Bosh sahifa kartochkasi bilan 1:1 standart)
+        const gridBadge = prod.outOfStock
+          ? `<span class="sku-pill-badge rounded-full bg-[#64748B] text-white font-bold">${pl('Sotuvda yo‘q', 'Нет в наличии')}</span>`
+          : p.discountPct > 0
+            ? `<span class="sku-pill-badge rounded-full sale-badge sku-discount font-extrabold">−${p.discountPct}%</span>`
+            : prod.badge?.type === 'top'
+              ? `<span class="sku-pill-badge rounded-full bg-[#0F172A] text-white font-extrabold">TOP</span>`
+              : prod.badge?.type === 'new'
+                ? `<span class="sku-pill-badge rounded-full bg-[#006BFF] text-white font-bold">${pl('Yangi', 'Новинка')}</span>`
+                : '';
 
-              <!-- O‘ng yuqori tezkor tugmalar (Pure Ghost — ramkasiz va qutisiz) -->
-              <div class="absolute top-2.5 right-2.5 z-10 flex flex-col gap-1">
-                <button onclick="toggleWishlist('${k}')" title="Sevimlilardan olish" aria-label="Sevimlilardan olish" class="wish-card-act wish-active">
+        return `
+          <article data-home-card="${k}" data-size="wide" class="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col">
+            <!-- 1. Sof oq rasm sahnasi (1:1 Bosh sahifa standarti) -->
+            <div class="relative sku-stage-desk bg-white flex items-center justify-center overflow-hidden cursor-pointer" onclick="openProductFromCart('${k}')">
+              ${gridBadge ? `<div class="absolute top-2.5 left-2.5 z-20 pointer-events-none">${gridBadge}</div>` : ''}
+
+              <!-- O‘ng yuqori Pure Ghost tugmalar: Yurak doim faol, Taqqoslash va Qo‘ng‘iroq hover/faolda -->
+              <div class="sku-tools absolute top-2 right-2 z-20 flex flex-col gap-1" onclick="event.stopPropagation()">
+                <button type="button" onclick="toggleWishlist('${k}')" title="${pl('Sevimlilardan olish', 'Удалить из избранного')}" aria-label="${pl('Sevimlilardan olish', 'Удалить из избранного')}" aria-pressed="true" class="rounded-full flex items-center justify-center wish-active">
                   ${ico('heart', 'w-5 h-5', 'currentColor')}
                 </button>
-                <button onclick="toggleCompare('${k}')" title="${isCompared ? 'Taqqoslashda' : 'Taqqoslashga qo‘shish'}" aria-label="Taqqoslash" class="wish-card-act ${isCompared ? 'text-[#006BFF]' : 'text-[#64748B] hover:text-[#006BFF]'}">
+                <button type="button" onclick="toggleCompare('${k}')" title="${isCompared ? pl('Taqqoslashda', 'В сравнении') : pl('Taqqoslashga qo‘shish', 'Добавить к сравнению')}" aria-label="${pl('Taqqoslash', 'Сравнение')}" aria-pressed="${isCompared}" class="sku-compare rounded-full flex items-center justify-center ${isCompared ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
                   ${ico('compare', 'w-5 h-5', isCompared ? 'currentColor' : 'none')}
                 </button>
-                <button onclick="togglePriceWatchFor('${k}')" title="${isWatched ? 'Narx kuzatilmoqda' : 'Narxi tushsa xabar berish'}" aria-label="Narx kuzatuvi" class="wish-card-act ${isWatched ? 'text-[#006BFF]' : 'text-[#64748B] hover:text-[#006BFF]'}">
-                  ${ico('bell', 'w-5 h-5')}
+                <button type="button" onclick="togglePriceWatchFor('${k}')" title="${isWatched ? pl('Narx kuzatilmoqda', 'Цена отслеживается') : pl('Narxi tushsa xabar berish', 'Сообщить о снижении цены')}" aria-label="${pl('Narx kuzatuvi', 'Отслеживание цены')}" aria-pressed="${isWatched}" class="sku-compare rounded-full flex items-center justify-center ${isWatched ? 'text-[#006BFF] opacity-100' : 'text-[#64748B] hover:text-[#006BFF]'}">
+                  ${ico('bell', 'w-5 h-5', isWatched ? 'currentColor' : 'none')}
                 </button>
               </div>
 
-              <button onclick="openProductFromCart('${k}')" class="w-[152px] h-[152px] flex items-center justify-center">
+              <div class="w-[84%] h-[84%] flex items-center justify-center ${prod.outOfStock ? 'opacity-70 saturate-[0.7]' : ''}">
                 ${renderProductSVG(k, 0, true)}
-              </button>
+              </div>
             </div>
 
-            <!-- Kartochka kontenti -->
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-[11px]">
-                  <span class="font-medium text-[#64748B] truncate">${prod.brand.name} · ${p.variantLabel}</span>
-                  ${r.count > 0 ? `
-                    <span class="inline-flex items-center gap-0.5 font-bold text-[#0F172A] shrink-0">
-                      ${ico('star', 'w-3 h-3 text-amber-400', '#FBBF24')}
-                      ${r.avg}
-                    </span>
-                  ` : `<span class="text-[10px] text-[#94A3B8] shrink-0">Sharhlar yo‘q</span>`}
-                </div>
-
-                <button onclick="openProductFromCart('${k}')" class="mt-1.5 text-left text-[14.5px] font-bold text-[#0F172A] hover:text-[#006BFF] leading-snug line-clamp-2 min-h-[2.55rem] transition-colors">
-                  ${getTitleFor(k)}
-                </button>
-
-                <div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#007C7C]">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#007C7C]"></span>
-                  <span>${prod.stockText} · ${prod.deliveryTime}</span>
-                </div>
+            <!-- 2. Kartochka kontenti (.sku-body — 5 ustun uchun optimallashtirilgan) -->
+            <div class="sku-body">
+              <div class="sku-price">
+                <span class="sku-price-now">${formatPrice(p.price)}</span>
+                ${p.oldPrice ? `<del><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(p.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
               </div>
-
-              <!-- Narx + Invest + CTA -->
-              <div class="pt-3.5 border-t border-[#F1F5F9] space-y-3">
-                <div>
-                  <div class="flex items-baseline gap-2 flex-wrap">
-                    <span class="text-lg font-extrabold text-[#0F172A]">${formatPrice(p.price)}</span>
-                    ${p.oldPrice ? `<span class="text-xs text-[#94A3B8] line-through">${formatPrice(p.oldPrice)}</span>` : ''}
-                  </div>
-                  <div class="mt-1.5 flex items-center justify-between gap-2 flex-wrap">
-                    <span class="text-[11px] font-semibold ${isInvestor ? 'text-[#007C7C]' : 'text-[#64748B]'}">
-                      ${formatPrice(inst12.monthly)}/oy · 12 oy
-                    </span>
-                    ${hasPlus() && p.cashback ? `
-                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full tn-teal text-[10px] font-bold text-[#007C7C]">
-                        ${plusBadge(14,true)}
-                        +${formatPrice(p.cashback)}
-                      </span>
-                    ` : ''}
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-2">
-                  ${prod.outOfStock ? `
-                    <button onclick="toggleRestockAlert('${k}')" class="flex-1 h-10 rounded-xl ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'bg-[#006BFF] hover:bg-[#0052CC] text-white'} font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
-                      ${ico(state.restockAlerts.has(k) ? 'check' : 'bell', 'w-4 h-4')}
-                      <span>${state.restockAlerts.has(k) ? 'Xabarnoma yoqildi' : 'Kelganda xabar berish'}</span>
-                    </button>
-                  ` : `
-                    <button onclick="${cartItem ? 'openCartPage()' : `addProductToCart('${k}')`}" class="flex-1 h-10 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
-                      ${ico('basket', 'w-4 h-4')}
-                      <span>${cartItem ? `Savatchada (${cartItem.qty})` : 'Savatchaga'}</span>
-                    </button>
-                    <button onclick="openQuickBuyFor('${k}', 'installment')" class="h-10 px-3 rounded-xl tn-orange tn-orange-hover text-[#C2410C] font-bold text-xs transition-colors shrink-0">
-                      Nasiya
-                    </button>
-                  `}
-                </div>
+              ${prod.outOfStock
+                ? `<span class="sku-oos-note">${pl('Yangi partiya kutilmoqda', 'Ожидается поставка')}</span>`
+                : `<span class="sku-instalment">${formatPrice(inst12.monthly)} × 12 ${pl('oy', 'мес.')}</span>`}
+              <button type="button" onclick="openProductFromCart('${k}')" title="${getTitleFor(k)}" class="sku-title">${getTitleFor(k)}</button>
+              <div class="sku-rating">
+                ${r.count > 0 ? `${ico('star', 'w-3.5 h-3.5 text-amber-400 shrink-0', '#FBBF24')}<b>${r.avg}</b><span>(${r.count})</span>` : pl('Sharhlar yo‘q', 'Нет отзывов')}
+              </div>
+              ${hasPlus() ? `<div class="sku-benefit">${prod.outOfStock || !p.cashback ? '' : `<div class="pl-note">${plusBadge(14, true)}<span>+${formatNum(p.cashback)} ${pl('keshbek', 'кешбэка')}</span></div>`}</div>` : ''}
+              <div class="sku-action">
+                ${prod.outOfStock ? `
+                  <button type="button" onclick="toggleRestockAlert('${k}')" class="w-full h-10 text-[13px] rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all ${state.restockAlerts.has(k) ? 'tn-teal text-[#007C7C]' : 'tn-neutral tn-neutral-hover text-[#334155] hover:text-[#006BFF]'}">
+                    ${ico(state.restockAlerts.has(k) ? 'check' : 'bell', 'w-4 h-4')}
+                    <span class="truncate">${state.restockAlerts.has(k) ? pl('Yoqildi', 'Включено') : pl('Xabar berish', 'Сообщить')}</span>
+                  </button>
+                ` : cartItem ? `
+                  <button type="button" onclick="openCartPage()" class="w-full h-10 rounded-xl tn-blue tn-blue-hover text-[#006BFF] font-bold text-[13px] inline-flex items-center justify-center gap-1.5 transition-colors">
+                    ${ico('basket', 'w-4 h-4')}
+                    <span>${pl(`Savatchada (${cartItem.qty})`, `В корзине (${cartItem.qty})`)}</span>
+                  </button>
+                ` : `
+                  <button type="button" class="sku-buy" onclick="openQuickBuyFor('${k}', 'cash')" aria-label="${pl('Hoziroq xarid qilish', 'Купить сейчас')} — ${getTitleFor(k)}">
+                    <span class="sku-long">${pl('Hoziroq xarid qilish', 'Купить сейчас')}</span><span class="sku-short">${pl('Sotib olish', 'Купить')}</span>
+                  </button>
+                  <button type="button" class="sku-cart" aria-label="${pl('Savatchaga qo‘shish', 'В корзину')} — ${getTitleFor(k)}" title="${pl('Savatchaga qo‘shish', 'В корзину')}" onclick="addProductToCart('${k}')">
+                    ${ico('basket', 'w-5 h-5')}
+                  </button>
+                `}
               </div>
             </div>
           </article>`;
@@ -9089,7 +9079,7 @@
                 <button onclick="setWishlistFilter('all')" class="mt-3 text-xs font-bold text-[#006BFF] hover:underline">Barcha sevimlilarni ko‘rsatish</button>
               </div>
             ` : `
-              <div class="${effectiveView === 'list' ? 'space-y-3.5' : `grid ${isMobile ? 'grid-cols-2 gap-2.5' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'}`}">
+              <div class="${effectiveView === 'list' ? 'space-y-3.5' : `wish-grid-5 ${isMobile ? 'is-mob' : ''}`}">
                 ${filtered.map(renderWishCard).join('')}
               </div>
             `}

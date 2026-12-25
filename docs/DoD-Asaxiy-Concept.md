@@ -104,7 +104,8 @@ Loyiha **2 ta asosiy platforma ko‘rinishi** (`Desktop ≥ 1024px`, `Tablet 768
 
 ### 4.4. Sevimlilar (Wishlist)
 - [ ] **Saqlangan mahsulotlar bo‘lganda:** Ixcham xulosa kartasi (umumiy qiymat + faol chegirmalar yonma-yon + `Barchasini savatchaga qo‘shish`), brend ko‘k faol filtr chiplari (`.wish-filter-chip`), **maxsus brend saralash dropdown menyusi** (`.wish-sort-btn` / `.wish-sort-menu`, standart OS `<select>` uchburchagisiz), dizayn tizimiga mos yumaloq `Savatchaga` / `Savatda (N)` tugmalari (`.wish-mob-cta`).
-- [ ] **Bo‘sh Sevimlilar:** Ixcham holat kartasi + **`Tavsiya qilamiz`** (`Вам может понравиться`) unikal katalog tavsiyalari lentasi.
+- [ ] **Bo‘sh Sevimlilar:** Ixcham holat kartasi + **`Tavsiya qilamiz`** (`Вам может понравиться`) unikal katalog tavsiyalari lentasi (Desktop 5 ustun / Mobile 2 ustun).
+- [ ] **Saqlangan tovarlar gridi:** Desktop’da **5 ustunli** (`.wish-grid-5`, Bosh sahifa kartochkalari bilan 1:1 o‘lchamda; `1160px` da 4, `930px` da 3, Mobile’da 2 ustun) + Ro‘yxat (List) ko‘rinishiga o‘tish.
 
 ### 4.5. Taqqoslash (Compare) va Qidiruv (Search)
 - [ ] **Taqqoslash:** Kategoriya filtrlari, `Faqat farqlar` rejimi, eng arzon narx (`Eng qulay`) va eng tez yetkazish ajratilishi, ulashish va tozalash.

@@ -2297,7 +2297,10 @@
       [data-thumb-nav] .mob-tab-dot, .mob-home-bar, .mob-back-chip,
       #lightbox-modal #lightbox-mode-tabs, #lightbox-modal #lightbox-mode-tabs button,
       #lightbox-modal .lb-icon-btn, .lb-mob-caption, .mob-qty-pill, .mob-qty-pill button,
-      .pl-avatar::before, .pl-digital-pill, .pl-close, .pl-plan button::before {
+      .pl-avatar::before, .pl-digital-pill, .pl-close, .pl-plan button::before,
+      .acct-side-badge, .acct-mob-pill, .acct-tier-bar, .acct-tier-fill, .acct-tier-dot,
+      .plp-status-pill, .plp-status-dot, .plp-save-tag, .acct-seg, .acct-seg button,
+      .acct-badge, .acct-chat-date, .acct-quick-chip {
         corner-shape: round;
       }
     }
@@ -2311,7 +2314,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.156</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.157</span>
       </div>
 
       <div class="demo-controls">
@@ -2521,7 +2524,7 @@
     <div id="lb-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     <div class="lb-head h-14 sm:h-16 px-3 sm:px-5 border-b border-[#E4E8EF] bg-white/95 backdrop-blur-md flex items-center justify-between gap-3 shrink-0 z-20">
       <div class="lb-head-left flex items-center gap-2.5 min-w-0">
-        <span id="lightbox-counter" class="px-2.5 py-1 rounded-lg tn-neutral text-xs font-bold text-[#0F172A] shrink-0">1 / 3</span>
+        <span id="lightbox-counter" class="px-2.5 py-1 rounded-full tn-neutral text-xs font-bold text-[#0F172A] shrink-0">1 / 3</span>
         <div class="lb-title-wrap min-w-0 hidden sm:block">
           <h3 id="lightbox-title" class="font-bold text-sm text-[#0F172A] truncate">Ko‘rish</h3>
           <div id="lightbox-subtitle" class="text-[11px] text-[#64748B] truncate"></div>
@@ -6296,7 +6299,7 @@
                     <li>
                       <button onclick="searchFromMenu(this.dataset.term)" data-term="${safeQuery(it.label)}" class="mega-sub-link">
                         <span>${it.label}</span>
-                        ${it.hot ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold shrink-0">TOP</span>` : ''}
+                        ${it.hot ? `<span class="px-2 py-0.5 rounded-full bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold shrink-0">TOP</span>` : ''}
                       </button>
                     </li>
                   `).join('')}
@@ -6610,11 +6613,11 @@
       const count = getThumbCount();
 
       const badgeHtml = prod.outOfStock
-        ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg bg-[#475569] text-white text-xs font-bold tracking-wide">Sotuvda yo‘q</span>`
+        ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-full bg-[#475569] text-white text-xs font-bold tracking-wide">Sotuvda yo‘q</span>`
         : prod.badge?.type === 'top'
-          ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-extrabold tracking-wide">TOP</span>`
+          ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-extrabold tracking-wide">TOP</span>`
           : pricing.discountPct > 0
-            ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-lg sale-badge text-xs font-extrabold tracking-wide inline-flex items-center"><span>${pl('CHEGIRMA', 'СКИДКА')}</span></span>`
+            ? `<span class="absolute ${isMobile ? 'top-3 left-3' : 'top-4 left-4'} z-10 px-3 py-1 rounded-full sale-badge text-xs font-extrabold tracking-wide inline-flex items-center"><span>${pl('CHEGIRMA', 'СКИДКА')}</span></span>`
             : '';
 
       const newBadgeHtml = (prod.category === 'book' || prod.isBookAccessory)
@@ -7116,7 +7119,7 @@
                 ${pricing.oldPrice ? `
                   <div class="mt-1.5 flex items-center gap-2 flex-wrap">
                     <span class="text-[15px] text-[#94A3B8] line-through">${formatPrice(pricing.oldPrice)}</span>
-                    <span class="px-2 py-0.5 rounded-md sale-badge text-xs font-bold">−${pricing.discountPct}%</span>
+                    <span class="px-2.5 py-0.5 rounded-full sale-badge text-xs font-bold">−${pricing.discountPct}%</span>
                   </div>
                 ` : ''}
               </div>
@@ -7480,7 +7483,7 @@
                   ${ico('check', 'w-3 h-3')}
                 </span>
               </div>
-              ${pricing.isDigital ? `<span class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#EDF4FF] text-[#006BFF] text-[10px] font-semibold">Ilovada darhol ochiladi</span>` : ''}
+              ${pricing.isDigital ? `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EDF4FF] text-[#006BFF] text-[10px] font-semibold">Ilovada darhol ochiladi</span>` : ''}
             </div>
             <div class="pt-2 border-t border-[#F1F5F9] flex items-baseline justify-between gap-2 flex-wrap">
               <div class="flex items-baseline gap-1.5">
@@ -7507,7 +7510,7 @@
           <div class="bnd-body">
             <div>
               <div class="bnd-title">${getTitle()}</div>
-              ${pricing.isDigital ? `<span class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded tn-blue text-[#006BFF] text-[10.5px] font-semibold">${ico('zap', 'w-3 h-3')}<span>${pl('Darhol ochiladi', 'Откроется сразу')}</span></span>` : ''}
+              ${pricing.isDigital ? `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full tn-blue text-[#006BFF] text-[10.5px] font-semibold">${ico('zap', 'w-3 h-3')}<span>${pl('Darhol ochiladi', 'Откроется сразу')}</span></span>` : ''}
             </div>
             <div class="bnd-price-row">
               <span class="bnd-price-now">${formatPrice(pricing.price)}</span>
@@ -7536,7 +7539,7 @@
                 ? 'tn-blue text-[#006BFF]'
                 : 'tn-neutral text-[#94A3B8]';
               const physicalPill = pricing.isDigital
-                ? `<span class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded tn-neutral text-[10.5px] font-semibold text-[#475569]">${ico('truck', 'w-3 h-3')}<span>${pl('Kuryer yetkazadi', 'Доставит курьер')}</span></span>`
+                ? `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full tn-neutral text-[10.5px] font-semibold text-[#475569]">${ico('truck', 'w-3 h-3')}<span>${pl('Kuryer yetkazadi', 'Доставит курьер')}</span></span>`
                 : '';
 
               if (isMobile) {
@@ -7684,10 +7687,10 @@
           <div class="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-[#E4E8EF]">
             <div class="flex items-center gap-6" role="tablist" aria-label="Sharhlar va savollar">
               <button type="button" role="tab" aria-selected="${state.activeTab === 'reviews'}" onclick="setFeedbackTab('reviews')" class="pb-1.5 text-base font-bold border-b-2 transition-colors ${state.activeTab === 'reviews' ? 'border-[#006BFF] text-[#006BFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}">
-                Sharhlar <span class="ml-1.5 px-2 py-0.5 rounded-md bg-[#F5F7FA] text-xs">${prod.reviews.length}</span>
+                Sharhlar <span class="ml-1.5 px-2 py-0.5 rounded-full bg-[#F5F7FA] text-xs">${prod.reviews.length}</span>
               </button>
               <button type="button" role="tab" aria-selected="${state.activeTab === 'questions'}" onclick="setFeedbackTab('questions')" class="pb-1.5 text-base font-bold border-b-2 transition-colors ${state.activeTab === 'questions' ? 'border-[#006BFF] text-[#006BFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}">
-                Savollar <span class="ml-1.5 px-2 py-0.5 rounded-md bg-[#F5F7FA] text-xs">${prod.questions.length}</span>
+                Savollar <span class="ml-1.5 px-2 py-0.5 rounded-full bg-[#F5F7FA] text-xs">${prod.questions.length}</span>
               </button>
             </div>
 
@@ -7695,7 +7698,7 @@
               <button onclick="toggleVote('${prod.id}')" class="h-10 px-4 rounded-xl border text-[13.5px] font-semibold inline-flex items-center gap-2 transition-colors ${isVoted ? 'border-[#006BFF] bg-[#EDF4FF] text-[#006BFF]' : 'border-[#E4E8EF] bg-white text-[#0F172A] hover:border-[#006BFF]'}">
                 ${ico('thumbUp', 'w-[18px] h-[18px]')}
                 <span>Tavsiya qilaman</span>
-                <span class="px-2 py-0.5 rounded-md bg-[#F5F7FA] text-xs font-bold">${prod.votes + (isVoted ? 1 : 0)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#F5F7FA] text-xs font-bold">${prod.votes + (isVoted ? 1 : 0)}</span>
               </button>
               ${state.activeTab === 'reviews' ? `
                 <button onclick="openReviewModal()" class="h-10 px-4 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-[13.5px] font-bold inline-flex items-center gap-2 transition-colors">
@@ -7875,7 +7878,7 @@
                           <div class="min-w-0 flex-1">
                             <button onclick="openCartLine(${idx})" class="text-left text-sm font-bold text-[#0F172A] hover:text-[#006BFF] transition-colors line-clamp-2">${item.title}</button>
                             <div class="mt-1.5 flex items-center gap-2 flex-wrap">
-                              <span class="px-2 py-0.5 rounded-md bg-[#EDF4FF] text-[#006BFF] text-[11px] font-bold">${item.brand || 'Asaxiy'}</span>
+                              <span class="px-2.5 py-0.5 rounded-full bg-[#EDF4FF] text-[#006BFF] text-[11px] font-bold">${item.brand || 'Asaxiy'}</span>
                               ${item.variant ? `<span class="text-[11px] text-[#64748B]">${item.variant}</span>` : ''}
                             </div>
                             <div class="mt-2.5 flex items-center gap-2">
@@ -7894,7 +7897,7 @@
                             ${item.oldPrice ? `<div class="text-xs text-[#94A3B8] line-through">${formatPrice(item.oldPrice * item.qty)}</div>` : ''}
                             <div class="text-base font-extrabold text-[#0F172A]">${formatPrice(item.price * item.qty)}</div>
                             ${state.cartTab === 'installment' ? `
-                              <div class="mt-1 inline-block px-2 py-0.5 rounded-md ${isInvestor ? 'tn-teal text-[#007C7C]' : 'tn-orange text-[#C2410C]'} text-[11px] font-semibold">
+                              <div class="mt-1 inline-block px-2.5 py-0.5 rounded-full ${isInvestor ? 'tn-teal text-[#007C7C]' : 'tn-orange text-[#C2410C]'} text-[11px] font-semibold">
                                 ${formatPrice(calcAsaxiyInstallment(item.price * item.qty, state.cartMonths, isInvestor).monthly)} × ${state.cartMonths} oy
                               </div>
                             ` : ''}
@@ -8050,7 +8053,7 @@
               raw: String(p.discountPct),
               html: `
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded-md sale-badge text-[11px] font-extrabold">−${p.discountPct}%</span>
+                  <span class="px-2 py-0.5 rounded-full sale-badge text-[11px] font-extrabold">−${p.discountPct}%</span>
                   <span class="text-xs font-semibold text-[#007C7C]">−${formatPrice(p.oldPrice - p.price)}</span>
                 </div>`,
             };
@@ -8318,7 +8321,7 @@
               <button type="button" onclick="toggleCompareDiffOnly()" role="switch" aria-checked="${state.compareDiffOnly}" class="${isMobile ? 'w-full justify-between pt-2 border-t border-[#F1F5F9]' : ''} inline-flex items-center gap-2.5 text-xs font-semibold text-[#0F172A] group">
                 <span class="inline-flex items-center gap-2">
                   <span>Faqat farqlarni ko‘rsatish</span>
-                  ${visibleKeys.length >= 2 ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold">${totalDiffCount}</span>` : ''}
+                  ${visibleKeys.length >= 2 ? `<span class="px-2 py-0.5 rounded-full bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold">${totalDiffCount}</span>` : ''}
                 </span>
                 <span class="relative w-10 h-6 rounded-full shrink-0 transition-colors ${state.compareDiffOnly ? 'bg-[#006BFF]' : 'bg-[#CBD5E1]'}">
                   <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${state.compareDiffOnly ? 'translate-x-4' : 'translate-x-0'}"></span>
@@ -8637,7 +8640,7 @@
 
               <div class="flex-1 min-w-0 space-y-2">
                 <div class="flex items-center gap-2 flex-wrap text-[11px]">
-                  <span class="px-2 py-0.5 rounded-md bg-[#F5F7FA] font-bold text-[#334155]">${prod.brand.name}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F5F7FA] font-bold text-[#334155]">${prod.brand.name}</span>
                   <span class="text-[#64748B]">${p.variantLabel}</span>
                   <span class="inline-flex items-center gap-1 text-[#007C7C] font-semibold">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#007C7C]"></span>
@@ -8687,7 +8690,7 @@
                     ${formatPrice(inst12.monthly)}/oy · 12 oy
                   </div>
                   ${hasPlus() && p.cashback ? `
-                    <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md tn-teal text-[10px] font-bold text-[#007C7C]">
+                    <div class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full tn-teal text-[10px] font-bold text-[#007C7C]">
                       ${plusBadge(14,true)}
                       <span>+${formatNum(p.cashback)} ${pl('keshbek','кешбэка')}</span>
                     </div>
@@ -8814,7 +8817,7 @@
                       ${formatPrice(inst12.monthly)}/oy · 12 oy
                     </span>
                     ${hasPlus() && p.cashback ? `
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md tn-teal text-[10px] font-bold text-[#007C7C]">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full tn-teal text-[10px] font-bold text-[#007C7C]">
                         ${plusBadge(14,true)}
                         +${formatPrice(p.cashback)}
                       </span>
@@ -9180,8 +9183,8 @@
       const inst12 = calcAsaxiyInstallment(item.price, 12, isInvestor);
       const hasMultiImgs = item.images.length > 1;
 
-      // Top-left: maksimal 1 ta aniq ma’noli beyj
-      const mobPill = isMobile ? 'px-2 py-0.5 rounded-full text-[10px]' : 'px-2 py-0.5 rounded-lg text-[11px]';
+      // Top-left: maksimal 1 ta aniq ma’noli beyj (Desktop & Mobile — 999px · round pill)
+      const mobPill = isMobile ? 'px-2 py-0.5 rounded-full text-[10px]' : 'px-2.5 py-0.5 rounded-full text-[11px]';
       const topBadgeHtml = item.outOfStock
         ? `<span class="${mobPill} bg-[#64748B] text-white font-bold">Sotuvda yo‘q</span>`
         : discountPct > 0
@@ -10205,7 +10208,7 @@
                       ${col.items.map(it => `
                         <button type="button" onclick="searchFromMenu(this.dataset.term)" data-term="${safeQuery(it.label)}" class="w-full py-2 px-3 rounded-xl hover:bg-[#F5F7FA] text-[13.5px] text-[#334155] flex items-center justify-between gap-2 text-left">
                           <span>${it.label}</span>
-                          ${it.hot ? '<span class="px-1.5 py-0.5 rounded bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold">TOP</span>' : ico('chevronRight', 'w-3.5 h-3.5 text-[#CBD5E1]')}
+                          ${it.hot ? '<span class="px-2 py-0.5 rounded-full bg-[#EDF4FF] text-[#006BFF] text-[10px] font-bold">TOP</span>' : ico('chevronRight', 'w-3.5 h-3.5 text-[#CBD5E1]')}
                         </button>
                       `).join('')}
                     </div>
@@ -10385,8 +10388,8 @@
         <div class="space-y-3.5">
           <div class="surface-card rounded-2xl ${isMobile ? 'p-4' : 'p-5'} space-y-2.5">
             <div class="flex items-center flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-0.5 rounded-lg tn-blue text-[#006BFF] font-bold">${brandName}</span>
-              <span class="px-2.5 py-0.5 rounded-lg tn-neutral text-[#475569] font-medium">${pl('Artikul', 'Артикул')}: ${artikul}</span>
+              <span class="px-2.5 py-0.5 rounded-full tn-blue text-[#006BFF] font-bold">${brandName}</span>
+              <span class="px-2.5 py-0.5 rounded-full tn-neutral text-[#475569] font-medium">${pl('Artikul', 'Артикул')}: ${artikul}</span>
               ${i.rating ? `
                 <span class="inline-flex items-center gap-1 font-bold text-[#0F172A] ml-auto">
                   ${ico('star', 'w-3.5 h-3.5 text-amber-400', '#FBBF24')}

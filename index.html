@@ -1072,10 +1072,9 @@
       .pdp-hero-grid.is-aligned-row .pdp-center-card {flex:1}
       .pdp-hero-grid.is-aligned-row .pdp-center-meta {margin-top:auto}
       .pdp-hero-grid.is-aligned-row .pdp-buybox-col > aside {flex:1;display:flex;flex-direction:column}
-      .pdp-hero-grid.is-aligned-row .pdp-buybox-top {flex:1 0 auto}
-      .pdp-hero-grid.is-aligned-row .pdp-buybox-cta-group {margin-top:auto}
-      .pdp-hero-grid.is-aligned-row .pdp-buybox-top:has(.bb-price-hero) .pdp-buybox-cta-group {margin-top:0}
-      .pdp-hero-grid.is-aligned-row .bb-price-hero {margin-block:auto}
+      .pdp-hero-grid.is-aligned-row .pdp-buybox-top {flex:0 0 auto}
+      .pdp-hero-grid.is-aligned-row .pdp-buybox-bottom {flex:1 1 auto;display:flex;flex-direction:column}
+      .pdp-hero-grid.is-aligned-row .pdp-buybox-bottom .deliv-tray {flex:1 1 auto;justify-content:space-between}
       .pdp-hero-grid.is-aligned-row .pdp-oos-alt-btn {margin-top:auto}
     }
     #mega-catalog-panel {min-height:calc(100vh - 120px);max-height:calc(100vh - 120px)}
@@ -1507,6 +1506,11 @@
     .deliv-return:hover {color:#006bff}
     .deliv-return:hover>svg:first-child {color:#006bff}
     .deliv-return:hover>svg:last-child {color:#006bff;transform:translateX(2px)}
+    .deliv-meta-val {font-size:12px;font-weight:750;color:#007c7c;white-space:nowrap;flex:none}
+    .deliv-seller {width:100%;padding-top:9px;border-top:1px solid #e2e8f2;display:flex;align-items:center;gap:7px;font-size:12.5px;color:#475569}
+    .deliv-seller>svg {color:#64748b;flex:none}
+    .deliv-seller-name {font-weight:750;color:#0f172a;margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+    .deliv-seller-name svg {color:#007c7c;width:14px;height:14px}
     .inst-hero {position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
     .inst-hero-kicker {font-size:12.5px;font-weight:600;color:#64748b;line-height:1.25}
     .inst-hero-val {margin-top:3px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -1520,8 +1524,9 @@
     .inst-info-btn {width:34px;height:34px;border-radius:999px;background:transparent;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;transition:color .15s,transform .15s}
     .inst-info-btn:hover {background:transparent;color:#006bff;transform:scale(1.1)}
     /* Buy Box yuqori o‘ng burchak ixcham harakat tugmalari va kontekstli popoverlar */
-    .bb-status-row {position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px}
-    .bb-price-hero {display:flex;flex-direction:column;gap:8px;min-width:0}
+    .bb-cash-cluster {display:flex;flex-direction:column;gap:4px}
+    .bb-status-row {position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px}
+    .bb-price-hero {display:flex;flex-direction:column;gap:7px;min-width:0}
     .bb-price-main {font-size:33px;line-height:1.12;font-weight:800;letter-spacing:-.028em;color:#0f172a;font-variant-numeric:tabular-nums}
     .bb-price-sub {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .bb-corner-acts {display:inline-flex;align-items:center;gap:6px;flex:none}
@@ -2445,7 +2450,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.170</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.171</span>
       </div>
 
       <div class="demo-controls">
@@ -7263,65 +7268,67 @@
           ` : ''}
 
           ${effectiveBuyMode === 'cash' ? `
-            <!-- TO‘LIQ TO‘LOV REJIMI: 1. Status + Burchak tugmalari · 2. Markazlangan Hero Narx · 3. CTA -->
-            <div class="bb-status-row">
-              <div class="inline-flex items-center gap-1.5 text-[13px] font-semibold ${skuInfo.isLowStock ? 'text-[#C2410C]' : 'text-[#007C7C]'}">
-                <span class="w-2 h-2 rounded-full ${skuInfo.isLowStock ? 'bg-[#F26500]' : 'bg-[#007C7C]'}"></span>
-                <span>${skuInfo.stockText}</span>
-              </div>
-
-              <div class="bb-corner-acts">
-                ${!hasPlus() ? `
-                  <button type="button" onclick="event.stopPropagation(); toggleRewardPopover()" title="${pl('Asaxiy Plus imkoniyatlari', 'Преимущества Asaxiy Plus')}" aria-label="${pl('Asaxiy Plus imkoniyatlari', 'Преимущества Asaxiy Plus')}" aria-expanded="${state.rewardPopoverOpen}" class="bb-act-btn is-plus">
-                    ${ico('plusStar', 'w-[18px] h-[18px]')}
-                  </button>
-                ` : ''}
-                <button type="button" onclick="openModal('pricewatch-modal')" title="Narxi tushganda xabar berish" aria-label="Narx kuzatuvi" aria-pressed="${isWatched}" class="bb-act-btn ${isWatched ? 'is-active' : ''}">
-                  ${ico('bell', 'w-[18px] h-[18px]')}
-                </button>
-              </div>
-
-              ${!hasPlus() && state.rewardPopoverOpen ? (() => {
-                const isBookProd = plusBook({ productKey: state.productKey });
-                const plusCashback = isDigital ? 0 : reward(pricing.price, isBookProd);
-                const plusPct = isBookProd ? '5%' : '2%';
-                return `
-                  <div onclick="event.stopPropagation()" role="dialog" aria-label="Asaxiy Plus" class="bb-popover">
-                    <div class="bb-pop-head">
-                      <span class="bb-pop-brand">${plusBadge(18, true)}<span>Asaxiy Plus</span></span>
-                      <button type="button" onclick="toggleRewardPopover()" aria-label="${pl('Yopish', 'Закрыть')}" class="bb-pop-close">${ico('x', 'w-4 h-4')}</button>
-                    </div>
-                    <div class="bb-pop-highlight is-plus">
-                      ${isDigital ? `
-                        <div class="text-[13px] font-bold text-[#4C1D95]">${pl('Bu kitob obuna ichida bepul', 'Эта книга бесплатна с подпиской')}</div>
-                        <div class="text-[11.5px] text-[#5B4D8A] mt-0.5">${pl('Asaxiy Books ilovasida darhol ochiladi', 'Сразу открывается в приложении Asaxiy Books')}</div>
-                      ` : `
-                        <div class="flex items-center justify-between gap-2">
-                          <span class="text-[12.5px] font-bold text-[#4C1D95]">${pl('Bu xariddan keshbek:', 'Кешбэк с покупки:')}</span>
-                          <b class="text-[13.5px] font-extrabold text-[#6D3BFF] tabular-nums">+${formatPrice(plusCashback)} (${plusPct})</b>
-                        </div>
-                      `}
-                    </div>
-                    <ul class="bb-pop-list">
-                      <li>${ico('check', 'w-3.5 h-3.5')}<span>${pl('Kitoblarga 5%, boshqa tovarlarga 2% keshbek', '5% кешбэк за книги и 2% за остальные товары')}</span></li>
-                      <li>${ico('check', 'w-3.5 h-3.5')}<span>${pl('O‘zbekiston bo‘ylab bepul yetkazib berish', 'Бесплатная доставка по всему Узбекистану')}</span></li>
-                      <li>${ico('check', 'w-3.5 h-3.5')}<span>${pl('Asaxiy Books elektron va audiokitoblari bepul', 'Электронные и аудиокниги Asaxiy Books бесплатно')}</span></li>
-                    </ul>
-                    <button type="button" onclick="toggleRewardPopover(); openPlus()" class="bb-pop-cta is-plus">
-                      <span>${pl('Asaxiy Plus’ni ulash · 29 900 so‘m/oy', 'Подключить Plus · 29 900 сум/мес')}</span>
-                    </button>
-                  </div>`;
-              })() : ''}
-            </div>
-
-            <div class="bb-price-hero">
-              <div class="bb-price-main">${formatPrice(pricing.price)}</div>
-              ${pricing.oldPrice ? `
-                <div class="bb-price-sub">
-                  <span class="text-[15px] text-[#94A3B8] line-through tabular-nums">${formatPrice(pricing.oldPrice)}</span>
-                  <span class="sku-pill-badge rounded-full sale-badge font-bold">−${pricing.discountPct}%</span>
+            <!-- TO‘LIQ TO‘LOV REJIMI: Zich va muvozanatli Apple/Ozon narx klasteri -->
+            <div class="bb-cash-cluster">
+              <div class="bb-status-row">
+                <div class="inline-flex items-center gap-1.5 text-[13px] font-semibold ${skuInfo.isLowStock ? 'text-[#C2410C]' : 'text-[#007C7C]'}">
+                  <span class="w-2 h-2 rounded-full ${skuInfo.isLowStock ? 'bg-[#F26500]' : 'bg-[#007C7C]'}"></span>
+                  <span>${skuInfo.stockText}</span>
                 </div>
-              ` : ''}
+
+                <div class="bb-corner-acts">
+                  ${!hasPlus() ? `
+                    <button type="button" onclick="event.stopPropagation(); toggleRewardPopover()" title="${pl('Asaxiy Plus imkoniyatlari', 'Преимущества Asaxiy Plus')}" aria-label="${pl('Asaxiy Plus imkoniyatlari', 'Преимущества Asaxiy Plus')}" aria-expanded="${state.rewardPopoverOpen}" class="bb-act-btn is-plus">
+                      ${ico('plusStar', 'w-[18px] h-[18px]')}
+                    </button>
+                  ` : ''}
+                  <button type="button" onclick="openModal('pricewatch-modal')" title="Narxi tushganda xabar berish" aria-label="Narx kuzatuvi" aria-pressed="${isWatched}" class="bb-act-btn ${isWatched ? 'is-active' : ''}">
+                    ${ico('bell', 'w-[18px] h-[18px]')}
+                  </button>
+                </div>
+
+                ${!hasPlus() && state.rewardPopoverOpen ? (() => {
+                  const isBookProd = plusBook({ productKey: state.productKey });
+                  const plusCashback = isDigital ? 0 : reward(pricing.price, isBookProd);
+                  const plusPct = isBookProd ? '5%' : '2%';
+                  return `
+                    <div onclick="event.stopPropagation()" role="dialog" aria-label="Asaxiy Plus" class="bb-popover">
+                      <div class="bb-pop-head">
+                        <span class="bb-pop-brand">${plusBadge(18, true)}<span>Asaxiy Plus</span></span>
+                        <button type="button" onclick="toggleRewardPopover()" aria-label="${pl('Yopish', 'Закрыть')}" class="bb-pop-close">${ico('x', 'w-4 h-4')}</button>
+                      </div>
+                      <div class="bb-pop-highlight is-plus">
+                        ${isDigital ? `
+                          <div class="text-[13px] font-bold text-[#4C1D95]">${pl('Bu kitob obuna ichida bepul', 'Эта книга бесплатна с подпиской')}</div>
+                          <div class="text-[11.5px] text-[#5B4D8A] mt-0.5">${pl('Asaxiy Books ilovasida darhol ochiladi', 'Сразу открывается в приложении Asaxiy Books')}</div>
+                        ` : `
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[12.5px] font-bold text-[#4C1D95]">${pl('Bu xariddan keshbek:', 'Кешбэк с покупки:')}</span>
+                            <b class="text-[13.5px] font-extrabold text-[#6D3BFF] tabular-nums">+${formatPrice(plusCashback)} (${plusPct})</b>
+                          </div>
+                        `}
+                      </div>
+                      <ul class="bb-pop-list">
+                        <li>${ico('check', 'w-3.5 h-3.5')}<span>${pl('Kitoblarga 5%, boshqa tovarlarga 2% keshbek', '5% кешбэк за книги и 2% за остальные товары')}</span></li>
+                        <li>${ico('check', 'w-3.5 h-3.5')}<span>${pl('O‘zbekiston bo‘ylab bepul yetkazib berish', 'Бесплатная доставка по всему Узбекистану')}</span></li>
+                        <li>${ico('check', 'w-3.5 h-3.5')}<span>${pl('Asaxiy Books elektron va audiokitoblari bepul', 'Электронные и аудиокниги Asaxiy Books бесплатно')}</span></li>
+                      </ul>
+                      <button type="button" onclick="toggleRewardPopover(); openPlus()" class="bb-pop-cta is-plus">
+                        <span>${pl('Asaxiy Plus’ni ulash · 29 900 so‘m/oy', 'Подключить Plus · 29 900 сум/мес')}</span>
+                      </button>
+                    </div>`;
+                })() : ''}
+              </div>
+
+              <div class="bb-price-hero">
+                <div class="bb-price-main">${formatPrice(pricing.price)}</div>
+                ${pricing.oldPrice ? `
+                  <div class="bb-price-sub">
+                    <span class="text-[15px] text-[#94A3B8] line-through tabular-nums">${formatPrice(pricing.oldPrice)}</span>
+                    <span class="sku-pill-badge rounded-full sale-badge font-bold">−${pricing.discountPct}%</span>
+                  </div>
+                ` : ''}
+              </div>
             </div>
 
             ${isDigital ? `
@@ -7522,15 +7529,15 @@
           `}
           </div>
 
-          <!-- Yetkazib berish vaqti va almashtirish/qaytarish shartlari (Narx bloki ostidagi nafis soyadan keyin) -->
+          <!-- Yetkazib berish, olib ketish, qaytarish va sotuvchi ishonch bloki -->
           ${!isDigital ? (() => {
             const is72h = (prod.deliveryTime || '').includes('72');
             const tashkentEta = is72h ? pl('72 soat ichida', 'В течение 72 часов') : pl('24 soat ichida', 'В течение 24 часов');
             const regionsEta = is72h ? pl('5–7 kun ichida', 'В течение 5–7 дней') : pl('3–5 kun ichida', 'В течение 3–5 дней');
             return `
-            <div class="px-2.5 pt-3.5 pb-2.5 sm:px-3 sm:pt-4 sm:pb-3">
+            <div class="pdp-buybox-bottom px-2.5 pt-3.5 pb-2.5 sm:px-3 sm:pt-4 sm:pb-3">
               <div class="deliv-tray">
-                <!-- Yetkazib berish vaqti (Ixcham vertikal chiziqli 2 ustun) -->
+                <!-- 1. Yetkazib berish vaqti -->
                 <div>
                   <div class="deliv-eyebrow">
                     ${ico('truck', 'w-4 h-4')}
@@ -7548,12 +7555,27 @@
                   </div>
                 </div>
 
-                <!-- Almashtirish va qaytarish shartlari -->
+                <!-- 2. Olib ketish punktlari -->
+                <button type="button" onclick="showToast(pl('Olib ketish punktlaridan olib ketish — bepul','Самовывоз из пунктов выдачи — бесплатно'))" class="deliv-return">
+                  ${ico('mapPin', 'w-[15px] h-[15px]')}
+                  <span>${pl('Olib ketish punktidan', 'Пункт выдачи')}</span>
+                  <span class="deliv-meta-val">${pl('Bepul', 'Бесплатно')}</span>
+                  ${ico('chevronRight', 'w-4 h-4')}
+                </button>
+
+                <!-- 3. Almashtirish va qaytarish shartlari -->
                 <button type="button" onclick="showToast(pl('Mahsulotni 10 kun ichida almashtirish yoki qaytarish mumkin','Товар можно обменять или вернуть в течение 10 дней'))" class="deliv-return">
                   ${ico('rotateCcw', 'w-[15px] h-[15px]')}
                   <span>${pl('Almashtirish va qaytarish shartlari', 'Условия обмена и возврата')}</span>
                   ${ico('chevronRight', 'w-4 h-4')}
                 </button>
+
+                <!-- 4. Rasmiy sotuvchi -->
+                <div class="deliv-seller">
+                  ${ico('store', 'w-[15px] h-[15px]')}
+                  <span>${pl('Sotuvchi', 'Продавец')}</span>
+                  <span class="deliv-seller-name"><span>Asaxiy</span>${ico('shieldCheck', 'w-3.5 h-3.5')}</span>
+                </div>
               </div>
             </div>`;
           })() : ''}

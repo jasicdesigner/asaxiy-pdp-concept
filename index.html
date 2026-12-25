@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=12" />
   <link rel="stylesheet" href="assets/account.css?v=7" />
-  <script src="assets/icons/asaxiy-icons.js?v=467b5aaba7"></script>
+  <script src="assets/icons/asaxiy-icons.js?v=7139106a51"></script>
   <script src="assets/plus/plus.js?v=30"></script>
   <script src="assets/catalog-extra.js?v=3"></script>
 
@@ -2398,10 +2398,35 @@
     .feature-tile .feature-symbol {width:29px;height:29px}
     .feature-tile.compact {width:40px;height:40px;border-radius:12px}
     .feature-tile.compact .feature-symbol {width:24px;height:24px}
-    .trust-glass-icon {display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:none}
-    .trust-glass-icon svg {width:52px;height:52px;display:block}
-    .trust-glass-icon.compact {width:42px;height:42px}
-    .trust-glass-icon.compact svg {width:42px;height:42px}
+    .trust-glass-icon {display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;flex:none}
+    .trust-glass-icon svg {width:50px;height:50px;display:block}
+    .trust-glass-icon.compact {width:44px;height:44px}
+    .trust-glass-icon.compact svg {width:44px;height:44px}
+    /* Footer 4 ta afzallik bloki — barcha sarlavhalar bitta qatorda va bitta gorizontal chiziqda */
+    .ftr-pillars-card {
+      background:#fff;border-radius:20px;padding:26px 28px;
+      display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,.98fr) minmax(0,1.12fr) minmax(0,1.06fr);
+      gap:22px;align-items:start;
+      box-shadow:0 12px 36px -8px rgba(255,255,255,.22),0 20px 48px -20px rgba(3,30,85,.24);
+    }
+    @media(max-width:1180px){
+      .ftr-pillars-card {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;padding:22px 24px}
+    }
+    .ftr-pillars-card.is-mob {
+      border-radius:16px;padding:0;display:flex;flex-direction:column;gap:0;box-shadow:none;
+    }
+    .ftr-pillar-item {display:flex;align-items:flex-start;gap:13px;min-width:0}
+    .ftr-pillars-card.is-mob .ftr-pillar-item {width:100%;padding:13.5px 14px;gap:12px}
+    .ftr-pillars-card.is-mob .ftr-pillar-item + .ftr-pillar-item {border-top:1px solid #eef2f6}
+    .ftr-pillar-body {min-width:0;flex:1}
+    .ftr-pillar-title {
+      font-size:clamp(13.5px,1.03vw,14.75px);font-weight:750;color:#0f172a;
+      line-height:1.25;letter-spacing:-.018em;white-space:nowrap;
+    }
+    .ftr-pillars-card.is-mob .ftr-pillar-title {font-size:13.5px;letter-spacing:-.016em}
+    @media(max-width:359px){.ftr-pillars-card.is-mob .ftr-pillar-title{font-size:12.5px}}
+    .ftr-pillar-sub {margin:5px 0 0;font-size:13px;color:#64748b;line-height:1.45}
+    .ftr-pillars-card.is-mob .ftr-pillar-sub {margin-top:3.5px;font-size:12px;line-height:1.42}
     .profile-actions>button {min-height:40px;gap:10px;font-size:13px}
     .profile-actions>button>.ui-icon {width:19px;height:19px}
     .profile-actions>button:not(.acct-logout-btn)>.ui-icon:not([data-icon=gem]):not([data-icon=logOut]),.account-link>.ui-icon:first-child {color:#253041}
@@ -2460,7 +2485,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.175</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.176</span>
       </div>
 
       <div class="demo-controls">
@@ -10032,24 +10057,24 @@
       if (isMobile && state.page !== 'home') return '';
       const pillars = [
         {
-          icon: 'store',
-          title: 'Endi bozorga borishga hojat yo‘q',
-          sub: 'Bizda qulay narxlar va uyga yetkazib berish mavjud',
+          icon: 'boxSearch',
+          title: pl('Ishonch bilan tanlang', 'Выбирайте уверенно'),
+          sub: pl('Katalogda faqat tekshirilgan mahsulotlar', 'В каталоге только проверенные товары'),
         },
         {
-          icon: 'truck',
-          title: 'Tez yetkazib berish',
-          sub: 'Bizning xizmatimiz sizni ajablantiradi',
+          icon: 'cardCalendar',
+          title: pl('Tezkor onlayn muddatli to‘lov', 'Быстрая рассрочка онлайн'),
+          sub: pl('Turli variant va muddatlar — tanlov sizda', 'Разные варианты и сроки на выбор'),
         },
         {
-          icon: 'creditCard',
-          title: 'Bo‘lib to‘lash',
-          sub: 'Shartlar va muddatlar mahsulot sahifasida',
+          icon: 'truckPin',
+          title: pl('Butun O‘zbekiston bo‘ylab yetkazamiz', 'Доставка по всему Узбекистану'),
+          sub: `${pl('Toshkent: 24–72 soat', 'Ташкент: 24–72 часа')}<br>${pl('Viloyatlar: 3–5 ish kuni', 'Регионы: 3–5 рабочих дней')}`,
         },
         {
           icon: 'shieldCheck',
-          title: 'Asaxiy kafolati',
-          sub: 'Ishonchli sifat va nosozlik yuzaga kelganda yordam.',
+          title: pl('Kengaytirilgan Asaxiy kafolati', 'Расширенная гарантия Asaxiy'),
+          sub: pl('Diagnostikaga o‘zimiz olib ketamiz, zavod nuqsonini o‘z hisobimizdan bartaraf etamiz', 'Сами заберём на диагностику, заводской брак устраним за свой счёт'),
         },
       ];
 
@@ -10115,16 +10140,16 @@
 
       return `
         <footer class="cv-footer ${isMobile ? 'mt-4' : 'mt-8'}">
-          <!-- 1. ASAXIY AFZALLIKLARI (Asaxiy.uz rasmiy SVG ikonkalari bilan ko‘k brend polosasi) -->
+          <!-- 1. ASAXIY AFZALLIKLARI (Shishali duotone SVG ikonkalar bilan ko‘k brend polosasi) -->
           <div class="relative overflow-hidden bg-[#006BFF] ${isMobile ? 'px-3.5 py-4' : 'py-10'}">
             <div class="relative z-10 ${isMobile ? '' : 'max-w-[1370px] mx-auto px-4 lg:px-6'}">
-              <div class="bg-white ${isMobile ? 'rounded-2xl divide-y divide-[#EEF2F6]' : 'rounded-[20px] px-9 py-8 grid grid-cols-2 lg:grid-cols-[1.18fr_0.94fr_0.92fr_0.96fr] gap-7 shadow-[0_12px_36px_-8px_rgba(255,255,255,0.22),0_20px_48px_-20px_rgba(3,30,85,0.24)]'}">
+              <div class="ftr-pillars-card ${isMobile ? 'is-mob' : ''}" translate="no">
                 ${pillars.map(p => `
-                  <div class="${isMobile ? 'p-3.5 flex items-center gap-3.5' : 'flex items-center gap-4'}">
-                    <span class="trust-glass-icon ${isMobile?'compact':''}" aria-hidden="true">${AsaxiyIcons.glassSvg(p.icon, isMobile ? 42 : 52, 'ftr')}</span>
-                    <div class="min-w-0">
-                      <div class="${isMobile ? 'text-[13.5px]' : 'text-[15.5px]'} font-bold text-[#0F172A] leading-snug tracking-[-0.01em]">${p.title}</div>
-                      <p class="${isMobile ? 'text-[12px]' : 'text-[13.5px]'} text-[#64748B] leading-[1.45] mt-1">${p.sub}</p>
+                  <div class="ftr-pillar-item">
+                    <span class="trust-glass-icon ${isMobile ? 'compact' : ''} mt-0.5" aria-hidden="true">${AsaxiyIcons.glassSvg(p.icon, isMobile ? 44 : 50, 'ftr')}</span>
+                    <div class="ftr-pillar-body">
+                      <div class="ftr-pillar-title">${p.title}</div>
+                      <p class="ftr-pillar-sub">${p.sub}</p>
                     </div>
                   </div>
                 `).join('')}

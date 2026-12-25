@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asaxiy · Dizayn tizimi (Design System)</title>
 <link rel="stylesheet" href="../fonts/asaxiy-sans/web_woff2/asaxiy-sans.css">
-<script src="../assets/icons/asaxiy-icons.js?v=467b5aaba7"></script>
+<script src="../assets/icons/asaxiy-icons.js?v=7139106a51"></script>
 <style>
 :root {
   --asaxiy-blue: #006BFF;
@@ -414,7 +414,7 @@ h1, h2, h3, h4, p { margin: 0; }
       <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
       <span class="ds-brand-sep" aria-hidden="true"></span>
       <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
-      <span class="ds-ver">V2.8.175</span>
+      <span class="ds-ver">V2.8.176</span>
     </a>
     <div class="ds-hdr-actions">
       <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
@@ -1141,7 +1141,7 @@ function renderAll() {
     );
     const sampleOutline = ['home','grid','basket','heart','compare','user','search','camera','messageSquare','truck','shieldCheck','globe'];
     const sampleSolid = ['home','grid','basket','heart','compare','user','star','badgePercent'];
-    const sampleGlass = Object.keys(AI.glass).slice(0, 8);
+    const sampleGlass = ['smartphone','laptop','book','tagPercent','boxSearch','cardCalendar','truckPin','shieldCheck'];
     document.getElementById('ico-outline-demo').innerHTML = sampleOutline.filter(k => AI.outline[k]).map(k =>
       `<div class="ico-cell">${AI.svg(k, false)}<span>${(AI.labels?.[k]?.[dsLang]) || k}</span></div>`
     ).join('');

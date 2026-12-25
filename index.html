@@ -1491,15 +1491,15 @@
     .format-choice button {position:relative;height:40px;padding:0 11px;flex-direction:row;align-items:center;justify-content:center;line-height:1;gap:6px;font-size:13px;white-space:nowrap}
     .format-choice small {position:absolute;top:-8px;right:6px;font-size:9.5px;line-height:1;font-weight:750;letter-spacing:.01em;color:#5B2CE0;background:#F2ECFF;padding:2.5px 6px;border-radius:999px;box-shadow:0 0 0 2px #fff;pointer-events:none}
     .pdp-book-subtitle {margin-top:4px;font-size:13.5px;font-weight:500;color:#64748B;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .deliv-tray {border-radius:13px;background:#f3f6fa;border:0;padding:11px 14px;display:flex;flex-direction:column;gap:8.5px}
-    .deliv-eyebrow {display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#334155;line-height:1.25}
+    .deliv-tray {border-radius:13px;background:#f3f6fa;border:0;padding:15px 15px;display:flex;flex-direction:column;gap:12px}
+    .deliv-eyebrow {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#334155;line-height:1.25}
     .deliv-eyebrow svg {color:#475569;flex:none}
-    .deliv-split {margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+    .deliv-split {margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
     .deliv-col {min-width:0;padding-right:10px}
     .deliv-col+.deliv-col {padding-right:0;padding-left:12px;border-left:1px solid #dfe6f0}
     .deliv-col>span {display:block;font-size:11.5px;font-weight:500;color:#64748b;line-height:1.25}
     .deliv-col>b {display:block;margin-top:2px;font-size:13px;font-weight:750;color:#0f172a;line-height:1.3;white-space:nowrap}
-    .deliv-return {width:100%;padding-top:8px;border-top:1px solid #e2e8f2;display:flex;align-items:center;gap:7px;text-align:left;font-size:12.5px;font-weight:650;color:#334155;transition:color .15s}
+    .deliv-return {width:100%;padding-top:11px;border-top:1px solid #e2e8f2;display:flex;align-items:center;gap:7px;text-align:left;font-size:12.5px;font-weight:650;color:#334155;transition:color .15s}
     .deliv-return>span {flex:1;min-width:0;line-height:1.3}
     .deliv-return>svg:first-child {color:#64748b;flex:none;transition:color .15s}
     .deliv-return>svg:last-child {color:#94a3b8;flex:none;transition:color .15s,transform .15s}
@@ -1507,10 +1507,6 @@
     .deliv-return:hover>svg:first-child {color:#006bff}
     .deliv-return:hover>svg:last-child {color:#006bff;transform:translateX(2px)}
     .deliv-meta-val {font-size:12px;font-weight:750;color:#007c7c;white-space:nowrap;flex:none}
-    .deliv-seller {width:100%;padding-top:8px;border-top:1px solid #e2e8f2;display:flex;align-items:center;gap:7px;font-size:12.5px;color:#475569}
-    .deliv-seller>svg {color:#64748b;flex:none}
-    .deliv-seller-name {font-weight:750;color:#0f172a;margin-left:auto;display:inline-flex;align-items:center;gap:4px}
-    .deliv-seller-name svg {color:#007c7c;width:14px;height:14px}
     .inst-hero {position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
     .inst-hero-kicker {font-size:12.5px;font-weight:600;color:#64748b;line-height:1.25}
     .inst-hero-val {margin-top:3px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -2450,7 +2446,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.172</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.173</span>
       </div>
 
       <div class="demo-controls">
@@ -7569,13 +7565,6 @@
                   <span>${pl('Almashtirish va qaytarish shartlari', 'Условия обмена и возврата')}</span>
                   ${ico('chevronRight', 'w-4 h-4')}
                 </button>
-
-                <!-- 4. Rasmiy sotuvchi -->
-                <div class="deliv-seller">
-                  ${ico('store', 'w-[15px] h-[15px]')}
-                  <span>${pl('Sotuvchi', 'Продавец')}</span>
-                  <span class="deliv-seller-name"><span>Asaxiy</span>${ico('shieldCheck', 'w-3.5 h-3.5')}</span>
-                </div>
               </div>
             </div>`;
           })() : ''}

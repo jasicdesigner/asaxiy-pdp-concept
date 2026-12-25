@@ -2394,7 +2394,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.167</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.168</span>
       </div>
 
       <div class="demo-controls">
@@ -7328,9 +7328,9 @@
                 ` : ''}
               </div>
 
-              <!-- 4. Investor imtiyozi (To‘liq to‘lovdagi Plus qatoriga geometrik egizak) -->
-              <div class="inst-inv-wrap">
-                ${isInvestor ? `
+              <!-- 4. Investor imtiyozi (faqat Investor maqomidagi foydalanuvchiga ko‘rinadi) -->
+              ${isInvestor ? `
+                <div class="inst-inv-wrap">
                   <button type="button" onclick="event.stopPropagation(); toggleInvestRatePopover()" aria-expanded="${state.investRatePopoverOpen}" class="inst-inv-strip">
                     <span class="inline-flex items-center gap-2 text-[#0F172A] font-medium min-w-0">
                       ${HAVASKOR_MEDALLION(16)}
@@ -7366,16 +7366,8 @@
                       </table>
                     </div>
                   ` : ''}
-                ` : `
-                  <button type="button" onclick="event.stopPropagation(); openInvestModal()" class="inst-inv-strip">
-                    <span class="inline-flex items-center gap-2 text-[#475569] font-medium min-w-0">
-                      ${HAVASKOR_MEDALLION(16)}
-                      <span class="truncate">Investorlarga: <b class="font-bold text-[#007C7C]">${formatPrice(offer.asaxiyActiveInv.monthly)}/oy</b></span>
-                    </span>
-                    ${ico('chevronRight', 'w-4 h-4 text-[#007C7C] shrink-0')}
-                  </button>
-                `}
-              </div>
+                </div>
+              ` : ''}
 
               <!-- 5. Asosiy harakat tugmasi va kafolat -->
               <div class="space-y-2">

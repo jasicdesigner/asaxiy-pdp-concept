@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asaxiy · Dizayn tizimi (Design System)</title>
 <link rel="stylesheet" href="../fonts/asaxiy-sans/web_woff2/asaxiy-sans.css">
-<script src="../assets/icons/asaxiy-icons.js?v=7139106a51"></script>
+<script src="../assets/icons/asaxiy-icons.js?v=097981b5dc"></script>
 <style>
 :root {
   --asaxiy-blue: #006BFF;
-  --asaxiy-blue-hover: #0052CC;
+  --asaxiy-blue-hover: #005BD9;
   --asaxiy-navy: #13306A;
-  --asaxiy-orange: #F8703F;
-  --asaxiy-inst: #F26500;
+  --asaxiy-orange: #C2410C;
+  --asaxiy-inst: #006BFF;
   --asaxiy-magenta: #E0005E;
-  --asaxiy-deal: #FF006B;
-  --asaxiy-teal: #007C7C;
-  --asaxiy-plus: #7C3AED;
-  --asaxiy-canvas: #F1F4F9;
+  --asaxiy-deal: #C2410C;
+  --asaxiy-teal: #00756F;
+  --asaxiy-plus: #5B21B6;
+  --asaxiy-canvas: #F0F4F9;
   --asaxiy-surface: #FFFFFF;
   --asaxiy-ink: #0F172A;
   --asaxiy-ink-2: #475569;
@@ -255,22 +255,22 @@ h1, h2, h3, h4, p { margin: 0; }
 .pcard-img-box img { max-height: 142px; max-width: 82%; object-fit: contain; }
 .pcard-live.is-mob .pcard-img-box img { max-height: 112px; }
 .pcard-badge {
-  position: absolute; top: 0; left: 0; height: 20px; padding: 0 9px;
+  position: absolute; top: 0; left: 0; height: 24px; padding: 0 9px;
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 800; line-height: 1; border-radius: 999px;
+  font-size: 12px; font-weight: 700; line-height: 16px; border-radius: 999px;
   color: #fff; background: var(--asaxiy-orange); white-space: nowrap;
 }
-.pcard-live.is-mob .pcard-badge { height: 18px; padding: 0 7px; font-size: 10px; }
+.pcard-live.is-mob .pcard-badge { height: 24px; padding: 0 8px; font-size: 12px; }
 .pcard-badge.top { background: var(--asaxiy-ink); }
 .pcard-badge.new { background: var(--asaxiy-blue); }
-.pcard-actions { position: absolute; top: -2px; right: -2px; display: flex; flex-direction: column; gap: 4px; }
+.pcard-actions { position: absolute; top: -6px; right: -6px; display: flex; flex-direction: column; gap: 2px; }
 .pcard-act-btn {
-  width: 34px; height: 34px; border-radius: 999px; border: 0; background: transparent;
-  color: #64748B; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 999px; border: 0; background: transparent;
+  color: #475569; display: inline-flex; align-items: center; justify-content: center;
   box-shadow: none; transition: background-color .16s ease, color .16s ease, transform .14s ease;
 }
-.pcard-act-btn .ui-icon { width: 20px; height: 20px; filter: drop-shadow(0 1px 2px rgba(255,255,255,.92)); }
-.pcard-live.is-mob .pcard-act-btn { width: 32px; height: 32px; }
+.pcard-act-btn .ui-icon { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px rgba(255,255,255,.92)); }
+.pcard-live.is-mob .pcard-act-btn { width: 44px; height: 44px; }
 .pcard-act-btn:active { transform: scale(.86); }
 .pcard-act-btn:first-child:hover { background: transparent; color: var(--asaxiy-magenta); transform: scale(1.12); }
 .pcard-act-btn:nth-child(2):hover { background: transparent; color: var(--asaxiy-blue); transform: scale(1.12); }
@@ -285,45 +285,43 @@ h1, h2, h3, h4, p { margin: 0; }
 .pcard-live.is-mob .pcard-price { font-size: 15px; }
 .pcard-old { font-size: 12px; color: var(--asaxiy-muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
 .pcard-inst {
-  display: inline-block; align-self: flex-start; border: 1px solid var(--asaxiy-orange);
-  color: var(--asaxiy-orange); font-size: 11.5px; font-weight: 700; padding: 2px 8px;
-  border-radius: 6px; margin-top: 6px; line-height: 1.25; white-space: nowrap;
+  display: block; color: var(--asaxiy-ink-2); font-size: 12px; font-weight: 600;
+  margin-top: 2px; line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums;
 }
-.pcard-live.is-mob .pcard-inst { font-size: 10.5px; padding: 2px 6px; }
+.pcard-live.is-mob .pcard-inst { font-size: 12px; }
 .pcard-title {
-  font-size: 13.5px; font-weight: 500; color: #152239; line-height: 1.35; margin: 7px 0 6px;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 36px;
+  font-size: 14px; font-weight: 400; color: var(--asaxiy-ink); line-height: 20px; margin: 6px 0 4px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 40px;
 }
-.pcard-live.is-mob .pcard-title { font-size: 12.5px; height: 33px; }
-.pcard-rate { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--asaxiy-muted); margin-bottom: 10px; min-height: 18px; }
-.pcard-rate .ui-icon { width: 14px; height: 14px; }
+.pcard-live.is-mob .pcard-title { font-size: 14px; height: 40px; }
+.pcard-rate { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--asaxiy-muted); margin-bottom: 10px; min-height: 24px; }
+.pcard-rate .ui-icon { width: 16px; height: 16px; }
 .pcard-rate b { color: var(--asaxiy-ink); font-weight: 700; }
 .pcard-cta-row { display: flex; gap: 8px; margin-top: auto; }
 .pcard-cta-btn {
-  flex: 1; height: 44px; border-radius: 11px; border: 0; background: #0063EC; color: #fff;
-  font-size: 13.5px; font-weight: 650; display: inline-flex; align-items: center; justify-content: center;
+  flex: 1; height: 44px; border-radius: 12px; border: 0; background: var(--asaxiy-blue); color: #fff;
+  font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
 }
-.pcard-cta-btn:hover { background: #0051C9; }
+.pcard-cta-btn:hover { background: var(--asaxiy-blue-hover); }
 .pcard-cart-btn {
-  width: 44px; height: 44px; border-radius: 11px; border: 0; background: var(--tonal-blue); color: #005FDF;
+  width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--tonal-blue); color: var(--asaxiy-blue-hover);
   display: inline-flex; align-items: center; justify-content: center; flex: none;
 }
 .pcard-cart-btn .ui-icon { width: 20px; height: 20px; }
-.pcard-cart-btn:hover { background: #D6E9FF; }
-.pcard-live.is-mob .pcard-cta-btn { height: 38px; border-radius: 10px; font-size: 12.5px; }
-.pcard-live.is-mob .pcard-cart-btn { width: 38px; height: 38px; border-radius: 10px; }
-.pcard-live.is-mob .pcard-cart-btn .ui-icon { width: 18px; height: 18px; }
+.pcard-cart-btn:hover { background: var(--tonal-blue-h); }
+.pcard-live.is-mob .pcard-cta-btn { height: 44px; border-radius: 12px; font-size: 14px; }
+.pcard-live.is-mob .pcard-cart-btn { width: 44px; height: 44px; border-radius: 12px; }
+.pcard-live.is-mob .pcard-cart-btn .ui-icon { width: 20px; height: 20px; }
 
 /* Deal of the Day Card */
-.deal-card { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; }
+.deal-card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; }
 .deal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.deal-timer { background: var(--tonal-pink); color: var(--asaxiy-magenta); font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 5px; }
-.deal-timer::before { content: ''; width: 5px; height: 5px; border-radius: 999px; background: var(--asaxiy-magenta); }
+.deal-timer { color: var(--asaxiy-muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 5px; }
 .deal-body { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; }
 .deal-thumb { position: relative; height: 74px; display: flex; align-items: center; justify-content: center; }
 .deal-thumb img { max-height: 68px; max-width: 100%; object-fit: contain; }
-.deal-badge { position: absolute; top: -2px; left: -2px; background: var(--asaxiy-magenta); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
-.deal-cta { height: 32px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--asaxiy-magenta); color: #fff; font-size: 12px; font-weight: 700; }
+.deal-badge { position: absolute; top: -2px; left: -2px; background: var(--asaxiy-orange); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.deal-cta { height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--asaxiy-blue); color: #fff; font-size: 14px; font-weight: 600; }
 
 /* Block Previews */
 .blocks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; align-items: start; }
@@ -414,7 +412,7 @@ h1, h2, h3, h4, p { margin: 0; }
       <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
       <span class="ds-brand-sep" aria-hidden="true"></span>
       <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
-      <span class="ds-ver">V2.8.176</span>
+      <span class="ds-ver">V2.8.177</span>
     </a>
     <div class="ds-hdr-actions">
       <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
@@ -661,13 +659,11 @@ h1, h2, h3, h4, p { margin: 0; }
         </div>
       </div>
 
-      <h3 class="sub-h3" data-t="Asosiy va ikkilamchi tugmalar (42px / 38px)|Основные и вторичные кнопки"></h3>
+      <h3 class="sub-h3" data-t="Asosiy va ikkilamchi tugmalar (52px / 44px · yagona ko‘k CTA)|Основные и вторичные кнопки (52px / 44px · единый синий CTA)"></h3>
       <div class="ctrl-row">
-        <button type="button" class="btn-demo btn-prim" onclick="toast(t('Asosiy ko‘k tugma (#006BFF)','Основная синяя кнопка (#006BFF)'))"><span data-ico="basket"></span><span data-t="Savatchaga qo‘shish|В корзину"></span></button>
-        <button type="button" class="btn-demo btn-sec" onclick="toast(t('Ikkilamchi tonal tugma (#EAF3FF)','Вторичная тональная кнопка (#EAF3FF)'))"><span data-t="Hoziroq xarid qilish|Купить сейчас"></span></button>
-        <button type="button" class="btn-demo btn-inst" onclick="toast(t('Muddatli to‘lov tugmasi (#F26500)','Кнопка рассрочки (#F26500)'))"><span data-t="Bo‘lib to‘lash|В рассрочку"></span></button>
-        <button type="button" class="btn-demo btn-deal" onclick="toast(t('Kun mahsuloti aksenti (#E0005E)','Акцент товара дня (#E0005E)'))"><span data-t="Kun mahsuloti|Товар дня"></span></button>
-        <button type="button" class="btn-demo btn-danger" onclick="toast(t('Xavfsiz chiqish (#FFF0F6 / #E0005E)','Безопасный выход (#FFF0F6 / #E0005E)'))"><span data-ico="logOut"></span><span data-t="Chiqish|Выйти"></span></button>
+        <button type="button" class="btn-demo btn-prim" onclick="toast(t('Asosiy ko‘k tugma (#006BFF · WCAG AA 4.65:1)','Основная синяя кнопка (#006BFF · WCAG AA 4.65:1)'))"><span data-t="Sotib olish|Купить"></span></button>
+        <button type="button" class="btn-demo btn-sec" onclick="toast(t('Ikkilamchi tonal tugma (#EAF3FF / #005BD9)','Вторичная тональная кнопка (#EAF3FF / #005BD9)'))"><span data-ico="basket"></span><span data-t="Savatchaga|В корзину"></span></button>
+        <button type="button" class="btn-demo btn-danger" onclick="toast(t('Xavfsiz chiqish (#FFF1E6 / #C2410C)','Безопасный выход (#FFF1E6 / #C2410C)'))"><span data-ico="logOut"></span><span data-t="Chiqish|Выйти"></span></button>
         <button type="button" class="btn-demo btn-ghost" onclick="toast(t('Oq konturli tugma (WCAG 1.4.11)','Белая кнопка с рамкой (WCAG 1.4.11)'))"><span data-ico="share"></span><span data-t="Ulashish|Поделиться"></span></button>
       </div>
 
@@ -741,9 +737,9 @@ h1, h2, h3, h4, p { margin: 0; }
             </div>
             <span class="pcard-inst">2 324 000 so‘m × 12 oy</span>
             <div class="pcard-title">Apple iPhone 18 Pro 256 GB Burgundy</div>
-            <div class="pcard-rate"><span data-t="Sharhlar yo‘q|Нет отзывов"></span></div>
+            <div class="pcard-rate" aria-hidden="true"></div>
             <div class="pcard-cta-row">
-              <button type="button" class="pcard-cta-btn" onclick="toast(t('Hoziroq xarid qilish','Быстрая покупка'))"><span data-t="Hoziroq xarid qilish|Купить сейчас"></span></button>
+              <button type="button" class="pcard-cta-btn" onclick="toast(t('Sotib olish','Купить'))"><span data-t="Sotib olish|Купить"></span></button>
               <button type="button" class="pcard-cart-btn" aria-label="Savatcha" onclick="toast(t('Savatchaga qo‘shildi','Добавлено в корзину'))"><span data-ico="basket"></span></button>
             </div>
           </article>
@@ -774,7 +770,7 @@ h1, h2, h3, h4, p { margin: 0; }
               <b>5.0</b><span>(1)</span>
             </div>
             <div class="pcard-cta-row">
-              <button type="button" class="pcard-cta-btn" onclick="toast(t('Hoziroq xarid qilish','Быстрая покупка'))"><span data-t="Hoziroq xarid qilish|Купить сейчас"></span></button>
+              <button type="button" class="pcard-cta-btn" onclick="toast(t('Sotib olish','Купить'))"><span data-t="Sotib olish|Купить"></span></button>
               <button type="button" class="pcard-cart-btn" aria-label="Savatcha" onclick="toast(t('Savatchaga qo‘shildi','Добавлено в корзину'))"><span data-ico="basket"></span></button>
             </div>
           </article>
@@ -954,34 +950,31 @@ h1, h2, h3, h4, p { margin: 0; }
         </button>
       </div>
       <pre class="code-box" id="css-tokens-code">:root {
-  /* Brand & Accents */
-  --asaxiy-blue: #006BFF;
-  --asaxiy-blue-hover: #0052CC;
-  --asaxiy-navy: #13306A;
-  --asaxiy-orange: #F8703F;
-  --asaxiy-installment: #F26500;
-  --asaxiy-magenta: #E0005E;
-  --asaxiy-deal: #FF006B;
-  --asaxiy-teal: #007C7C;
-  --asaxiy-plus: #7C3AED;
+  /* Brand & WCAG 2.2 AA Semantic Accents (≥4.5:1) */
+  --asaxiy-blue: #006BFF;        /* 4.65:1 · Yagona asosiy CTA */
+  --asaxiy-blue-hover: #005BD9;  /* 5.83:1 · Havola va hover */
+  --asaxiy-navy: #13306A;        /* Logotip */
+  --asaxiy-sale: #C2410C;        /* 5.18:1 · Chegirma bejigi (-24%) */
+  --asaxiy-teal: #00756F;        /* 5.51:1 · Asaxiy Invest / Bepul / G‘olib */
+  --asaxiy-plus: #5B21B6;        /* 8.98:1 · Asaxiy Plus / Keshbek */
+  --asaxiy-heart: #E0005E;       /* Faqat faol yurakcha */
 
   /* Canvas, Surfaces & Text */
-  --asaxiy-canvas: #F1F4F9;
+  --asaxiy-canvas: #F0F4F9;
   --asaxiy-surface: #FFFFFF;
-  --asaxiy-ink: #0F172A;
-  --asaxiy-ink-secondary: #475569;
-  --asaxiy-muted: #64748B;
+  --asaxiy-ink: #0F172A;         /* 17.7:1 AAA */
+  --asaxiy-ink-secondary: #475569; /* 7.58:1 AA */
+  --asaxiy-muted: #64748B;       /* 4.76:1 AA */
   --asaxiy-divider: #E2E8F0;
 
   /* Borderless Tonal Surfaces (border: 0) */
-  --tonal-neutral: #F3F6FA;   /* hover: #EAF0F8 */
-  --tonal-blue: #EAF3FF;      /* hover: #DCEBFF */
-  --tonal-plus: #F4F1FF;      /* hover: #ECE6FF */
-  --tonal-teal: #EDF8F6;      /* hover: #E1F4F0 */
-  --tonal-orange: #FFF1E6;    /* hover: #FFE3CC */
-  --tonal-pink: #FFF0F6;      /* hover: #FFE2EE */
+  --tonal-neutral: #EEF2F7;      /* hover: #E2E8F0 */
+  --tonal-blue: #EAF3FF;         /* hover: #DCEBFF */
+  --tonal-plus: #F4F1FF;         /* hover: #ECE6FF */
+  --tonal-teal: #EDF8F6;         /* hover: #E1F4F0 */
+  --tonal-orange: #FFF1E6;       /* hover: #FFE3CC */
 
-  /* Typography, Apple G2 Continuous Corners & Elevation */
+  /* Typography (min 12px), Touch Targets (min 44px) & Apple G2 Corners */
   --font-sans: "Asaxiy Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --corner-curve: superellipse(1.4); /* Apple G2 · Figma 60% smoothing */
   --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 6px 20px -12px rgba(15,23,42,.08);
@@ -1007,39 +1000,37 @@ let stepCount = 1;
 const t = (uz, ru) => dsLang ? ru : uz;
 
 const BRAND_SWATCHES = [
-  { name: ['Asaxiy Blue', 'Asaxiy Blue'], hex: '#006BFF', note: 'Primary CTA', dark: true },
-  { name: ['Blue Hover', 'Blue Hover'], hex: '#0052CC', note: 'Hover / Active', dark: true },
+  { name: ['Asaxiy Blue', 'Asaxiy Blue'], hex: '#006BFF', note: '4.65:1 · Primary CTA', dark: true },
+  { name: ['Blue Link / Hover', 'Синяя ссылка / Hover'], hex: '#005BD9', note: '5.83:1 · Link & Active', dark: true },
   { name: ['Asaxiy Navy', 'Asaxiy Navy'], hex: '#13306A', note: 'Logotip', dark: true },
-  { name: ['Brand Orange', 'Brand Orange'], hex: '#F8703F', note: 'Chegirma / Super narx', dark: true },
-  { name: ['Installment Orange', 'Оранжевый рассрочки'], hex: '#F26500', note: 'Bo‘lib to‘lash', dark: true },
-  { name: ['Deal Magenta', 'Малиновый акции'], hex: '#E0005E', note: 'Kun tovari / Sevimli', dark: true },
-  { name: ['Invest Teal', 'Бирюзовый Invest'], hex: '#007C7C', note: 'Asaxiy Invest / Bepul', dark: true },
-  { name: ['Plus Purple', 'Фиолетовый Plus'], hex: '#7C3AED', note: 'Asaxiy Plus', dark: true },
+  { name: ['Sale Orange', 'Оранжевый скидки'], hex: '#C2410C', note: '5.18:1 · Chegirma (-24%)', dark: true },
+  { name: ['Heart Magenta', 'Розовый избранного'], hex: '#E0005E', note: 'Faqat yurakcha', dark: true },
+  { name: ['Invest / Success Teal', 'Бирюзовый Invest / Успех'], hex: '#00756F', note: '5.51:1 · Bepul / G‘olib', dark: true },
+  { name: ['Plus Purple', 'Фиолетовый Plus'], hex: '#5B21B6', note: '8.98:1 · Asaxiy Plus', dark: true },
 ];
 const TONAL_SWATCHES = [
-  { name: ['Neytral Tonal', 'Нейтральный тонал'], hex: '#F3F6FA', note: 'Hover #EAF0F8', bordered: true },
+  { name: ['Neytral Tonal', 'Нейтральный тонал'], hex: '#EEF2F7', note: 'Hover #E2E8F0', bordered: true },
   { name: ['Ko‘k Tonal', 'Синий тонал'], hex: '#EAF3FF', note: 'Hover #DCEBFF', bordered: true },
   { name: ['Plus Tonal', 'Тонал Plus'], hex: '#F4F1FF', note: 'Hover #ECE6FF', bordered: true },
   { name: ['Invest Tonal', 'Тонал Invest'], hex: '#EDF8F6', note: 'Hover #E1F4F0', bordered: true },
-  { name: ['Nasiya Tonal', 'Тонал рассрочки'], hex: '#FFF1E6', note: 'Hover #FFE3CC', bordered: true },
-  { name: ['Pushti Tonal', 'Розовый тонал'], hex: '#FFF0F6', note: 'Hover #FFE2EE', bordered: true },
+  { name: ['Chegirma Tonal', 'Тонал скидки'], hex: '#FFF1E6', note: 'Hover #FFE3CC', bordered: true },
 ];
 const NEUTRAL_SWATCHES = [
-  { name: ['Asosiy matn', 'Основной текст'], hex: '#0F172A', note: 'AAA 17.4:1', dark: true },
-  { name: ['Ikkilamchi matn', 'Вторичный текст'], hex: '#475569', note: 'AA 7.6:1', dark: true },
-  { name: ['Yordamchi matn', 'Вспомогательный'], hex: '#64748B', note: 'AA 4.8:1', dark: true },
+  { name: ['Asosiy matn', 'Основной текст'], hex: '#0F172A', note: 'AAA 17.7:1', dark: true },
+  { name: ['Ikkilamchi matn', 'Вторичный текст'], hex: '#475569', note: 'AA 7.58:1', dark: true },
+  { name: ['Yordamchi matn', 'Вспомогательный'], hex: '#64748B', note: 'AA 4.76:1', dark: true },
   { name: ['Ajratuvchi chiziq', 'Разделитель'], hex: '#E2E8F0', note: 'Hairline', bordered: true },
-  { name: ['Sahifa foni', 'Фон страницы'], hex: '#F1F4F9', note: 'Canvas', bordered: true },
+  { name: ['Sahifa foni', 'Фон страницы'], hex: '#F0F4F9', note: 'Canvas', bordered: true },
   { name: ['Karta yuzasi', 'Поверхность карты'], hex: '#FFFFFF', note: 'Surface', bordered: true },
 ];
 
 const TYPE_SCALE = [
-  { role: ['Hero / Display', 'Hero / Заголовок'], sample: ['Yangi yil sovg‘alari', 'Новогодние подарки'], size: '28–36px / 1.18', w: '800', use: ['Banner va asosiy sarlavha', 'Баннеры и главные заголовки'], st: 'font-size:26px;font-weight:800;letter-spacing:-.03em' },
-  { role: ['Sahifa H1', 'Заголовок H1'], sample: ['Ommabop tovarlar', 'Популярные товары'], size: '21–24px / 1.25', w: '800', use: ['Bo‘lim va sahifa sarlavhasi', 'Заголовки разделов и страниц'], st: 'font-size:21px;font-weight:800;letter-spacing:-.02em' },
-  { role: ['Mahsulot narxi', 'Цена товара'], sample: ['20 209 000 so‘m', '20 209 000 сум'], size: '19px (Mob 15px) / 1.2', w: '800', use: ['tabular-nums, Buy Box & Karta', 'tabular-nums, Buy Box и карточка'], st: 'font-size:19px;font-weight:800;font-variant-numeric:tabular-nums' },
-  { role: ['Katalog / Menyu', 'Каталог / Меню'], sample: ['Telefonlar va gadjetlar', 'Телефоны и гаджеты'], size: '16px / 1.28', w: '400 / 500', use: ['Mega-katalog Ozon standarti', 'Мега-каталог стандарт Ozon'], st: 'font-size:16px;font-weight:500' },
-  { role: ['Asosiy matn', 'Основной текст'], sample: ['Apple iPhone 18 Pro 256 GB Burgundy', 'Apple iPhone 18 Pro 256 GB Burgundy'], size: '14px (Mob 12.5px) / 1.35', w: '400 / 600', use: ['Tovar nomi, ta’rif, tugmalar', 'Название товара, описание, кнопки'], st: 'font-size:14px;font-weight:400' },
-  { role: ['Meta / Chip', 'Мета / Чип'], sample: ['2 324 000 so‘m × 12 oy', '2 324 000 сум × 12 мес.'], size: '11.5–12px / 1.3', w: '600 / 700', use: ['Nasiya, artikul, yetkazish', 'Рассрочка, артикул, доставка'], st: 'font-size:12px;font-weight:700;color:#F8703F' },
+  { role: ['Narx / Asosiy (28/36)', 'Цена / Крупный (28/36)'], sample: ['20 209 000 so‘m', '20 209 000 сум'], size: '28px / 36px', w: '700', use: ['PDP narx va Desktop H1', 'Цена PDP и заголовок Desktop H1'], st: 'font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums' },
+  { role: ['Sahifa sarlavhasi (24/32)', 'Заголовок страницы (24/32)'], sample: ['Katalog · Savatcha', 'Каталог · Корзина'], size: '24px / 32px', w: '700', use: ['Mobil H1 va PDP nomi', 'Мобильный H1 и название PDP'], st: 'font-size:24px;font-weight:700;letter-spacing:-.02em' },
+  { role: ['Karta narxi (18/24)', 'Цена в карточке (18/24)'], sample: ['20 209 000 so‘m', '20 209 000 сум'], size: '18px / 24px', w: '700', use: ['Mahsulot kartasi, sticky panel', 'Карточка товара, нижняя панель'], st: 'font-size:18px;font-weight:700;font-variant-numeric:tabular-nums' },
+  { role: ['Bo‘lim / Tugma (16/24)', 'Раздел / Кнопка (16/24)'], sample: ['Sotib olish · Ommabop mahsulotlar', 'Купить · Популярные товары'], size: '16px / 24px', w: '600 / 700', use: ['52px CTA, bo‘lim sarlavhalari', '52px CTA, заголовки разделов'], st: 'font-size:16px;font-weight:600' },
+  { role: ['Asosiy matn (14/20)', 'Основной текст (14/20)'], sample: ['Apple iPhone 18 Pro 256 GB Burgundy', 'Apple iPhone 18 Pro 256 GB Burgundy'], size: '14px / 20px', w: '400 / 600', use: ['Mahsulot nomi, ta’rif, filtrlar', 'Название товара, описание, фильтры'], st: 'font-size:14px;font-weight:400' },
+  { role: ['Eng kichik yozuv (12/16)', 'Минимум шкалы (12/16)'], sample: ['2 324 000 × 12 oy · −24%', '2 324 000 × 12 мес · −24%'], size: '12px / 16px (min)', w: '600 / 700', use: ['Oylik to‘lov, chegirma, pastki menyu (12px dan kichik taqiqlanadi)', 'Рассрочка, скидка, нижняя навигация (меньше 12px запрещено)'], st: 'font-size:12px;font-weight:600;color:#475569' },
 ];
 
 const SPACING = [4, 6, 8, 10, 12, 14, 16, 20, 24, 32];
@@ -1053,13 +1044,13 @@ const RADII = [
 ];
 
 const CARD_SPECS = [
-  { z: ['1. Chap yuqori burchak (Badge)', '1. Левый верхний угол (Бейдж)'], s: ['Bir vaqtda bitta bir xil balandlikdagi 999px · round pill: −24% (#F8703F), TOP (#0F172A), Yangi (#006BFF), Sotuvda yo‘q (#64748B)', 'Один бейдж единой высоты 999px · round: −24% (#F8703F), TOP (#0F172A), Новый (#006BFF), Нет в наличии (#64748B)'], d: 'h 20px · 11px · 999px', m: 'h 18px · 10px · 999px' },
-  { z: ['2. O‘ng yuqori tugmalar', '2. Кнопки справа сверху'], s: ['Pure Ghost (doirasiz toza 20px ikonka + oq halo). Hoverda fonsiz rang + scale(1.12) (#E0005E / #006BFF). Faol: solid #E0005E / #006BFF', 'Pure Ghost (чистая иконка 20px без круга + белый ореол). При hover цвет + scale(1.12) без фона. Актив: solid #E0005E / #006BFF'], d: '34×34px · Yurak + Taqqoslash', m: '32×32px · faqat Yurak' },
-  { z: ['3. Rasm va slayd nuqtalari', '3. Фото и точки слайдов'], s: ['Katalog/Bosh sahifa kartasi kvadrat (1:1 / 1:.84) qoladi; Web PDP galereyasi va miniatyuralari 3:4 portret (.pdp-gallery-stage, .pdp-thumb-3x4) — 3 ustun ostini bir tekislikka keltiradi. Hoverda rasm zoom qilinmaydi.', 'Карточки главной/каталога остаются квадратными (1:1 / 1:.84); галерея и миниатюры Web PDP — портрет 3:4 (.pdp-gallery-stage, .pdp-thumb-3x4) для выравнивания всех 3 колонок. Без hover-зума фото.'], d: 'Karta 1:.84 · PDP 3:4', m: 'Karta 1:.86 · PDP 280px' },
-  { z: ['4. Narx va eski narx', '4. Цена и старая цена'], s: ['tabular-nums; chegirmada eski narx (#64748B, chizilgan) yonida turadi', 'tabular-nums; при скидке старая цена (#64748B, зачёркнутая) рядом'], d: '18–19px (800) / 12px', m: '15px (800) / 11px' },
-  { z: ['5. Nasiya kapsulasi', '5. Чип рассрочки'], s: ['1px solid #F8703F, #F8703F apelsin matn, 6px radius, 1 qator (nowrap)', '1px solid #F8703F, оранжевый текст #F8703F, радиус 6px, в 1 строку'], d: '11.5px · 6px', m: '10.5px · 6px' },
-  { z: ['6. Sarlavha va reyting', '6. Заголовок и рейтинг'], s: ['Qat’iy 2 qator (line-clamp: 2). Sharh bo‘lsa ★ (#F59E0B) 5.0 (1), bo‘lmasa "Sharhlar yo‘q"', 'Строго 2 строки (line-clamp: 2). Есть отзывы: ★ (#F59E0B) 5.0 (1), нет: "Нет отзывов"'], d: '13.5–14px · h 36px', m: '12.5px · h 33px' },
-  { z: ['7. Pastki CTA qatori', '7. Нижняя строка CTA'], s: ['Asosiy #0063EC CTA + o‘ngda #EAF3FF tonal Savatcha (#005FDF, border’siz)', 'Основной CTA #0063EC + справа тональная Корзина #EAF3FF (#005FDF, без рамки)'], d: 'Hoziroq xarid qilish · 44px', m: 'Sotib olish · 38px' },
+  { z: ['1. Chap yuqori burchak (Badge)', '1. Левый верхний угол (Бейдж)'], s: ['Bir vaqtda bitta 999px · round pill rasm chetidan tashqarida: −24% (#C2410C · WCAG AA 5.18:1) yoki Sotuvda yo‘q (#475569)', 'Один бейдж 999px · round над фото без перекрытия: −24% (#C2410C · WCAG AA 5.18:1) или Нет в наличии (#475569)'], d: 'h 24px · 12px · 999px', m: 'h 24px · 12px · 999px' },
+  { z: ['2. O‘ng yuqori tugmalar', '2. Кнопки справа сверху'], s: ['Pure Ghost 44×44px (WCAG 2.5.8). Yurakcha: #E0005E faqat faol holatda. Taqqoslash Desktop’da hover/faolda.', 'Pure Ghost 44×44px (WCAG 2.5.8). Сердце #E0005E только в активном состоянии. Сравнение на Desktop по hover/активу.'], d: '44×44px · Yurak + Taqqoslash', m: '44×44px · faqat Yurak' },
+  { z: ['3. Rasm sahnasi va nisbat', '3. Фото и пропорции'], s: ['Katalog/Bosh sahifa kartasi kvadrat (1:1); Web PDP galereyasi 3:4 portret. Hoverda rasm zoom qilinmaydi.', 'Карточка в каталоге квадратная (1:1); галерея Web PDP 3:4 портрет. Без hover-зума фото.'], d: 'Karta 1:1 · PDP 3:4', m: 'Karta 1:1 · PDP 280px' },
+  { z: ['4. Narx va eski narx', '4. Цена и старая цена'], s: ['tabular-nums; eski narx uchun qat’iy 20px balandlikdagi joy (barcha kartalar bir qatorda tekis turadi)', 'tabular-nums; фиксированный слот 20px под старую цену для ровной сетки'], d: '18px (700) / 12px', m: '18px (700) / 12px' },
+  { z: ['5. Oylik bo‘lib to‘lash', '5. Ежемесячный платёж'], s: ['Ramkasiz toza matn (#475569, 12/16) — ortiqcha rangli ramkalarsiz, 1 qator', 'Чистый текст без рамки (#475569, 12/16) в 1 строку'], d: '12px / 16px', m: '12px / 16px' },
+  { z: ['6. Sarlavha va reyting', '6. Заголовок и рейтинг'], s: ['Qat’iy 2 qator (40px). Sharh bo‘lsa ★ 5.0 (1), bo‘lmasa bo‘sh 24px qator ("Sharhlar yo‘q" yozilmaydi).', 'Строго 2 строки (40px). Есть отзывы: ★ 5.0 (1), нет — пустая строка 24px.'], d: '14/20px · reyting 24px', m: '14/20px · reyting 24px' },
+  { z: ['7. Pastki CTA qatori', '7. Нижняя строка CTA'], s: ['Yagona ko‘k #006BFF «Sotib olish» + o‘ngda 44×44px #EAF3FF tonal Savatcha (#005BD9). Kartochka ichida keshbek yozilmaydi.', 'Единая синяя кнопка #006BFF «Купить» + справа 44×44px #EAF3FF Корзина (#005BD9). Без кешбэка внутри карточки.'], d: 'Sotib olish · 44px', m: 'Sotib olish · 44px' },
 ];
 
 function renderSwatches(id, list) {
@@ -1141,7 +1132,7 @@ function renderAll() {
     );
     const sampleOutline = ['home','grid','basket','heart','compare','user','search','camera','messageSquare','truck','shieldCheck','globe'];
     const sampleSolid = ['home','grid','basket','heart','compare','user','star','badgePercent'];
-    const sampleGlass = ['smartphone','laptop','book','tagPercent','boxSearch','cardCalendar','truckPin','shieldCheck'];
+    const sampleGlass = ['smartphone','laptop','book','tv','tagPercent','boxSearch','cardCalendar','truckPin','shieldCheck'];
     document.getElementById('ico-outline-demo').innerHTML = sampleOutline.filter(k => AI.outline[k]).map(k =>
       `<div class="ico-cell">${AI.svg(k, false)}<span>${(AI.labels?.[k]?.[dsLang]) || k}</span></div>`
     ).join('');

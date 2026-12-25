@@ -653,6 +653,39 @@
   .acct-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .acct-lib-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Desktop 4-guruhli profil menyusi va 3-qadamli buyurtma chizig‘i (Band #62–#65, #74) */
+.acct-side-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 8px 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #EEF2F7;
+}
+.acct-side-grp + .acct-side-grp { margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF2F7; }
+.acct-side-grp-lbl {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #64748B;
+  padding: 2px 12px 5px;
+}
+.acct-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.acct-track-step { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.acct-track-bar { height: 4px; border-radius: 999px; background: #E2E8F0; display: block; }
+.acct-track-step.is-done .acct-track-bar,
+.acct-track-step.is-now .acct-track-bar { background: #006BFF; }
+.acct-track-lbl { font-size: 12px; line-height: 16px; font-weight: 500; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acct-track-step.is-now .acct-track-lbl { color: #005BD9; font-weight: 700; }
+.acct-track-step.is-done .acct-track-lbl { color: #0F172A; font-weight: 600; }
+.mp-top-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mp-order-card { padding: 14px 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 12px; }
+.mp-row-val { font-size: 14px; font-weight: 600; color: #475569; font-variant-numeric: tabular-nums; }
+
 @media (forced-colors: active) {
   .hdr-profile-menu-card, .acct-mob-pill, .acct-book-tile, .acct-plan-free, .acct-plan-plus { border: 1px solid CanvasText !important; }
 }

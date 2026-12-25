@@ -24,7 +24,7 @@
     plusBilling: 'yearly',
     calcOrders: 2,
     calcSpend: 1500000,
-    ordersFilter: 'all',
+    ordersFilter: 'active',
     expandedOrderId: null,
     libTab: 'paper',
     libQuery: '',
@@ -789,25 +789,46 @@
       </div>`;
   }
 
+  function renderOrderTracker(step = 2) {
+    const steps = [
+      pl('Qabul qilindi', 'Принят'),
+      pl('Yo‘lda', 'В пути'),
+      pl('Topshirildi', 'Вручён'),
+    ];
+    return `
+      <div class="acct-track" aria-label="${pl('Buyurtma holati', 'Статус заказа')}">
+        ${steps.map((lbl, idx) => {
+          const st = idx + 1 < step ? 'is-done' : idx + 1 === step ? 'is-now' : '';
+          return `
+            <div class="acct-track-step ${st}">
+              <span class="acct-track-bar" aria-hidden="true"></span>
+              <span class="acct-track-lbl">${lbl}</span>
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
   function renderOrdersTab() {
-    const filter = ACCOUNT_STATE.ordersFilter;
-    const list = filter === 'active'
-      ? ACCOUNT_STATE.orders.filter(o => o.status === 'active')
-      : ACCOUNT_STATE.orders;
+    const isMobile = isCompactMobile();
+    const filter = ACCOUNT_STATE.ordersFilter === 'history' ? 'history' : 'active';
+    const activeOrders = ACCOUNT_STATE.orders.filter(o => o.status === 'active');
+    const historyOrders = ACCOUNT_STATE.orders.filter(o => o.status !== 'active');
+    const list = filter === 'active' ? activeOrders : historyOrders;
     const addr = state.lang === 'ru' ? ACCOUNT_STATE.addressRu : ACCOUNT_STATE.addressUz;
 
     return `
-      <div class="acct-head">
-        <div>
-          <h1 class="acct-h1">${pl('Mening buyurtmalarim', 'Мои заказы')}</h1>
-          <p class="acct-sub">${pl('Buyurtmalar holati va yetkazib berish treki', 'Статус заказов и отслеживание доставки')}</p>
-        </div>
-        <div class="acct-seg" role="tablist">
-          <button type="button" role="tab" aria-selected="${filter === 'active'}" onclick="acctSetOrdersFilter('active')" class="acct-seg-btn ${filter === 'active' ? 'is-active' : ''}">
-            ${pl('Faol', 'Активные')} (${ACCOUNT_STATE.orders.filter(o => o.status === 'active').length})
+      <div class="acct-head ${isMobile ? 'mb-3' : ''}">
+        ${!isMobile ? `
+          <div>
+            <h1 class="acct-h1">${pl('Buyurtmalar', 'Заказы')}</h1>
+          </div>
+        ` : ''}
+        <div class="acct-seg ${isMobile ? 'w-full' : ''}" role="tablist" aria-label="${pl('Buyurtmalar filtri', 'Фильтр заказов')}">
+          <button type="button" role="tab" aria-selected="${filter === 'active'}" onclick="acctSetOrdersFilter('active')" class="acct-seg-btn ${isMobile ? 'flex-1 justify-center' : ''} ${filter === 'active' ? 'is-active' : ''}">
+            ${pl('Faol', 'Активные')} · ${activeOrders.length}
           </button>
-          <button type="button" role="tab" aria-selected="${filter === 'all'}" onclick="acctSetOrdersFilter('all')" class="acct-seg-btn ${filter === 'all' ? 'is-active' : ''}">
-            ${pl('Barchasi', 'Все')} (${ACCOUNT_STATE.orders.length})
+          <button type="button" role="tab" aria-selected="${filter === 'history'}" onclick="acctSetOrdersFilter('history')" class="acct-seg-btn ${isMobile ? 'flex-1 justify-center' : ''} ${filter === 'history' ? 'is-active' : ''}">
+            ${pl('Tarix', 'История')} · ${historyOrders.length}
           </button>
         </div>
       </div>
@@ -815,68 +836,52 @@
       <div class="space-y-4">
         ${list.map(o => {
           const badgeCls = o.status === 'active' ? 'is-blue' : o.status === 'delivered' ? 'is-ok' : 'is-err';
-          const expanded = ACCOUNT_STATE.expandedOrderId === o.id;
+          const shortStatus = o.status === 'active' ? pl('Yo‘lda', 'В пути') : pl(o.statusUz, o.statusRu);
           const openFn = o.pdpKey ? `switchProduct('${o.pdpKey}')` : `openCatalogItem('${o.prodId}')`;
           return `
-            <article class="surface-card rounded-[20px] p-5 space-y-4">
+            <article class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
               <div class="flex items-start justify-between gap-3 flex-wrap">
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-sm font-extrabold text-[#0F172A]">${pl('Buyurtma raqami:', 'Номер заказа:')} ${o.id}</span>
-                    <span class="acct-badge ${badgeCls}">${pl(o.statusUz, o.statusRu)}</span>
-                    <button type="button" onclick="acctToggleOrder('${o.id}')" class="h-7 px-3 rounded-full tn-blue tn-blue-hover text-[11.5px] font-bold text-[#006BFF] inline-flex items-center gap-1 transition-colors">
-                      ${ico('eye', 'w-3.5 h-3.5')}
-                      <span>${expanded ? pl('Yopish', 'Скрыть') : pl('Ko‘rish', 'Смотреть')}</span>
-                    </button>
+                    <span class="acct-badge ${badgeCls}">${shortStatus}</span>
+                    <span class="text-sm font-bold text-[#0F172A] tabular-nums">${o.id}</span>
                   </div>
-                  <div class="text-xs text-[#64748B] mt-1">${pl(o.dateUz, o.dateRu)}</div>
+                  <div class="text-xs leading-4 text-[#64748B] mt-1">${pl(o.dateUz, o.dateRu)}</div>
                 </div>
-                <div class="text-xs font-bold text-[#0F172A]">${pl(o.etaUz, o.etaRu)}</div>
+                <div class="text-sm font-bold text-[#0F172A]">${pl(o.etaUz, o.etaRu)}</div>
               </div>
 
-              ${o.status === 'active' ? `
-                <div class="acct-step-bar" aria-hidden="true">
-                  <span class="acct-step-pill is-done"></span>
-                  <span class="acct-step-pill is-now"></span>
-                  <span class="acct-step-pill"></span>
-                </div>
-              ` : ''}
+              ${o.status === 'active' ? renderOrderTracker(2) : ''}
 
-              <button type="button" onclick="${openFn}" class="w-full p-3 rounded-2xl tn-neutral tn-neutral-hover flex items-center gap-3.5 text-left transition-colors">
+              <button type="button" onclick="${openFn}" class="w-full p-3 rounded-xl bg-[#F8FAFC] hover:bg-[#EAF3FF] flex items-center gap-3 text-left transition-colors">
                 <img src="${o.itemImg}" alt="${esc(o.itemTitle)}" class="w-14 h-14 rounded-xl bg-white p-1.5 object-contain mix-blend-multiply shrink-0" />
                 <div class="min-w-0 flex-1">
-                  <div class="text-sm font-bold text-[#0F172A] truncate">${esc(o.itemTitle)}</div>
+                  <div class="text-sm font-semibold text-[#0F172A] line-clamp-2">${esc(o.itemTitle)}</div>
                   <div class="text-xs text-[#64748B] mt-0.5">${o.qty} ${pl('mahsulot', 'товар')}</div>
                 </div>
                 ${ico('chevronRight', 'w-4 h-4 text-[#64748B] shrink-0')}
               </button>
 
-              ${expanded ? `
-                <div class="p-3.5 rounded-2xl tn-blue text-xs text-[#1E3A8A] space-y-1">
-                  <div class="font-bold">${pl('Buyurtma tafsilotlari', 'Детали заказа')}</div>
-                  <div>${pl('To‘lov usuli: Karta orqali (Uzcard) · Fiskal chek soliq.uz da mavjud', 'Способ оплаты: Картой (Uzcard) · Фискальный чек доступен в soliq.uz')}</div>
-                </div>
-              ` : ''}
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
-                <div>
-                  <div class="font-bold text-[#0F172A]">${pl('Qabul qilish punkti', 'Пункт выдачи')}</div>
-                  <div class="text-[#475569] mt-0.5 leading-relaxed">${esc(addr)}</div>
-                </div>
-                <div class="flex items-start justify-between sm:justify-end gap-4">
-                  <div>
-                    <div class="font-bold text-[#0F172A]">${pl('Ish vaqti', 'Время работы')}</div>
-                    <div class="text-[#475569] mt-0.5">${pl('Dushanba–Yakshanba · 09:00–20:00', 'Пн–Вс · 09:00–20:00')}</div>
-                  </div>
-                  <button type="button" onclick="showToast('${pl('Asaxiy Books Kamolon xaritada ochildi', 'Пункт Asaxiy Books Kamolon открыт на карте')}')" class="h-8 px-3 rounded-lg tn-blue tn-blue-hover text-[11.5px] font-bold text-[#006BFF] shrink-0">
-                    ${pl('Xaritada', 'На карте')}
-                  </button>
-                </div>
+              <div class="flex items-center justify-between text-sm pt-1">
+                <span class="text-[#475569]">${pl('Umumiy qiymat', 'Итого')}</span>
+                <span class="text-base font-bold text-[#0F172A] tabular-nums">${formatPrice(o.total)}</span>
               </div>
 
-              <div class="pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                <span class="text-xs font-bold text-[#64748B]">${pl('Umumiy qiymat', 'Итого')}</span>
-                <span class="text-base font-extrabold text-[#0F172A] tabular-nums">${formatPrice(o.total)}</span>
+              <div class="pt-3 border-t border-[#E2E8F0] space-y-3">
+                <div class="text-sm">
+                  <div class="font-semibold text-[#0F172A]">${pl('Qabul qilish punkti', 'Пункт выдачи')}</div>
+                  <div class="text-xs leading-5 text-[#475569] mt-0.5">${esc(addr)} · 09:00–20:00</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="showToast('${pl('Asaxiy Books Kamolon xaritada ochildi', 'Пункт Asaxiy Books Kamolon открыт на карте')}')" class="h-11 rounded-xl bg-[#EAF3FF] hover:bg-[#DCEBFF] text-[#005BD9] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors">
+                    ${ico('mapPin', 'w-4 h-4')}
+                    <span>${pl('Xaritada', 'На карте')}</span>
+                  </button>
+                  <button type="button" onclick="setAccountTab('chat')" class="h-11 rounded-xl bg-[#EEF2F7] hover:bg-[#E2E8F0] text-[#0F172A] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors">
+                    ${ico('messageSquare', 'w-4 h-4')}
+                    <span>${pl('Savol berish', 'Задать вопрос')}</span>
+                  </button>
+                </div>
               </div>
             </article>`;
         }).join('')}
@@ -1375,107 +1380,99 @@
   function renderMobileProfileHub() {
     const isInvestor = state.userMode === 'investor';
     const plusActive = hasPlus();
-    const compareCount = state.compared.size;
     const ordersCount = ACCOUNT_STATE.orders.length;
+    const activeOrder = ACCOUNT_STATE.orders.find(o => o.status === 'active');
 
     const quickTiles = [
       { id: 'orders', icon: 'package', label: pl('Buyurtmalar', 'Заказы'), badge: ordersCount > 0 ? String(ordersCount) : '' },
-      { id: 'installments', icon: 'calendar', label: pl('Nasiya', 'Рассрочка'), badge: '' },
+      { id: 'installments', icon: 'calendar', label: pl('Bo‘lib to‘lash', 'Рассрочка'), badge: '' },
       { id: 'library', icon: 'library', label: pl('Kutubxona', 'Книги'), badge: '' },
-      { id: 'chat', icon: 'messageSquare', label: pl('Chat', 'Чат'), badge: '' },
+      { id: 'reviews', icon: 'star', label: pl('Sharhlarim', 'Отзывы'), badge: '' },
     ];
 
-    const menuRows = [
-      { icon: 'user', label: pl('Shaxsiy ma’lumotlar', 'Личные данные'), fn: "setAccountTab('overview')" },
+    const moneyRows = [
+      { icon: 'wallet', label: pl('Balans', 'Баланс'), val: formatPrice(ACCOUNT_STATE.balance), fn: "openAccountModal('topup')" },
+      { icon: 'gift', label: pl('Bonuslar', 'Бонусы'), val: `${formatNum(ACCOUNT_STATE.points)} ${pl('ball', 'бал.')}`, fn: "openAccountModal('coupon')" },
+      { icon: 'plusBadge', label: 'Asaxiy Plus', val: isInvestor ? pl('Bepul', 'Бесплатно') : plusActive ? pl('Faol', 'Активен') : pl('Ulanish', 'Подключить'), valCls: isInvestor ? 'text-[#00756F]' : 'text-[#5B21B6]', fn: "setAccountTab('plus')" },
       { icon: 'receipt', label: pl('To‘lovlar tarixi', 'История платежей'), fn: "setAccountTab('payments')" },
-      { icon: 'star', label: pl('Mening sharhlarim', 'Мои отзывы'), fn: "setAccountTab('reviews')" },
-      { icon: 'thumbUp', label: pl('Siz uchun tavsiyalar', 'Рекомендации'), fn: "setAccountTab('recommendations')" },
-      { icon: 'shieldCheck', label: pl('“El-yurt ishonchi”', '«Эл-юрт ишончи»'), fn: "setAccountTab('elyurt')" },
-      { icon: 'compare', label: pl('Taqqoslash', 'Сравнение'), fn: 'openComparePage()', badge: compareCount > 0 ? String(compareCount) : '' },
+    ];
+
+    const dataRows = [
+      { icon: 'user', label: pl('Shaxsiy ma’lumotlar', 'Личные данные'), fn: "setAccountTab('overview')" },
+      { icon: 'mapPin', label: pl('Manzillarim', 'Мои адреса'), fn: "openAccountModal('edit')" },
+      { icon: 'shieldCheck', label: pl('«El-yurt ishonchi» statusi', 'Статус «Эл-юрт ишончи»'), fn: "setAccountTab('elyurt')" },
     ];
 
     return `
-      <!-- 1. Yagona Shaxsiy Identifikatsiya Kartasi (Takrorlanishsiz) -->
+      <!-- 1. Profil tepasi + chat tugmasi (Band #62) -->
+      <div class="mp-top-head">
+        <h1 class="text-2xl leading-8 font-bold text-[#0F172A] tracking-[-0.02em]">${pl('Profil', 'Профиль')}</h1>
+        <button type="button" onclick="setAccountTab('chat')" aria-label="${pl('Yordam chati', 'Чат поддержки')}" class="w-11 h-11 rounded-xl bg-white text-[#006BFF] inline-flex items-center justify-center shadow-xs">
+          ${ico('messageSquare', 'w-5 h-5')}
+        </button>
+      </div>
+
+      <!-- 2. Ism va telefon (48px+ ixcham qator) -->
       <section class="surface-card mp-hero">
         <div class="flex items-center gap-3 min-w-0">
           <span class="mp-avatar ${plusActive ? 'pl-avatar' : ''}">${esc(ACCOUNT_STATE.firstName.charAt(0).toUpperCase())}</span>
           <div class="min-w-0">
-            <div class="text-sm font-extrabold text-[#0F172A] flex items-center gap-1.5">
+            <div class="text-base leading-6 font-bold text-[#0F172A] flex items-center gap-1.5">
               <span class="truncate">${esc(ACCOUNT_STATE.fullName)}</span>
               ${isInvestor ? HAVASKOR_MEDALLION(15) : ''}
             </div>
-            <div class="text-xs text-[#64748B] truncate mt-0.5">ID: ${esc(ACCOUNT_STATE.userId)} · ${esc(ACCOUNT_STATE.phone)}</div>
+            <div class="text-xs leading-4 text-[#64748B] truncate mt-0.5">${esc(ACCOUNT_STATE.phone)}</div>
           </div>
         </div>
-        <button type="button" onclick="openAccountModal('edit')" aria-label="${pl('Profilni tahrirlash', 'Редактировать профиль')}" title="${pl('Profilni tahrirlash', 'Редактировать профиль')}" class="mp-edit-btn">
+        <button type="button" onclick="openAccountModal('edit')" aria-label="${pl('Profilni tahrirlash', 'Редактировать профиль')}" class="w-11 h-11 rounded-xl bg-[#EEF2F7] text-[#475569] inline-flex items-center justify-center shrink-0">
           ${ico('pen', 'w-4 h-4')}
         </button>
       </section>
 
-      <!-- 2. Moliyaviy Tezkor Bento (Balans va Bonus ballar) -->
-      <section class="mp-fin-grid" aria-label="${pl('Balans va bonuslar', 'Баланс и бонусы')}">
-        <button type="button" onclick="openAccountModal('topup')" class="surface-card mp-fin-card">
-          <div class="mp-fin-top">
-            <span class="mp-fin-ico">${ico('wallet', 'w-4 h-4')}</span>
-            <span class="mp-fin-pill">+ ${pl('To‘ldirish', 'Пополнить')}</span>
+      <!-- 3. Faol buyurtma kartasi: ism ostida birinchi (Band #62) -->
+      ${activeOrder ? `
+        <button type="button" onclick="openAccountOrdersFilter('active')" class="surface-card mp-order-card text-left w-full">
+          <div class="flex items-center gap-3">
+            <img src="${activeOrder.itemImg}" alt="${esc(activeOrder.itemTitle)}" class="w-14 h-14 rounded-xl bg-[#F8FAFC] p-1.5 object-contain mix-blend-multiply shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs leading-4 font-bold text-[#005BD9]">${pl('Yo‘lda', 'В пути')}</div>
+              <div class="text-sm leading-5 font-bold text-[#0F172A] truncate mt-0.5">${pl('23-dekabr kuni yetib keladi', 'Доставим 23 декабря')}</div>
+              <div class="text-xs leading-4 text-[#64748B] truncate">${esc(activeOrder.itemTitle)}</div>
+            </div>
+            ${ico('chevronRight', 'w-5 h-5 text-[#94A3B8] shrink-0')}
           </div>
-          <div>
-            <div class="mp-fin-val">${formatPrice(ACCOUNT_STATE.balance)}</div>
-            <div class="mp-fin-lbl">${pl('Shaxsiy balans', 'Личный баланс')}</div>
-          </div>
+          ${renderOrderTracker(2)}
         </button>
+      ` : ''}
 
-        <button type="button" onclick="openAccountModal('coupon')" class="surface-card mp-fin-card">
-          <div class="mp-fin-top">
-            <span class="mp-fin-ico">${ico('gift', 'w-4 h-4')}</span>
-            <span class="mp-fin-pill">${pl('Kupon', 'Купон')}</span>
-          </div>
-          <div>
-            <div class="mp-fin-val">${formatNum(ACCOUNT_STATE.points)} ${pl('ball', 'бал.')}</div>
-            <div class="mp-fin-lbl">${pl('Bonus ballarim', 'Мои бонусы')}</div>
-          </div>
-        </button>
-      </section>
-
-      <!-- 3. Asaxiy Plus / Investor Holat Qatori -->
-      <button type="button" onclick="setAccountTab('plus')" class="mp-plus-strip ${isInvestor ? 'is-investor' : ''}">
-        <span class="flex items-center gap-2.5 min-w-0">
-          ${plusBadge(22, true)}
-          <span class="min-w-0">
-            <span class="block text-xs font-extrabold ${isInvestor ? 'text-[#007C7C]' : 'text-[#5B21B6]'} truncate">
-              Asaxiy Plus · ${isInvestor ? pl('Investorlarga bepul', 'Бесплатно инвесторам') : plusActive ? pl('Faol obuna', 'Подписка активна') : pl('Ulanish', 'Подключить')}
-            </span>
-            <span class="block text-xs text-[#475569] truncate">${pl('5% keshbek va bepul yetkazib berish', '5% кешбэк и бесплатная доставка')}</span>
-          </span>
-        </span>
-        ${ico('chevronRight', 'w-4 h-4 text-[#64748B] shrink-0')}
-      </button>
-
-      <!-- 4. Eng Ko‘p Ishlatiladigan 4 ta Bo‘lim (Ozon / Wildberries Bento) -->
-      <nav class="mp-quick-grid" aria-label="${pl('Tezkor bo‘limlar', 'Быстрые разделы')}">
-        ${quickTiles.map(t => `
-          <button type="button" onclick="setAccountTab('${t.id}')" class="surface-card mp-quick-tile">
-            <span class="mp-quick-ico">
-              ${ico(t.icon, 'w-5 h-5')}
-              ${t.badge ? `<span class="mp-quick-badge">${t.badge}</span>` : ''}
-            </span>
-            <span class="mp-quick-lbl">${t.label}</span>
-          </button>
-        `).join('')}
-      </nav>
-
-      <!-- 5. Guruhlangan iOS / Ozon Ro‘yxat Menyusi -->
+      <!-- 4. Xaridlarim: 4 ta asosiy bo‘lim (Band #63) -->
       <div>
-        <div class="mp-group-title">${pl('Xaridlar va kabinet', 'Покупки и кабинет')}</div>
+        <div class="mp-group-title">${pl('Xaridlarim', 'Мои покупки')}</div>
+        <nav class="mp-quick-grid" aria-label="${pl('Xaridlarim', 'Мои покупки')}">
+          ${quickTiles.map(t => `
+            <button type="button" onclick="setAccountTab('${t.id}')" class="surface-card mp-quick-tile">
+              <span class="mp-quick-ico">
+                ${ico(t.icon, 'w-5 h-5')}
+                ${t.badge ? `<span class="mp-quick-badge">${t.badge}</span>` : ''}
+              </span>
+              <span class="mp-quick-lbl">${t.label}</span>
+            </button>
+          `).join('')}
+        </nav>
+      </div>
+
+      <!-- 5. Pul va bonuslar (Band #63) -->
+      <div>
+        <div class="mp-group-title">${pl('Pul va bonuslar', 'Деньги и бонусы')}</div>
         <div class="surface-card mp-group">
-          ${menuRows.map(r => `
+          ${moneyRows.map(r => `
             <button type="button" onclick="${r.fn}" class="mp-row">
               <span class="mp-row-left">
-                <span class="mp-row-ico">${ico(r.icon, 'w-4 h-4')}</span>
+                <span class="mp-row-ico">${r.icon === 'plusBadge' ? plusBadge(18, true) : ico(r.icon, 'w-5 h-5')}</span>
                 <span class="truncate">${r.label}</span>
               </span>
               <span class="inline-flex items-center gap-2 shrink-0">
-                ${r.badge ? `<span class="mp-row-badge">${r.badge}</span>` : ''}
+                ${r.val ? `<span class="mp-row-val ${r.valCls || ''}">${r.val}</span>` : ''}
                 ${ico('chevronRight', 'w-4 h-4 text-[#94A3B8]')}
               </span>
             </button>
@@ -1483,46 +1480,95 @@
         </div>
       </div>
 
-      <!-- 6. Sozlamalar (Ilova tili) -->
+      <!-- 6. Ma’lumotlarim (Band #63) -->
       <div>
-        <div class="mp-group-title">${pl('Sozlamalar', 'Настройки')}</div>
-        <div class="surface-card mp-group p-2.5">
-          <div class="acct-lang-row">
-            <span class="inline-flex items-center gap-2 text-xs font-semibold text-[#334155]">
-              ${ico('globe', 'w-4 h-4 text-[#006BFF]')}
-              <span>${pl('Ilova tili', 'Язык приложения')}</span>
-            </span>
-            <div class="inline-flex items-center gap-1" role="group" aria-label="${pl('Interfeys tili', 'Язык интерфейса')}">
-              <button type="button" translate="no" lang="uz" onclick="setLang('uz')" aria-pressed="${state.lang !== 'ru'}" class="acct-lang-pill ${state.lang !== 'ru' ? 'is-active' : ''}">O‘zbekcha</button>
-              <button type="button" translate="no" lang="ru" onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="acct-lang-pill ${state.lang === 'ru' ? 'is-active' : ''}">Русский</button>
-            </div>
-          </div>
+        <div class="mp-group-title">${pl('Ma’lumotlarim', 'Мои данные')}</div>
+        <div class="surface-card mp-group">
+          ${dataRows.map(r => `
+            <button type="button" onclick="${r.fn}" class="mp-row">
+              <span class="mp-row-left">
+                <span class="mp-row-ico">${ico(r.icon, 'w-5 h-5')}</span>
+                <span class="truncate">${r.label}</span>
+              </span>
+              ${ico('chevronRight', 'w-4 h-4 text-[#94A3B8] shrink-0')}
+            </button>
+          `).join('')}
         </div>
       </div>
 
-      <!-- 7. Chiqish — Xavfsiz Pastki Hududda (Apple HIG) -->
-      <button type="button" onclick="logoutAccount()" class="mp-logout-btn">
-        ${ico('logOut', 'w-4 h-4')}
-        <span>${pl('Akkauntdan chiqish', 'Выйти из аккаунта')}</span>
-      </button>`;
+      <!-- 7. Yordam va sozlamalar (Band #63–#64: Taqqoslash va Tavsiyalar yo‘q) -->
+      <div>
+        <div class="mp-group-title">${pl('Yordam va sozlamalar', 'Помощь и настройки')}</div>
+        <div class="surface-card mp-group">
+          <button type="button" onclick="setAccountTab('chat')" class="mp-row">
+            <span class="mp-row-left">
+              <span class="mp-row-ico">${ico('messageSquare', 'w-5 h-5')}</span>
+              <span>${pl('Yordam chati', 'Чат поддержки')}</span>
+            </span>
+            ${ico('chevronRight', 'w-4 h-4 text-[#94A3B8] shrink-0')}
+          </button>
+          <div class="p-3 border-t border-[#F1F5F9]">
+            <div class="acct-lang-row">
+              <span class="inline-flex items-center gap-2.5 text-sm font-medium text-[#0F172A]">
+                ${ico('globe', 'w-5 h-5 text-[#006BFF]')}
+                <span>${pl('Til', 'Язык')}</span>
+              </span>
+              <div class="inline-flex items-center gap-1" role="group" aria-label="${pl('Interfeys tili', 'Язык интерфейса')}">
+                <button type="button" translate="no" lang="uz" onclick="setLang('uz')" aria-pressed="${state.lang !== 'ru'}" class="acct-lang-pill ${state.lang !== 'ru' ? 'is-active' : ''}">O‘zbekcha</button>
+                <button type="button" translate="no" lang="ru" onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}" class="acct-lang-pill ${state.lang === 'ru' ? 'is-active' : ''}">Русский</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="logoutAccount()" class="mp-row border-t border-[#F1F5F9]" style="color:#C2410C">
+            <span class="mp-row-left">
+              <span class="mp-row-ico" style="color:#C2410C">${ico('logOut', 'w-5 h-5')}</span>
+              <span>${pl('Chiqish', 'Выйти')}</span>
+            </span>
+          </button>
+        </div>
+      </div>`;
   }
 
   window.renderAccountPage = function renderAccountPage() {
     const isMobile = isCompactMobile();
-    const rawTab = state.accountTab || (isMobile ? 'hub' : 'overview');
-    const tab = !isMobile && rawTab === 'hub' ? 'overview' : rawTab;
-    const navItems = [
-      { id: 'overview', icon: 'user', label: pl('Bosh sahifa', 'Главная') },
-      { id: 'plus', icon: 'plusBadge', label: 'Asaxiy Plus' },
-      { id: 'elyurt', icon: 'shieldCheck', label: pl('“El-yurt ishonchi”', '«Эл-юрт ишончи»') },
-      { id: 'orders', icon: 'package', label: pl('Buyurtmalar', 'Заказы'), badge: String(ACCOUNT_STATE.orders.length) },
-      { id: 'library', icon: 'library', label: pl('Kutubxonam', 'Моя библиотека') },
-      { id: 'recommendations', icon: 'thumbUp', label: pl('Siz uchun tavsiyalar', 'Рекомендации') },
-      { id: 'payments', icon: 'receipt', label: pl('To‘lovlar', 'Платежи') },
-      { id: 'installments', icon: 'calendar', label: pl('Muddatli to‘lovlar', 'Рассрочка') },
-      { id: 'chat', icon: 'messageSquare', label: pl('Chat', 'Чат') },
-      { id: 'reviews', icon: 'star', label: pl('Mening sharhlarim', 'Мои отзывы') },
+    const rawTab = state.accountTab || (isMobile ? 'hub' : 'orders');
+    const tab = !isMobile && rawTab === 'hub' ? 'orders' : rawTab;
+
+    // 4 ta mantiqiy guruh (Band #63, #74: "Bosh sahifa" va "Tavsiyalar" yo‘q, "Bo‘lib to‘lash" yagona atama)
+    const navGroups = [
+      {
+        title: pl('Xaridlarim', 'Мои покупки'),
+        items: [
+          { id: 'orders', icon: 'package', label: pl('Buyurtmalar', 'Заказы'), badge: String(ACCOUNT_STATE.orders.length) },
+          { id: 'installments', icon: 'calendar', label: pl('Bo‘lib to‘lash', 'Рассрочка') },
+          { id: 'library', icon: 'library', label: pl('Kutubxona', 'Библиотека') },
+          { id: 'reviews', icon: 'star', label: pl('Sharhlarim', 'Мои отзывы') },
+        ],
+      },
+      {
+        title: pl('Pul va bonuslar', 'Деньги и бонусы'),
+        items: [
+          { id: 'overview', icon: 'wallet', label: pl('Balans va bonuslar', 'Баланс и бонусы') },
+          { id: 'plus', icon: 'plusBadge', label: 'Asaxiy Plus' },
+          { id: 'payments', icon: 'receipt', label: pl('To‘lovlar tarixi', 'История платежей') },
+        ],
+      },
+      {
+        title: pl('Ma’lumotlarim', 'Мои данные'),
+        items: [
+          { id: 'overview', icon: 'user', label: pl('Shaxsiy ma’lumotlar', 'Личные данные'), isSecondary: true },
+          { id: 'addresses', icon: 'mapPin', label: pl('Manzillarim', 'Мои адреса'), fn: "openAccountModal('edit')" },
+          { id: 'elyurt', icon: 'shieldCheck', label: pl('«El-yurt ishonchi» statusi', 'Статус «Эл-юрт ишончи»') },
+        ],
+      },
+      {
+        title: pl('Yordam', 'Помощь'),
+        items: [
+          { id: 'chat', icon: 'messageSquare', label: pl('Yordam chati', 'Чат поддержки') },
+        ],
+      },
     ];
+    const flatNav = navGroups.flatMap(g => g.items);
 
     const panels = {
       overview: renderOverviewTab,
@@ -1539,50 +1585,65 @@
 
     if (isMobile) {
       const isHub = tab === 'hub';
-      const activeMeta = navItems.find(n => n.id === tab);
+      const activeMeta = flatNav.find(n => n.id === tab);
       const subTitle = tab === 'overview' ? pl('Shaxsiy ma’lumotlar', 'Личные данные') : (activeMeta ? activeMeta.label : pl('Profil', 'Профиль'));
       return `
-        <main class="acct-is-mobile px-3.5 py-3 pb-8 space-y-3.5">
+        <main class="acct-is-mobile px-4 py-3 pb-8 space-y-3.5">
           ${isHub ? renderMobileProfileHub() : `
             <div class="mp-sub-bar">
               <button type="button" onclick="setAccountTab('hub')" class="mp-back-btn" aria-label="${pl('Profilga qaytish', 'Назад в профиль')}">
-                ${ico('chevronLeft', 'w-4 h-4')}
+                ${ico('chevronLeft', 'w-5 h-5')}
                 <span>${pl('Profil', 'Профиль')}</span>
               </button>
               <h1 class="mp-sub-title">${subTitle}</h1>
             </div>
             <div class="min-w-0 space-y-3.5">
-              ${(panels[tab] || renderOverviewTab)()}
+              ${(panels[tab] || renderOrdersTab)()}
             </div>
           `}
           ${renderAccountModal()}
         </main>`;
     }
 
-    const panelHtml = (panels[tab] || renderOverviewTab)();
+    const panelHtml = (panels[tab] || renderOrdersTab)();
 
     return `
       <main class="max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16 space-y-4">
-        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#64748B]">
-          <button type="button" onclick="openHomePage()" class="hover:text-[#006BFF]">${pl('Bosh sahifa', 'Главная')}</button>
-          <span aria-hidden="true">›</span>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
+          <button type="button" onclick="openHomePage()" class="hover:text-[#005BD9]">${pl('Bosh sahifa', 'Главная')}</button>
+          <span class="text-slate-300">/</span>
           <span class="text-[#0F172A] font-semibold">${pl('Profil', 'Профиль')}</span>
         </nav>
 
         <div class="acct-shell">
           <aside class="surface-card acct-sidebar">
+            <div class="acct-side-profile">
+              <span class="mp-avatar ${hasPlus() ? 'pl-avatar' : ''}">${esc(ACCOUNT_STATE.firstName.charAt(0).toUpperCase())}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-[#0F172A] truncate">${esc(ACCOUNT_STATE.fullName)}</div>
+                <div class="text-xs text-[#64748B] truncate">${esc(ACCOUNT_STATE.phone)}</div>
+              </div>
+            </div>
+
             <nav class="acct-side-nav" aria-label="${pl('Profil bo‘limlari', 'Разделы профиля')}">
-              ${navItems.map(n => `
-                <button type="button" onclick="setAccountTab('${n.id}')" aria-current="${tab === n.id ? 'page' : 'false'}" class="acct-side-btn ${tab === n.id ? 'is-active' : ''}">
-                  <span class="acct-side-btn-left">
-                    ${n.icon === 'plusBadge' ? plusBadge(20, true) : ico(n.icon, 'w-5 h-5')}
-                    <span class="truncate">${n.label}</span>
-                  </span>
-                  ${n.badge ? `<span class="acct-side-badge">${n.badge}</span>` : ''}
-                </button>
+              ${navGroups.map(g => `
+                <div class="acct-side-grp">
+                  <div class="acct-side-grp-lbl">${g.title}</div>
+                  ${g.items.map(n => {
+                    const isAct = !n.fn && !n.isSecondary && tab === n.id;
+                    return `
+                      <button type="button" onclick="${n.fn || `setAccountTab('${n.id}')`}" aria-current="${isAct ? 'page' : 'false'}" class="acct-side-btn ${isAct ? 'is-active' : ''}">
+                        <span class="acct-side-btn-left">
+                          ${n.icon === 'plusBadge' ? plusBadge(20, true) : ico(n.icon, 'w-5 h-5')}
+                          <span class="truncate">${n.label}</span>
+                        </span>
+                        ${n.badge ? `<span class="acct-side-badge">${n.badge}</span>` : ''}
+                      </button>`;
+                  }).join('')}
+                </div>
               `).join('')}
             </nav>
-            <div class="hdr-pm-div" style="margin:10px 6px"></div>
+            <div class="hdr-pm-div" style="margin:8px 6px"></div>
             <button type="button" onclick="logoutAccount()" class="acct-logout-btn">
               ${ico('logOut', 'w-5 h-5')}
               <span>${pl('Chiqish', 'Выйти')}</span>

@@ -1074,7 +1074,7 @@
       .pdp-hero-grid.is-aligned-row .pdp-buybox-col > aside {flex:1;display:flex;flex-direction:column}
       .pdp-hero-grid.is-aligned-row .pdp-buybox-top {flex:0 0 auto}
       .pdp-hero-grid.is-aligned-row .pdp-buybox-bottom {flex:1 1 auto;display:flex;flex-direction:column}
-      .pdp-hero-grid.is-aligned-row .pdp-buybox-bottom .deliv-tray {flex:1 1 auto;justify-content:space-between}
+      .pdp-hero-grid.is-aligned-row .pdp-buybox-bottom .deliv-panel {flex:1 1 auto;justify-content:space-between}
       .pdp-hero-grid.is-aligned-row .pdp-oos-alt-btn {margin-top:auto}
     }
     #mega-catalog-panel {min-height:calc(100vh - 120px);max-height:calc(100vh - 120px)}
@@ -1491,22 +1491,33 @@
     .format-choice button {position:relative;height:40px;padding:0 11px;flex-direction:row;align-items:center;justify-content:center;line-height:1;gap:6px;font-size:13px;white-space:nowrap}
     .format-choice small {position:absolute;top:-8px;right:6px;font-size:9.5px;line-height:1;font-weight:750;letter-spacing:.01em;color:#5B2CE0;background:#F2ECFF;padding:2.5px 6px;border-radius:999px;box-shadow:0 0 0 2px #fff;pointer-events:none}
     .pdp-book-subtitle {margin-top:4px;font-size:13.5px;font-weight:500;color:#64748B;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .deliv-tray {border-radius:13px;background:#f3f6fa;border:0;padding:15px 15px;display:flex;flex-direction:column;gap:12px}
-    .deliv-eyebrow {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#334155;line-height:1.25}
-    .deliv-eyebrow svg {color:#475569;flex:none}
-    .deliv-split {margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-    .deliv-col {min-width:0;padding-right:10px}
-    .deliv-col+.deliv-col {padding-right:0;padding-left:12px;border-left:1px solid #dfe6f0}
-    .deliv-col>span {display:block;font-size:11.5px;font-weight:500;color:#64748b;line-height:1.25}
-    .deliv-col>b {display:block;margin-top:2px;font-size:13px;font-weight:750;color:#0f172a;line-height:1.3;white-space:nowrap}
-    .deliv-return {width:100%;padding-top:11px;border-top:1px solid #e2e8f2;display:flex;align-items:center;gap:7px;text-align:left;font-size:12.5px;font-weight:650;color:#334155;transition:color .15s}
-    .deliv-return>span {flex:1;min-width:0;line-height:1.3}
-    .deliv-return>svg:first-child {color:#64748b;flex:none;transition:color .15s}
-    .deliv-return>svg:last-child {color:#94a3b8;flex:none;transition:color .15s,transform .15s}
-    .deliv-return:hover {color:#006bff}
-    .deliv-return:hover>svg:first-child {color:#006bff}
-    .deliv-return:hover>svg:last-child {color:#006bff;transform:translateX(2px)}
+    /* Buy Box Yetkazib berish va servis qismi — oq kartada yagona 20px o‘q va tonal ETA plitalari */
+    .pdp-buybox-bottom {border-top:1px solid #eef2f7;padding:15px 16px 13px}
+    @media(min-width:640px){.pdp-buybox-bottom{padding:16px 20px 14px}}
+    .deliv-panel {display:flex;flex-direction:column;gap:12px}
+    .deliv-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .deliv-eyebrow {display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:750;color:#0f172a;line-height:1.25}
+    .deliv-eyebrow svg {width:17px;height:17px;color:#475569;flex:none}
+    .deliv-free-tag {font-size:12px;font-weight:750;color:#007c7c;white-space:nowrap}
+    .deliv-paid-tag {font-size:12px;font-weight:650;color:#64748b;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .deliv-tiles {margin-top:9px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .deliv-tile {border-radius:11px;background:#f3f6fa;border:0;padding:9px 11px;min-width:0}
+    .deliv-tile>span {display:block;font-size:11.5px;font-weight:550;color:#64748b;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .deliv-tile>b {display:block;margin-top:3px;font-size:13px;font-weight:750;color:#0f172a;line-height:1.25;white-space:nowrap}
+    .deliv-links {display:flex;flex-direction:column;gap:2px}
+    .deliv-link-row {
+      width:calc(100% + 16px);margin-inline:-8px;padding:7px 8px;border-radius:10px;border:0;background:transparent;
+      display:flex;align-items:center;gap:8px;text-align:left;font-size:12.5px;font-weight:600;color:#334155;
+      transition:background-color .15s ease,color .15s ease;
+    }
+    .deliv-link-row>span {flex:1;min-width:0;line-height:1.3}
+    .deliv-link-row>svg:first-child {color:#64748b;flex:none;transition:color .15s ease}
+    .deliv-link-row>svg:last-child {color:#94a3b8;flex:none;transition:color .15s ease,transform .15s ease}
+    .deliv-link-row:hover {background:#f3f6fa;color:#0f172a}
+    .deliv-link-row:hover>svg:first-child {color:#006bff}
+    .deliv-link-row:hover>svg:last-child {color:#006bff;transform:translateX(2px)}
     .deliv-meta-val {font-size:12px;font-weight:750;color:#007c7c;white-space:nowrap;flex:none}
+    .deliv-meta-muted {font-size:12px;font-weight:600;color:#64748b;white-space:nowrap;flex:none}
     .inst-hero {position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
     .inst-hero-kicker {font-size:12.5px;font-weight:600;color:#64748b;line-height:1.25}
     .inst-hero-val {margin-top:3px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -2446,7 +2457,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.173</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.174</span>
       </div>
 
       <div class="demo-controls">
@@ -7248,8 +7259,8 @@
 
       return `
         <aside class="min-w-0 rounded-[20px] surface-card">
-          <!-- YUQORI NARX VA XARID BLOKI (Pastki yetkazish qismidan nafis soya bilan ajralib turadi) -->
-          <div class="pdp-buybox-top relative z-10 bg-white rounded-[19px] p-4 sm:px-5 sm:py-4 ${!isDigital ? 'shadow-[0_1px_0_rgba(226,232,240,0.95),0_12px_20px_-14px_rgba(15,23,42,0.18)]' : ''}">
+          <!-- YUQORI NARX VA XARID BLOKI -->
+          <div class="pdp-buybox-top relative z-10 p-4 sm:px-5 sm:py-4">
           ${!isDigital ? `
             <!-- Rejim tanlagich: To‘liq to‘lov / Bo‘lib to‘lash -->
             <div class="grid grid-cols-2 p-1 rounded-[12px] bg-[#F1F5F9]" role="tablist" aria-label="To‘lov usuli">
@@ -7525,46 +7536,50 @@
           `}
           </div>
 
-          <!-- Yetkazib berish, olib ketish, qaytarish va sotuvchi ishonch bloki -->
+          <!-- Yetkazib berish, olib ketish va qaytarish (Yagona oq kartada toza Apple/Ozon blok) -->
           ${!isDigital ? (() => {
             const is72h = (prod.deliveryTime || '').includes('72');
             const tashkentEta = is72h ? pl('72 soat ichida', 'В течение 72 часов') : pl('24 soat ichida', 'В течение 24 часов');
             const regionsEta = is72h ? pl('5–7 kun ichida', 'В течение 5–7 дней') : pl('3–5 kun ichida', 'В течение 3–5 дней');
             return `
-            <div class="pdp-buybox-bottom px-2.5 pt-2.5 pb-2.5 sm:px-3 sm:pt-3 sm:pb-3">
-              <div class="deliv-tray">
-                <!-- 1. Yetkazib berish vaqti -->
+            <div class="pdp-buybox-bottom">
+              <div class="deliv-panel">
                 <div>
-                  <div class="deliv-eyebrow">
-                    ${ico('truck', 'w-4 h-4')}
-                    <span>${pl('Yetkazib berish vaqti', 'Время доставки')}</span>
+                  <div class="deliv-head">
+                    <span class="deliv-eyebrow">
+                      ${ico('truck', 'w-[17px] h-[17px]')}
+                      <span>${pl('Yetkazib berish', 'Доставка')}</span>
+                    </span>
+                    ${deliv.isCourierFree
+                      ? `<b class="deliv-free-tag">${pl('Bepul', 'Бесплатно')}</b>`
+                      : `<span class="deliv-paid-tag">${formatPrice(deliv.courierCost)}</span>`}
                   </div>
-                  <div class="deliv-split">
-                    <div class="deliv-col">
+                  <div class="deliv-tiles">
+                    <div class="deliv-tile">
                       <span>${pl('Toshkent shahri', 'г. Ташкент')}</span>
                       <b>${tashkentEta}</b>
                     </div>
-                    <div class="deliv-col">
+                    <div class="deliv-tile">
                       <span>${pl('Viloyatlar', 'Регионы')}</span>
                       <b>${regionsEta}</b>
                     </div>
                   </div>
                 </div>
 
-                <!-- 2. Olib ketish punktlari -->
-                <button type="button" onclick="showToast(pl('Olib ketish punktlaridan olib ketish — bepul','Самовывоз из пунктов выдачи — бесплатно'))" class="deliv-return">
-                  ${ico('mapPin', 'w-[15px] h-[15px]')}
-                  <span>${pl('Olib ketish punktidan', 'Пункт выдачи')}</span>
-                  <b class="deliv-meta-val">${pl('Bepul', 'Бесплатно')}</b>
-                  ${ico('chevronRight', 'w-4 h-4')}
-                </button>
-
-                <!-- 3. Almashtirish va qaytarish shartlari -->
-                <button type="button" onclick="showToast(pl('Mahsulotni 10 kun ichida almashtirish yoki qaytarish mumkin','Товар можно обменять или вернуть в течение 10 дней'))" class="deliv-return">
-                  ${ico('rotateCcw', 'w-[15px] h-[15px]')}
-                  <span>${pl('Almashtirish va qaytarish shartlari', 'Условия обмена и возврата')}</span>
-                  ${ico('chevronRight', 'w-4 h-4')}
-                </button>
+                <div class="deliv-links">
+                  <button type="button" onclick="showToast(pl('Olib ketish punktlaridan olib ketish — bepul','Самовывоз из пунктов выдачи — бесплатно'))" class="deliv-link-row">
+                    ${ico('mapPin', 'w-4 h-4')}
+                    <span>${pl('Olib ketish punktidan', 'Пункт выдачи')}</span>
+                    <b class="deliv-meta-val">${pl('Bepul', 'Бесплатно')}</b>
+                    ${ico('chevronRight', 'w-4 h-4')}
+                  </button>
+                  <button type="button" onclick="showToast(pl('Mahsulotni 10 kun ichida almashtirish yoki qaytarish mumkin','Товар можно обменять или вернуть в течение 10 дней'))" class="deliv-link-row">
+                    ${ico('rotateCcw', 'w-4 h-4')}
+                    <span>${pl('Almashtirish va qaytarish', 'Обмен и возврат')}</span>
+                    <b class="deliv-meta-muted">${pl('10 kun', '10 дней')}</b>
+                    ${ico('chevronRight', 'w-4 h-4')}
+                  </button>
+                </div>
               </div>
             </div>`;
           })() : ''}
@@ -10691,17 +10706,27 @@
               </div>
             `}
 
-            <div class="deliv-tray">
-              <div>
-                <div class="deliv-eyebrow">${ico('truck', 'w-4 h-4')}<span>${pl('Yetkazib berish vaqti', 'Срок доставки')}</span></div>
-                <div class="deliv-split">
-                  <div class="deliv-col"><span>${pl('Toshkent shahri', 'г. Ташкент')}</span><b>${pl('24 soat ichida', 'В течение 24 ч.')}</b></div>
-                  <div class="deliv-col"><span>${pl('Viloyatlar', 'Области')}</span><b>${pl('3–5 kun ichida', 'За 3–5 дней')}</b></div>
+            <div class="pt-3.5 border-t border-[#EEF2F7]">
+              <div class="deliv-panel">
+                <div>
+                  <div class="deliv-head">
+                    <span class="deliv-eyebrow">${ico('truck', 'w-[17px] h-[17px]')}<span>${pl('Yetkazib berish', 'Доставка')}</span></span>
+                    ${hasPlus() || i.price >= 500000 ? `<b class="deliv-free-tag">${pl('Bepul', 'Бесплатно')}</b>` : ''}
+                  </div>
+                  <div class="deliv-tiles">
+                    <div class="deliv-tile"><span>${pl('Toshkent shahri', 'г. Ташкент')}</span><b>${pl('24 soat ichida', 'В течение 24 ч.')}</b></div>
+                    <div class="deliv-tile"><span>${pl('Viloyatlar', 'Области')}</span><b>${pl('3–5 kun ichida', 'За 3–5 дней')}</b></div>
+                  </div>
+                </div>
+                <div class="deliv-links">
+                  <button type="button" onclick="showToast(pl('Olib ketish punktlaridan olib ketish — bepul','Самовывоз из пунктов выдачи — бесплатно'))" class="deliv-link-row">
+                    ${ico('mapPin', 'w-4 h-4')}<span>${pl('Olib ketish punktidan', 'Пункт выдачи')}</span><b class="deliv-meta-val">${pl('Bepul', 'Бесплатно')}</b>${ico('chevronRight', 'w-4 h-4')}
+                  </button>
+                  <button type="button" onclick="showToast(pl('Mahsulotni 10 kun ichida almashtirish yoki qaytarish mumkin','Товар можно обменять или вернуть в течение 10 дней'))" class="deliv-link-row">
+                    ${ico('rotateCcw', 'w-4 h-4')}<span>${pl('Almashtirish va qaytarish', 'Обмен и возврат')}</span><b class="deliv-meta-muted">${pl('10 kun', '10 дней')}</b>${ico('chevronRight', 'w-4 h-4')}
+                  </button>
                 </div>
               </div>
-              <button type="button" onclick="showToast(pl('Mahsulotni 10 kun ichida almashtirish yoki qaytarish mumkin','Товар можно обменять или вернуть в течение 10 дней'))" class="deliv-return">
-                ${ico('rotateCcw', 'w-4 h-4')}<span>${pl('10 kun ichida almashtirish va qaytarish', 'Обмен и возврат в течение 10 дней')}</span>${ico('chevronRight', 'w-4 h-4')}
-              </button>
             </div>
           </aside>
         </div>`;

@@ -1792,7 +1792,8 @@
     .co-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .co-body label {color:#455675;font-size:13px;font-weight:550}
     .co-body label:only-child,.co-body label:first-child:has(+[hidden]) {grid-column:1/-1}
-    .co-body input,.co-body select {display:block;width:100%;border:1px solid #cdd8e6;background:#fff;border-radius:11px;min-height:44px;padding:9px 10px;color:#112238;margin-top:4px;font-size:15px;scroll-margin-block:100px}
+    .co-body input:not([type="radio"]):not([type="checkbox"]),.co-body select {display:block;width:100%;border:1px solid #cdd8e6;background:#fff;border-radius:11px;min-height:44px;padding:9px 10px;color:#112238;margin-top:4px;font-size:15px;scroll-margin-block:100px}
+    .co-radio-row input.asx-radio {display:inline-flex;width:20px;height:20px;min-height:20px;margin:0;padding:0;flex:none}
     .co-method {margin:12px 0}
     .co-method button {background:white;border:1px solid #d2ddea;padding:8px}
     .co-method button[aria-pressed=true] {background:#eef5ff;border-color:#006bff;color:#0055ca}
@@ -2795,6 +2796,72 @@
     .brand-svg-card:hover { color: #005BD9; }
     .brand-svg-card svg { height: 24px; width: auto; max-width: 120px; display: block; }
 
+    /* Desktop Savatcha 400px o‘ng ustun + Mobil Katalog shaffof bo‘lmagan fon + WCAG AA yordamchi klasslar */
+    .cart-desk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (min-width: 1024px) { .cart-desk-grid { grid-template-columns: minmax(0, 1fr) 400px; } }
+    .mob-cat-overlay { background: #F0F4F9; }
+    .bg-\[\#F0F4F9\] { background-color: #F0F4F9; }
+    .bg-\[\#F1F4F9\] { background-color: #F1F4F9; }
+    .bg-\[\#EAF3FF\] { background-color: #EAF3FF; }
+    .bg-\[\#C2410C\] { background-color: #C2410C; }
+    .bg-\[\#00756F\] { background-color: #00756F; }
+    .bg-\[\#253B52\] { background-color: #253B52; }
+    .text-\[\#005BD9\] { color: #005BD9; }
+    .text-\[\#00756F\] { color: #00756F; }
+    .text-\[\#5B21B6\] { color: #5B21B6; }
+    .text-\[\#13306A\] { color: #13306A; }
+    .text-\[\#60A5FA\] { color: #60A5FA; }
+    .text-\[\#B47034\] { color: #B47034; }
+    .text-\[\#F59E0B\] { color: #F59E0B; }
+    .border-\[\#EEF2F7\] { border-color: #EEF2F7; }
+    .divide-\[\#EEF2F7\] > :not([hidden]) ~ :not([hidden]) { border-color: #EEF2F7; }
+    .hover\:bg-\[\#005BD9\]:hover { background-color: #005BD9; }
+    .hover\:bg-\[\#EAF3FF\]:hover { background-color: #EAF3FF; }
+    .hover\:bg-\[\#EEF2F7\]:hover { background-color: #EEF2F7; }
+    .hover\:bg-\[\#FFF1E6\]:hover { background-color: #FFF1E6; }
+    .hover\:bg-\[\#FFF1E6\]\/60:hover { background-color: rgba(255, 241, 230, 0.6); }
+    .hover\:border-\[\#94A3B8\]:hover { border-color: #94A3B8; }
+    .hover\:border-\[\#C2410C\]:hover { border-color: #C2410C; }
+    .hover\:border-\[\#C2410C\]\/40:hover { border-color: rgba(194, 65, 12, 0.4); }
+    .bg-\[\#006BFF\]\/15 { background-color: rgba(0, 107, 255, 0.15); }
+    .hover\:text-\[\#005BD9\]:hover { color: #005BD9; }
+    .hover\:text-\[\#C2410C\]:hover { color: #C2410C; }
+    .group:hover .group-hover\:text-\[\#005BD9\] { color: #005BD9; }
+    .active\:bg-\[\#F8FAFC\]:active { background-color: #F8FAFC; }
+    .min-h-\[44px\] { min-height: 44px; }
+    .min-h-\[48px\] { min-height: 48px; }
+    .min-h-\[52px\] { min-height: 52px; }
+    .min-h-\[56px\] { min-height: 56px; }
+    .min-w-\[200px\] { min-width: 200px; }
+    .w-\[60px\] { width: 60px; }
+    .w-\[72px\] { width: 72px; }
+    .w-\[124px\] { width: 124px; }
+    .w-\[166px\] { width: 166px; }
+    .w-\[280px\] { width: 280px; }
+    .w-\[calc\(100\%-24px\)\] { width: calc(100% - 24px); }
+    .h-\[36px\] { height: 36px; }
+    .h-\[72px\] { height: 72px; }
+    .h-\[96px\] { height: 96px; }
+    .h-\[124px\] { height: 124px; }
+    .h-\[144px\] { height: 144px; }
+    .h-\[216px\] { height: 216px; }
+    .h-\[240px\] { height: 240px; }
+    .h-\[276px\] { height: 276px; }
+    .max-h-\[420px\] { max-height: 420px; }
+    .max-w-\[220px\] { max-width: 220px; }
+    .max-w-\[320px\] { max-width: 320px; }
+    .max-w-\[48\%\] { max-width: 48%; }
+    .rounded-\[10px\] { border-radius: 10px; }
+    .leading-\[1\.3\] { line-height: 1.3; }
+    .top-\[calc\(100\%\+8px\)\] { top: calc(100% + 8px); }
+    .grid-cols-\[minmax\(0\,1fr\)_auto\] { grid-template-columns: minmax(0, 1fr) auto; }
+    .backdrop-blur-\[3px\] { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+    .saturate-\[0\.75\] { filter: saturate(0.75); }
+    .outline-\[\#007C7C\] { outline-color: #007C7C; }
+    .shadow-\[0_-6px_22px_-14px_rgba\(15\,23\,42\,0\.16\)\] { box-shadow: 0 -6px 22px -14px rgba(15, 23, 42, 0.16); }
+    .shadow-\[0_-8px_24px_-16px_rgba\(15\,23\,42\,0\.16\)\] { box-shadow: 0 -8px 24px -16px rgba(15, 23, 42, 0.16); }
+    .shadow-\[0_18px_40px_-24px_rgba\(15\,23\,42\,0\.35\)\] { box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.35); }
+
     /* Mobil forma maydonlarida iOS Safari avto-zoom oldini olish (font-size >= 16px) */
     @media (max-width: 767px) {
       #question-modal :is(input, textarea),
@@ -2915,7 +2982,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.177</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.178</span>
       </div>
 
       <div class="demo-controls">
@@ -8126,8 +8193,8 @@
 
       // Aksessuarlar: "Birga olinadi" gorizontal lenta (Band #50)
       const accPool = [
-        ...(PRODUCTS.iphone?.bundles || []),
-        ...(PRODUCTS.pad7?.bundles || []),
+        ...(PRODUCTS.iphone?.bundle || []),
+        ...(PRODUCTS.pad7?.bundle || []),
       ];
 
       return `
@@ -8161,7 +8228,7 @@
             ${!eligible.length ? `<section class="pl-digital">${plusBadge(24)}<h2>${pl('Bu kitoblar obunangizga kiradi','Книги входят в подписку')}</h2>
             ${state.cart.map((item,idx)=>`<div class="pl-row"><span>${item.title}<small>${item.variant}</small></span><button type="button" aria-label="${pl('O‘chirish','Удалить')}" class="w-11 h-11 inline-flex items-center justify-center rounded-xl text-[#64748B] hover:text-[#C2410C]" style="margin-left:auto" onclick="removeCartItem(${idx})">${ico('trash','w-5 h-5')}</button></div>`).join('')}
             <button type="button" class="pl-primary" onclick="openPlus('books')">Asaxiy Books ${plArrow()}</button></section>` : `
-            <div class="grid ${isMobile ? 'grid-cols-1 gap-4' : 'grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] gap-5 items-start'}">
+            <div class="${isMobile ? 'grid grid-cols-1 gap-4' : 'cart-desk-grid'}">
               <!-- Chap ustun: Savatdagi mahsulotlar -->
               <div class="surface-card rounded-2xl overflow-visible">
                 <div class="px-4 sm:px-5 py-2.5 border-b border-[#E2E8F0] flex items-center justify-between gap-3">
@@ -8316,15 +8383,16 @@
                 <h2 class="text-base leading-6 font-bold text-[#0F172A]">${pl('Birga olinadi', 'Покупают вместе')}</h2>
                 <div class="acc-ribbon no-scrollbar">
                   ${accPool.map(b => {
-                    const inCart = state.cart.some(c => c.key === `bundle-${b.id}`);
+                    const discPrice = Math.round(b.price * 0.9);
+                    const inCart = state.cart.some(c => c.key === `acc-${b.id}`);
                     return `
                       <div class="acc-ribbon-card">
                         <div class="acc-ribbon-img">${renderBundleSVG(b.id)}</div>
                         <div class="min-w-0 flex-1">
-                          <div class="text-xs leading-4 font-semibold text-[#0F172A] line-clamp-2">${b.title}</div>
-                          <div class="mt-1 text-sm leading-5 font-bold text-[#0F172A] tabular-nums">${formatPrice(b.price)}</div>
+                          <div class="text-xs leading-4 font-semibold text-[#0F172A] line-clamp-2">${b.name}</div>
+                          <div class="mt-1 text-sm leading-5 font-bold text-[#0F172A] tabular-nums">${formatPrice(discPrice)}</div>
                         </div>
-                        <button type="button" onclick="addAccessoryToCart('${b.id}')" aria-label="${pl('Savatchaga qo‘shish', 'Добавить в корзину')} — ${safeQuery(b.title)}" class="acc-ribbon-add ${inCart ? 'is-added' : ''}">
+                        <button type="button" onclick="addAccessoryToCart('${b.id}')" aria-label="${pl('Savatchaga qo‘shish', 'Добавить в корзину')} — ${safeQuery(b.name)}" class="acc-ribbon-add ${inCart ? 'is-added' : ''}">
                           ${ico(inCart ? 'check' : 'plus', 'w-5 h-5')}
                         </button>
                       </div>`;
@@ -9995,7 +10063,7 @@
       const posCls = isSimulatedMobile() ? 'absolute inset-0 z-50' : 'fixed inset-0 z-50';
 
       return `
-        <div class="${posCls} bg-[#F0F4F9] flex flex-col">
+        <div class="${posCls} mob-cat-overlay bg-[#F0F4F9] flex flex-col">
           ${isSimulatedMobile() ? renderIphoneStatusBar() : ''}
           <!-- Mobil Katalog tepasi: 44px qidiruv + sarlavha (Band #40–#41: × tugmasi yo‘q) -->
           <div class="bg-white border-b border-[#E2E8F0] px-4 pt-3 pb-3 space-y-3 shrink-0">
@@ -10504,7 +10572,7 @@
       if(history.state?.withinShop)history.back();else openHomePage();
     }
     function mobileDock(prod,pricing){
-      if(state.mobileCatalogOpen)return renderMobileTabBar();
+      if(state.mobileCatalogOpen)return '';
       if(state.page==='product')return renderMobileBottomBar(prod,pricing);
       const detail=state.page==='detail';
       const totals=state.page==='cart'?getCartTotals():null;

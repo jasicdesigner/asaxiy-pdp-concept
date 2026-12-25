@@ -1074,6 +1074,8 @@
       .pdp-hero-grid.is-aligned-row .pdp-buybox-col > aside {flex:1;display:flex;flex-direction:column}
       .pdp-hero-grid.is-aligned-row .pdp-buybox-top {flex:1 0 auto}
       .pdp-hero-grid.is-aligned-row .pdp-buybox-cta-group {margin-top:auto}
+      .pdp-hero-grid.is-aligned-row .pdp-buybox-top:has(.bb-price-hero) .pdp-buybox-cta-group {margin-top:0}
+      .pdp-hero-grid.is-aligned-row .bb-price-hero {margin-block:auto}
       .pdp-hero-grid.is-aligned-row .pdp-oos-alt-btn {margin-top:auto}
     }
     #mega-catalog-panel {min-height:calc(100vh - 120px);max-height:calc(100vh - 120px)}
@@ -1518,7 +1520,10 @@
     .inst-info-btn {width:34px;height:34px;border-radius:999px;background:transparent;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;transition:color .15s,transform .15s}
     .inst-info-btn:hover {background:transparent;color:#006bff;transform:scale(1.1)}
     /* Buy Box yuqori o‘ng burchak ixcham harakat tugmalari va kontekstli popoverlar */
-    .bb-price-head {position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .bb-status-row {position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px}
+    .bb-price-hero {display:flex;flex-direction:column;gap:8px;min-width:0}
+    .bb-price-main {font-size:33px;line-height:1.12;font-weight:800;letter-spacing:-.028em;color:#0f172a;font-variant-numeric:tabular-nums}
+    .bb-price-sub {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .bb-corner-acts {display:inline-flex;align-items:center;gap:6px;flex:none}
     .bb-act-btn {
       width:36px;height:36px;border-radius:999px;border:0;
@@ -2440,7 +2445,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.169</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.170</span>
       </div>
 
       <div class="demo-controls">
@@ -7258,20 +7263,11 @@
           ` : ''}
 
           ${effectiveBuyMode === 'cash' ? `
-            <!-- TO‘LIQ TO‘LOV REJIMI -->
-            <div class="bb-price-head">
-              <div class="min-w-0">
-                <div class="inline-flex items-center gap-1.5 text-[13px] font-semibold ${skuInfo.isLowStock ? 'text-[#C2410C]' : 'text-[#007C7C]'}">
-                  <span class="w-2 h-2 rounded-full ${skuInfo.isLowStock ? 'bg-[#F26500]' : 'bg-[#007C7C]'}"></span>
-                  <span>${skuInfo.stockText}</span>
-                </div>
-                <div class="mt-1 text-[32px] leading-[1.14] font-extrabold text-[#0F172A] tracking-[-0.025em]">${formatPrice(pricing.price)}</div>
-                ${pricing.oldPrice ? `
-                  <div class="mt-1.5 flex items-center gap-2 flex-wrap">
-                    <span class="text-[15px] text-[#94A3B8] line-through">${formatPrice(pricing.oldPrice)}</span>
-                    <span class="px-2.5 py-0.5 rounded-full sale-badge text-xs font-bold">−${pricing.discountPct}%</span>
-                  </div>
-                ` : ''}
+            <!-- TO‘LIQ TO‘LOV REJIMI: 1. Status + Burchak tugmalari · 2. Markazlangan Hero Narx · 3. CTA -->
+            <div class="bb-status-row">
+              <div class="inline-flex items-center gap-1.5 text-[13px] font-semibold ${skuInfo.isLowStock ? 'text-[#C2410C]' : 'text-[#007C7C]'}">
+                <span class="w-2 h-2 rounded-full ${skuInfo.isLowStock ? 'bg-[#F26500]' : 'bg-[#007C7C]'}"></span>
+                <span>${skuInfo.stockText}</span>
               </div>
 
               <div class="bb-corner-acts">
@@ -7316,6 +7312,16 @@
                     </button>
                   </div>`;
               })() : ''}
+            </div>
+
+            <div class="bb-price-hero">
+              <div class="bb-price-main">${formatPrice(pricing.price)}</div>
+              ${pricing.oldPrice ? `
+                <div class="bb-price-sub">
+                  <span class="text-[15px] text-[#94A3B8] line-through tabular-nums">${formatPrice(pricing.oldPrice)}</span>
+                  <span class="sku-pill-badge rounded-full sale-badge font-bold">−${pricing.discountPct}%</span>
+                </div>
+              ` : ''}
             </div>
 
             ${isDigital ? `

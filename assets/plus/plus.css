@@ -35,6 +35,8 @@
 .pl-benefit.is-upsell{background:#f3f6fa;color:#334155}
 .pl-benefit.is-upsell:hover{background:#eaf0f8}
 .pl-benefit.is-upsell b{color:#0f172a}
+.pl-upsell-ico{width:18px;height:18px;color:#64748b;flex:none;transition:color .15s}
+.pl-benefit.is-upsell:hover .pl-upsell-ico{color:#475569}
 .pl-benefit-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl-benefit-cta{display:inline-flex;align-items:center;gap:2px;flex:none;font-size:12px;font-weight:700;color:#6d3bff;white-space:nowrap;transition:color .15s}
 .pl-benefit-cta svg{width:14px;height:14px;transition:transform .15s ease}

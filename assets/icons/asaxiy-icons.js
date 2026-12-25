@@ -54,6 +54,7 @@ const AsaxiyIcons = (() => {
     mapPin:pinOuter+ring(12,9.9,2.85),
     store:'M4 12.5v6Q4 21 6.5 21H17.5Q20 21 20 18.5v-6M2 9l2.2-5q.45-1 1.8-1h12q1.35 0 1.8 1L22 9a3.33 3.33 0 0 1-6.66 0 3.34 3.34 0 0 1-6.68 0A3.33 3.33 0 0 1 2 9ZM9.5 21v-5.7h5V21',
     gem:'M2 9 6.4 3.8h11.2L22 9 12 21ZM2 9h20M10 4 8 9l4 12 4-12-2-5',
+    plusStar:ring(12,12,9.5)+'M12 6.5Q13.1 10.9 17.5 12Q13.1 13.1 12 17.5Q10.9 13.1 6.5 12Q10.9 10.9 12 6.5Z',
     zap:'M14.5 2 4.2 13.5h6.4L9.5 22l10.3-11.5h-6.4Z',
     // Communication, feedback and media
     share:ring(5,12,2.85)+ring(18.6,5.1,2.85)+ring(18.6,18.9,2.85)+'M7.6 10.7l8.4-4.3M7.6 13.3l8.4 4.3',
@@ -179,6 +180,7 @@ const AsaxiyIcons = (() => {
     mapPin: ['Manzil', 'Адрес'],
     store: ['Do‘kon', 'Магазин'],
     gem: ['Invest', 'Инвестиции'],
+    plusStar: ['Asaxiy Plus', 'Asaxiy Plus'],
     zap: ['Tezkor', 'Быстро'],
     share: ['Ulashish', 'Поделиться'],
     copy: ['Nusxa olish', 'Копировать'],

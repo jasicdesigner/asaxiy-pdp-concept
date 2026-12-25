@@ -59,9 +59,10 @@ function plusOffer(){
   const active=hasPlus(),credit=b.books+b.goods;
   const pctLabel=b.books && b.goods ? '2–5%' : (b.books ? '5%' : '2%');
   const joinCta=`<span class="pl-benefit-cta">${pl('Ulash','Подключить')}${plArrow()}</span>`;
+  const upsellIco=ico('plusStar','pl-upsell-ico');
   if(b.digital && !b.physical){
     return `<button type="button" class="pl-benefit is-upsell" onclick="openPlus()">
-      ${plusBadge(16,true)}<span class="pl-benefit-text">${pl('Plus bilan <b>bepul</b>','С Plus <b>бесплатно</b>')}</span>${joinCta}</button>`;
+      ${upsellIco}<span class="pl-benefit-text">${pl('Plus bilan bepul','С Plus бесплатно')}</span>${joinCta}</button>`;
   }
   if(!credit)return '';
   if(active){
@@ -69,12 +70,8 @@ function plusOffer(){
     return `<button type="button" class="pl-benefit is-active" onclick="openPlus()">
       ${plusBadge(16,true)}<span class="pl-benefit-text">${label}</span><em class="pl-benefit-pct">${pctLabel}</em>${plArrow()}</button>`;
   }
-  const isLowVal=credit < plusPlans[0].price && b.shipping > 0;
-  const upsellText=isLowVal
-    ? pl(`<b>Bepul yetkazish</b> va ${pctLabel} keshbek`,`<b>Бесплатная доставка</b> и ${pctLabel}`)
-    : pl(`Plus bilan <b>+${formatPrice(credit)}</b> keshbek`,`С Plus <b>+${formatPrice(credit)}</b> кешбэка`);
   return `<button type="button" class="pl-benefit is-upsell" onclick="openPlus()">
-    ${plusBadge(16,true)}<span class="pl-benefit-text">${upsellText}</span>${joinCta}</button>`;
+    ${upsellIco}<span class="pl-benefit-text">${pl('Plus bilan keshbek oling','Получайте кешбэк с Plus')}</span>${joinCta}</button>`;
 }
 function plusReadLabel(){return state.selectedFormat==='audio'?pl('Ilovada tinglash','Слушать в приложении'):pl('Ilovada o‘qish','Читать в приложении')}
 function plusDigitalCard(){

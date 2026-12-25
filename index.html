@@ -1517,6 +1517,52 @@
     .inst-hero-total b.invest {color:#007c7c}
     .inst-info-btn {width:34px;height:34px;border-radius:999px;background:transparent;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;transition:color .15s,transform .15s}
     .inst-info-btn:hover {background:transparent;color:#006bff;transform:scale(1.1)}
+    /* Buy Box yuqori o‘ng burchak ixcham harakat tugmalari va kontekstli popoverlar */
+    .bb-price-head {position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .bb-corner-acts {display:inline-flex;align-items:center;gap:6px;flex:none}
+    .bb-act-btn {
+      width:36px;height:36px;border-radius:999px;border:0;
+      background:#f3f6fa;color:#64748b;
+      display:inline-flex;align-items:center;justify-content:center;flex:none;
+      transition:background-color .15s ease,color .15s ease,transform .14s ease;
+    }
+    .bb-act-btn .ui-icon {width:18px;height:18px}
+    .bb-act-btn:hover {background:#eaf0f8;color:#006bff}
+    .bb-act-btn:active {transform:scale(.93)}
+    .bb-act-btn:focus-visible {outline:2px solid #006bff;outline-offset:2px}
+    .bb-act-btn.is-active {background:#eaf3ff;color:#006bff}
+    .bb-act-btn.is-plus {background:#f3f6fa;color:#64748b}
+    .bb-act-btn.is-plus:hover,.bb-act-btn.is-plus[aria-expanded=true] {background:#f4f1ff;color:#6d3bff}
+    .bb-act-btn.is-invest {background:#edf8f6;color:#007c7c}
+    .bb-act-btn.is-invest:hover,.bb-act-btn.is-invest[aria-expanded=true] {background:#e1f4f0;color:#006363}
+    .bb-popover {
+      position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:35;
+      background:#fff;border-radius:16px;padding:14px 15px;
+      border:1px solid #e6ebf3;
+      box-shadow:0 16px 36px -12px rgba(15,23,42,.22),0 2px 8px rgba(15,23,42,.06);
+      text-align:left;
+    }
+    .bb-pop-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+    .bb-pop-brand {display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:#0f172a}
+    .bb-pop-brand.is-invest {color:#007c7c}
+    .bb-pop-close {width:26px;height:26px;border-radius:999px;border:0;background:transparent;color:#94a3b8;display:inline-flex;align-items:center;justify-content:center;transition:background .14s,color .14s}
+    .bb-pop-close:hover {background:#f3f6fa;color:#0f172a}
+    .bb-pop-highlight {border-radius:12px;padding:10px 12px;margin-bottom:10px}
+    .bb-pop-highlight.is-plus {background:#f4f1ff;color:#2b235a}
+    .bb-pop-highlight.is-invest {background:#edf8f6;color:#0f172a}
+    .bb-pop-list {list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#334155;line-height:1.35}
+    .bb-pop-list li {display:flex;align-items:flex-start;gap:7px}
+    .bb-pop-list svg {width:14px;height:14px;margin-top:1px;flex:none;color:#6d3bff}
+    .bb-pop-rates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+    .bb-pop-rate {border-radius:10px;background:#f3f6fa;padding:7px 6px;text-align:center}
+    .bb-pop-rate span {display:block;font-size:11px;color:#64748b;font-weight:600}
+    .bb-pop-rate b {display:block;font-size:14px;color:#007c7c;font-weight:800;margin-top:1px}
+    .bb-pop-rate s {display:block;font-size:10.5px;color:#94a3b8;margin-top:1px}
+    .bb-pop-cta {width:100%;height:38px;border-radius:11px;border:0;font-size:12.5px;font-weight:700;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s}
+    .bb-pop-cta.is-plus {background:#6d3bff}
+    .bb-pop-cta.is-plus:hover {background:#5b2ae0}
+    .bb-pop-cta.is-invest {background:#007c7c}
+    .bb-pop-cta.is-invest:hover {background:#006363}
     .inst-terms {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .inst-terms button {height:40px;border-radius:10px;border:1px solid #e4e8ef;background:#fff;font-size:13.5px;font-weight:650;color:#334155;transition:all .15s}
     .inst-terms button:hover {border-color:#cbd5e1;color:#0f172a}
@@ -2372,7 +2418,7 @@
       #prototype-toggle-btn, .pdp-brand-eyebrow, .pdp-brand-emblem, .bnd-head-pill,
       [data-home-card] .sku-discount, .sku-pill-badge, [data-home-card] .sku-tools button, .sku-ghost-heart,
       .hero-arrow-btn, .deal-stage-badge, .deal-mob-badge, .deal-timer, .deal-timer::before,
-      .deal-dot-btn, .deal-dot-btn span, .format-choice small, .inst-info-btn,
+      .deal-dot-btn, .deal-dot-btn span, .format-choice small, .inst-info-btn, .bb-act-btn, .bb-pop-close,
       .inst-radio, .inst-radio i, [data-thumb-nav] .mob-tab-ico, [data-thumb-nav] .mob-tab-badge,
       [data-thumb-nav] .mob-tab-dot, .mob-home-bar, .mob-back-chip,
       #lightbox-modal #lightbox-mode-tabs, #lightbox-modal #lightbox-mode-tabs button,
@@ -2394,7 +2440,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.168</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.169</span>
       </div>
 
       <div class="demo-controls">
@@ -3879,6 +3925,13 @@
         <img src="images/asaxiy-logo.svg" alt="Asaxiy Nasiya" class="h-[26px] w-auto object-contain select-none" />`,
       uzumNasiya: () => `
         <img src="images/uzumnasiya.svg" alt="Uzum Nasiya" class="h-[26px] w-auto object-contain select-none" />`,
+      asaxiyInvestMark: (size = 17) => `
+        <svg width="${size}" height="${Math.round(size * 32 / 35)}" viewBox="0 0 35.4 32" fill="none" class="shrink-0" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M29.2678 31.0382L34.5251 28.6444L22.1063 1.63794L18.8979 8.47951L29.2678 31.0382Z" fill="currentColor"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M3.12598 24.3316C5.4748 22.6874 8.19844 21.493 11.2169 20.7134L20.6522 0.00378418H14.3504L3.12598 24.3316Z" fill="currentColor"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M0.812012 28.8793L6.2193 31.378C8.45818 29.2541 11.4017 28.0097 14.4602 27.545C18.4882 26.9503 22.816 27.6349 26.2443 29.3591L23.0009 22.3526C18.748 21.383 15.0549 21.6079 12.0364 22.3326C5.95943 23.8068 2.826 26.8603 0.812012 28.8793Z" fill="currentColor"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0503 18.9343C14.0503 19.4691 14.5001 19.8939 14.9099 19.8939C15.2447 19.8939 15.5445 19.8239 15.8794 19.8239C16.9239 19.8239 17.5186 19.7089 18.7529 19.8789L20.2472 20.0638C20.7669 20.0638 21.2167 19.7239 21.4416 19.3091C21.7764 18.5245 21.2567 17.8599 20.8469 16.9453L19.0178 12.9423C18.9079 12.7474 18.9079 12.6825 18.7929 12.5175C18.2682 11.8129 17.1537 11.8079 16.704 12.9024L14.2052 18.4046C14.1303 18.5545 14.0553 18.7244 14.0553 18.9393L14.0503 18.9343Z" fill="currentColor"/>
+        </svg>`,
     };
 
     // Investor Havaskor Medalyoni (SVG)
@@ -7206,7 +7259,7 @@
 
           ${effectiveBuyMode === 'cash' ? `
             <!-- TO‘LIQ TO‘LOV REJIMI -->
-            <div class="flex items-start justify-between gap-3">
+            <div class="bb-price-head">
               <div class="min-w-0">
                 <div class="inline-flex items-center gap-1.5 text-[13px] font-semibold ${skuInfo.isLowStock ? 'text-[#C2410C]' : 'text-[#007C7C]'}">
                   <span class="w-2 h-2 rounded-full ${skuInfo.isLowStock ? 'bg-[#F26500]' : 'bg-[#007C7C]'}"></span>
@@ -7221,9 +7274,48 @@
                 ` : ''}
               </div>
 
-              <button type="button" onclick="openModal('pricewatch-modal')" title="Narxi tushganda xabar berish" aria-label="Narx kuzatuvi" aria-pressed="${isWatched}" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${isWatched ? 'bg-[#EDF4FF] text-[#006BFF] ring-1 ring-[#006BFF]/30' : 'bg-[#F8FAFC] hover:bg-[#EDF4FF] text-[#64748B] hover:text-[#006BFF]'}">
-                ${ico('bell', 'w-5 h-5')}
-              </button>
+              <div class="bb-corner-acts">
+                ${!hasPlus() ? `
+                  <button type="button" onclick="event.stopPropagation(); toggleRewardPopover()" title="${pl('Asaxiy Plus imkoniyatlari', 'Преимущества Asaxiy Plus')}" aria-label="${pl('Asaxiy Plus imkoniyatlari', 'Преимущества Asaxiy Plus')}" aria-expanded="${state.rewardPopoverOpen}" class="bb-act-btn is-plus">
+                    ${ico('plusStar', 'w-[18px] h-[18px]')}
+                  </button>
+                ` : ''}
+                <button type="button" onclick="openModal('pricewatch-modal')" title="Narxi tushganda xabar berish" aria-label="Narx kuzatuvi" aria-pressed="${isWatched}" class="bb-act-btn ${isWatched ? 'is-active' : ''}">
+                  ${ico('bell', 'w-[18px] h-[18px]')}
+                </button>
+              </div>
+
+              ${!hasPlus() && state.rewardPopoverOpen ? (() => {
+                const isBookProd = plusBook({ productKey: state.productKey });
+                const plusCashback = isDigital ? 0 : reward(pricing.price, isBookProd);
+                const plusPct = isBookProd ? '5%' : '2%';
+                return `
+                  <div onclick="event.stopPropagation()" role="dialog" aria-label="Asaxiy Plus" class="bb-popover">
+                    <div class="bb-pop-head">
+                      <span class="bb-pop-brand">${plusBadge(18, true)}<span>Asaxiy Plus</span></span>
+                      <button type="button" onclick="toggleRewardPopover()" aria-label="${pl('Yopish', 'Закрыть')}" class="bb-pop-close">${ico('x', 'w-4 h-4')}</button>
+                    </div>
+                    <div class="bb-pop-highlight is-plus">
+                      ${isDigital ? `
+                        <div class="text-[13px] font-bold text-[#4C1D95]">${pl('Bu kitob obuna ichida bepul', 'Эта книга бесплатна с подпиской')}</div>
+                        <div class="text-[11.5px] text-[#5B4D8A] mt-0.5">${pl('Asaxiy Books ilovasida darhol ochiladi', 'Сразу открывается в приложении Asaxiy Books')}</div>
+                      ` : `
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-[12.5px] font-bold text-[#4C1D95]">${pl('Bu xariddan keshbek:', 'Кешбэк с покупки:')}</span>
+                          <b class="text-[13.5px] font-extrabold text-[#6D3BFF] tabular-nums">+${formatPrice(plusCashback)} (${plusPct})</b>
+                        </div>
+                      `}
+                    </div>
+                    <ul class="bb-pop-list">
+                      <li>${ico('check', 'w-3.5 h-3.5')}<span>${pl('Kitoblarga 5%, boshqa tovarlarga 2% keshbek', '5% кешбэк за книги и 2% за остальные товары')}</span></li>
+                      <li>${ico('check', 'w-3.5 h-3.5')}<span>${pl('O‘zbekiston bo‘ylab bepul yetkazib berish', 'Бесплатная доставка по всему Узбекистану')}</span></li>
+                      <li>${ico('check', 'w-3.5 h-3.5')}<span>${pl('Asaxiy Books elektron va audiokitoblari bepul', 'Электронные и аудиокниги Asaxiy Books бесплатно')}</span></li>
+                    </ul>
+                    <button type="button" onclick="toggleRewardPopover(); openPlus()" class="bb-pop-cta is-plus">
+                      <span>${pl('Asaxiy Plus’ni ulash · 29 900 so‘m/oy', 'Подключить Plus · 29 900 сум/мес')}</span>
+                    </button>
+                  </div>`;
+              })() : ''}
             </div>
 
             ${isDigital ? `
@@ -7238,7 +7330,7 @@
             ` : ''}
 
             <div class="pdp-buybox-cta-group">
-            ${plusOffer()}
+            ${hasPlus() ? plusOffer() : ''}
 
             <!-- Asosiy harakat tugmalari -->
             ${isDigital ? `
@@ -7282,12 +7374,53 @@
                     <b class="${offer.isInvestorDiscounted ? 'invest' : ''}">${formatPrice(offer.total)}</b>
                   </div>
                 </div>
-                <button type="button" onclick="event.stopPropagation(); toggleInstallHelp()" title="Bo‘lib to‘lash haqida" aria-label="Bo‘lib to‘lash haqida" aria-expanded="${state.installHelpOpen}" class="inst-info-btn">
-                  ${ico('info', 'w-[18px] h-[18px]')}
-                </button>
+                <div class="bb-corner-acts">
+                  ${!isInvestor ? `
+                    <button type="button" onclick="event.stopPropagation(); toggleInvestRatePopover()" title="${pl('Asaxiy Invest chegirmasi', 'Скидка Asaxiy Invest')}" aria-label="${pl('Asaxiy Invest bo‘lib to‘lash chegirmasi', 'Скидка на рассрочку для инвесторов Asaxiy Invest')}" aria-expanded="${state.investRatePopoverOpen}" class="bb-act-btn is-invest">
+                      ${BRAND_LOGOS.asaxiyInvestMark(17)}
+                    </button>
+                  ` : ''}
+                  <button type="button" onclick="event.stopPropagation(); toggleInstallHelp()" title="Bo‘lib to‘lash haqida" aria-label="Bo‘lib to‘lash haqida" aria-expanded="${state.installHelpOpen}" class="bb-act-btn ${state.installHelpOpen ? 'is-active' : ''}">
+                    ${ico('info', 'w-[18px] h-[18px]')}
+                  </button>
+                </div>
+                ${!isInvestor && state.investRatePopoverOpen ? (() => {
+                  const invSaving = Math.max(0, offer.asaxiyActiveStd.total - offer.asaxiyActiveInv.total);
+                  return `
+                    <div onclick="event.stopPropagation()" role="dialog" aria-label="Asaxiy Invest" class="bb-popover">
+                      <div class="bb-pop-head">
+                        <span class="bb-pop-brand is-invest">${BRAND_LOGOS.asaxiyInvestMark(17)}<span>Asaxiy Invest</span></span>
+                        <button type="button" onclick="toggleInvestRatePopover()" aria-label="${pl('Yopish', 'Закрыть')}" class="bb-pop-close">${ico('x', 'w-4 h-4')}</button>
+                      </div>
+                      <div class="bb-pop-highlight is-invest">
+                        <div class="text-[12.5px] font-bold text-[#007C7C]">${pl('Investorlarga bo‘lib to‘lashda chegirma', 'Скидка на рассрочку для инвесторов')}</div>
+                        <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
+                          <b class="text-[15px] font-extrabold text-[#007C7C] tabular-nums">${formatPrice(offer.asaxiyActiveInv.monthly)}/${pl('oy', 'мес')}</b>
+                          <s class="text-xs text-[#94A3B8] tabular-nums">${formatPrice(offer.asaxiyActiveStd.monthly)}</s>
+                          ${invSaving > 0 ? `<span class="text-[11.5px] font-bold text-[#007C7C] ml-auto">−${formatPrice(invSaving)}</span>` : ''}
+                        </div>
+                      </div>
+                      <div class="bb-pop-rates">
+                        ${[3, 6, 12].map(mm => `
+                          <div class="bb-pop-rate">
+                            <span>${mm} ${pl('oy', 'мес')}</span>
+                            <b>${INVESTOR_MARKUP[mm].inv}%</b>
+                            <s>${INVESTOR_MARKUP[mm].std}%</s>
+                          </div>
+                        `).join('')}
+                      </div>
+                      <button type="button" onclick="toggleInvestRatePopover(); openInvestModal()" class="bb-pop-cta is-invest">
+                        <span>${pl('Asaxiy Invest haqida batafsil', 'Подробнее об Asaxiy Invest')}</span>
+                      </button>
+                    </div>`;
+                })() : ''}
                 ${state.installHelpOpen ? `
-                  <div onclick="event.stopPropagation()" class="absolute left-0 right-0 top-[calc(100%+6px)] z-30 bg-white rounded-xl border border-[#E4E8EF] shadow-xl p-3.5 text-[12.5px] text-[#475569] leading-relaxed">
-                    O‘zingizga qulay hamkor va muddatni tanlang. Asaxiy Invest sarmoyadorlari uchun barcha muddatlarda pasaytirilgan ustama amal qiladi.
+                  <div onclick="event.stopPropagation()" class="bb-popover">
+                    <div class="bb-pop-head">
+                      <span class="bb-pop-brand">${pl('Bo‘lib to‘lash shartlari', 'Условия рассрочки')}</span>
+                      <button type="button" onclick="toggleInstallHelp()" aria-label="${pl('Yopish', 'Закрыть')}" class="bb-pop-close">${ico('x', 'w-4 h-4')}</button>
+                    </div>
+                    <p class="text-[12.5px] text-[#475569] leading-relaxed">${pl('O‘zingizga qulay hamkor va muddatni tanlang. Oylik to‘lov jadvali shaffof va yashirin komissiyalarsiz.', 'Выберите удобного партнёра и срок. График ежемесячных платежей прозрачный и без скрытых комиссий.')}</p>
                   </div>
                 ` : ''}
               </div>
@@ -10512,11 +10645,18 @@
               </div>
             ` : `
               <div class="space-y-3">
-                <div class="flex items-baseline gap-2.5 flex-wrap">
-                  <div class="${isMobile ? 'text-2xl' : 'text-[28px]'} font-extrabold text-[#0F172A] tracking-[-0.02em]">${formatPrice(i.price)}</div>
-                  ${i.oldPrice ? `<del class="text-sm text-[#64748B]">${formatPrice(i.oldPrice)}</del>` : ''}
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-baseline gap-2.5 flex-wrap">
+                    <div class="${isMobile ? 'text-2xl' : 'text-[28px]'} font-extrabold text-[#0F172A] tracking-[-0.02em]">${formatPrice(i.price)}</div>
+                    ${i.oldPrice ? `<del class="text-sm text-[#64748B]">${formatPrice(i.oldPrice)}</del>` : ''}
+                  </div>
+                  ${!hasPlus() ? `
+                    <button type="button" onclick="openPlus()" title="${pl('Asaxiy Plus imkoniyatlari', 'Преимущества Asaxiy Plus')}" aria-label="${pl('Asaxiy Plus imkoniyatlari', 'Преимущества Asaxiy Plus')}" class="bb-act-btn is-plus">
+                      ${ico('plusStar', 'w-[18px] h-[18px]')}
+                    </button>
+                  ` : ''}
                 </div>
-                ${plusOffer()}
+                ${hasPlus() ? plusOffer() : ''}
                 <div class="space-y-2">
                   <button type="button" class="w-full h-12 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors" onclick="${qty ? 'openCartPage()' : `addHomeItemToCart('${i.id}')`}">
                     ${ico('basket', 'w-[18px] h-[18px]')}

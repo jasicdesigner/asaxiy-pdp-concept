@@ -1060,7 +1060,7 @@
     .pdp-main-art {width:100%;height:100%;max-width:100%;max-height:100%}
     .pdp-cat-stage {width:100%;max-width:390px;aspect-ratio:3/4;margin-inline:auto;padding:44px 20px 24px}
     .pdp-center-card {display:flex;flex-direction:column;gap:20px}
-    .pdp-buybox-top {display:flex;flex-direction:column;gap:16px}
+    .pdp-buybox-top {display:flex;flex-direction:column;gap:14px}
     .pdp-buybox-cta-group {display:flex;flex-direction:column;gap:14px}
     .pdp-buybox-oos {display:flex;flex-direction:column;gap:16px}
     @media (min-width: 1024px) {
@@ -1491,15 +1491,15 @@
     .format-choice button {position:relative;height:40px;padding:0 11px;flex-direction:row;align-items:center;justify-content:center;line-height:1;gap:6px;font-size:13px;white-space:nowrap}
     .format-choice small {position:absolute;top:-8px;right:6px;font-size:9.5px;line-height:1;font-weight:750;letter-spacing:.01em;color:#5B2CE0;background:#F2ECFF;padding:2.5px 6px;border-radius:999px;box-shadow:0 0 0 2px #fff;pointer-events:none}
     .pdp-book-subtitle {margin-top:4px;font-size:13.5px;font-weight:500;color:#64748B;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .deliv-tray {border-radius:13px;background:#f3f6fa;border:0;padding:13px 14px;display:flex;flex-direction:column;gap:11px}
-    .deliv-eyebrow {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#334155;line-height:1.25}
+    .deliv-tray {border-radius:13px;background:#f3f6fa;border:0;padding:11px 14px;display:flex;flex-direction:column;gap:8.5px}
+    .deliv-eyebrow {display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#334155;line-height:1.25}
     .deliv-eyebrow svg {color:#475569;flex:none}
-    .deliv-split {margin-top:11px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+    .deliv-split {margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
     .deliv-col {min-width:0;padding-right:10px}
     .deliv-col+.deliv-col {padding-right:0;padding-left:12px;border-left:1px solid #dfe6f0}
     .deliv-col>span {display:block;font-size:11.5px;font-weight:500;color:#64748b;line-height:1.25}
     .deliv-col>b {display:block;margin-top:2px;font-size:13px;font-weight:750;color:#0f172a;line-height:1.3;white-space:nowrap}
-    .deliv-return {width:100%;padding-top:9px;border-top:1px solid #e2e8f2;display:flex;align-items:center;gap:7px;text-align:left;font-size:12.5px;font-weight:650;color:#334155;transition:color .15s}
+    .deliv-return {width:100%;padding-top:8px;border-top:1px solid #e2e8f2;display:flex;align-items:center;gap:7px;text-align:left;font-size:12.5px;font-weight:650;color:#334155;transition:color .15s}
     .deliv-return>span {flex:1;min-width:0;line-height:1.3}
     .deliv-return>svg:first-child {color:#64748b;flex:none;transition:color .15s}
     .deliv-return>svg:last-child {color:#94a3b8;flex:none;transition:color .15s,transform .15s}
@@ -1507,7 +1507,7 @@
     .deliv-return:hover>svg:first-child {color:#006bff}
     .deliv-return:hover>svg:last-child {color:#006bff;transform:translateX(2px)}
     .deliv-meta-val {font-size:12px;font-weight:750;color:#007c7c;white-space:nowrap;flex:none}
-    .deliv-seller {width:100%;padding-top:9px;border-top:1px solid #e2e8f2;display:flex;align-items:center;gap:7px;font-size:12.5px;color:#475569}
+    .deliv-seller {width:100%;padding-top:8px;border-top:1px solid #e2e8f2;display:flex;align-items:center;gap:7px;font-size:12.5px;color:#475569}
     .deliv-seller>svg {color:#64748b;flex:none}
     .deliv-seller-name {font-weight:750;color:#0f172a;margin-left:auto;display:inline-flex;align-items:center;gap:4px}
     .deliv-seller-name svg {color:#007c7c;width:14px;height:14px}
@@ -2450,7 +2450,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.171</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.172</span>
       </div>
 
       <div class="demo-controls">
@@ -7253,7 +7253,7 @@
       return `
         <aside class="min-w-0 rounded-[20px] surface-card">
           <!-- YUQORI NARX VA XARID BLOKI (Pastki yetkazish qismidan nafis soya bilan ajralib turadi) -->
-          <div class="pdp-buybox-top relative z-10 bg-white rounded-[19px] p-4 sm:p-5 ${!isDigital ? 'shadow-[0_1px_0_rgba(226,232,240,0.95),0_12px_20px_-14px_rgba(15,23,42,0.18)]' : ''}">
+          <div class="pdp-buybox-top relative z-10 bg-white rounded-[19px] p-4 sm:px-5 sm:py-4 ${!isDigital ? 'shadow-[0_1px_0_rgba(226,232,240,0.95),0_12px_20px_-14px_rgba(15,23,42,0.18)]' : ''}">
           ${!isDigital ? `
             <!-- Rejim tanlagich: To‘liq to‘lov / Bo‘lib to‘lash -->
             <div class="grid grid-cols-2 p-1 rounded-[12px] bg-[#F1F5F9]" role="tablist" aria-label="To‘lov usuli">
@@ -7535,7 +7535,7 @@
             const tashkentEta = is72h ? pl('72 soat ichida', 'В течение 72 часов') : pl('24 soat ichida', 'В течение 24 часов');
             const regionsEta = is72h ? pl('5–7 kun ichida', 'В течение 5–7 дней') : pl('3–5 kun ichida', 'В течение 3–5 дней');
             return `
-            <div class="pdp-buybox-bottom px-2.5 pt-3.5 pb-2.5 sm:px-3 sm:pt-4 sm:pb-3">
+            <div class="pdp-buybox-bottom px-2.5 pt-2.5 pb-2.5 sm:px-3 sm:pt-3 sm:pb-3">
               <div class="deliv-tray">
                 <!-- 1. Yetkazib berish vaqti -->
                 <div>
@@ -7559,7 +7559,7 @@
                 <button type="button" onclick="showToast(pl('Olib ketish punktlaridan olib ketish — bepul','Самовывоз из пунктов выдачи — бесплатно'))" class="deliv-return">
                   ${ico('mapPin', 'w-[15px] h-[15px]')}
                   <span>${pl('Olib ketish punktidan', 'Пункт выдачи')}</span>
-                  <span class="deliv-meta-val">${pl('Bepul', 'Бесплатно')}</span>
+                  <b class="deliv-meta-val">${pl('Bepul', 'Бесплатно')}</b>
                   ${ico('chevronRight', 'w-4 h-4')}
                 </button>
 

@@ -172,5 +172,21 @@ Har bir release production’ga chiqishidan oldin quyidagi matritsa bo‘yicha *
 | Mavzular: Standart va Yangi yil (header/qirov/qalpoqcha) | [ ] | [ ] | [ ] | [ ] |
 | Xavfsizlik va QA: 0 console error, 0 404, 0 gorizontal overflow (`scrollWidth <= innerWidth`) | [ ] | [ ] | [ ] | [ ] |
 
+---
+
+## 12. Toza HTML / Toza CSS va SEO Tarixini Saqlash Arxitekturasi (Production)
+
+Asaxiy.uz’ning mavjud Google/Yandex SEO tarixi, indekslangan URL’lari va organik trafigi yo‘qolmasligi uchun production implementatsiyada quyidagi **HTML/CSS-First** qoidalari majburiy bajariladi:
+
+- [ ] **SSR / Server-Rendered HTML + Haqiqiy `<a href>` havolalar:** Barcha tovar kartochkalari, kategoriyalar, brendlar, pagination va footer havolalari `<button onclick>` emas, mavjud canonical URL’li haqiqiy `<a href="/product/...">` teglari bilan serverdan tayyor HTML ko‘rinishida keladi (URL strukturasi o‘zgarmaydi; o‘zgarsa `301 Permanent Redirect`).
+- [ ] **Semantik HTML5 tuzilma:** Har bir sahifada aniq 1 ta `<h1>`, tartibli `<h2> → <h3>`, `<header>`, `<nav>`, `<search>`, `<main>`, `<aside>`, `<footer>`, native `<dialog>` va `<details>/<summary>` (FAQ/ochiluvchi matnlar Google va `Ctrl+F` uchun ko‘rinadigan qoladi).
+- [ ] **Strukturalangan ma’lumotlar (JSON-LD) va Meta:** `Organization`, `WebSite` (`SearchAction`), `BreadcrumbList` hamda PDP’da `Product` (`Offer`, `AggregateRating`, `availability`) JSON-LD, `<link rel="canonical">`, `hreflang="uz"` / `hreflang="ru"`, OpenGraph to‘liq saqlanadi.
+- [ ] **Animatsiya va vizual holatlar — 100% Toza CSS (0 JS):**
+  - Ko‘p rasmli tovar kartochkasi hover galereyasi: CSS `:has(.sku-zone:nth-child(N):hover)` (`0` JS handler).
+  - Toast hayot sikli, dropdown/hover/active holatlar, 3D tanga aylanishi va tilt: faqat CSS `@keyframes` / `:hover` (GPU compositor: `opacity` + `transform`, `@media (prefers-reduced-motion)` bilan).
+  - Apple $G^2$ burchaklar: `@supports (corner-shape: superellipse(1.4))` — JS/SVG polifillsiz.
+- [ ] **LCP & Rendering Performance:** Hero LCP rasmiga `<link rel="preload" as="image" fetchpriority="high">` + `<img>` da `fetchpriority="high"` (`loading="lazy"` qo‘yilmaydi!); faqat 2 ta asosiy shrift vazni preload qilinadi; ekran ostidagi (below-the-fold) javonlar va `<footer>` uchun `content-visibility: auto; contain-intrinsic-size: auto ...`.
+- [ ] **JavaScript faqat zarur biznes mantiqi uchun:** Savatcha/Sevimlilar/Taqqoslash API mutatsiyalari, qidiruv autocomplete, bo‘lib to‘lash kalkulyatori, to‘lov/checkout va filtr so‘rovlari (progressive enhancement).
+
 > [!TIP]
 > Dasturchilar jamoasi uchun ushbu DoD ni Jira / Linear / Trello da **Epic → Story** lar bo‘yicha bo‘lib (1. Design System & Icons, 2. Header & Search + Visual Search, 3. Homepage, 4. PDP & Lightbox, 5. Cart & Checkout, 6. Wishlist & Compare, 7. Profile Hub & 10 Modules, 8. New Year Theme & QA), har bir PR da yuqoridagi bandlarni avtomatik tekshirish tavsiya etiladi.

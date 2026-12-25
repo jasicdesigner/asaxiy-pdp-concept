@@ -327,8 +327,10 @@
   align-items: center;
   justify-content: center;
   transform-style: preserve-3d;
-  transition: transform .24s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plp-hero:hover .plp-3d-rig { transform: rotateY(-10deg) rotateX(6deg) scale(1.03); }
 }
 .plp-orbit-ring {
   position: absolute;

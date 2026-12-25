@@ -3,18 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asaxiy.uz — Asaxiy Plus va Invest</title>
+  <title>Asaxiy.uz — O‘zbekiston internet-do‘koni: elektronika, maishiy texnika va kitoblar</title>
+  <meta name="description" content="Asaxiy.uz — smartfonlar, noutbuklar, maishiy texnika va Asaxiy Books kitoblari qulay narxda va muddatli to‘lovga. Toshkentda 24 soat, O‘zbekiston bo‘ylab tezkor yetkazib berish." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://asaxiy.uz/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Asaxiy.uz" />
+  <meta property="og:title" content="Asaxiy.uz — O‘zbekiston internet-do‘koni" />
+  <meta property="og:description" content="Elektronika, maishiy texnika va kitoblar qulay muddatli to‘lov va tezkor yetkazib berish bilan." />
+  <meta property="og:locale" content="uz_UZ" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Asaxiy.uz",
+          "url": "https://asaxiy.uz/",
+          "logo": "https://asaxiy.uz/custom-assets/images/logos/asaxiy-logo.svg",
+          "telephone": "+998712000105"
+        },
+        {
+          "@type": "WebSite",
+          "name": "Asaxiy.uz",
+          "url": "https://asaxiy.uz/",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://asaxiy.uz/product?key={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+  </script>
 
-  <!-- Asaxiy brend shrifti: Asaxiy Sans v2.001 (9 ta vazn: 100–900, ss02) -->
+  <!-- Asaxiy brend shrifti: faqat 2 ta asosiy (LCP) vazn preload qilinadi -->
   <link rel="preload" href="fonts/asaxiy-sans/web_woff2/AsaxiySans-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/asaxiy-sans/web_woff2/AsaxiySans-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/asaxiy-sans/web_woff2/AsaxiySans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/asaxiy-sans/web_woff2/AsaxiySans-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="images/banner-katta-qizlar-desktop-uz.jpg" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="fonts/asaxiy-sans/web_woff2/asaxiy-sans.css" />
 
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=10" />
-  <link rel="stylesheet" href="assets/account.css?v=5" />
+  <link rel="stylesheet" href="assets/account.css?v=6" />
   <script src="assets/icons/asaxiy-icons.js?v=15b79811ba"></script>
   <script src="assets/plus/plus.js?v=28"></script>
   <script src="assets/catalog-extra.js?v=3"></script>
@@ -205,12 +238,45 @@
       pointer-events: none;
     }
 
-    /* Toast animatsiyasi */
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    /* Toast to‘liq CSS hayot sikli animatsiyasi (JS style mutatsiyasiz) */
+    @keyframes toastLife {
+      0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+      9% { opacity: 1; transform: translateY(0) scale(1); }
+      89% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-4px) scale(0.98); }
     }
-    .toast-enter { animation: toastIn 0.22s ease-out forwards; }
+    .toast-enter { animation: toastLife 2.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .toast-enter { animation: none; opacity: 1; transform: none; }
+    }
+
+    /* Ekran ostidagi og‘ir bloklar uchun toza CSS content-visibility optimizatsiyasi */
+    @supports (content-visibility: auto) {
+      .cv-deferred { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+      .cv-footer { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+    }
+
+    /* 100% Toza CSS (:has) ko‘p rasmli tovar kartochkasi hover galereyasi — 0 JS */
+    .sku-photo { position: absolute; inset: 0; margin: auto; transition: opacity .14s ease; pointer-events: none; }
+    .sku-photo:not(:first-of-type) { opacity: 0; }
+    .sku-stage-desk:has(.sku-zone:nth-child(2):hover) .sku-photo:nth-of-type(1),
+    .sku-stage-desk:has(.sku-zone:nth-child(3):hover) .sku-photo:nth-of-type(1),
+    .sku-stage-desk:has(.sku-zone:nth-child(4):hover) .sku-photo:nth-of-type(1),
+    .sku-stage-desk:has(.sku-zone:nth-child(5):hover) .sku-photo:nth-of-type(1) { opacity: 0; }
+    .sku-stage-desk:has(.sku-zone:nth-child(2):hover) .sku-photo:nth-of-type(2),
+    .sku-stage-desk:has(.sku-zone:nth-child(3):hover) .sku-photo:nth-of-type(3),
+    .sku-stage-desk:has(.sku-zone:nth-child(4):hover) .sku-photo:nth-of-type(4),
+    .sku-stage-desk:has(.sku-zone:nth-child(5):hover) .sku-photo:nth-of-type(5) { opacity: 1; }
+    .sku-dot { height: 4px; width: 4px; border-radius: 999px; background: #CBD5E1; transition: width .16s ease, background-color .16s ease; }
+    .sku-dot:first-child { width: 12px; background: #006BFF; }
+    .sku-stage-desk:has(.sku-zone:nth-child(2):hover) .sku-dot:first-child,
+    .sku-stage-desk:has(.sku-zone:nth-child(3):hover) .sku-dot:first-child,
+    .sku-stage-desk:has(.sku-zone:nth-child(4):hover) .sku-dot:first-child,
+    .sku-stage-desk:has(.sku-zone:nth-child(5):hover) .sku-dot:first-child { width: 4px; background: #CBD5E1; }
+    .sku-stage-desk:has(.sku-zone:nth-child(2):hover) .sku-dot:nth-child(2),
+    .sku-stage-desk:has(.sku-zone:nth-child(3):hover) .sku-dot:nth-child(3),
+    .sku-stage-desk:has(.sku-zone:nth-child(4):hover) .sku-dot:nth-child(4),
+    .sku-stage-desk:has(.sku-zone:nth-child(5):hover) .sku-dot:nth-child(5) { width: 12px; background: #006BFF; }
 
     /* Tovar rasmi ustida ichida "+" belgisi bor maxsus lupa kursori */
     .cursor-zoom-plus {
@@ -2304,7 +2370,7 @@
       .pl-avatar::before, .pl-digital-pill, .pl-close, .pl-plan button::before,
       .acct-side-badge, .acct-mob-pill, .acct-tier-bar, .acct-tier-fill, .acct-tier-dot,
       .plp-status-pill, .plp-status-dot, .plp-save-tag, .acct-seg, .acct-seg button,
-      .acct-badge, .acct-chat-date, .acct-quick-chip {
+      .acct-badge, .acct-chat-date, .acct-quick-chip, .sku-dot {
         corner-shape: round;
       }
     }
@@ -2318,7 +2384,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.160</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.161</span>
       </div>
 
       <div class="demo-controls">
@@ -2385,7 +2451,24 @@
   <!-- ASOSIY SAHIFA KONTEYNERI                                              -->
   <!-- ===================================================================== -->
   <div id="viewport-wrapper" class="w-full min-h-screen">
-    <div id="app-root"></div>
+    <div id="app-root">
+      <!-- SEO / No-JS semantik HTML qobiq (qidiruv botlari va tez indeksatsiya uchun) -->
+      <header class="bg-white border-b border-[#E4E8EF]">
+        <div class="max-w-[1370px] mx-auto px-4 py-4 flex items-center justify-between gap-4">
+          <a href="https://asaxiy.uz/" class="font-extrabold text-xl text-[#13306A]">Asaxiy.uz</a>
+          <nav aria-label="Asosiy bo‘limlar" class="flex items-center gap-4 text-sm text-[#334155]">
+            <a href="https://asaxiy.uz/product/telefony-i-gadzhety">Smartfonlar</a>
+            <a href="https://asaxiy.uz/product/kompyutery-i-orgtehnika/noutbuki">Noutbuklar</a>
+            <a href="https://asaxiy.uz/product/bytovaya-tehnika">Maishiy texnika</a>
+            <a href="https://asaxiy.uz/product/knigi">Kitoblar</a>
+          </nav>
+        </div>
+      </header>
+      <main class="max-w-[1370px] mx-auto px-4 py-8">
+        <h1 class="text-2xl font-extrabold text-[#0F172A]">Asaxiy.uz — O‘zbekiston onlayn do‘koni</h1>
+        <p class="mt-2 text-sm text-[#475569]">Smartfonlar, noutbuklar, maishiy texnika va Asaxiy Books kitoblari qulay muddatli to‘lov hamda tezkor yetkazib berish bilan.</p>
+      </main>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
@@ -6469,9 +6552,9 @@
               ` : ''}
             </div>
 
-            <!-- Markaz: Keng Smart Qidiruv (+ Yangi yilda qirov naqshi va tugma ustida qor) -->
+            <!-- Markaz: Keng Smart Qidiruv (<search> HTML5 semantik landmark) -->
             ${!isMobile ? `
-              <div class="flex-1 max-w-2xl relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
+              <search class="flex-1 max-w-2xl relative block" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
                 <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="${isNY ? 'ny-search-form ' : ''}flex items-center h-12 rounded-xl bg-[#F5F7FA] border-[1.5px] border-[#E4E8EF] focus-within:bg-white focus-within:border-[#006BFF] focus-within:ring-4 focus-within:ring-[#006BFF]/10 transition-all overflow-hidden">
                   ${isNY ? nySearchFrost : ''}
                   ${isNY ? nySearchBtnSnow : ''}
@@ -6486,7 +6569,7 @@
                 </form>
 
                 ${searchPanel()}
-              </div>
+              </search>
             ` : ''}
 
             <!-- O‘ng: Desktop’da 4 ta teng oraliqli tugma, Mobil’da kirgan bo‘lsa Chat ikonkasi, kirmagan bo‘lsa Kirish tugmasi -->
@@ -6542,8 +6625,8 @@
           </div>
 
           ${isMobile ? (['home', 'search', 'product', 'detail'].includes(state.page) ? `
-            <!-- Mobil qidiruv qatori (Ixcham 36px Ozon/iOS standarti; faqat vitrina/qidiruv/mahsulot sahifalarida) -->
-            <div class="px-3.5 pb-1.5 relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
+            <!-- Mobil qidiruv qatori (<search> HTML5 semantik landmark · 36px Ozon/iOS standarti) -->
+            <search class="block px-3.5 pb-1.5 relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
               <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="${isNY ? 'ny-search-form ' : ''}flex items-center rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
                 ${isNY ? nySearchFrost : ''}
                 <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" type="search" autocomplete="off" enterkeyhint="search" placeholder="${isNY ? pl('Yangi yil sovg‘alarini qidirish', 'Поиск новогодних подарков') : pl('Asaxiy’da qidirish', 'Искать на Asaxiy')}" aria-label="Mahsulot yoki artikul qidirish" class="relative z-10 flex-1 h-full bg-transparent min-w-0 focus:outline-none" />
@@ -6553,7 +6636,7 @@
                 <button type="submit" aria-label="${pl('Qidirish','Поиск')}" class="relative z-10">${ico('search','w-4 h-4')}</button>
               </form>
               ${searchPanel()}
-            </div>
+            </search>
           ` : '') : `
             <!-- INTERAKTIV MEGA-MENYU (0ms kechikishsiz, GPU-kompozit, barcha panellar oldindan tayyor) -->
             ${state.catalogOpen ? `
@@ -9201,11 +9284,11 @@
 
       return `
         <article data-home-card="${item.id}" data-size="${isMobile ? 'small' : 'wide'}" class="group surface-card-interactive rounded-2xl flex flex-col overflow-hidden">
-          <!-- 1. Sof oq rasm sahnasi (Mobil: chiziqsiz yaxlit oq sahna + ghost yurakcha; Desktop: hover galereya) -->
-          <div class="relative ${isMobile ? 'sku-stage-mob' : 'sku-stage-desk'} bg-white flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')" onmouseleave="previewHomeCardImage(this, '${item.id}', 0)">
+          <!-- 1. Sof oq rasm sahnasi (100% Toza CSS :has() hover galereya — 0 JS) -->
+          <div class="relative ${isMobile ? 'sku-stage-mob' : 'sku-stage-desk'} bg-white flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')">
             ${topBadgeHtml ? `<div class="absolute ${isMobile ? 'top-2 left-2' : 'top-2.5 left-2.5'} z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
 
-            <!-- Sevimlilar va Taqqoslash (Frameless Ghost + Hover Tonal Halo: Ozon/WB/Apple standarti) -->
+            <!-- Sevimlilar va Taqqoslash (Pure Ghost — 0 JS hover) -->
             <div class="sku-tools absolute ${isMobile ? 'top-1.5 right-1.5' : 'top-2 right-2'} z-20 flex flex-col gap-1" onclick="event.stopPropagation()">
               <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="Sevimlilar" aria-pressed="${isWished}" title="Sevimlilar" class="rounded-full flex items-center justify-center ${isWished ? 'wish-active' : 'text-[#64748B] wish-hover'}">
                 ${ico('heart', 'w-5 h-5', isWished ? 'currentColor' : 'none')}
@@ -9217,16 +9300,20 @@
               ` : ''}
             </div>
 
-            <!-- Asosiy rasm -->
-            <img data-home-image src="${item.images[0]}" alt="${item.title}" loading="lazy" class="${isMobile ? 'w-[86%] h-[86%]' : 'w-[84%] h-[84%]'} object-contain mix-blend-multiply ${item.outOfStock ? 'opacity-70 saturate-[0.7]' : ''}" />
+            <!-- Asosiy va qo‘shimcha rasmlar (Toza CSS :has() orqali almashtiriladi, 0 JS) -->
+            ${hasMultiImgs && !isMobile ? item.images.slice(0, 5).map((src, idx) => `
+              <img ${idx === 0 ? 'data-home-image' : ''} src="${src}" alt="${idx === 0 ? item.title : ''}" loading="lazy" decoding="async" class="sku-photo w-[84%] h-[84%] object-contain mix-blend-multiply ${item.outOfStock ? 'opacity-70 saturate-[0.7]' : ''}" />
+            `).join('') : `
+              <img data-home-image src="${item.images[0]}" alt="${item.title}" loading="lazy" decoding="async" class="${isMobile ? 'w-[86%] h-[86%]' : 'w-[84%] h-[84%]'} object-contain mix-blend-multiply ${item.outOfStock ? 'opacity-70 saturate-[0.7]' : ''}" />
+            `}
 
-            <!-- Ko‘p rasmli mahsulotlarda sichqoncha bilan silliq ko‘rib chiqish zonalari -->
+            <!-- Ko‘p rasmli mahsulotlarda 100% Toza CSS hover zonalari (JS'siz) -->
             ${hasMultiImgs && !isMobile ? `
-              <div class="absolute inset-0 z-10 grid" style="grid-template-columns: repeat(${item.images.length}, minmax(0, 1fr))">
-                ${item.images.map((_, idx) => `<span onmouseenter="previewHomeCardImage(this, '${item.id}', ${idx})"></span>`).join('')}
+              <div class="sku-hover-zones absolute inset-0 z-10 grid" style="grid-template-columns: repeat(${Math.min(item.images.length, 5)}, minmax(0, 1fr))">
+                ${item.images.slice(0, 5).map(() => `<span class="sku-zone"></span>`).join('')}
               </div>
               <div data-home-dots class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                ${item.images.map((_, idx) => `<span data-dot="${idx}" class="h-1 rounded-full transition-all ${idx === 0 ? 'w-3 bg-[#006BFF]' : 'w-1 bg-[#CBD5E1]'}"></span>`).join('')}
+                ${item.images.slice(0, 5).map(() => `<span class="sku-dot"></span>`).join('')}
               </div>
             ` : ''}
           </div>
@@ -9287,7 +9374,8 @@
       const defaultLimit = defaultRows * cols;
       const visibleItems = isRail ? items : items.slice(0, defaultLimit);
       const ru = state.lang === 'ru';
-      return `<section id="home-${key}-section" class="shelf ${isRail ? '' : 'is-grid'} ${mobile ? 'compact' : ''}" aria-labelledby="title-${key}">
+      const deferredCls = key !== 'popular' ? 'cv-deferred' : '';
+      return `<section id="home-${key}-section" class="shelf ${deferredCls} ${isRail ? '' : 'is-grid'} ${mobile ? 'compact' : ''}" aria-labelledby="title-${key}">
         <div class="shelf-head">
           <h2 id="title-${key}">${title}</h2>
           <div class="shelf-actions">
@@ -9470,7 +9558,7 @@
       const gradCls = isNY || slide.plus || slide.imageSlide ? '' : 'bg-gradient-to-br';
       const inner = slide.imageSlide ? `
         <button type="button" onclick="${slide.action}" aria-label="${slide.alt}" class="hero-img-link">
-          <img src="${isMobile ? slide.mobileSrc : slide.desktopSrc}" alt="${slide.alt}" draggable="false" />
+          <img src="${isMobile ? slide.mobileSrc : slide.desktopSrc}" alt="${slide.alt}" draggable="false" decoding="async" ${isActive && !isClone ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"'} />
         </button>
       ` : slide.plus ? plusHome() : `
         <div class="relative z-20 ${slide.campaign ? 'ny-copy' : ''} ${isMobile ? 'flex-1 min-w-0 space-y-2' : 'max-w-[460px] space-y-3'}">
@@ -9760,7 +9848,7 @@
             HOME_CATALOG.filter(it => ['smartphones','tablets','accessories'].includes(it.category)), '', 1, 'rail')}
 
           <!-- 6. IKКI MOBIL ILOVA BANNERI (Asaxiy Market + Asaxiy Books) -->
-          <section class="${isMobile ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-2 gap-5'}">
+          <section class="cv-deferred ${isMobile ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-2 gap-5'}">
             <div class="${isMobile ? 'rounded-2xl p-4' : 'rounded-[24px] p-7'} bg-gradient-to-br from-[#0052CC] to-[#0078FF] text-white flex items-center justify-between gap-4 overflow-hidden">
               <div class="space-y-2 ${isMobile ? '' : 'max-w-[340px]'}">
                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10.5px] font-bold tracking-wide">ASAXIY MARKET</span>
@@ -9907,7 +9995,7 @@
       ];
 
       return `
-        <footer class="${isMobile ? 'mt-4' : 'mt-8'}">
+        <footer class="cv-footer ${isMobile ? 'mt-4' : 'mt-8'}">
           <!-- 1. ASAXIY AFZALLIKLARI (Asaxiy.uz rasmiy SVG ikonkalari bilan ko‘k brend polosasi) -->
           <div class="relative overflow-hidden bg-[#006BFF] ${isMobile ? 'px-3.5 py-4' : 'py-10'}">
             <div class="relative z-10 ${isMobile ? '' : 'max-w-[1370px] mx-auto px-4 lg:px-6'}">
@@ -11397,23 +11485,6 @@
       cur.outerHTML = renderHomeDealCard();
       const next = document.getElementById('home-deal-card');
       if (next) applyLanguageToElement(next);
-    }
-
-    function previewHomeCardImage(source, itemId, idx) {
-      const card = source.closest('article');
-      const item = HOME_CATALOG.find(i => i.id === itemId);
-      if (!item || !item.images[idx]) return;
-      const img = card.querySelector("[data-home-image]");
-      if (img && img.getAttribute('src') !== item.images[idx]) {
-        img.setAttribute('src', item.images[idx]);
-      }
-      const dots = card.querySelector("[data-home-dots]");
-      if (dots) {
-        dots.querySelectorAll('[data-dot]').forEach(d => {
-          const active = Number(d.getAttribute('data-dot')) === idx;
-          d.className = `h-1 rounded-full transition-all ${active ? 'w-3 bg-[#006BFF]' : 'w-1 bg-[#CBD5E1]'}`;
-        });
-      }
     }
 
     function addHomeItemToCart(itemId,silent=false) {
@@ -13228,7 +13299,7 @@
       stage.addEventListener('pointercancel', () => { lbSwipeStart = null; });
     }
 
-    // Toast xabarnoma
+    // Toast xabarnoma (animatsiya 100% CSS @keyframes toastLife orqali boshqariladi)
     function showToast(msg) {
       const box = document.getElementById('toast-container');
       const el = document.createElement('div');
@@ -13236,11 +13307,9 @@
       el.className = 'toast-enter pointer-events-none px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-semibold shadow-xl border border-slate-700 flex items-center gap-2';
       el.innerHTML = `${ico('check', 'w-3.5 h-3.5 text-[#08C4B6]')}<span>${finalMsg}</span>`;
       box.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => el.remove(), 260);
-      }, 2400);
+      const rm = () => { if (el.isConnected) el.remove(); };
+      el.addEventListener('animationend', rm, { once: true });
+      setTimeout(rm, 2800);
     }
 
     // Popoverlarni tashqarisiga bosganda yopish
@@ -13407,6 +13476,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=10"></script>
+  <script src="assets/account.js?v=11"></script>
 </body>
 </html>

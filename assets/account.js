@@ -297,21 +297,6 @@
     renderApp();
   };
 
-  window.plpTilt3D = function plpTilt3D(e, el) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rig = el.querySelector('.plp-3d-rig');
-    if (!rig) return;
-    const r = el.getBoundingClientRect();
-    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    rig.style.transform = `rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 12).toFixed(2)}deg)`;
-  };
-
-  window.plpReset3D = function plpReset3D(el) {
-    const rig = el.querySelector('.plp-3d-rig');
-    if (rig) rig.style.transform = 'rotateY(0deg) rotateX(0deg)';
-  };
-
   window.acctSubmitElYurt = function acctSubmitElYurt(e) {
     e.preventDefault();
     const pass = (document.getElementById('acct-ey-passport')?.value || '').trim().toUpperCase();
@@ -639,7 +624,7 @@
     return `
       <div class="plp-wrap">
         <!-- 1. MINIMAL 3D HERO + ICHKI TARIF TANLAGICH (TAKROrsiz) -->
-        <section class="plp-hero" onpointermove="plpTilt3D(event, this)" onpointerleave="plpReset3D(this)">
+        <section class="plp-hero">
           <div class="plp-hero-copy">
             <div class="plp-pill-row">
               ${plusBadge(26)}

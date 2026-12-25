@@ -414,7 +414,7 @@ h1, h2, h3, h4, p { margin: 0; }
       <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
       <span class="ds-brand-sep" aria-hidden="true"></span>
       <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
-      <span class="ds-ver">V2.8.161</span>
+      <span class="ds-ver">V2.8.162</span>
     </a>
     <div class="ds-hdr-actions">
       <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
@@ -558,7 +558,7 @@ h1, h2, h3, h4, p { margin: 0; }
         <div>
           <div class="sec-eyebrow" data-t="04 · O‘lchamlar, Grid va Soyalar|04 · Отступы, сетка и тени"></div>
           <h2 class="sec-title" data-t="4px/8px Ritm, Radiuslar va Elevation|Ритм 4px/8px, радиусы и тени"></h2>
-          <p class="sec-sub" data-t="Desktop konteyner: max-width 1370px (px-4 / lg:px-6), Sticky header: 72px, Mobil padding: 14px (px-3.5).|Контейнер Desktop: max-width 1370px, Sticky header: 72px, отступы Mobile: 14px."></p>
+          <p class="sec-sub" data-t="Desktop konteyner: max-width 1370px (px-4 / lg:px-6), Sticky header: 72px, Desktop PDP galereya: 3:4 portret (.pdp-gallery-stage), Mobil padding: 14px (px-3.5).|Контейнер Desktop: max-width 1370px, Sticky header: 72px, галерея PDP Desktop: портрет 3:4 (.pdp-gallery-stage), отступы Mobile: 14px."></p>
         </div>
       </div>
       <h3 class="sub-h3" data-t="Oraliq shkalasi (Spacing)|Шкала отступов (Spacing)"></h3>
@@ -1046,7 +1046,7 @@ const RADII = [
 const CARD_SPECS = [
   { z: ['1. Chap yuqori burchak (Badge)', '1. Левый верхний угол (Бейдж)'], s: ['Bir vaqtda bitta bir xil balandlikdagi 999px · round pill: −24% (#F8703F), TOP (#0F172A), Yangi (#006BFF), Sotuvda yo‘q (#64748B)', 'Один бейдж единой высоты 999px · round: −24% (#F8703F), TOP (#0F172A), Новый (#006BFF), Нет в наличии (#64748B)'], d: 'h 20px · 11px · 999px', m: 'h 18px · 10px · 999px' },
   { z: ['2. O‘ng yuqori tugmalar', '2. Кнопки справа сверху'], s: ['Pure Ghost (doirasiz toza 20px ikonka + oq halo). Hoverda fonsiz rang + scale(1.12) (#E0005E / #006BFF). Faol: solid #E0005E / #006BFF', 'Pure Ghost (чистая иконка 20px без круга + белый ореол). При hover цвет + scale(1.12) без фона. Актив: solid #E0005E / #006BFF'], d: '34×34px · Yurak + Taqqoslash', m: '32×32px · faqat Yurak' },
-  { z: ['3. Rasm va slayd nuqtalari', '3. Фото и точки слайдов'], s: ['Markazlangan object-fit: contain. Ko‘p rasmli tovarda faol 12×4px (#006BFF), nofaol 4×4px (#CBD5E1)', 'По центру object-fit: contain. Активная 12×4px (#006BFF), неактивная 4×4px (#CBD5E1)'], d: 'aspect 1/.84', m: 'aspect 1/.86' },
+  { z: ['3. Rasm va slayd nuqtalari', '3. Фото и точки слайдов'], s: ['Katalog/Bosh sahifa kartasi kvadrat (1:1 / 1:.84) qoladi; Web PDP galereyasi va miniatyuralari 3:4 portret (.pdp-gallery-stage, .pdp-thumb-3x4) — 3 ustun ostini bir tekislikka keltiradi. Hoverda rasm zoom qilinmaydi.', 'Карточки главной/каталога остаются квадратными (1:1 / 1:.84); галерея и миниатюры Web PDP — портрет 3:4 (.pdp-gallery-stage, .pdp-thumb-3x4) для выравнивания всех 3 колонок. Без hover-зума фото.'], d: 'Karta 1:.84 · PDP 3:4', m: 'Karta 1:.86 · PDP 280px' },
   { z: ['4. Narx va eski narx', '4. Цена и старая цена'], s: ['tabular-nums; chegirmada eski narx (#64748B, chizilgan) yonida turadi', 'tabular-nums; при скидке старая цена (#64748B, зачёркнутая) рядом'], d: '18–19px (800) / 12px', m: '15px (800) / 11px' },
   { z: ['5. Nasiya kapsulasi', '5. Чип рассрочки'], s: ['1px solid #F8703F, #F8703F apelsin matn, 6px radius, 1 qator (nowrap)', '1px solid #F8703F, оранжевый текст #F8703F, радиус 6px, в 1 строку'], d: '11.5px · 6px', m: '10.5px · 6px' },
   { z: ['6. Sarlavha va reyting', '6. Заголовок и рейтинг'], s: ['Qat’iy 2 qator (line-clamp: 2). Sharh bo‘lsa ★ (#F59E0B) 5.0 (1), bo‘lmasa "Sharhlar yo‘q"', 'Строго 2 строки (line-clamp: 2). Есть отзывы: ★ (#F59E0B) 5.0 (1), нет: "Нет отзывов"'], d: '13.5–14px · h 36px', m: '12.5px · h 33px' },

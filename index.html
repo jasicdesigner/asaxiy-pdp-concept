@@ -688,8 +688,8 @@
     .hdr-photo-btn:hover {background:#EAF3FF;color:#006BFF}
     .hdr-photo-btn:focus-visible {outline:2px solid #006BFF;outline-offset:2px}
     .hdr-photo-btn .ui-icon {width:20px;height:20px}
-    #site-sticky-header[data-size=small] .hdr-photo-btn {width:34px;height:34px;border-radius:9px}
-    #site-sticky-header[data-size=small] .hdr-photo-btn .ui-icon {width:19px;height:19px}
+    #site-sticky-header[data-size=small] .hdr-photo-btn {width:30px;height:30px;border-radius:8px}
+    #site-sticky-header[data-size=small] .hdr-photo-btn .ui-icon {width:17px;height:17px}
     #photo-search-modal {
       margin:auto;width:min(440px,92vw);max-height:86dvh;border:0;border-radius:22px;
       padding:0;background:#fff;color:#0F172A;overflow:hidden;
@@ -1226,9 +1226,12 @@
     #site-sticky-header form>span {color:#536987;padding-left:10px}
     #site-sticky-header form button[type=submit] {border-radius:9px;background:#0061e6;color:white;padding-inline:18px}
     #site-sticky-header form button[type=submit]:hover {background:#004fbe}
-    #site-sticky-header[data-size=small] form {height:42px;font-size:16px;border-radius:13px;background:#EFF3F8;border-color:#DFE6F0}
+    #site-sticky-header[data-size=small] form {height:36px;padding:2px 3px 2px 2px;font-size:13.5px;border-radius:11px;background:#EFF3F8;border-color:#DFE6F0}
+    #site-sticky-header[data-size=small] form input {font-size:13.5px;padding-inline:10px 4px}
+    #site-sticky-header[data-size=small] form input::placeholder {font-size:13px;color:#64748B}
     #site-sticky-header[data-size=small] form:focus-within {background:#fff;border-color:#006BFF}
-    #site-sticky-header[data-size=small] form button[type=submit] {display:grid;place-items:center;width:40px;height:100%;padding:0;border-radius:10px}
+    #site-sticky-header[data-size=small] form button[type=submit] {display:grid;place-items:center;width:32px;height:100%;padding:0;border-radius:9px}
+    #site-sticky-header[data-size=small] form button[type=submit] .ui-icon {width:17px;height:17px}
     #site-sticky-header button:focus-visible,[data-home-card] button:focus-visible {outline:2px solid #005bd9;outline-offset:-2px;opacity:1}
     #site-sticky-header button[aria-current=page]:not([onclick="openWishlistPage()"]) {color:#006BFF;background:transparent}
     @media(min-width:768px) and (max-width:1000px){
@@ -2314,7 +2317,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.157</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.158</span>
       </div>
 
       <div class="demo-controls">
@@ -6538,15 +6541,15 @@
           </div>
 
           ${isMobile ? (['home', 'search', 'product', 'detail'].includes(state.page) ? `
-            <!-- Mobil qidiruv qatori (Faqat vitrina/qidiruv/mahsulot sahifalarida; Profil/Savatcha/Sevimlilar/Taqqoslashda toza ixcham header) -->
-            <div class="px-3.5 pb-2 relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
-              <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="${isNY ? 'ny-search-form ' : ''}flex items-center h-10 rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
+            <!-- Mobil qidiruv qatori (Ixcham 36px Ozon/iOS standarti; faqat vitrina/qidiruv/mahsulot sahifalarida) -->
+            <div class="px-3.5 pb-1.5 relative" data-find onkeydown="searchKeys(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget))closeSearchDropdown()" onclick="event.stopPropagation()">
+              <form onsubmit="event.preventDefault(); submitHeaderSearch();" class="${isNY ? 'ny-search-form ' : ''}flex items-center rounded-xl bg-[#F2F5F9] border border-[#E6EAF0] focus-within:border-[#006BFF] focus-within:bg-white overflow-hidden transition-colors">
                 ${isNY ? nySearchFrost : ''}
-                <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" type="search" autocomplete="off" enterkeyhint="search" placeholder="${isNY ? pl('Yangi yil sovg‘alari, mahsulot yoki brend', 'Новогодние подарки, товар или бренд') : 'Mahsulot, brend yoki artikul'}" aria-label="Mahsulot yoki artikul qidirish" class="relative z-10 flex-1 h-full px-3 bg-transparent min-w-0 focus:outline-none" />
+                <input id="header-search-input" maxlength="90" role="combobox" aria-haspopup="dialog" aria-controls="header-search-dropdown" aria-expanded="false" aria-autocomplete="list" value="${state.page==='search'?safeQuery(searchState.query):''}" onfocus="openSearchDropdown()" onclick="openSearchDropdown()" oninput="openSearchDropdown()" type="search" autocomplete="off" enterkeyhint="search" placeholder="${isNY ? pl('Yangi yil sovg‘alarini qidirish', 'Поиск новогодних подарков') : pl('Asaxiy’da qidirish', 'Искать на Asaxiy')}" aria-label="Mahsulot yoki artikul qidirish" class="relative z-10 flex-1 h-full bg-transparent min-w-0 focus:outline-none" />
                 <button type="button" onclick="openPhotoSearch()" aria-label="${pl('Rasm orqali qidiruv','Поиск по фото')}" title="${pl('Rasm orqali qidiruv','Поиск по фото')}" class="hdr-photo-btn">
-                  ${ico('camera', 'w-5 h-5')}
+                  ${ico('camera', 'w-4 h-4')}
                 </button>
-                <button type="submit" aria-label="${pl('Qidirish','Поиск')}" class="relative z-10">${ico('search','w-5 h-5')}</button>
+                <button type="submit" aria-label="${pl('Qidirish','Поиск')}" class="relative z-10">${ico('search','w-4 h-4')}</button>
               </form>
               ${searchPanel()}
             </div>

@@ -1242,7 +1242,9 @@
     [data-home-card]:focus-within {border-color:#80afff}
     :root {--brand-orange:#F8703F}
     .sale-badge {background:var(--brand-orange);color:white}
-    [data-home-card] .sku-discount {display:inline-flex;align-items:center;padding:3px 8px;line-height:1.2;font-size:11px;font-weight:750;border-radius:20px;box-shadow:0 2px 5px #f8703f26}
+    .sku-pill-badge {display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 9px;line-height:1;font-size:11px;border-radius:999px;white-space:nowrap}
+    [data-home-card][data-size=small] .sku-pill-badge,.sku-pill-badge.is-mob {height:18px;padding:0 7px;font-size:10px}
+    [data-home-card] .sku-discount {box-shadow:0 2px 5px #f8703f26}
     [data-home-card] .sku-tools button {width:34px;height:34px;border-radius:999px;opacity:1;background:transparent;border:0;box-shadow:none;transition:background-color .16s ease,color .16s ease,transform .14s cubic-bezier(.22,1,.36,1),opacity .16s ease}
     [data-home-card] .sku-tools button .ui-icon {width:20px;height:20px;filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 1px 2px rgba(255,255,255,.9))}
     [data-home-card] .sku-tools button[aria-pressed=false]:not(:hover) {color:#64748B}
@@ -2293,7 +2295,7 @@
       .hdr-lang-btn, .hdr-act-badge, .hdr-act-dot, .acct-step-pill, .hdr-profile-btn,
       .mp-avatar, .mp-quick-badge, .mp-row-badge, .ny-sale, .shelf-controls button,
       #prototype-toggle-btn, .pdp-brand-eyebrow, .pdp-brand-emblem, .bnd-head-pill,
-      [data-home-card] .sku-discount, [data-home-card] .sku-tools button, .sku-ghost-heart,
+      [data-home-card] .sku-discount, .sku-pill-badge, [data-home-card] .sku-tools button, .sku-ghost-heart,
       .hero-arrow-btn, .deal-stage-badge, .deal-mob-badge, .deal-timer, .deal-timer::before,
       .deal-dot-btn, .deal-dot-btn span, .format-choice small, .inst-info-btn,
       .inst-radio, .inst-radio i, [data-thumb-nav] .mob-tab-ico, [data-thumb-nav] .mob-tab-badge,
@@ -2317,7 +2319,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.158</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.159</span>
       </div>
 
       <div class="demo-controls">
@@ -8624,11 +8626,11 @@
         const cartItem = cartMatch(p.variantKey);
 
         const badge = prod.outOfStock
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-[#475569] text-white text-[10px] font-bold tracking-wide">Sotuvda yo‘q</span>`
+          ? `<span class="sku-pill-badge rounded-full bg-[#475569] text-white font-bold tracking-wide">Sotuvda yo‘q</span>`
           : prod.badge?.type === 'top'
-            ? `<span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold tracking-wide">TOP</span>`
+            ? `<span class="sku-pill-badge rounded-full bg-[#0F172A] text-white font-extrabold tracking-wide">TOP</span>`
             : p.discountPct > 0
-              ? `<span class="px-2.5 py-0.5 rounded-full sale-badge text-[10px] font-extrabold">CHEGIRMA · −${p.discountPct}%</span>`
+              ? `<span class="sku-pill-badge rounded-full sale-badge font-extrabold">CHEGIRMA · −${p.discountPct}%</span>`
               : '';
 
         if (effectiveView === 'list') {
@@ -8724,7 +8726,7 @@
           return `
             <article class="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col min-w-0">
               <div class="relative bg-white flex items-center justify-center overflow-hidden" style="aspect-ratio:1/.86;padding:10px 10px 4px">
-                ${p.discountPct > 0 ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full sale-badge text-[10px] font-extrabold">−${p.discountPct}%</span>` : prod.outOfStock ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-[#64748B] text-white text-[10px] font-bold">Yo‘q</span>` : ''}
+                ${p.discountPct > 0 ? `<span class="absolute top-2 left-2 z-10 sku-pill-badge is-mob rounded-full sale-badge font-extrabold">−${p.discountPct}%</span>` : prod.outOfStock ? `<span class="absolute top-2 left-2 z-10 sku-pill-badge is-mob rounded-full bg-[#64748B] text-white font-bold">Yo‘q</span>` : ''}
                 <button onclick="toggleWishlist('${k}')" aria-label="Sevimlilardan olish" aria-pressed="true" class="sku-ghost-heart wish-active absolute top-1.5 right-1.5 z-10">
                   ${ico('heart', 'w-5 h-5', 'currentColor')}
                 </button>
@@ -9186,8 +9188,8 @@
       const inst12 = calcAsaxiyInstallment(item.price, 12, isInvestor);
       const hasMultiImgs = item.images.length > 1;
 
-      // Top-left: maksimal 1 ta aniq ma’noli beyj (Desktop & Mobile — 999px · round pill)
-      const mobPill = isMobile ? 'px-2 py-0.5 rounded-full text-[10px]' : 'px-2.5 py-0.5 rounded-full text-[11px]';
+      // Top-left: maksimal 1 ta aniq ma’noli beyj (Desktop 20px / Mobile 18px — bir xil balandlikdagi 999px · round pill)
+      const mobPill = isMobile ? 'sku-pill-badge is-mob rounded-full' : 'sku-pill-badge rounded-full';
       const topBadgeHtml = item.outOfStock
         ? `<span class="${mobPill} bg-[#64748B] text-white font-bold">Sotuvda yo‘q</span>`
         : discountPct > 0

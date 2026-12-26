@@ -2555,6 +2555,19 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 18px -12px rgba(15, 23, 42, .08);
     }
     .acc-ribbon-img { width: 56px; height: 56px; flex: none; display: flex; align-items: center; justify-content: center; }
+    .acc-ribbon-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .acc-ribbon-main:focus-visible { outline: 2px solid #006BFF; outline-offset: 4px; border-radius: 10px; }
     .acc-ribbon-add {
       width: 44px;
       height: 44px;
@@ -2566,10 +2579,13 @@
       align-items: center;
       justify-content: center;
       flex: none;
-      transition: background-color .15s ease;
+      transition: background-color .15s ease, transform .12s ease;
     }
     .acc-ribbon-add:hover { background: #DCEBFF; }
+    .acc-ribbon-add:active { transform: scale(.96); }
+    .acc-ribbon-add:focus-visible { outline: 2px solid #006BFF; outline-offset: 2px; }
     .acc-ribbon-add.is-added { background: #006BFF; color: #FFFFFF; }
+    .acc-ribbon-add.is-added:hover { background: #005BD9; }
     /* Mobil Bosh sahifa: Yo‘ldagi buyurtma qatori (Band #30) va alohida 358×172 banner (Band #84) */
     .home-order-strip {
       width: 100%;
@@ -3030,7 +3046,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.184</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.185</span>
       </div>
 
       <div class="demo-controls">
@@ -8237,16 +8253,23 @@
           <div class="acc-ribbon no-scrollbar">
             ${bundleList.map(b => {
               const discPrice = Math.round(b.price * 0.9);
-              const inCart = state.cart.some(i => i.key === `acc-${b.id}`);
+              const cartLine = state.cart.find(i => i.key === `acc-${b.id}`);
+              const inCart = Boolean(cartLine);
+              const qty = cartLine ? cartLine.qty : 0;
+              const btnLabel = inCart
+                ? pl('Savatchadan olib tashlash', 'Убрать из корзины')
+                : pl('Savatchaga qo‘shish', 'Добавить в корзину');
               return `
                 <div class="acc-ribbon-card">
-                  <div class="acc-ribbon-img">${renderBundleSVG(b.id)}</div>
-                  <div class="min-w-0 flex-1">
-                    <div class="text-sm leading-5 text-[#0F172A] line-clamp-2">${b.name}</div>
-                    <div class="mt-1 text-sm leading-5 font-bold text-[#0F172A] tabular-nums">${formatPrice(discPrice)}</div>
-                  </div>
-                  <button type="button" onclick="addAccessoryToCart('${b.id}')" aria-label="${inCart ? pl('Savatchada', 'В корзине') : pl('Savatchaga qo‘shish', 'Добавить в корзину')} — ${b.name}" aria-pressed="${inCart}" class="acc-ribbon-add ${inCart ? 'is-added' : ''}">
-                    ${ico(inCart ? 'check' : 'plus', 'w-5 h-5')}
+                  <button type="button" onclick="openAccessoryItem('${b.id}')" class="acc-ribbon-main">
+                    <span class="acc-ribbon-img">${renderBundleSVG(b.id)}</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block text-sm leading-5 text-[#0F172A] line-clamp-2">${b.name}</span>
+                      <span class="block mt-1 text-sm leading-5 font-bold text-[#0F172A] tabular-nums">${formatPrice(discPrice)}</span>
+                    </span>
+                  </button>
+                  <button type="button" onclick="addAccessoryToCart('${b.id}')" aria-label="${btnLabel} — ${safeQuery(b.name)}" title="${btnLabel}" aria-pressed="${inCart}" class="acc-ribbon-add ${inCart ? 'is-added' : ''}">
+                    ${inCart ? (qty > 1 ? `<span class="text-xs font-bold tabular-nums">×${qty}</span>` : ico('check', 'w-5 h-5')) : ico('plus', 'w-5 h-5')}
                   </button>
                 </div>`;
             }).join('')}
@@ -8619,16 +8642,23 @@
                 <div class="acc-ribbon no-scrollbar">
                   ${accPool.map(b => {
                     const discPrice = Math.round(b.price * 0.9);
-                    const inCart = state.cart.some(c => c.key === `acc-${b.id}`);
+                    const cartLine = state.cart.find(c => c.key === `acc-${b.id}`);
+                    const inCart = Boolean(cartLine);
+                    const qty = cartLine ? cartLine.qty : 0;
+                    const btnLabel = inCart
+                      ? pl('Savatchadan olib tashlash', 'Убрать из корзины')
+                      : pl('Savatchaga qo‘shish', 'Добавить в корзину');
                     return `
                       <div class="acc-ribbon-card">
-                        <div class="acc-ribbon-img">${renderBundleSVG(b.id)}</div>
-                        <div class="min-w-0 flex-1">
-                          <div class="text-xs leading-4 font-semibold text-[#0F172A] line-clamp-2">${b.name}</div>
-                          <div class="mt-1 text-sm leading-5 font-bold text-[#0F172A] tabular-nums">${formatPrice(discPrice)}</div>
-                        </div>
-                        <button type="button" onclick="addAccessoryToCart('${b.id}')" aria-label="${pl('Savatchaga qo‘shish', 'Добавить в корзину')} — ${safeQuery(b.name)}" class="acc-ribbon-add ${inCart ? 'is-added' : ''}">
-                          ${ico(inCart ? 'check' : 'plus', 'w-5 h-5')}
+                        <button type="button" onclick="openAccessoryItem('${b.id}')" class="acc-ribbon-main">
+                          <span class="acc-ribbon-img">${renderBundleSVG(b.id)}</span>
+                          <span class="min-w-0 flex-1">
+                            <span class="block text-xs leading-4 font-semibold text-[#0F172A] line-clamp-2">${b.name}</span>
+                            <span class="block mt-1 text-sm leading-5 font-bold text-[#0F172A] tabular-nums">${formatPrice(discPrice)}</span>
+                          </span>
+                        </button>
+                        <button type="button" onclick="addAccessoryToCart('${b.id}')" aria-label="${btnLabel} — ${safeQuery(b.name)}" title="${btnLabel}" aria-pressed="${inCart}" class="acc-ribbon-add ${inCart ? 'is-added' : ''}">
+                          ${inCart ? (qty > 1 ? `<span class="text-xs font-bold tabular-nums">×${qty}</span>` : ico('check', 'w-5 h-5')) : ico('plus', 'w-5 h-5')}
                         </button>
                       </div>`;
                   }).join('')}
@@ -11920,13 +11950,29 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function openAccessoryItem(bundleId) {
+      if (bundleId === 'b-bk-hayot') return switchProduct('book');
+      const source = {
+        'b-ip-1': 'home-magsafe-case',
+        'b-ip-2': 'home-apple-20w',
+        'b-pd-1': 'home-pad7-keyboard',
+        'b-pd-2': 'home-focus-pen',
+        'b-bk-1': 'home-book-xotira',
+        'b-bk-2': 'home-book-bookmark',
+        'b-airpods': 'cat-airpods-pro-3',
+      }[bundleId];
+      if (source && HOME_CATALOG.some(i => i.id === source)) return openHomeItem(source);
+    }
+
     function openCartLine(idx) {
       const line=state.cart[idx];
       if (HOME_CATALOG.some(i=>i.id===line.key)) return openHomeItem(line.key);
       if (line.bundleId) {
+        if (line.bundleId === 'b-bk-hayot') return switchProduct('book');
         const source = {'b-ip-1':'home-magsafe-case','b-ip-2':'home-apple-20w',
           'b-pd-1':'home-pad7-keyboard','b-pd-2':'home-focus-pen',
-          'b-bk-1':'home-book-xotira','b-bk-2':'home-book-bookmark'}[line.bundleId];
+          'b-bk-1':'home-book-xotira','b-bk-2':'home-book-bookmark',
+          'b-airpods':'cat-airpods-pro-3'}[line.bundleId];
         if (source) return openHomeItem(source);
       }
       if (!line.variantSelection) return showToast(line.title);
@@ -13190,23 +13236,25 @@
       const b = allBundles.find(x => x.id === bundleId);
       if (!b) return;
       const key = `acc-${b.id}`;
-      const existing = state.cart.find(i => i.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        state.cart.push({
-          key,
-          bundleId: b.id,
-          productKey: state.productKey,
-          title: b.name,
-          brand: 'Asaxiy',
-          variant: '',
-          price: Math.round(b.price * 0.9),
-          oldPrice: b.price,
-          qty: 1,
-          selected: true,
-        });
+      const existingIdx = state.cart.findIndex(i => i.key === key);
+      if (existingIdx !== -1) {
+        state.cart.splice(existingIdx, 1);
+        renderApp();
+        showToast(`${b.name} — ${pl('savatchadan olib tashlandi', 'удалён из корзины')}`);
+        return;
       }
+      state.cart.push({
+        key,
+        bundleId: b.id,
+        productKey: state.productKey,
+        title: b.name,
+        brand: 'Asaxiy',
+        variant: '',
+        price: Math.round(b.price * 0.9),
+        oldPrice: b.price,
+        qty: 1,
+        selected: true,
+      });
       renderApp();
       showToast(`${b.name} — ${pl('savatchaga qo‘shildi', 'добавлен в корзину')}`);
     }

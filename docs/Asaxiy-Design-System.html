@@ -412,7 +412,7 @@ h1, h2, h3, h4, p { margin: 0; }
       <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
       <span class="ds-brand-sep" aria-hidden="true"></span>
       <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
-      <span class="ds-ver">V2.8.184</span>
+      <span class="ds-ver">V2.8.185</span>
     </a>
     <div class="ds-hdr-actions">
       <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
@@ -860,6 +860,14 @@ h1, h2, h3, h4, p { margin: 0; }
             <div style="width:40px;height:40px;border-radius:12px;background:#F3F6FA;color:#64748B;display:inline-flex;align-items:center;justify-content:center;margin-bottom:6px"><span data-ico="basket"></span></div>
             <div style="font-size:13.5px;font-weight:800" data-t="Ixcham bo‘sh holat kartasi|Компактная карточка пустого состояния"></div>
             <div style="font-size:11.5px;color:#64748B;margin-top:2px" data-t="Ostidan barcha unikal tavsiya kartochkalari chiqadi|Ниже выводятся все уникальные рекомендации"></div>
+          </div>
+          <div style="background:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-card)">
+            <img src="../images/bundle-bk-1.webp" alt="Birga olinadi" style="width:48px;height:48px;object-fit:contain;flex:none">
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12.5px;font-weight:600;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-t="Birga olinadi · + ⇄ ✓ Toggle|Покупают вместе · + ⇄ ✓ Toggle"></div>
+              <div style="font-size:11px;color:#64748B;margin-top:2px" data-t="+ qo‘shadi (1 ta) · ✓ qayta bosilsa o‘chiradi|+ добавляет (1 шт.) · повторный клик ✓ удаляет"></div>
+            </div>
+            <button type="button" aria-pressed="true" onclick="const on=this.getAttribute('aria-pressed')==='true';this.setAttribute('aria-pressed',String(!on));this.style.background=on?'#EAF3FF':'#006BFF';this.style.color=on?'#005BD9':'#FFFFFF';this.textContent=on?'+':'✓';toast(on?t('Savatchadan olib tashlandi','Удалён из корзины'):t('Savatchaga qo‘shildi','Добавлен в корзину'))" style="width:44px;height:44px;border-radius:12px;border:0;background:#006BFF;color:#FFFFFF;font-size:18px;font-weight:700;cursor:pointer;flex:none">✓</button>
           </div>
         </div>
 

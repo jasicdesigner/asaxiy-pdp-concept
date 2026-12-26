@@ -47,7 +47,7 @@
 
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=13" />
-  <link rel="stylesheet" href="assets/account.css?v=13" />
+  <link rel="stylesheet" href="assets/account.css?v=14" />
   <script src="assets/icons/asaxiy-icons.js?v=097981b5dc"></script>
   <script src="assets/plus/plus.js?v=34"></script>
   <script src="assets/catalog-extra.js?v=3"></script>
@@ -3052,7 +3052,7 @@
       .pl-avatar::before, .pl-digital-pill, .pl-close, .pl-plan button::before,
       .acct-side-badge, .acct-mob-pill, .acct-tier-bar, .acct-tier-fill, .acct-tier-dot,
       .plp-status-pill, .plp-status-dot, .plp-save-tag, .plp-plan-radio, .plp-plan-radio::after, .acct-seg, .acct-seg button,
-      .acct-badge, .acct-chat-date, .acct-quick-chip, .sku-dot, .acct-sheet-close, .acct-sheet-grab, .acct-switch, .acct-switch::after, .acct-bal-eq {
+      .acct-badge, .acct-chat-date, .acct-quick-chip, .chat-emblem, .chat-online-dot, .chat-hdr-btn, .chat-tab-badge, .chat-sys-note, .chat-typing i, .chat-notif-dot, .chat-ctx-close, .sku-dot, .acct-sheet-close, .acct-sheet-grab, .acct-switch, .acct-switch::after, .acct-bal-eq {
         corner-shape: round;
       }
     }
@@ -3066,7 +3066,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.196</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.197</span>
       </div>
 
       <div class="demo-controls">
@@ -4595,7 +4595,7 @@
     }
 
     // Rasmiy real brend logotiplari (tarmoq uzilganda silliq fallback bilan)
-    const BRAND_LOGOS = {
+    const BRAND_LOGOS = window.BRAND_LOGOS = {
       asaxiy: (hCls = 'h-8') => `
         <img src="images/asaxiy-logo.svg" alt="Asaxiy" class="${hCls} w-auto object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
         <span class="hidden items-center gap-2">
@@ -11182,11 +11182,22 @@
                 : productMainInner;
 
       const acctOverlay = window.renderAccountOverlay ? window.renderAccountOverlay() : '';
+      const isMobileChat = isMobile && state.page === 'account' && state.accountTab === 'chat';
 
       if (simulatedMobile) {
         stickyBar.classList.add('hidden', '-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full mobile-stage-wrap bg-[#E2E8F0]';
-        root.innerHTML = `
+        root.innerHTML = isMobileChat ? `
+          <div class="mobile-viewport-shell">
+            ${renderIphoneStatusBar()}
+            <div class="mob-chat-viewport">
+              ${mainView}
+              <div class="mob-chat-home-wrap"><div class="mob-home-bar" aria-hidden="true"></div></div>
+            </div>
+            ${renderMobileCatalogDrawer()}
+            ${acctOverlay}
+            <div id="mobile-overlay-host"></div>
+          </div>` : `
           <div class="mobile-viewport-shell">
             ${renderIphoneStatusBar()}
             <div class="mobile-scroll-area" onscroll="updateMobileShellScrollUI(this)">
@@ -11201,8 +11212,13 @@
           </div>`;
       } else if (isMobile) {
         stickyBar.classList.add('hidden', '-translate-y-full', 'opacity-0', 'pointer-events-none');
-        wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
-        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${mobileDock(prod,pricing)}${renderMobileCatalogDrawer()}${acctOverlay}`;
+        if (isMobileChat) {
+          wrapper.className = 'w-full mob-chat-real-wrap';
+          root.innerHTML = `<div class="mob-chat-viewport is-real-mob">${mainView}</div>${renderMobileCatalogDrawer()}${acctOverlay}`;
+        } else {
+          wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
+          root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${mobileDock(prod,pricing)}${renderMobileCatalogDrawer()}${acctOverlay}`;
+        }
       } else {
         wrapper.className = 'w-full min-h-screen overflow-x-clip';
         root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${acctOverlay}`;
@@ -11215,6 +11231,9 @@
       }
 
       mountOverlaysAfterRender(simulatedMobile);
+      if (state.page === 'account' && state.accountTab === 'chat' && window.acctSyncChatScroll) {
+        window.acctSyncChatScroll();
+      }
 
       if (state.lightboxOpen) renderLightbox();
       applyGlobalLanguage();
@@ -14636,6 +14655,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=19"></script>
+  <script src="assets/account.js?v=20"></script>
 </body>
 </html>

@@ -126,14 +126,100 @@
       { id: 1, act: 'M16420', date: '09.12.2022', total: 644670, saldo: 0, left: 0, done: true },
       { id: 2, act: 'M16420', date: '24.10.2022', total: 1555560, saldo: 0, left: 0, done: true },
     ],
+    chatTab: 'support', // 'support' | 'notifications'
+    chatOperatorMode: false,
+    chatTyping: false,
+    chatAttachOpen: false,
+    chatContactPop: null, // 'phone' | 'telegram' | null
+    chatDraftOrderId: null,
     chat: [
-      { type: 'date', text: '21.09.2026' },
-      { type: 'bot', time: '09:30', textUz: 'Tug‘ilgan kuningiz bilan tabriklaymiz! Sizga sog‘lik, baxt, omad va barcha ishlaringizda muvaffaqiyatlar tilaymiz!', textRu: 'С днём рождения! Желаем здоровья, счастья, удачи и успехов во всех начинаниях!' },
-      { type: 'date', text: '16.10.2026' },
-      { type: 'bot', time: '14:47', textUz: 'Buyurtmangiz punktda! ID: B1138795 · Punkt: Asaxiy Books Kamolon · Ish vaqti: 09:00–22:00 · Tel: +998 71 200 01 05', textRu: 'Ваш заказ в пункте выдачи! ID: B1138795 · Пункт: Asaxiy Books Kamolon · Время работы: 09:00–22:00 · Тел: +998 71 200 01 05' },
-      { type: 'bot', time: '15:51', textUz: 'B1138795 raqamli buyurtmangiz cheki soliq.uz tizimida ro‘yxatdan o‘tkazildi.', textRu: 'Фискальный чек по заказу B1138795 зарегистрирован в soliq.uz.' },
-      { type: 'date', text: '11.11.2026' },
-      { type: 'me', time: '17:43', textUz: 'B1161617 buyurtmasini bekor qildim. Sabab: noto‘g‘ri mahsulot tanladim.', textRu: 'Отменил заказ B1161617. Причина: выбрал другой товар.' },
+      { type: 'date', textUz: '11.11.2026', textRu: '11.11.2026' },
+      {
+        type: 'me',
+        time: '17:43',
+        read: true,
+        orderId: 'B1161617',
+        textUz: 'B1161617 buyurtmasini bekor qildim. Sabab: noto‘g‘ri mahsulot tanladim.',
+        textRu: 'Отменил заказ B1161617. Причина: выбрал другой товар.',
+      },
+      {
+        type: 'bot',
+        sender: 'operator',
+        nameUz: 'Operator · Madina',
+        nameRu: 'Оператор · Мадина',
+        time: '17:45',
+        textUz: 'Assalomu alaykum, Jasur! B1161617 buyurtmasi muvaffaqiyatli bekor qilindi. Boshqa mahsulot tanlashda yordam kerak bo‘lsa, bemalol yozing.',
+        textRu: 'Здравствуйте, Jasur! Заказ B1161617 успешно отменён. Если нужна помощь с подбором другого товара — напишите, поможем.',
+      },
+      { type: 'date', textUz: 'Bugun', textRu: 'Сегодня' },
+      {
+        type: 'bot',
+        sender: 'ai',
+        nameUz: 'Asaxiy Yordam',
+        nameRu: 'Поддержка Asaxiy',
+        time: '09:00',
+        orderId: 'B118402',
+        textUz: 'Assalomu alaykum! Buyurtma holati, to‘lov yoki olib ketish punktlari bo‘yicha darhol yordam beraman — istalgan vaqtda jonli operatorni ham ulayman.',
+        textRu: 'Здравствуйте! Помогу со статусом заказа, оплатой и пунктами выдачи — в любой момент подключу живого оператора.',
+      },
+    ],
+    notifications: [
+      {
+        id: 'notif-1',
+        kind: 'order',
+        unread: true,
+        dateUz: '21.12.2026 · 14:20',
+        dateRu: '21.12.2026 · 14:20',
+        titleUz: 'Buyurtmangiz kuryerga topshirildi',
+        titleRu: 'Заказ передан курьеру',
+        bodyUz: 'ID: B118402 · Apple iPhone 18 Pro 256 GB Burgundy — yetib kelishi: 23-dekabr.',
+        bodyRu: 'ID: B118402 · Apple iPhone 18 Pro 256 GB Burgundy — доставка 23 декабря.',
+        actionUz: 'Buyurtmani kuzatish',
+        actionRu: 'Отследить заказ',
+        actionFn: "openAccountOrdersFilter('active')",
+      },
+      {
+        id: 'notif-2',
+        kind: 'receipt',
+        unread: true,
+        dateUz: '16.10.2026 · 15:51',
+        dateRu: '16.10.2026 · 15:51',
+        titleUz: 'Fiskal chek tasdiqlandi (soliq.uz)',
+        titleRu: 'Фискальный чек зарегистрирован (soliq.uz)',
+        bodyUz: 'B1138795 raqamli buyurtmangiz cheki soliq.uz tizimida ro‘yxatdan o‘tkazildi.',
+        bodyRu: 'Фискальный чек по заказу B1138795 зарегистрирован в системе soliq.uz.',
+        actionUz: 'Chekni ko‘rish',
+        actionRu: 'Открыть чек',
+        actionFn: "openFiscalReceiptModal('B1138795')",
+      },
+      {
+        id: 'notif-3',
+        kind: 'pickup',
+        unread: false,
+        dateUz: '16.10.2026 · 14:47',
+        dateRu: '16.10.2026 · 14:47',
+        titleUz: 'Buyurtmangiz punktda kutmoqda',
+        titleRu: 'Заказ в пункте выдачи',
+        bodyUz: 'ID: B1138795 · Asaxiy Books Kamolon · Ish vaqti: 09:00–22:00 · +998 71 200 01 05.',
+        bodyRu: 'ID: B1138795 · Asaxiy Books Kamolon · Время работы: 09:00–22:00 · +998 71 200 01 05.',
+        actionUz: 'Buyurtmani ochish',
+        actionRu: 'Открыть заказ',
+        actionFn: "openAccountOrdersFilter('delivered')",
+      },
+      {
+        id: 'notif-4',
+        kind: 'gift',
+        unread: false,
+        dateUz: '21.09.2026 · 09:30',
+        dateRu: '21.09.2026 · 09:30',
+        titleUz: 'Tug‘ilgan kuningiz bilan!',
+        titleRu: 'С днём рождения!',
+        bodyUz: 'Sizga sog‘lik, baxt, omad va barcha ishlaringizda muvaffaqiyatlar tilaymiz!',
+        bodyRu: 'Желаем здоровья, счастья, удачи и успехов во всех начинаниях!',
+        actionUz: 'Asaxiy Plus imtiyozlari',
+        actionRu: 'Преимущества Asaxiy Plus',
+        actionFn: "setAccountTab('plus')",
+      },
     ],
   };
 
@@ -443,24 +529,295 @@
     showToast(pl('Sharhingiz qo‘shildi!', 'Ваш отзыв опубликован!'));
   };
 
+  let chatReplyTimer = null;
+
+  function chatNowHHMM() {
+    const now = new Date();
+    return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  }
+
+  window.acctSyncChatScroll = function acctSyncChatScroll() {
+    requestAnimationFrame(() => {
+      const box = document.getElementById('acct-chat-scroll');
+      if (box && ACCOUNT_STATE.chatTab === 'support') {
+        box.scrollTop = box.scrollHeight;
+      }
+    });
+  };
+
+  window.acctSetChatTab = function acctSetChatTab(tab) {
+    ACCOUNT_STATE.chatTab = tab === 'notifications' ? 'notifications' : 'support';
+    ACCOUNT_STATE.chatAttachOpen = false;
+    ACCOUNT_STATE.chatContactPop = null;
+    renderApp();
+    if (ACCOUNT_STATE.chatTab === 'support') acctSyncChatScroll();
+  };
+
+  window.acctMarkAllNotifsRead = function acctMarkAllNotifsRead() {
+    ACCOUNT_STATE.notifications.forEach(n => { n.unread = false; });
+    renderApp();
+    showToast(pl('Barcha xabarnomalar o‘qildi', 'Все уведомления прочитаны'));
+  };
+
+  window.acctToggleChatAttach = function acctToggleChatAttach() {
+    ACCOUNT_STATE.chatAttachOpen = !ACCOUNT_STATE.chatAttachOpen;
+    ACCOUNT_STATE.chatContactPop = null;
+    renderApp();
+  };
+
+  window.acctToggleChatContact = function acctToggleChatContact(kind) {
+    ACCOUNT_STATE.chatContactPop = ACCOUNT_STATE.chatContactPop === kind ? null : kind;
+    ACCOUNT_STATE.chatAttachOpen = false;
+    renderApp();
+  };
+
+  window.acctCopyChatContact = function acctCopyChatContact(val, msgUz, msgRu) {
+    try { navigator.clipboard?.writeText(val); } catch (e) {}
+    ACCOUNT_STATE.chatContactPop = null;
+    renderApp();
+    showToast(pl(msgUz, msgRu));
+  };
+
+  window.acctOpenChatForOrder = function acctOpenChatForOrder(orderId) {
+    ACCOUNT_STATE.chatTab = 'support';
+    ACCOUNT_STATE.chatDraftOrderId = orderId || null;
+    ACCOUNT_STATE.chatAttachOpen = false;
+    ACCOUNT_STATE.chatContactPop = null;
+    setAccountTab('chat');
+    setTimeout(() => {
+      document.getElementById('acct-chat-input')?.focus();
+    }, 60);
+  };
+
+  window.acctClearDraftOrder = function acctClearDraftOrder() {
+    ACCOUNT_STATE.chatDraftOrderId = null;
+    renderApp();
+  };
+
+  window.acctSendOrderCard = function acctSendOrderCard(orderId) {
+    const ord = ACCOUNT_STATE.orders.find(o => o.id === orderId);
+    if (!ord) return;
+    ACCOUNT_STATE.chatAttachOpen = false;
+    ACCOUNT_STATE.chatDraftOrderId = null;
+    const hhmm = chatNowHHMM();
+    ACCOUNT_STATE.chat.push({
+      type: 'me',
+      time: hhmm,
+      read: true,
+      orderId: ord.id,
+      textUz: `${ord.id} buyurtmam bo‘yicha yordam kerak`,
+      textRu: `Нужна помощь по заказу ${ord.id}`,
+    });
+    scheduleSmartChatReply(`order:${ord.id}`, ord.id);
+  };
+
+  window.acctTriggerChatFile = function acctTriggerChatFile() {
+    document.getElementById('acct-chat-file')?.click();
+  };
+
+  window.acctHandleChatFile = function acctHandleChatFile(input) {
+    const file = input?.files?.[0];
+    if (!file) return;
+    let url = 'images/iphone-burgundy-0.webp';
+    try { url = URL.createObjectURL(file); } catch (e) {}
+    ACCOUNT_STATE.chatAttachOpen = false;
+    ACCOUNT_STATE.chat.push({
+      type: 'me',
+      time: chatNowHHMM(),
+      read: true,
+      photo: { src: url, name: file.name },
+      textUz: 'Rasm biriktirdim',
+      textRu: 'Прикрепил изображение',
+    });
+    scheduleSmartChatReply('photo', null);
+  };
+
+  window.acctSendDemoPhoto = function acctSendDemoPhoto() {
+    ACCOUNT_STATE.chatAttachOpen = false;
+    ACCOUNT_STATE.chat.push({
+      type: 'me',
+      time: chatNowHHMM(),
+      read: true,
+      photo: { src: 'images/iphone-burgundy-0.webp', name: 'chek-B118402.jpg' },
+      textUz: 'To‘lov cheki va mahsulot rasmini yubordim',
+      textRu: 'Отправил чек об оплате и фото товара',
+    });
+    scheduleSmartChatReply('photo', null);
+  };
+
+  window.acctConnectOperator = function acctConnectOperator() {
+    ACCOUNT_STATE.chatAttachOpen = false;
+    ACCOUNT_STATE.chatContactPop = null;
+    if (ACCOUNT_STATE.chatOperatorMode) {
+      showToast(pl('Operator · Madina allaqachon chatda', 'Оператор Мадина уже в чате'));
+      renderApp();
+      return;
+    }
+    ACCOUNT_STATE.chatOperatorMode = true;
+    ACCOUNT_STATE.chat.push({
+      type: 'sys',
+      textUz: 'Operator · Madina suhbatga qo‘shildi',
+      textRu: 'Оператор · Мадина подключилась к чату',
+    });
+    ACCOUNT_STATE.chat.push({
+      type: 'bot',
+      sender: 'operator',
+      nameUz: 'Operator · Madina',
+      nameRu: 'Оператор · Мадина',
+      time: chatNowHHMM(),
+      textUz: 'Assalomu alaykum, Jasur! Men jonli operatorman. Savolingizni yozing yoki buyurtma raqamini tanlang — darhol hal qilamiz.',
+      textRu: 'Здравствуйте, Jasur! Я живой оператор. Опишите вопрос или выберите заказ — сразу помогу разобраться.',
+    });
+    renderApp();
+    acctSyncChatScroll();
+  };
+
+  function buildSmartReply(rawText, attachedOrderId) {
+    const q = String(rawText || '').toLowerCase();
+    const hhmm = chatNowHHMM();
+
+    if (q === 'photo') {
+      return {
+        type: 'bot',
+        sender: ACCOUNT_STATE.chatOperatorMode ? 'operator' : 'ai',
+        nameUz: ACCOUNT_STATE.chatOperatorMode ? 'Operator · Madina' : 'Asaxiy Yordam',
+        nameRu: ACCOUNT_STATE.chatOperatorMode ? 'Оператор · Мадина' : 'Поддержка Asaxiy',
+        time: hhmm,
+        textUz: 'Rasm muvaffaqiyatli qabul qilindi. Mutaxassis uni tekshirib, 2 daqiqa ichida aniq javob beradi.',
+        textRu: 'Изображение получено. Специалист проверит его и ответит в течение 2 минут.',
+        cta: !ACCOUNT_STATE.chatOperatorMode ? { labelUz: 'Operatorni ulash', labelRu: 'Позвать оператора', fn: 'acctConnectOperator()', tone: 'teal' } : null,
+      };
+    }
+
+    if (/operator|odam|jonli|оператор|менеджер/.test(q)) {
+      ACCOUNT_STATE.chatOperatorMode = true;
+      return [
+        { type: 'sys', textUz: 'Operator · Madina suhbatga qo‘shildi', textRu: 'Оператор · Мадина подключилась к чату' },
+        {
+          type: 'bot',
+          sender: 'operator',
+          nameUz: 'Operator · Madina',
+          nameRu: 'Оператор · Мадина',
+          time: hhmm,
+          textUz: 'Assalomu alaykum, Jasur! Men sizga bevosita yordam beraman. Qaysi buyurtma yoki masala bo‘yicha tekshirib beray?',
+          textRu: 'Здравствуйте, Jasur! Я на связи. Подскажите, по какому заказу или вопросу вам помочь?',
+        },
+      ];
+    }
+
+    if (/filial|manzil|punkt|olib ket|адрес|пункт|филиал/.test(q)) {
+      return {
+        type: 'bot',
+        sender: ACCOUNT_STATE.chatOperatorMode ? 'operator' : 'ai',
+        nameUz: ACCOUNT_STATE.chatOperatorMode ? 'Operator · Madina' : 'Asaxiy Yordam',
+        nameRu: ACCOUNT_STATE.chatOperatorMode ? 'Оператор · Мадина' : 'Поддержка Asaxiy',
+        time: hhmm,
+        textUz: 'Toshkentdagi eng yaqin punkt: Asaxiy Books Kamolon (1-Oqoltin ko‘chasi, 34 · 09:00–22:00). Barcha olib ketish punktlarini xaritada ko‘rishingiz mumkin:',
+        textRu: 'Ближайший пункт в Ташкенте: Asaxiy Books Kamolon (1-й проезд Околтин, 34 · 09:00–22:00). Все пункты выдачи доступны на карте:',
+        cta: { labelUz: 'Olib ketish punktlarini ko‘rish', labelRu: 'Смотреть пункты выдачи', fn: 'openPickupPointsModal()', tone: 'blue' },
+      };
+    }
+
+    if (/to‘lov|tolov|pul|karta|ortiqcha|оплат|списан|возврат|чек/.test(q)) {
+      return {
+        type: 'bot',
+        sender: ACCOUNT_STATE.chatOperatorMode ? 'operator' : 'ai',
+        nameUz: ACCOUNT_STATE.chatOperatorMode ? 'Operator · Madina' : 'Asaxiy Yordam',
+        nameRu: ACCOUNT_STATE.chatOperatorMode ? 'Оператор · Мадина' : 'Поддержка Asaxiy',
+        time: hhmm,
+        textUz: 'Agar karta bo‘yicha ikki marta yechilish yoki xatolik bo‘lsa, bank 1–3 ish kunida avtomatik qaytaradi. Chekni tekshirish yoki operatordan yordam olish uchun quyidagini tanlang:',
+        textRu: 'Если произошло двойное списание или ошибка оплаты, банк возвращает сумму за 1–3 рабочих дня. Проверьте историю платежей или подключите оператора:',
+        cta: { labelUz: 'To‘lovlar tarixi', labelRu: 'История платежей', fn: "setAccountTab('payments')", tone: 'blue' },
+        cta2: !ACCOUNT_STATE.chatOperatorMode ? { labelUz: 'Operatorni ulash', labelRu: 'Позвать оператора', fn: 'acctConnectOperator()', tone: 'teal' } : null,
+      };
+    }
+
+    const foundOrder = attachedOrderId
+      ? ACCOUNT_STATE.orders.find(o => o.id === attachedOrderId)
+      : ACCOUNT_STATE.orders.find(o => q.includes(o.id.toLowerCase())) || (/buyurtma|qayerda|kuryer|заказ|где|доставк|order:/.test(q) ? ACCOUNT_STATE.orders[0] : null);
+
+    if (foundOrder) {
+      const msgUz = foundOrder.status === 'active'
+        ? `${foundOrder.id} buyurtmangiz hozir kuryerda yo‘lda. Taxminiy yetib kelish vaqti: 23-dekabr 2026.`
+        : foundOrder.status === 'delivered'
+          ? `${foundOrder.id} buyurtmangiz topshirilgan va fiskal cheki soliq.uz tizimida mavjud.`
+          : `${foundOrder.id} buyurtmangiz bekor qilingan. Istasangiz 1 bosishda qayta rasmiylashtirishingiz mumkin.`;
+      const msgRu = foundOrder.status === 'active'
+        ? `Заказ ${foundOrder.id} сейчас у курьера в пути. Ожидаемая доставка: 23 декабря 2026.`
+        : foundOrder.status === 'delivered'
+          ? `Заказ ${foundOrder.id} доставлен, а фискальный чек доступен в системе soliq.uz.`
+          : `Заказ ${foundOrder.id} отменён. При желании вы можете повторить его в один клик.`;
+      return {
+        type: 'bot',
+        sender: ACCOUNT_STATE.chatOperatorMode ? 'operator' : 'ai',
+        nameUz: ACCOUNT_STATE.chatOperatorMode ? 'Operator · Madina' : 'Asaxiy Yordam',
+        nameRu: ACCOUNT_STATE.chatOperatorMode ? 'Оператор · Мадина' : 'Поддержка Asaxiy',
+        time: hhmm,
+        orderId: foundOrder.id,
+        textUz: msgUz,
+        textRu: msgRu,
+      };
+    }
+
+    return {
+      type: 'bot',
+      sender: ACCOUNT_STATE.chatOperatorMode ? 'operator' : 'ai',
+      nameUz: ACCOUNT_STATE.chatOperatorMode ? 'Operator · Madina' : 'Asaxiy Yordam',
+      nameRu: ACCOUNT_STATE.chatOperatorMode ? 'Оператор · Мадина' : 'Поддержка Asaxiy',
+      time: hhmm,
+      textUz: ACCOUNT_STATE.chatOperatorMode
+        ? 'Murojaatingizni ko‘rib chiqyapman — 1–2 daqiqa ichida batafsil javob yozaman.'
+        : 'Savolingiz qabul qilindi! Aniqroq yordam uchun buyurtmangizni (+) orqali biriktirishingiz yoki jonli operatorni ulashingiz mumkin.',
+      textRu: ACCOUNT_STATE.chatOperatorMode
+        ? 'Уже проверяю ваш вопрос — отвечу с подробностями в течение 1–2 минут.'
+        : 'Вопрос принят! Для быстрого решения прикрепите заказ через (+) или подключите живого оператора.',
+      cta: !ACCOUNT_STATE.chatOperatorMode ? { labelUz: 'Operatorni ulash', labelRu: 'Позвать оператора', fn: 'acctConnectOperator()', tone: 'teal' } : null,
+    };
+  }
+
+  function scheduleSmartChatReply(rawText, attachedOrderId) {
+    if (chatReplyTimer) clearTimeout(chatReplyTimer);
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      const rep = buildSmartReply(rawText, attachedOrderId);
+      if (Array.isArray(rep)) ACCOUNT_STATE.chat.push(...rep);
+      else ACCOUNT_STATE.chat.push(rep);
+      ACCOUNT_STATE.chatTyping = false;
+      renderApp();
+      acctSyncChatScroll();
+      return;
+    }
+    ACCOUNT_STATE.chatTyping = true;
+    renderApp();
+    acctSyncChatScroll();
+    chatReplyTimer = setTimeout(() => {
+      ACCOUNT_STATE.chatTyping = false;
+      const rep = buildSmartReply(rawText, attachedOrderId);
+      if (Array.isArray(rep)) ACCOUNT_STATE.chat.push(...rep);
+      else ACCOUNT_STATE.chat.push(rep);
+      renderApp();
+      acctSyncChatScroll();
+    }, 480);
+  }
+
   window.acctSendChat = function acctSendChat(presetText) {
     const inp = document.getElementById('acct-chat-input');
     const text = (presetText || inp?.value || '').trim();
-    if (!text) return;
-    const now = new Date();
-    const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-    ACCOUNT_STATE.chat.push({ type: 'me', time: hhmm, textUz: text, textRu: text });
+    const attachedId = ACCOUNT_STATE.chatDraftOrderId;
+    if (!text && !attachedId) return;
+    ACCOUNT_STATE.chatAttachOpen = false;
+    ACCOUNT_STATE.chatContactPop = null;
+    ACCOUNT_STATE.chatDraftOrderId = null;
+    const msgText = text || pl(`${attachedId} buyurtmasi bo‘yicha savolim bor`, `Вопрос по заказу ${attachedId}`);
     ACCOUNT_STATE.chat.push({
-      type: 'bot',
-      time: hhmm,
-      textUz: 'Murojaatingiz qabul qilindi! Asaxiy qo‘llab-quvvatlash operatori 2 daqiqa ichida javob beradi. Shoshilinch holatda: +998 71 200 01 05.',
-      textRu: 'Ваш запрос принят! Оператор поддержки Asaxiy ответит в течение 2 минут. Горячая линия: +998 71 200 01 05.',
+      type: 'me',
+      time: chatNowHHMM(),
+      read: true,
+      orderId: attachedId || null,
+      textUz: msgText,
+      textRu: msgText,
     });
-    renderApp();
-    requestAnimationFrame(() => {
-      const box = document.getElementById('acct-chat-scroll');
-      if (box) box.scrollTop = box.scrollHeight;
-    });
+    scheduleSmartChatReply(msgText, attachedId);
   };
 
   // --------------------------------------------------------------------------
@@ -1070,7 +1427,7 @@
                     ${ico('mapPin', 'w-4 h-4')}
                     <span>${pl('Xaritada', 'На карте')}</span>
                   </button>
-                  <button type="button" onclick="setAccountTab('chat')" class="h-11 rounded-xl bg-[#EEF2F7] hover:bg-[#E2E8F0] text-[#0F172A] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors">
+                  <button type="button" onclick="acctOpenChatForOrder('${o.id}')" class="h-11 rounded-xl bg-[#EEF2F7] hover:bg-[#E2E8F0] text-[#0F172A] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors">
                     ${ico('messageSquare', 'w-4 h-4')}
                     <span>${pl('Savol berish', 'Задать вопрос')}</span>
                   </button>
@@ -1400,57 +1757,326 @@
       </section>`;
   }
 
-  function renderChatTab() {
-    const quicks = [
-      pl('Buyurtma qoldira olmayapman', 'Не могу оформить заказ'),
-      pl('To‘lov qila olmayapman', 'Не получается оплатить'),
-      pl('Filiallaringiz manzillarini bera olasizmi?', 'Подскажите адреса филиалов'),
-      pl('Ortiqcha to‘lov yechilgan', 'Списана лишняя сумма'),
-    ];
+  function renderChatOrderEmbed(orderId, isOutgoing) {
+    const o = ACCOUNT_STATE.orders.find(x => x.id === orderId);
+    if (!o) return '';
+    const statusCls = o.status === 'active' ? 'is-blue' : o.status === 'delivered' ? 'is-ok' : 'is-warn';
+    const filterKey = o.status === 'active' ? 'active' : o.status === 'delivered' ? 'delivered' : 'all';
     return `
-      <section class="surface-card acct-chat-card">
-        <div class="acct-chat-head">
-          <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-xl bg-white text-[#006BFF] font-black text-lg flex items-center justify-center shrink-0">A</span>
-            <div>
-              <div class="text-sm font-extrabold leading-tight">${pl('Qo‘llab-quvvatlash xizmati', 'Служба поддержки')}</div>
-              <div class="text-[11.5px] text-white/80">${pl('Asaxiy AI va operatorlar · 24/7', 'Asaxiy ИИ и операторы · 24/7')}</div>
+      <div class="chat-embed-card">
+        <div class="chat-embed-row">
+          <img src="${o.itemImg}" alt="${esc(o.itemTitle)}" class="chat-embed-thumb" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="chat-embed-id">#${esc(o.id)}</span>
+              <span class="acct-badge ${statusCls}">${pl(o.statusUz, o.statusRu)}</span>
             </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="showToast('${pl('Operator liniyasi: +998 71 200 01 05', 'Линия оператора: +998 71 200 01 05')}')" class="h-9 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
-              ${ico('headphones', 'w-4 h-4')}
-              <span>${pl('Operator bilan bog‘lanish', 'Связаться с оператором')}</span>
-            </button>
-            <button type="button" onclick="showToast('Telegram: @asaxiybot')" class="h-9 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors">
-              Telegram
-            </button>
+            <div class="chat-embed-title mt-0.5">${esc(o.itemTitle)}</div>
+            <div class="chat-embed-price">${formatPrice(o.total)}</div>
           </div>
         </div>
+        ${!isOutgoing ? `
+          <div class="chat-embed-actions">
+            <button type="button" onclick="openAccountOrdersFilter('${filterKey}')" class="chat-inline-btn">
+              <span>${pl('Buyurtmani ochish', 'Открыть заказ')}</span>
+              ${ico('chevronRight', 'chat-ico-sm')}
+            </button>
+            ${o.status !== 'canceled' ? `
+              <button type="button" onclick="openFiscalReceiptModal('${o.id}')" class="chat-inline-btn is-teal">
+                ${ico('receipt', 'chat-ico-sm')}
+                <span>${pl('Chek', 'Чек')}</span>
+              </button>
+            ` : ''}
+          </div>
+        ` : ''}
+      </div>`;
+  }
 
-        <div id="acct-chat-scroll" class="acct-chat-body">
-          ${ACCOUNT_STATE.chat.map(m => {
-            if (m.type === 'date') return `<span class="acct-chat-date">${m.text}</span>`;
-            const txt = pl(m.textUz, m.textRu);
+  function renderChatReadTicks() {
+    return `<svg width="15" height="11" viewBox="0 0 16 11" fill="none" aria-hidden="true" class="shrink-0"><path d="M1.2 5.6L4.1 8.5L9.6 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 5.6L9.3 8.5L14.8 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+
+  function renderChatMessages() {
+    const items = ACCOUNT_STATE.chat;
+    const blocks = [];
+    let i = 0;
+    while (i < items.length) {
+      const m = items[i];
+      if (m.type === 'date') {
+        blocks.push(`<span class="acct-chat-date">${esc(pl(m.textUz || m.text, m.textRu || m.text))}</span>`);
+        i++;
+        continue;
+      }
+      if (m.type === 'sys') {
+        blocks.push(`<span class="chat-sys-note">${ico('headphones', 'chat-ico-sm')}<span>${esc(pl(m.textUz, m.textRu))}</span></span>`);
+        i++;
+        continue;
+      }
+      const groupKey = m.type === 'me' ? 'me' : (m.sender || 'ai');
+      const grp = [];
+      while (i < items.length && items[i].type === m.type && (m.type === 'me' || (items[i].sender || 'ai') === groupKey)) {
+        grp.push(items[i]);
+        i++;
+      }
+      const isMe = m.type === 'me';
+      const isOp = !isMe && m.sender === 'operator';
+      const senderName = !isMe ? pl(m.nameUz || 'Asaxiy Yordam', m.nameRu || 'Поддержка Asaxiy') : '';
+      blocks.push(`
+        <div class="chat-group ${isMe ? 'is-me' : 'is-bot'}">
+          ${!isMe ? `<div class="chat-sender ${isOp ? 'is-operator' : ''}">${isOp ? ico('headphones', 'chat-ico-sm') : ico('sparkles', 'chat-ico-sm')}<span>${esc(senderName)}</span></div>` : ''}
+          ${grp.map((msg, idx) => {
+            const isLast = idx === grp.length - 1;
+            const txt = pl(msg.textUz, msg.textRu);
             return `
-              <div class="acct-chat-msg ${m.type === 'me' ? 'is-me' : 'is-bot'}">
+              <div class="acct-chat-msg ${isMe ? 'is-me' : 'is-bot'} ${isLast ? 'is-tail' : ''}">
                 <div>${esc(txt)}</div>
-                <div class="text-[10px] mt-1 text-right ${m.type === 'me' ? 'text-white/75' : 'text-[#94A3B8]'}">${m.time}</div>
+                ${msg.photo ? `
+                  <div class="chat-photo-preview">
+                    <img src="${esc(msg.photo.src)}" alt="${esc(msg.photo.name)}" />
+                    <div class="chat-photo-cap">${ico('camera', 'chat-ico-sm')}<span class="truncate">${esc(msg.photo.name)}</span></div>
+                  </div>
+                ` : ''}
+                ${msg.orderId ? renderChatOrderEmbed(msg.orderId, isMe) : ''}
+                ${msg.cta || msg.cta2 ? `
+                  <div class="chat-cta-row">
+                    ${msg.cta ? `<button type="button" onclick="${msg.cta.fn}" class="chat-inline-btn ${msg.cta.tone === 'teal' ? 'is-teal' : ''}">${esc(pl(msg.cta.labelUz, msg.cta.labelRu))}</button>` : ''}
+                    ${msg.cta2 ? `<button type="button" onclick="${msg.cta2.fn}" class="chat-inline-btn ${msg.cta2.tone === 'teal' ? 'is-teal' : ''}">${esc(pl(msg.cta2.labelUz, msg.cta2.labelRu))}</button>` : ''}
+                  </div>
+                ` : ''}
+                <div class="chat-msg-meta">
+                  <span>${esc(msg.time)}</span>
+                  ${isMe && msg.read ? renderChatReadTicks() : ''}
+                </div>
               </div>`;
           }).join('')}
+        </div>`);
+    }
+    if (ACCOUNT_STATE.chatTyping) {
+      blocks.push(`
+        <div class="chat-group is-bot" aria-live="polite">
+          <div class="chat-sender ${ACCOUNT_STATE.chatOperatorMode ? 'is-operator' : ''}">
+            <span>${ACCOUNT_STATE.chatOperatorMode ? pl('Operator · Madina yozmoqda...', 'Оператор · Мадина печатает...') : pl('Asaxiy Yordam yozmoqda...', 'Поддержка Asaxiy печатает...')}</span>
+          </div>
+          <div class="acct-chat-msg is-bot is-tail">
+            <span class="chat-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>`);
+    }
+    return blocks.join('');
+  }
+
+  function renderChatNotifications() {
+    return `
+      <div class="chat-notif-list">
+        ${ACCOUNT_STATE.notifications.map(n => {
+          const icoName = n.kind === 'receipt' ? 'receipt' : n.kind === 'pickup' ? 'mapPin' : n.kind === 'gift' ? 'gift' : 'package';
+          const icoTone = n.kind === 'receipt' ? 'is-teal' : n.kind === 'gift' ? 'is-pink' : '';
+          return `
+            <article class="chat-notif-item ${n.unread ? 'is-unread' : ''}">
+              <span class="chat-notif-ico ${icoTone}">${ico(icoName, 'w-5 h-5')}</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="text-sm font-bold text-[#0F172A] leading-snug">${esc(pl(n.titleUz, n.titleRu))}</div>
+                  ${n.unread ? `<span class="chat-notif-dot" aria-label="${pl('O‘qilmagan', 'Непрочитано')}"></span>` : ''}
+                </div>
+                <p class="chat-notif-body">${esc(pl(n.bodyUz, n.bodyRu))}</p>
+                <div class="chat-notif-foot">
+                  <span class="chat-notif-time">${esc(pl(n.dateUz, n.dateRu))}</span>
+                  <button type="button" onclick="${n.actionFn}" class="chat-inline-btn ${n.kind === 'receipt' ? 'is-teal' : ''}">
+                    <span>${esc(pl(n.actionUz, n.actionRu))}</span>
+                    ${ico('chevronRight', 'chat-ico-sm')}
+                  </button>
+                </div>
+              </div>
+            </article>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function renderChatTab() {
+    const isMobile = isCompactMobile();
+    const isSupport = ACCOUNT_STATE.chatTab !== 'notifications';
+    const unreadNotifs = ACCOUNT_STATE.notifications.filter(n => n.unread).length;
+    const draftOrder = ACCOUNT_STATE.chatDraftOrderId ? ACCOUNT_STATE.orders.find(o => o.id === ACCOUNT_STATE.chatDraftOrderId) : null;
+    const asaxiyMarkHtml = window.BRAND_LOGOS?.asaxiyMark ? window.BRAND_LOGOS.asaxiyMark(isMobile ? 16 : 18, '#006BFF') : '<span class="font-black text-[#006BFF]">A</span>';
+
+    const quicks = [
+      { txt: pl('Buyurtmam qayerda?', 'Где мой заказ?'), icon: 'package' },
+      { txt: pl('Filiallar manzili', 'Адреса пунктов'), icon: 'mapPin' },
+      { txt: pl('To‘lov muammosi', 'Проблема с оплатой'), icon: 'creditCard' },
+      { txt: pl('Operatorni ulash', 'Позвать оператора'), icon: 'headphones' },
+    ];
+
+    return `
+      <section class="surface-card acct-chat-card" aria-label="${pl('Qo‘llab-quvvatlash chati', 'Чат поддержки')}">
+        <header class="acct-chat-head">
+          <div class="chat-head-left">
+            ${isMobile ? `
+              <button type="button" onclick="setAccountTab('hub')" class="chat-back-btn" aria-label="${pl('Profilga qaytish', 'Назад в профиль')}">
+                ${ico('chevronLeft', 'w-5 h-5')}
+              </button>
+            ` : ''}
+            <span class="chat-emblem-wrap">
+              <span class="chat-emblem" aria-hidden="true">${asaxiyMarkHtml}</span>
+              <span class="chat-online-dot" aria-hidden="true"></span>
+            </span>
+            <div class="min-w-0">
+              <div class="chat-head-title truncate">${pl('Asaxiy Yordam', 'Поддержка Asaxiy')}</div>
+              <div class="chat-head-sub ${ACCOUNT_STATE.chatOperatorMode ? 'is-human' : ''}">
+                <span class="truncate">${ACCOUNT_STATE.chatOperatorMode
+                  ? pl('Operator · Madina onlayn', 'Оператор · Мадина онлайн')
+                  : pl('Odatda 2 daqiqada javob · 24/7', 'Ответ ~2 мин · 24/7')}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-head-actions">
+            <button type="button" onclick="acctToggleChatContact('phone')" aria-expanded="${ACCOUNT_STATE.chatContactPop === 'phone'}" aria-label="${pl('Telefon raqami', 'Позвонить в поддержку')}" class="chat-hdr-btn ${isMobile ? 'is-icon-only' : ''}">
+              ${ico('phone', 'w-4 h-4')}
+              ${!isMobile ? `<span class="tabular-nums">+998 71 200 01 05</span>` : ''}
+            </button>
+            <button type="button" onclick="acctToggleChatContact('telegram')" aria-expanded="${ACCOUNT_STATE.chatContactPop === 'telegram'}" aria-label="Telegram @asaxiybot" class="chat-hdr-btn ${isMobile ? 'is-icon-only' : ''}">
+              ${ico('send', 'w-4 h-4')}
+              ${!isMobile ? `<span>Telegram</span>` : ''}
+            </button>
+          </div>
+
+          ${ACCOUNT_STATE.chatContactPop === 'phone' ? `
+            <div class="chat-contact-pop" role="dialog" aria-label="${pl('Call-markaz', 'Колл-центр')}">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="chat-contact-val">+998 71 200 01 05</div>
+                  <div class="chat-contact-sub mt-0.5">${pl('Har kuni 09:00–22:00 · Asaxiy Call-markaz', 'Ежедневно 09:00–22:00 · Колл-центр Asaxiy')}</div>
+                </div>
+                <button type="button" onclick="acctToggleChatContact(null)" class="chat-ctx-close" aria-label="${pl('Yopish', 'Закрыть')}">${ico('x', 'w-4 h-4')}</button>
+              </div>
+              <div class="chat-contact-btns">
+                <a href="tel:+998712000105" class="chat-pop-cta is-primary">
+                  ${ico('phone', 'chat-ico-sm')}
+                  <span>${pl('Qo‘ng‘iroq', 'Позвонить')}</span>
+                </a>
+                <button type="button" onclick="acctCopyChatContact('+998 71 200 01 05', 'Raqam nusxalandi', 'Номер скопирован')" class="chat-pop-cta is-neutral">
+                  ${ico('copy', 'chat-ico-sm')}
+                  <span>${pl('Nusxa olish', 'Копировать')}</span>
+                </button>
+              </div>
+            </div>
+          ` : ACCOUNT_STATE.chatContactPop === 'telegram' ? `
+            <div class="chat-contact-pop" role="dialog" aria-label="Telegram">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="chat-contact-val">@asaxiybot</div>
+                  <div class="chat-contact-sub mt-0.5">${pl('Rasmiy Telegram yordam boti · 24/7', 'Официальный Telegram-бот поддержки · 24/7')}</div>
+                </div>
+                <button type="button" onclick="acctToggleChatContact(null)" class="chat-ctx-close" aria-label="${pl('Yopish', 'Закрыть')}">${ico('x', 'w-4 h-4')}</button>
+              </div>
+              <button type="button" onclick="acctCopyChatContact('@asaxiybot', '@asaxiybot nusxalandi', '@asaxiybot скопирован')" class="chat-pop-cta is-blue">
+                ${ico('copy', 'chat-ico-sm')}
+                <span>${pl('@asaxiybot nusxa olish', 'Копировать @asaxiybot')}</span>
+              </button>
+            </div>
+          ` : ''}
+        </header>
+
+        <div class="chat-seg-bar">
+          <div class="chat-seg" role="tablist" aria-label="${pl('Chat kanallari', 'Каналы связи')}">
+            <button type="button" role="tab" aria-selected="${isSupport}" onclick="acctSetChatTab('support')" class="chat-seg-btn">
+              <span>${pl('Yordam chati', 'Чат поддержки')}</span>
+            </button>
+            <button type="button" role="tab" aria-selected="${!isSupport}" onclick="acctSetChatTab('notifications')" class="chat-seg-btn">
+              <span>${pl('Xabarnomalar', 'Уведомления')}</span>
+              ${unreadNotifs > 0 ? `<span class="chat-tab-badge">${unreadNotifs}</span>` : ''}
+            </button>
+          </div>
+          ${!isSupport && unreadNotifs > 0 ? `
+            <button type="button" onclick="acctMarkAllNotifsRead()" class="chat-mark-read">
+              ${pl('Hammasini o‘qish', 'Прочитать все')}
+            </button>
+          ` : ''}
         </div>
 
-        <div class="acct-chat-foot">
-          <div class="acct-quick-row">
-            ${quicks.map(q => `<button type="button" onclick="acctSendChat('${esc(q)}')" class="acct-quick-chip">${esc(q)}</button>`).join('')}
-          </div>
-          <form onsubmit="event.preventDefault(); acctSendChat();" class="flex items-center gap-2">
-            <input id="acct-chat-input" type="text" placeholder="${pl('Xabaringizni yozing...', 'Напишите ваше сообщение...')}" aria-label="${pl('Xabar yozish', 'Написать сообщение')}" class="flex-1 h-11 px-4 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm text-[#0F172A]" />
-            <button type="submit" aria-label="${pl('Yuborish', 'Отправить')}" class="w-11 h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white inline-flex items-center justify-center shrink-0 transition-colors">
-              ${ico('send', 'w-4 h-4')}
-            </button>
-          </form>
+        <div id="acct-chat-scroll" class="acct-chat-body" role="tabpanel">
+          ${isSupport ? renderChatMessages() : renderChatNotifications()}
         </div>
+
+        ${isSupport ? `
+          <div class="acct-chat-foot">
+            ${ACCOUNT_STATE.chatAttachOpen ? `
+              <div class="chat-attach-menu" role="dialog" aria-label="${pl('Biriktirish', 'Прикрепить')}">
+                <div class="chat-attach-sec">${pl('Buyurtmani biriktirish', 'Прикрепить заказ')}</div>
+                ${ACCOUNT_STATE.orders.map(o => `
+                  <button type="button" onclick="acctSendOrderCard('${o.id}')" class="chat-attach-item">
+                    <img src="${o.itemImg}" alt="" class="chat-att-thumb" />
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-bold text-[#0F172A] flex items-center justify-between gap-2">
+                        <span class="tabular-nums">#${esc(o.id)}</span>
+                        <span class="text-[#64748B] font-semibold">${pl(o.statusUz, o.statusRu)}</span>
+                      </div>
+                      <div class="text-xs text-[#475569] truncate">${esc(o.itemTitle)}</div>
+                    </div>
+                  </button>
+                `).join('')}
+                <div class="chat-att-div"></div>
+                <button type="button" onclick="acctTriggerChatFile()" class="chat-attach-item">
+                  <span class="chat-att-ico is-blue">${ico('camera', 'w-4 h-4')}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[#0F172A]">${pl('Rasm yoki chek yuklash', 'Загрузить фото или чек')}</div>
+                    <div class="text-xs text-[#64748B]">${pl('Galereyadan tanlash', 'Выбрать из устройства')}</div>
+                  </div>
+                </button>
+                <button type="button" onclick="acctSendDemoPhoto()" class="chat-attach-item">
+                  <span class="chat-att-ico is-neutral">${ico('receipt', 'w-4 h-4')}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[#0F172A]">${pl('Chek namunasini yuborish', 'Отправить пример чека')}</div>
+                    <div class="text-xs text-[#64748B]">chek-B118402.jpg</div>
+                  </div>
+                </button>
+                ${!ACCOUNT_STATE.chatOperatorMode ? `
+                  <button type="button" onclick="acctConnectOperator()" class="chat-attach-item">
+                    <span class="chat-att-ico is-teal">${ico('headphones', 'w-4 h-4')}</span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-[#00756F]">${pl('Jonli operatorni ulash', 'Подключить живого оператора')}</div>
+                      <div class="text-xs text-[#64748B]">${pl('Odatda 2 daqiqada javob', 'Обычно отвечает за 2 мин')}</div>
+                    </div>
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
+
+            <div class="acct-quick-row" role="group" aria-label="${pl('Tezkor savollar', 'Быстрые вопросы')}">
+              ${quicks.map(q => `
+                <button type="button" onclick="acctSendChat('${esc(q.txt)}')" class="acct-quick-chip">
+                  ${ico(q.icon, 'chat-ico-sm')}
+                  <span>${esc(q.txt)}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            ${draftOrder ? `
+              <div class="chat-ctx-pill">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="${draftOrder.itemImg}" alt="" class="chat-ctx-thumb" />
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[#005BD9] truncate">${pl('Buyurtma biriktirildi', 'Прикреплён заказ')} #${esc(draftOrder.id)}</div>
+                    <div class="text-xs text-[#334155] truncate">${esc(draftOrder.itemTitle)}</div>
+                  </div>
+                </div>
+                <button type="button" onclick="acctClearDraftOrder()" class="chat-ctx-close" aria-label="${pl('Bekor qilish', 'Убрать')}">${ico('x', 'chat-ico-sm')}</button>
+              </div>
+            ` : ''}
+
+            <form onsubmit="event.preventDefault(); acctSendChat();" class="chat-form">
+              <input id="acct-chat-file" type="file" accept="image/*" class="hidden" onchange="acctHandleChatFile(this)" />
+              <button type="button" onclick="acctToggleChatAttach()" aria-expanded="${ACCOUNT_STATE.chatAttachOpen}" aria-label="${pl('Buyurtma yoki rasm biriktirish', 'Прикрепить заказ или фото')}" class="chat-attach-btn">
+                ${ico('plus', 'w-5 h-5')}
+              </button>
+              <input id="acct-chat-input" type="text" placeholder="${pl('Xabar yozing...', 'Напишите сообщение...')}" aria-label="${pl('Xabar yozish', 'Написать сообщение')}" class="chat-input" />
+              <button type="submit" aria-label="${pl('Yuborish', 'Отправить')}" class="chat-send-btn">
+                ${ico('send', 'w-4 h-4')}
+              </button>
+            </form>
+          </div>
+        ` : ''}
       </section>`;
   }
 
@@ -1881,6 +2507,9 @@
     };
 
     if (isMobile) {
+      if (tab === 'chat') {
+        return `<main class="acct-is-mobile">${renderChatTab()}</main>`;
+      }
       const isHub = tab === 'hub';
       const activeMeta = flatNav.find(n => n.id === tab);
       const subTitle = activeMeta ? activeMeta.label : pl('Profil', 'Профиль');

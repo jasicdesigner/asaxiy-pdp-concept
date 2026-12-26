@@ -47,7 +47,7 @@
 
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=13" />
-  <link rel="stylesheet" href="assets/account.css?v=9" />
+  <link rel="stylesheet" href="assets/account.css?v=10" />
   <script src="assets/icons/asaxiy-icons.js?v=097981b5dc"></script>
   <script src="assets/plus/plus.js?v=33"></script>
   <script src="assets/catalog-extra.js?v=3"></script>
@@ -3042,7 +3042,7 @@
       .pl-avatar::before, .pl-digital-pill, .pl-close, .pl-plan button::before,
       .acct-side-badge, .acct-mob-pill, .acct-tier-bar, .acct-tier-fill, .acct-tier-dot,
       .plp-status-pill, .plp-status-dot, .plp-save-tag, .acct-seg, .acct-seg button,
-      .acct-badge, .acct-chat-date, .acct-quick-chip, .sku-dot {
+      .acct-badge, .acct-chat-date, .acct-quick-chip, .sku-dot, .acct-sheet-close, .acct-sheet-grab {
         corner-shape: round;
       }
     }
@@ -3056,7 +3056,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.189</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.190</span>
       </div>
 
       <div class="demo-controls">
@@ -11102,6 +11102,8 @@
                 ? renderWishlistPage()
                 : productMainInner;
 
+      const acctOverlay = window.renderAccountOverlay ? window.renderAccountOverlay() : '';
+
       if (simulatedMobile) {
         stickyBar.classList.add('hidden', '-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full mobile-stage-wrap bg-[#E2E8F0]';
@@ -11115,15 +11117,16 @@
             </div>
             ${mobileDock(prod,pricing)}
             ${renderMobileCatalogDrawer()}
+            ${acctOverlay}
             <div id="mobile-overlay-host"></div>
           </div>`;
       } else if (isMobile) {
         stickyBar.classList.add('hidden', '-translate-y-full', 'opacity-0', 'pointer-events-none');
         wrapper.className = 'w-full min-h-screen overflow-x-clip pb-[82px]';
-        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${mobileDock(prod,pricing)}${renderMobileCatalogDrawer()}`;
+        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${mobileDock(prod,pricing)}${renderMobileCatalogDrawer()}${acctOverlay}`;
       } else {
         wrapper.className = 'w-full min-h-screen overflow-x-clip';
-        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}`;
+        root.innerHTML = `${renderHeader()}${mainView}${renderSiteFooter()}${acctOverlay}`;
         if (state.page === 'product') {
           stickyBar.classList.remove('hidden');
           renderStickyBar();
@@ -14553,6 +14556,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=14"></script>
+  <script src="assets/account.js?v=15"></script>
 </body>
 </html>

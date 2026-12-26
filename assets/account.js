@@ -247,6 +247,18 @@
     renderApp();
   };
 
+  window.acctPickTopupSum = function acctPickTopupSum(sum) {
+    const inp = document.getElementById('acct-topup-input');
+    if (inp) inp.value = String(sum);
+    document.querySelectorAll('.acct-sum-chip[data-sum]').forEach(btn => {
+      const on = Number(btn.dataset.sum) === Number(sum);
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    const cta = document.getElementById('acct-topup-cta-sum');
+    if (cta) cta.textContent = formatPrice(sum);
+  };
+
   window.acctTopupSubmit = function acctTopupSubmit(amount) {
     const val = Number(amount || document.getElementById('acct-topup-input')?.value || 0);
     if (!val || val < 1000) return showToast(pl('Kamida 1 000 so‘m kiriting', 'Введите минимум 1 000 сум'));
@@ -1413,128 +1425,161 @@
   function renderAccountModal() {
     const kind = ACCOUNT_STATE.modal;
     if (!kind) return '';
+    const isSheet = isCompactMobile();
+    const wrapCls = `acct-modal-backdrop${isSheet ? ' is-sheet' : ''}`;
+    const sheetShell = (title, bodyHtml, footHtml) => `
+      <div class="${wrapCls}" onclick="closeAccountModal()">
+        <div class="acct-modal-box" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+          <div class="acct-sheet-grab" aria-hidden="true"></div>
+          <div class="acct-sheet-head">
+            <h2 class="acct-sheet-title">${title}</h2>
+            <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="acct-sheet-close">${ico('x', 'w-4 h-4')}</button>
+          </div>
+          <div class="acct-sheet-body">${bodyHtml}</div>
+          ${footHtml ? `<div class="acct-sheet-foot">${footHtml}</div>` : ''}
+        </div>
+      </div>`;
+
     if (kind === 'topup') {
-      return `
-        <div class="acct-modal-backdrop" onclick="closeAccountModal()">
-          <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Hisobni to‘ldirish', 'Пополнить баланс')}">
-            <div class="flex items-center justify-between">
-              <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Hisobni to‘ldirish', 'Пополнить баланс')}</h2>
-              <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-9 h-9 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
+      const initSum = 100000;
+      return sheetShell(
+        pl('Hisobni to‘ldirish', 'Пополнить баланс'),
+        `
+          <div class="space-y-3.5">
+            <div class="p-3.5 rounded-2xl bg-[#F3F6FA] flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-[#64748B]">${pl('Joriy balans', 'Текущий баланс')}</span>
+              <span class="text-sm font-extrabold text-[#0F172A] tabular-nums">${formatPrice(ACCOUNT_STATE.balance)}</span>
             </div>
-            <div class="p-3 rounded-xl tn-neutral flex items-center justify-between text-xs">
-              <span class="text-[#64748B]">${pl('Joriy balans:', 'Текущий баланс:')}</span>
-              <span class="font-extrabold text-[#0F172A] tabular-nums">${formatPrice(ACCOUNT_STATE.balance)}</span>
+            <div>
+              <span class="acct-field-lbl">${pl('Tezkor summa', 'Быстрый выбор суммы')}</span>
+              <div class="acct-chip-row">
+                ${[50000, 100000, 250000].map(sum => `
+                  <button type="button" data-sum="${sum}" aria-pressed="${sum === initSum}" onclick="acctPickTopupSum(${sum})" class="acct-sum-chip ${sum === initSum ? 'is-active' : ''}">+${formatNum(sum)}</button>
+                `).join('')}
+              </div>
             </div>
-            <div class="grid grid-cols-3 gap-2">
-              ${[50000, 100000, 250000].map(sum => `
-                <button type="button" onclick="acctTopupSubmit(${sum})" class="h-10 rounded-xl tn-blue tn-blue-hover text-xs font-bold text-[#006BFF] tabular-nums">+${formatNum(sum)}</button>
-              `).join('')}
-            </div>
-            <form onsubmit="event.preventDefault(); acctTopupSubmit();" class="space-y-3">
-              <input id="acct-topup-input" type="number" min="1000" step="1000" value="100000" aria-label="${pl('Summa', 'Сумма')}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm font-bold text-[#0F172A]" />
-              <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold">${pl('To‘ldirish', 'Пополнить')}</button>
+            <form id="acct-topup-form" onsubmit="event.preventDefault(); acctTopupSubmit();" class="space-y-2">
+              <label for="acct-topup-input" class="acct-field-lbl">${pl('To‘ldirish summasi (so‘m)', 'Сумма пополнения (сум)')}</label>
+              <input id="acct-topup-input" type="number" inputmode="numeric" min="1000" step="1000" value="${initSum}" oninput="const v=Number(this.value||0);const c=document.getElementById('acct-topup-cta-sum');if(c)c.textContent=v>=1000?formatPrice(v):'';document.querySelectorAll('.acct-sum-chip[data-sum]').forEach(b=>{const on=Number(b.dataset.sum)===v;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));})" aria-label="${pl('Summa', 'Сумма')}" class="acct-input font-bold tabular-nums" />
+              <div class="text-xs text-[#64748B]">${pl('Uzcard · Humo · Visa · MasterCard orqali komissiyasiz', 'Через Uzcard · Humo · Visa · MasterCard без комиссии')}</div>
             </form>
           </div>
-        </div>`;
+        `,
+        `<button type="submit" form="acct-topup-form" class="acct-sheet-cta"><span>${pl('To‘ldirish', 'Пополнить')}</span><span id="acct-topup-cta-sum" class="tabular-nums opacity-90">${formatPrice(initSum)}</span></button>`
+      );
     }
+
     if (kind === 'coupon') {
-      return `
-        <div class="acct-modal-backdrop" onclick="closeAccountModal()">
-          <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Kuponni faollashtirish', 'Активировать купон')}">
-            <div class="flex items-center justify-between">
-              <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Kuponni faollashtirish', 'Активировать купон')}</h2>
-              <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-9 h-9 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
+      return sheetShell(
+        pl('Kuponni faollashtirish', 'Активировать купон'),
+        `
+          <form id="acct-coupon-form" onsubmit="acctCouponSubmit(event)" class="space-y-3.5">
+            <p class="text-xs leading-5 text-[#64748B]">${pl('Promokod yoki sovg‘a kuponini kiriting — bonus ballari darhol hisobingizga tushadi.', 'Введите промокод или подарочный купон — бонусные баллы сразу зачислятся на счёт.')}</p>
+            <div>
+              <label for="acct-coupon-input" class="acct-field-lbl">${pl('Kupon yoki promokod', 'Купон или промокод')}</label>
+              <input id="acct-coupon-input" type="text" placeholder="ASAXIY2026" value="ASAXIY2026" autocomplete="off" class="acct-input font-bold uppercase tracking-wide" />
             </div>
-            <p class="text-xs text-[#64748B]">${pl('Promokod yoki sovg‘a kuponini kiriting (masalan: ASAXIY2026).', 'Введите промокод или подарочный купон (например: ASAXIY2026).')}</p>
-            <form onsubmit="acctCouponSubmit(event)" class="space-y-3">
-              <input id="acct-coupon-input" type="text" placeholder="ASAXIY2026" value="ASAXIY2026" aria-label="${pl('Kupon kodi', 'Код купона')}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm font-bold uppercase text-[#0F172A]" />
-              <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold">${pl('Faollashtirish', 'Активировать')}</button>
-            </form>
-          </div>
-        </div>`;
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs text-[#64748B]">${pl('Namuna:', 'Пример:')}</span>
+              <button type="button" onclick="const i=document.getElementById('acct-coupon-input');if(i){i.value='ASAXIY2026';i.focus();}" class="h-7 px-2.5 rounded-full bg-[#EAF3FF] text-[#005BD9] text-xs font-bold">ASAXIY2026</button>
+              <button type="button" onclick="const i=document.getElementById('acct-coupon-input');if(i){i.value='BOOKS2026';i.focus();}" class="h-7 px-2.5 rounded-full bg-[#EAF3FF] text-[#005BD9] text-xs font-bold">BOOKS2026</button>
+            </div>
+          </form>
+        `,
+        `<button type="submit" form="acct-coupon-form" class="acct-sheet-cta">${pl('Faollashtirish', 'Активировать')}</button>`
+      );
     }
+
     if (kind === 'addresses') {
-      return `
-        <div class="acct-modal-backdrop" onclick="closeAccountModal()">
-          <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Mening manzillarim', 'Мои адреса')}">
-            <div class="flex items-center justify-between">
-              <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Mening manzillarim', 'Мои адреса')}</h2>
-              <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-10 h-10 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
-            </div>
-            <div class="space-y-2.5 max-h-[240px] overflow-y-auto">
+      return sheetShell(
+        pl('Mening manzillarim', 'Мои адреса'),
+        `
+          <div class="space-y-4">
+            <div class="space-y-2.5">
               ${ACCOUNT_STATE.addresses.map((a, idx) => `
-                <div class="p-3 rounded-xl bg-[#F8FAFC] flex items-start justify-between gap-2.5">
+                <div class="p-3.5 rounded-2xl bg-[#F3F6FA] flex items-start justify-between gap-2.5">
                   <div class="min-w-0">
-                    <div class="text-xs font-bold text-[#005BD9]">${esc(a.label || `${pl('Manzil', 'Адрес')} ${idx + 1}`)}</div>
-                    <div class="text-sm text-[#0F172A] mt-0.5">${esc(state.lang === 'ru' ? a.textRu : a.textUz)}</div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs font-bold text-[#005BD9]">${esc(a.label || `${pl('Manzil', 'Адрес')} ${idx + 1}`)}</span>
+                      ${idx === 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#EDF8F6] text-[#00756F] text-[10.5px] font-bold">${pl('Asosiy', 'Основной')}</span>` : ''}
+                    </div>
+                    <div class="text-sm leading-5 text-[#0F172A] mt-1">${esc(state.lang === 'ru' ? a.textRu : a.textUz)}</div>
                   </div>
-                  ${ACCOUNT_STATE.addresses.length > 1 ? `<button type="button" onclick="acctRemoveAddress('${a.id}')" aria-label="${pl('O‘chirish', 'Удалить')}" class="w-9 h-9 rounded-lg text-[#64748B] hover:text-[#C2410C] inline-flex items-center justify-center shrink-0">${ico('trash', 'w-4 h-4')}</button>` : ''}
+                  ${ACCOUNT_STATE.addresses.length > 1 ? `<button type="button" onclick="acctRemoveAddress('${a.id}')" aria-label="${pl('O‘chirish', 'Удалить')}" class="w-9 h-9 rounded-xl text-[#64748B] hover:text-[#C2410C] hover:bg-[#FFF1E6] inline-flex items-center justify-center shrink-0">${ico('trash', 'w-4 h-4')}</button>` : ''}
                 </div>
               `).join('')}
             </div>
-            <form onsubmit="acctAddAddress(event)" class="space-y-2.5 pt-3 border-t border-[#E2E8F0]">
-              <div class="text-xs font-bold text-[#0F172A]">+ ${pl('Manzil qo‘shish', 'Добавить адрес')}</div>
-              <input id="acct-new-addr-lbl" type="text" placeholder="${pl('Nom (masalan: Uy, Ofis)', 'Название (напр.: Дом, Офис)')}" class="w-full h-10 px-3 rounded-xl border border-[#CBD5E1] text-sm" />
-              <input id="acct-new-addr-txt" type="text" required placeholder="${pl('Toshkent sh., Chilonzor t., Gavhar 124', 'г. Ташкент, Чиланзарский р-н, Гавхар 124')}" class="w-full h-10 px-3 rounded-xl border border-[#CBD5E1] text-sm" />
-              <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-sm font-bold">${pl('Manzilni saqlash', 'Сохранить адрес')}</button>
+            <form id="acct-addr-form" onsubmit="acctAddAddress(event)" class="space-y-3 pt-3.5 border-t border-[#EEF2F6]">
+              <div class="text-xs font-bold text-[#0F172A]">+ ${pl('Yangi manzil qo‘shish', 'Добавить новый адрес')}</div>
+              <div>
+                <label for="acct-new-addr-lbl" class="acct-field-lbl">${pl('Manzil nomi', 'Название адреса')}</label>
+                <input id="acct-new-addr-lbl" type="text" placeholder="${pl('Masalan: Uy, Ofis', 'Например: Дом, Офис')}" class="acct-input" />
+              </div>
+              <div>
+                <label for="acct-new-addr-txt" class="acct-field-lbl">${pl('To‘liq manzil', 'Полный адрес')}</label>
+                <input id="acct-new-addr-txt" type="text" required placeholder="${pl('Toshkent sh., Chilonzor t., Gavhar 124', 'г. Ташкент, Чиланзарский р-н, Гавхар 124')}" class="acct-input" />
+              </div>
             </form>
           </div>
-        </div>`;
+        `,
+        `<button type="submit" form="acct-addr-form" class="acct-sheet-cta">${pl('Manzilni saqlash', 'Сохранить адрес')}</button>`
+      );
     }
-    return `
-      <div class="acct-modal-backdrop" onclick="closeAccountModal()">
-        <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Shaxsiy ma’lumotlar', 'Личные данные')}">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Shaxsiy ma’lumotlar', 'Личные данные')}</h2>
-            <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-10 h-10 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
+
+    return sheetShell(
+      pl('Shaxsiy ma’lumotlar', 'Личные данные'),
+      `
+        <form id="acct-edit-form" onsubmit="acctEditSubmit(event)" class="space-y-3">
+          <div class="acct-field-grid">
+            <label class="block">
+              <span class="acct-field-lbl">${pl('Ism va familiya', 'Имя и фамилия')}</span>
+              <input id="acct-edit-name" type="text" required value="${esc(ACCOUNT_STATE.fullName)}" class="acct-input" />
+            </label>
+            <label class="block">
+              <span class="acct-field-lbl">${pl('Telefon raqami', 'Номер телефона')}</span>
+              <input id="acct-edit-phone" type="tel" inputmode="tel" required value="${esc(ACCOUNT_STATE.phone)}" class="acct-input tabular-nums" />
+            </label>
           </div>
-          <form onsubmit="acctEditSubmit(event)" class="space-y-3">
-            <div class="grid grid-cols-2 gap-2.5">
-              <label class="block space-y-1">
-                <span class="text-xs font-semibold text-[#475569]">${pl('Ism', 'Имя')}</span>
-                <input id="acct-edit-name" type="text" required value="${esc(ACCOUNT_STATE.fullName)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
-              </label>
-              <label class="block space-y-1">
-                <span class="text-xs font-semibold text-[#475569]">${pl('Telefon', 'Телефон')}</span>
-                <input id="acct-edit-phone" type="tel" required value="${esc(ACCOUNT_STATE.phone)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
-              </label>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <label class="block space-y-1">
-                <span class="text-xs font-semibold text-[#475569]">${pl('Pasport seriyasi', 'Серия паспорта')}</span>
-                <input id="acct-edit-pass" type="text" value="${ACCOUNT_STATE.passport === '—' ? '' : esc(ACCOUNT_STATE.passport)}" placeholder="AD1234567" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
-              </label>
-              <label class="block space-y-1">
-                <span class="text-xs font-semibold text-[#475569]">${pl('Tug‘ilgan kun', 'Дата рождения')}</span>
-                <input id="acct-edit-birth" type="text" value="${esc(ACCOUNT_STATE.birthDate)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
-              </label>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <label class="block space-y-1">
-                <span class="text-xs font-semibold text-[#475569]">Email</span>
-                <input id="acct-edit-email" type="text" value="${ACCOUNT_STATE.email === '—' ? '' : esc(ACCOUNT_STATE.email)}" placeholder="name@mail.uz" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
-              </label>
-              <label class="block space-y-1">
-                <span class="text-xs font-semibold text-[#475569]">${pl('Jins', 'Пол')}</span>
-                <select id="acct-edit-gender" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm bg-white">
-                  <option value="Erkak" ${ACCOUNT_STATE.gender !== 'Ayol' ? 'selected' : ''}>${pl('Erkak', 'Мужской')}</option>
-                  <option value="Ayol" ${ACCOUNT_STATE.gender === 'Ayol' ? 'selected' : ''}>${pl('Ayol', 'Женский')}</option>
-                </select>
-              </label>
-            </div>
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-[#475569]">${pl('Manzil', 'Адрес')}</span>
-              <input id="acct-edit-addr" type="text" value="${esc(state.lang === 'ru' ? ACCOUNT_STATE.addressRu : ACCOUNT_STATE.addressUz)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+          <div class="acct-field-grid is-pair">
+            <label class="block">
+              <span class="acct-field-lbl">${pl('Pasport seriyasi', 'Серия паспорта')}</span>
+              <input id="acct-edit-pass" type="text" value="${ACCOUNT_STATE.passport === '—' ? '' : esc(ACCOUNT_STATE.passport)}" placeholder="AD1234567" class="acct-input uppercase" />
             </label>
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-[#475569]">${pl('Ish manzili', 'Рабочий адрес')}</span>
-              <input id="acct-edit-work" type="text" value="${esc(ACCOUNT_STATE.workAddress)}" placeholder="${pl('Ixtiyoriy', 'Необязательно')}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+            <label class="block">
+              <span class="acct-field-lbl">${pl('Tug‘ilgan kun', 'Дата рождения')}</span>
+              <input id="acct-edit-birth" type="text" value="${esc(ACCOUNT_STATE.birthDate)}" class="acct-input tabular-nums" />
             </label>
-            <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-sm font-bold">${pl('O‘zgarishlarni saqlang', 'Сохранить изменения')}</button>
-          </form>
-        </div>
-      </div>`;
+          </div>
+          <div class="acct-field-grid">
+            <label class="block">
+              <span class="acct-field-lbl">Email</span>
+              <input id="acct-edit-email" type="email" value="${ACCOUNT_STATE.email === '—' ? '' : esc(ACCOUNT_STATE.email)}" placeholder="name@mail.uz" class="acct-input" />
+            </label>
+            <label class="block">
+              <span class="acct-field-lbl">${pl('Jins', 'Пол')}</span>
+              <select id="acct-edit-gender" class="acct-input">
+                <option value="Erkak" ${ACCOUNT_STATE.gender !== 'Ayol' ? 'selected' : ''}>${pl('Erkak', 'Мужской')}</option>
+                <option value="Ayol" ${ACCOUNT_STATE.gender === 'Ayol' ? 'selected' : ''}>${pl('Ayol', 'Женский')}</option>
+              </select>
+            </label>
+          </div>
+          <label class="block">
+            <span class="acct-field-lbl">${pl('Asosiy manzil', 'Основной адрес')}</span>
+            <input id="acct-edit-addr" type="text" value="${esc(state.lang === 'ru' ? ACCOUNT_STATE.addressRu : ACCOUNT_STATE.addressUz)}" class="acct-input" />
+          </label>
+          <label class="block">
+            <span class="acct-field-lbl">${pl('Ish manzili', 'Рабочий адрес')}</span>
+            <input id="acct-edit-work" type="text" value="${esc(ACCOUNT_STATE.workAddress)}" placeholder="${pl('Ixtiyoriy', 'Необязательно')}" class="acct-input" />
+          </label>
+        </form>
+      `,
+      `<button type="submit" form="acct-edit-form" class="acct-sheet-cta">${pl('O‘zgarishlarni saqlang', 'Сохранить изменения')}</button>`
+    );
   }
+
+  window.renderAccountOverlay = function renderAccountOverlay() {
+    return renderAccountModal();
+  };
 
   function renderMobileProfileHub() {
     const isInvestor = state.userMode === 'investor';
@@ -1760,7 +1805,6 @@
               ${(panels[tab] || renderOrdersTab)()}
             </div>
           `}
-          ${renderAccountModal()}
         </main>`;
     }
 
@@ -1813,8 +1857,6 @@
             ${panelHtml}
           </div>
         </div>
-
-        ${renderAccountModal()}
       </main>`;
   };
 })();

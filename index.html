@@ -1862,8 +1862,7 @@
     [data-thumb-nav] button {position:relative;min-width:0;min-height:48px;font-size:12px;line-height:16px;font-weight:600;border-radius:12px;transition:color .16s ease,transform .12s ease}
     [data-thumb-nav] button:active {transform:scale(.94)}
     [data-thumb-nav] .mob-tab-ico {position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:26px;border-radius:999px;background:transparent;transition:color .16s ease,transform .16s cubic-bezier(.22,1,.36,1)}
-    [data-thumb-nav] .mob-tab-badge, .mob-dock-cart .mob-tab-badge {position:absolute;top:-5px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
-    .mob-dock-cart .mob-tab-badge {top:5px;right:6px;font-size:11px;box-shadow:0 0 0 2px #EAF3FF}
+    [data-thumb-nav] .mob-tab-badge {position:absolute;top:-5px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
     [data-thumb-nav] .mob-tab-dot {position:absolute;top:1px;right:3px;width:8px;height:8px;border-radius:999px;background:#00756F;box-shadow:0 0 0 2px #fff;pointer-events:none}
     [data-thumb-nav] button[aria-current=page] {background:transparent;color:#006BFF;font-weight:700}
     [data-thumb-nav] button[aria-current=page] .mob-tab-ico {background:transparent;color:#006BFF}
@@ -1881,6 +1880,12 @@
     .mob-dock-cart:hover {background:#DCEBFF}
     .mob-dock-cart:active {transform:scale(.96)}
     .mob-dock-cart .ui-icon {width:24px;height:24px}
+    .mob-dock-stepper {width:124px;height:52px;border-radius:12px;background:#EAF3FF;color:#005BD9;display:inline-flex;align-items:center;justify-content:space-between;padding:0 4px;flex:none}
+    .mob-dock-stepper button {width:40px;height:44px;border-radius:10px;border:0;background:transparent;color:#005BD9;display:inline-flex;align-items:center;justify-content:center;transition:background-color .15s ease,transform .12s ease}
+    .mob-dock-stepper button:hover {background:#DCEBFF}
+    .mob-dock-stepper button:active {transform:scale(.92)}
+    .mob-dock-stepper button:focus-visible {outline:2px solid #006BFF;outline-offset:-2px}
+    .mob-dock-stepper span {min-width:28px;text-align:center;font-size:16px;font-weight:700;color:#0F172A;font-variant-numeric:tabular-nums}
     .mob-dock-cta {flex:1;min-height:52px;height:52px;border-radius:12px;padding:0 16px;font-size:16px;line-height:24px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:transform .12s ease,background-color .15s ease}
     .mob-dock-cta:active {transform:scale(.98)}
     .mob-home-bar {margin:5px auto 0;width:124px;height:4.5px;border-radius:999px;background:rgba(15,23,42,.22);flex:none}
@@ -3026,7 +3031,7 @@
       [data-home-card] .sku-discount, .sku-pill-badge, [data-home-card] .sku-tools button, .sku-ghost-heart,
       .hero-arrow-btn, .deal-stage-badge, .deal-mob-badge, .deal-timer, .deal-timer::before,
       .deal-dot-btn, .deal-dot-btn span, .format-choice small, .inst-info-btn, .bb-act-btn, .bb-pop-close, .inst-best, .inst-save-pill,
-      .inst-radio, .inst-radio i, [data-thumb-nav] .mob-tab-ico, [data-thumb-nav] .mob-tab-badge, .mob-dock-cart .mob-tab-badge,
+      .inst-radio, .inst-radio i, [data-thumb-nav] .mob-tab-ico, [data-thumb-nav] .mob-tab-badge,
       [data-thumb-nav] .mob-tab-dot, .mob-home-bar, .mob-back-chip,
       #lightbox-modal #lightbox-mode-tabs, #lightbox-modal #lightbox-mode-tabs button,
       #lightbox-modal .lb-icon-btn, .lb-mob-caption, .mob-qty-pill, .mob-qty-pill button,
@@ -3047,7 +3052,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.186</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.187</span>
       </div>
 
       <div class="demo-controls">
@@ -9323,12 +9328,21 @@
                 <span>${isAlertActive ? pl('Xabarnoma yoqildi', 'Уведомление включено') : pl('Kelganda xabar bering', 'Сообщить о поступлении')}</span>
               </button>
             ` : `
-              ${!isDigital ? `
-                <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" aria-label="${cartItem ? pl('Savatchaga o‘tish', 'Перейти в корзину') : pl('Savatchaga qo‘shish', 'Добавить в корзину')}" class="mob-dock-cart">
+              ${!isDigital ? (cartItem ? `
+                <div class="mob-dock-stepper" role="group" aria-label="${pl('Mahsulot soni', 'Количество товара')}">
+                  <button type="button" onclick="changeCartQty(${state.cart.indexOf(cartItem)}, -1)" aria-label="${cartItem.qty === 1 ? pl('Savatchadan olib tashlash', 'Убрать из корзины') : pl('Kamaytirish', 'Уменьшить')}">
+                    ${ico('minus', 'w-4 h-4')}
+                  </button>
+                  <span>${cartItem.qty}</span>
+                  <button type="button" onclick="changeCartQty(${state.cart.indexOf(cartItem)}, 1)" aria-label="${pl('Ko‘paytirish', 'Увеличить')}">
+                    ${ico('plus', 'w-4 h-4')}
+                  </button>
+                </div>
+              ` : `
+                <button type="button" onclick="addCurrentToCart()" aria-label="${pl('Savatchaga qo‘shish', 'Добавить в корзину')}" class="mob-dock-cart">
                   ${ico('basket', 'w-6 h-6')}
-                  ${cartItem ? `<span class="mob-tab-badge bg-[#006BFF] text-white">${cartItem.qty}</span>` : ''}
                 </button>
-              ` : ''}
+              `) : ''}
               <button type="button" onclick="${isDigital && hasPlus() ? "openPlus('books')" : `openQuickBuy('${effectiveBuyMode}')`}" class="mob-dock-cta bg-[#006BFF] hover:bg-[#0057D6] text-white">
                 <span>${isDigital && hasPlus() ? plusReadLabel() : pl('Sotib olish', 'Купить')}</span>
               </button>
@@ -10847,12 +10861,24 @@
       if(!detail&&!totals?.count)return renderMobileTabBar();
       if(detail){
         const item=compactItems.get(state.catalogId);
-        const inCart=state.cart.some(i=>i.key===item.id);
+        const detCart=cartMatch(item.id);
         return `<div class="reach-bar ${isSimulatedMobile()?'absolute':'fixed'}">
           <div class="w-full flex items-center gap-2.5">
-            <button type="button" onclick="${inCart?'openCartPage()':`addHomeItemToCart('${item.id}')`}" aria-label="${inCart?pl('Savatchaga o‘tish','Перейти в корзину'):pl('Savatchaga qo‘shish','Добавить в корзину')}" class="w-[60px] h-[52px] rounded-xl bg-[#EAF3FF] hover:bg-[#DCEBFF] text-[#005BD9] inline-flex items-center justify-center shrink-0">
-              ${ico('basket','w-5 h-5')}
-            </button>
+            ${detCart ? `
+              <div class="mob-dock-stepper" role="group" aria-label="${pl('Mahsulot soni', 'Количество товара')}">
+                <button type="button" onclick="stepHomeItemQty('${item.id}', -1)" aria-label="${detCart.qty === 1 ? pl('Savatchadan olib tashlash', 'Убрать из корзины') : pl('Kamaytirish', 'Уменьшить')}">
+                  ${ico('minus', 'w-4 h-4')}
+                </button>
+                <span>${detCart.qty}</span>
+                <button type="button" onclick="stepHomeItemQty('${item.id}', 1)" aria-label="${pl('Ko‘paytirish', 'Увеличить')}">
+                  ${ico('plus', 'w-4 h-4')}
+                </button>
+              </div>
+            ` : `
+              <button type="button" onclick="addHomeItemToCart('${item.id}')" aria-label="${pl('Savatchaga qo‘shish', 'Добавить в корзину')}" class="mob-dock-cart">
+                ${ico('basket','w-6 h-6')}
+              </button>
+            `}
             <button type="button" onclick="buyCatalogItem('${item.id}', state.catalogBuyMode==='installment'?'installment':'cash')" class="flex-1 h-[52px] rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white font-bold text-base">
               ${pl('Sotib olish','Купить')}
             </button>

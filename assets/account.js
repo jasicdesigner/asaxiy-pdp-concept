@@ -940,10 +940,10 @@
               <!-- Real /profile/my-order/<id> amallari: Chek (soliq.uz), Yana sotib olish, Savatchaga, Sharh -->
               <div class="flex items-center flex-wrap gap-2">
                 ${o.status !== 'canceled' ? `
-                  <a href="https://ofd.soliq.uz" target="_blank" rel="noopener" class="h-10 px-3.5 rounded-xl bg-[#EDF8F6] hover:bg-[#E1F4F0] text-[#00756F] text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                  <button type="button" onclick="openFiscalReceiptModal('${o.id}')" class="h-10 px-3.5 rounded-xl bg-[#EDF8F6] hover:bg-[#E1F4F0] text-[#00756F] text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
                     ${ico('receipt', 'w-4 h-4')}
                     <span>${pl('Chekni olish (soliq.uz)', 'Скачать чек (soliq.uz)')}</span>
-                  </a>
+                  </button>
                 ` : ''}
                 <button type="button" onclick="${o.pdpKey ? `addProductToCart('${o.pdpKey}')` : `addHomeItemToCart('${o.prodId}')`}" class="h-10 px-3.5 rounded-xl bg-[#EAF3FF] hover:bg-[#DCEBFF] text-[#005BD9] text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
                   ${ico('basket', 'w-4 h-4')}
@@ -1030,7 +1030,7 @@
         ${ACCOUNT_STATE.libTab === 'ebook' ? `
           <div class="p-3.5 rounded-xl bg-[#EAF3FF] flex items-center justify-between gap-3 flex-wrap text-xs text-[#0F172A]">
             <span>${pl('Xarid qilingan elektron va audiokitoblarni Asaxiy Books mobil ilovasida sinxron o‘qing.', 'Читайте купленные электронные и аудиокниги в приложении Asaxiy Books.')}</span>
-            <a href="https://apps.apple.com/uz/app/asaxiy-books/id1486109975" target="_blank" rel="noopener" class="font-bold text-[#005BD9] hover:underline shrink-0">${pl('Ilovani ochish ›', 'Открыть приложение ›')}</a>
+            <button type="button" onclick="openShelf()" class="font-bold text-[#005BD9] hover:underline shrink-0">${pl('O‘qish xonasini ochish ›', 'Открыть читальный зал ›')}</button>
           </div>
         ` : ''}
 

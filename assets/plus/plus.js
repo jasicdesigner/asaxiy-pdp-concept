@@ -127,12 +127,12 @@ function openPlus(view='account',focus){
   if(view==='books'){
     title='Asaxiy Books';sub=pl('Elektron va audiokitoblar obunangizga kiradi','Электронные и аудиокниги входят в подписку');
     body=plusRow('library',pl('Shu hisob bilan ilovaga kiring','Войдите с тем же аккаунтом'),pl('Kitobni topib, «O‘qish» yoki «Tinglash»ni tanlang.','Найдите книгу и нажмите «Читать» или «Слушать».'))+
-    plusRow('smartphone','Google Play','Android','https://play.google.com/store/apps/details?id=uz.asaxiy.asaxiybooks')+
-    plusRow('smartphone','App Store','iOS','https://apps.apple.com/uz/app/asaxiy-books/id1486109975')+back;
+    plusRow('book',pl('Asaxiy Books kutubxonasini ochish','Открыть библиотеку Asaxiy Books'),pl('Elektron va audiokitoblarni shu yerda sinab ko‘ring','Откройте электронные и аудиокниги прямо здесь'),"document.getElementById('plus-dialog')?.close();openShelf()")+
+    plusRow('smartphone',pl('Mobil ilovalar (Android · iOS)','Мобильные приложения (Android · iOS)'),pl('Asaxiy Books va Asaxiy Market tafsilotlari','Подробнее о Asaxiy Books и Asaxiy Market'),"document.getElementById('plus-dialog')?.close();openInfoPage('apps')")+back;
   }else if(view==='confirm'){
     title=pl('Obunani tasdiqlash','Подтверждение');sub=`${plan.days} ${pl('kun','дней')} · ${formatPrice(plan.price)}`;
     body=plusRow('creditCard',pl('Bir martalik to‘lov','Разовый платёж'),pl('Avtomatik to‘lov o‘chiq. Uni kabinetda yoqishingiz mumkin.','Автоплатёж выключен. Включить его можно в личном кабинете.'))+
-      `<p class="pl-caption">${pl('Bu sinov rejimi. Kartangizdan pul yechilmaydi.','Деморежим. Деньги с карты не спишутся.')} <a href="https://asaxiy.uz/page/asaxiy-plus-oferta" target="_blank" rel="noopener">${pl('Ommaviy oferta','Публичная оферта')}</a></p><button class="pl-primary" onclick="activatePlus()">${pl('Faollashtirish','Активировать')} · ${formatPrice(plan.price)}</button>${back}`;
+      `<p class="pl-caption">${pl('Bu sinov rejimi. Kartangizdan pul yechilmaydi.','Деморежим. Деньги с карты не спишутся.')} <button type="button" style="color:#005BD9;text-decoration:underline;font-weight:600" onclick="document.getElementById('plus-dialog')?.close();openInfoPage('plus-oferta')">${pl('Ommaviy oferta','Публичная оферта')}</button></p><button class="pl-primary" onclick="activatePlus()">${pl('Faollashtirish','Активировать')} · ${formatPrice(plan.price)}</button>${back}`;
   }else if(!active){
     title=pl('Asaxiy Plus obunasi','Подписка Asaxiy Plus');sub=pl('Tarifni tanlang','Выберите тариф');
     body=plusTariffs()+plusBenefits();

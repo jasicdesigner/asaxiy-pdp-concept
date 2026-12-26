@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="assets/plus/plus.css?v=13" />
   <link rel="stylesheet" href="assets/account.css?v=9" />
   <script src="assets/icons/asaxiy-icons.js?v=097981b5dc"></script>
-  <script src="assets/plus/plus.js?v=32"></script>
+  <script src="assets/plus/plus.js?v=33"></script>
   <script src="assets/catalog-extra.js?v=3"></script>
 
   <style>
@@ -2814,6 +2814,20 @@
     /* Desktop Savatcha 400px o‘ng ustun + Mobil Katalog shaffof bo‘lmagan fon + WCAG AA yordamchi klasslar */
     .cart-desk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
     @media (min-width: 1024px) { .cart-desk-grid { grid-template-columns: minmax(0, 1fr) 400px; } }
+    .info-desk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (min-width: 1024px) { .info-desk-grid { grid-template-columns: 268px minmax(0, 1fr); } }
+    .bg-\[\#F4F1FF\] { background-color: #F4F1FF; }
+    .list-disc { list-style-type: disc; }
+    .leading-4 { line-height: 1rem; }
+    .leading-5 { line-height: 1.25rem; }
+    .leading-6 { line-height: 1.5rem; }
+    .leading-8 { line-height: 2rem; }
+    .leading-9 { line-height: 2.25rem; }
+    .pb-8 { padding-bottom: 2rem; }
+    .items-end { align-items: flex-end; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .-ml-2 { margin-left: -0.5rem; }
+    @media (min-width: 1024px) { .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .mob-cat-overlay { background: #F0F4F9; }
     .bg-\[\#F0F4F9\] { background-color: #F0F4F9; }
     .bg-\[\#F1F4F9\] { background-color: #F1F4F9; }
@@ -3006,7 +3020,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.182</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.183</span>
       </div>
 
       <div class="demo-controls">
@@ -6207,6 +6221,8 @@
       cartMoreOpen: false,
       searchSortOpen: false,
       searchMobPanel: null,
+      infoSlug: 'about',
+      infoPickupNet: 'all',
       audioOpen: false,
       audioPlaying: false,
       audioSeconds: 0,
@@ -7764,7 +7780,7 @@
       const isBook = prod.category === 'book' && !prod.isBookAccessory;
       return `
         <div class="divide-y divide-[#EEF2F6]">
-          <button type="button" onclick="showToast(pl('Kuryer yetkazib berish: ${courierSub}', 'Курьерская доставка: ${courierSub}'))" class="deliv-link-row">
+          <button type="button" onclick="openInfoPage('delivery')" class="deliv-link-row">
             ${ico('truck', 'w-5 h-5')}
             <span>
               <span class="block">${pl('Kuryer', 'Курьер')}</span>
@@ -7773,20 +7789,20 @@
             <b class="${deliv.isCourierFree ? 'deliv-meta-val' : 'deliv-meta-muted'}">${deliv.isCourierFree ? pl('Bepul', 'Бесплатно') : formatPrice(deliv.courierCost)}</b>
             ${ico('chevronRight', 'w-4 h-4')}
           </button>
-          <button type="button" onclick="showToast(pl('Olib ketish punktlaridan olib ketish — bepul','Самовывоз из пунктов выдачи — бесплатно'))" class="deliv-link-row">
+          <button type="button" onclick="openInfoPage('pickup')" class="deliv-link-row">
             ${ico('mapPin', 'w-5 h-5')}
             <span>${pl('Olib ketish punktidan', 'Пункт выдачи')}</span>
             <b class="deliv-meta-val">${pl('Bepul', 'Бесплатно')}</b>
             ${ico('chevronRight', 'w-4 h-4')}
           </button>
-          <button type="button" onclick="showToast(pl('Mahsulotni 10 kun ichida almashtirish yoki qaytarish mumkin','Товар можно обменять или вернуть в течение 10 дней'))" class="deliv-link-row">
+          <button type="button" onclick="openInfoPage('warranty')" class="deliv-link-row">
             ${ico('rotateCcw', 'w-5 h-5')}
             <span>${pl('Almashtirish va qaytarish', 'Обмен и возврат')}</span>
             <b class="deliv-meta-muted">${pl('10 kun', '10 дней')}</b>
             ${ico('chevronRight', 'w-4 h-4')}
           </button>
           ${!isBook ? `
-            <button type="button" onclick="showToast(pl('Rasmiy kafolat — ${prod.warrantyShort || '1 yil'}','Официальная гарантия — ${prod.warrantyShort || '1 год'}'))" class="deliv-link-row">
+            <button type="button" onclick="openInfoPage('warranty')" class="deliv-link-row">
               ${ico('shieldCheck', 'w-5 h-5')}
               <span>${pl('Kafolat', 'Гарантия')}</span>
               <b class="deliv-meta-muted">${prod.warrantyShort || pl('1 yil', '1 год')}</b>
@@ -9903,7 +9919,7 @@
         { label: 'Ko‘p so‘raladigan savollar' },
         { label: '«El-yurt ishonchi» statusi' },
         { label: '«Asaxiy Plus»', action:'openPlus()' },
-        { label: '«Asaxiy Plus» Ommaviy Oferta Shartnomasi', action:`window.open('https://asaxiy.uz/page/asaxiy-plus-oferta','_blank','noopener')` },
+        { label: '«Asaxiy Plus» Ommaviy Oferta Shartnomasi', action:`openInfoPage('plus-oferta')` },
         { label: 'Muddatli to‘lov ofertasi' },
         { label: 'Ommaviy oferta' },
       ];
@@ -9954,27 +9970,27 @@
       const ftrHelp = [
         { label: pl('Buyurtma holati', 'Статус заказа'), action: 'openOrderStatusModal()' },
         { label: pl('Buyurtmani to‘lash', 'Оплатить заказ'), action: 'openOrderPayModal()' },
-        { label: pl('Olib ketish punktlari', 'Пункты выдачи'), action: 'openPickupPointsModal()' },
-        { label: pl('Yetkazib berish (1 mln so‘mdan bepul)', 'Доставка (бесплатно от 1 млн сум)'), action: 'openPickupPointsModal()' },
+        { label: pl('Olib ketish punktlari', 'Пункты выдачи'), action: "openInfoPage('pickup')" },
+        { label: pl('Yetkazib berish (1 mln so‘mdan bepul)', 'Доставка (бесплатно от 1 млн сум)'), action: "openInfoPage('delivery')" },
         { label: '«Asaxiy Plus»', action: 'openPlus()' },
         { label: pl('«El-yurt ishonchi» statusi', 'Статус «Эл-юрт ишончи»'), action: "openAccountPage('elyurt')" },
       ];
       const ftrCompany = [
-        { label: pl('Biz haqimizda', 'О нас'), action: `window.open('https://asaxiy.uz/page/about','_blank','noopener')` },
-        { label: pl('Asaxiyda karyera', 'Карьера в Asaxiy'), action: `window.open('https://asaxiy.uz/site/careers','_blank','noopener')` },
-        { label: pl('Bizning brendlarimiz', 'Наши бренды'), action: `window.open('https://asaxiy.uz/product/brands','_blank','noopener')` },
-        { label: pl('Yangiliklar va Blog', 'Новости и блог'), action: `window.open('https://asaxiy.uz/blogs','_blank','noopener')` },
+        { label: pl('Biz haqimizda', 'О нас'), action: "openInfoPage('about')" },
+        { label: pl('Asaxiyda karyera', 'Карьера в Asaxiy'), action: "openInfoPage('careers')" },
+        { label: pl('Bizning brendlarimiz', 'Наши бренды'), action: "openInfoPage('brands')" },
+        { label: pl('Yangiliklar va Blog', 'Новости и блог'), action: "openInfoPage('blog')" },
         { label: 'Asaxiy Invest', action: 'openInvestModal()' },
-        { label: 'Asaxiy Market (iOS / Android)', action: `window.open('https://apps.apple.com/uz/app/asaxiy-market/id1532401944','_blank','noopener')` },
-        { label: 'Asaxiy Books (iOS / Android)', action: `window.open('https://apps.apple.com/uz/app/asaxiy-books/id1486109975','_blank','noopener')` },
+        { label: 'Asaxiy Market (iOS / Android)', action: "openInfoPage('apps')" },
+        { label: 'Asaxiy Books (iOS / Android)', action: "openInfoPage('apps')" },
       ];
       const ftrDocs = [
-        { label: pl('Kafolat va qaytarish', 'Гарантия и возврат'), action: `window.open('https://asaxiy.uz/page/warranty-and-returns','_blank','noopener')` },
-        { label: pl('Muddatli to‘lov shartlari', 'Условия рассрочки'), action: `window.open('https://asaxiy.uz/page/usloviya-rassrochki','_blank','noopener')` },
-        { label: pl('Muddatli to‘lov ofertasi', 'Оферта рассрочки'), action: `window.open('https://asaxiy.uz/page/oferta-rassrochka','_blank','noopener')` },
-        { label: pl('«Asaxiy Plus» ommaviy ofertasi', 'Оферта «Asaxiy Plus»'), action: `window.open('https://asaxiy.uz/page/asaxiy-plus-oferta','_blank','noopener')` },
-        { label: pl('Ommaviy oferta', 'Публичная оферта'), action: `window.open('https://asaxiy.uz/page/rules','_blank','noopener')` },
-        { label: pl('Litsenziya va guvohnoma', 'Лицензии и сертификаты'), action: `window.open('https://asaxiy.uz/page/licences','_blank','noopener')` },
+        { label: pl('Kafolat va qaytarish', 'Гарантия и возврат'), action: "openInfoPage('warranty')" },
+        { label: pl('Muddatli to‘lov shartlari', 'Условия рассрочки'), action: "openInfoPage('installment')" },
+        { label: pl('Muddatli to‘lov ofertasi', 'Оферта рассрочки'), action: "openInfoPage('oferta-rassrochka')" },
+        { label: pl('«Asaxiy Plus» ommaviy ofertasi', 'Оферта «Asaxiy Plus»'), action: "openInfoPage('plus-oferta')" },
+        { label: pl('Ommaviy oferta', 'Публичная оферта'), action: "openInfoPage('oferta')" },
+        { label: pl('Litsenziya va guvohnoma', 'Лицензии и сертификаты'), action: "openInfoPage('licences')" },
       ];
 
       return `
@@ -10086,7 +10102,7 @@
                           <span class="block text-xs text-[#64748B]">${pl('Har kuni 09:00–00:00', 'Ежедневно 09:00–00:00')}</span>
                         </a>
                         <button type="button" onclick="showToast('info@asaxiy.uz')" class="block hover:text-[#005BD9]">info@asaxiy.uz</button>
-                        <button type="button" onclick="window.open('https://t.me/asaxiybot','_blank','noopener')" class="block hover:text-[#005BD9]">Telegram bot (@asaxiybot)</button>
+                        <button type="button" onclick="openAccountPage('chat')" class="block hover:text-[#005BD9]">Telegram bot (@asaxiybot)</button>
                         <div class="text-xs text-[#64748B]">Gavhar 124, Toshkent</div>
                       </div>
                     </div>
@@ -10508,10 +10524,10 @@
                   </div>
                 </div>
                 <div class="deliv-links">
-                  <button type="button" onclick="showToast(pl('Olib ketish punktlaridan olib ketish — bepul','Самовывоз из пунктов выдачи — бесплатно'))" class="deliv-link-row">
+                  <button type="button" onclick="openInfoPage('pickup')" class="deliv-link-row">
                     ${ico('mapPin', 'w-4 h-4')}<span>${pl('Olib ketish punktidan', 'Пункт выдачи')}</span><b class="deliv-meta-val">${pl('Bepul', 'Бесплатно')}</b>${ico('chevronRight', 'w-4 h-4')}
                   </button>
-                  <button type="button" onclick="showToast(pl('Mahsulotni 10 kun ichida almashtirish yoki qaytarish mumkin','Товар можно обменять или вернуть в течение 10 дней'))" class="deliv-link-row">
+                  <button type="button" onclick="openInfoPage('warranty')" class="deliv-link-row">
                     ${ico('rotateCcw', 'w-4 h-4')}<span>${pl('Almashtirish va qaytarish', 'Обмен и возврат')}</span><b class="deliv-meta-muted">${pl('10 kun', '10 дней')}</b>${ico('chevronRight', 'w-4 h-4')}
                   </button>
                 </div>
@@ -10761,11 +10777,11 @@
       } catch {}
     }
     function routeKey() {
-      return state.page+':'+(state.page==='search'?(searchState.shelf||'')+':'+searchState.category+':'+searchState.query:state.page==='product'?state.productKey:state.page==='detail'?state.catalogId:'');
+      return state.page+':'+(state.page==='search'?(searchState.shelf||'')+':'+searchState.category+':'+searchState.query:state.page==='product'?state.productKey:state.page==='detail'?state.catalogId:state.page==='info'?state.infoSlug:'');
     }
     function syncRoute() {
-      const {page,productKey,catalogId,homeCategory,homeSlide}=state;
-      const route={pdp:true,search:page==='search'?{...searchState}:null,key:routeKey(),page,productKey,catalogId,homeCategory,homeSlide,variant:selection(productKey)};
+      const {page,productKey,catalogId,infoSlug,homeCategory,homeSlide}=state;
+      const route={pdp:true,search:page==='search'?{...searchState}:null,key:routeKey(),page,productKey,catalogId,infoSlug,homeCategory,homeSlide,variant:selection(productKey)};
       const prev=history.state;
       if(prev?.pdp && prev.key!==route.key) {
         history.replaceState({...prev,y:document.querySelector('.mobile-scroll-area')?.scrollTop ?? window.scrollY},'');
@@ -10774,7 +10790,7 @@
     }
     function restoreRoute(r) {
       if (!r?.pdp || !productKeys.includes(r.productKey) || (r.page==='detail'&&!compactItems.has(r.catalogId))) return;
-      Object.assign(state,{page:r.page,productKey:r.productKey,catalogId:r.catalogId,
+      Object.assign(state,{page:r.page,productKey:r.productKey,catalogId:r.catalogId,infoSlug:r.infoSlug||'about',
         homeCategory:isCompactMobile() ? (r.homeCategory || 'all') : 'all',homeSlide:r.homeSlide,activeThumb:0,catalogOpen:false,
         mobileCatalogOpen:false,profileMenuOpen:false,lightboxOpen:false,sharePopoverOpen:false});
       if(r.page==='search')searchState={...searchDefaults,...r.search};
@@ -10918,7 +10934,7 @@
           ${renderDetailsAndFeedback()}
         </main>`;
 
-      const mainView = state.page === 'search' ? renderSearchPage() : state.page === 'detail' ? renderCatalogDetail() : state.page === 'home'
+      const mainView = state.page === 'search' ? renderSearchPage() : state.page === 'detail' ? renderCatalogDetail() : state.page === 'info' ? renderInfoPage() : state.page === 'home'
         ? renderHomePage()
         : state.page === 'account'
           ? renderAccountPage()
@@ -11051,6 +11067,329 @@
     function openCartPage() { openSubPage('cart'); }
     function openComparePage() { openSubPage('compare'); }
     function openWishlistPage() { openSubPage('wishlist'); }
+    function openInfoPage(slug = 'about') {
+      state.infoSlug = slug;
+      openSubPage('info');
+      const area = document.querySelector('.mobile-scroll-area');
+      if (area) area.scrollTop = 0;
+    }
+
+    function openFiscalReceiptModal(orderId) {
+      const d = utilDialog();
+      d.classList.toggle('small', isCompactMobile());
+      const orders = window.ACCOUNT_STATE?.orders || [];
+      const o = orders.find(x => x.id === orderId) || orders[0] || { id: orderId || 'B118402', itemTitle: 'Apple iPhone 18 Pro 256 GB Burgundy', total: 20129000, dateUz: '21 dekabr 2026', dateRu: '21 декабря 2026' };
+      const vat = Math.round(o.total * 12 / 112);
+      d.innerHTML = `
+        <div class="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-[#0F172A]">${pl('Fiskal chek (soliq.uz)', 'Фискальный чек (soliq.uz)')}</h2>
+            <p class="text-xs text-[#64748B] mt-0.5">OFD · ${pl('Buyurtma', 'Заказ')} ${o.id}</p>
+          </div>
+          <button type="button" onclick="utilDialog().close()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-11 h-11 rounded-xl bg-[#EEF2F7] text-[#475569] inline-flex items-center justify-center shrink-0">${ico('x', 'w-5 h-5')}</button>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 text-xs">
+            <div class="text-center pb-2 border-b border-dashed border-[#CBD5E1]">
+              <div class="text-sm font-bold text-[#0F172A]">«ASAXIY BOOKS» MCHJ</div>
+              <div class="text-[#64748B]">INN: 305829008 · Gavhar 124, Toshkent</div>
+              <div class="text-[#64748B]">${pl(o.dateUz, o.dateRu)}</div>
+            </div>
+            <div class="flex items-start justify-between gap-2 pt-1">
+              <span class="font-semibold text-[#0F172A]">${o.itemTitle}</span>
+              <span class="font-bold text-[#0F172A] tabular-nums shrink-0">${formatPrice(o.total)}</span>
+            </div>
+            <div class="flex items-center justify-between text-[#475569]">
+              <span>${pl('QQS (12%)', 'НДС (12%)')}</span>
+              <span class="tabular-nums">${formatPrice(vat)}</span>
+            </div>
+            <div class="flex items-center justify-between text-sm font-bold text-[#0F172A] pt-2 border-t border-dashed border-[#CBD5E1]">
+              <span>${pl('Jami to‘landi', 'Итого оплачено')}</span>
+              <span class="tabular-nums">${formatPrice(o.total)}</span>
+            </div>
+            <div class="pt-2 border-t border-dashed border-[#CBD5E1] flex items-center justify-between gap-3">
+              <div class="space-y-0.5 text-[#64748B]">
+                <div>FM: UZ260491820341</div>
+                <div>${pl('Fiskal belgi:', 'Фискальный признак:')} 784910264812</div>
+                <div class="text-[#00756F] font-semibold">soliq.uz · ${pl('Ro‘yxatdan o‘tgan', 'Зарегистрирован')}</div>
+              </div>
+              <svg viewBox="0 0 44 44" class="w-16 h-16 shrink-0 bg-white p-1 rounded-lg border border-[#E2E8F0]" aria-label="QR">
+                <rect x="2" y="2" width="12" height="12" fill="#0F172A"/><rect x="5" y="5" width="6" height="6" fill="#fff"/><rect x="7" y="7" width="2" height="2" fill="#0F172A"/>
+                <rect x="30" y="2" width="12" height="12" fill="#0F172A"/><rect x="33" y="5" width="6" height="6" fill="#fff"/><rect x="35" y="7" width="2" height="2" fill="#0F172A"/>
+                <rect x="2" y="30" width="12" height="12" fill="#0F172A"/><rect x="5" y="33" width="6" height="6" fill="#fff"/><rect x="7" y="35" width="2" height="2" fill="#0F172A"/>
+                <path d="M18 4h4v4h-4zm6 4h4v4h-4zm-6 8h6v4h-6zm10 0h4v8h-4zm8 4h4v4h-4zM4 18h8v4H4zm10 4h4v6h-4zm6 4h8v4h-8zm12 2h8v4h-8zm-14 6h4v8h-4zm8 4h10v4H26zm-4-4h4v4h-4z" fill="#0F172A"/>
+              </svg>
+            </div>
+          </div>
+          <button type="button" onclick="utilDialog().close(); showToast(pl('Fiskal chek PDF sifatida saqlandi', 'Фискальный чек сохранён в PDF'));" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-sm font-bold">${pl('Chekni yuklab olish (PDF)', 'Скачать чек (PDF)')}</button>
+        </div>`;
+      presentDialog(d);
+    }
+
+    // -------------------------------------------------------------------------
+    // 11.5. KONSEPT ICHIDAGI MA’LUMOT SAHIFALARI (Tashqi havolasiz to‘liq 13 bo‘lim)
+    // -------------------------------------------------------------------------
+    function renderInfoPage() {
+      const isMobile = isCompactMobile();
+      const slug = state.infoSlug || 'about';
+      const navList = [
+        { id: 'about', label: pl('Biz haqimizda', 'О нас') },
+        { id: 'delivery', label: pl('Yetkazib berish', 'Доставка') },
+        { id: 'pickup', label: pl('Olib ketish punktlari', 'Пункты выдачи') },
+        { id: 'warranty', label: pl('Kafolat va qaytarish', 'Гарантия и возврат') },
+        { id: 'installment', label: pl('Muddatli to‘lov shartlari', 'Условия рассрочки') },
+        { id: 'brands', label: pl('Bizning brendlarimiz', 'Наши бренды') },
+        { id: 'blog', label: pl('Yangiliklar va Blog', 'Новости и блог') },
+        { id: 'careers', label: pl('Asaxiyda karyera', 'Карьера в Asaxiy') },
+        { id: 'apps', label: pl('Mobil ilovalar', 'Мобильные приложения') },
+        { id: 'licences', label: pl('Litsenziya va guvohnoma', 'Лицензии и сертификаты') },
+        { id: 'oferta', label: pl('Ommaviy oferta', 'Публичная оферта') },
+        { id: 'oferta-rassrochka', label: pl('Muddatli to‘lov ofertasi', 'Оферта рассрочки') },
+        { id: 'plus-oferta', label: pl('«Asaxiy Plus» ofertasi', 'Оферта «Asaxiy Plus»') },
+      ];
+      const activeNav = navList.find(n => n.id === slug) || navList[0];
+
+      let bodyHtml = '';
+      if (slug === 'about') {
+        bodyHtml = `
+          <div class="space-y-5">
+            <div>
+              <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('Asaxiy kompaniyasi haqida', 'О компании Asaxiy')}</h1>
+              <p class="text-sm leading-6 text-[#475569] mt-2">${pl('Asaxiy.uz — 2015-yildan buyon O‘zbekiston bo‘ylab elektronika, maishiy texnika, kompyuterlar va kitoblarni tezkor yetkazib beruvchi yetakchi internet-do‘kon hamda Asaxiy Books nashriyot loyihasi.', 'Asaxiy.uz — ведущий интернет-магазин электроники, бытовой техники и книг с доставкой по всему Узбекистану с 2015 года и издательский проект Asaxiy Books.')}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-[#EAF3FF]"><div class="text-2xl font-bold text-[#005BD9]">10 000+</div><div class="text-xs text-[#475569] mt-0.5">${pl('Kitob va texnika mahsulotlari', 'Книг и товаров техники')}</div></div>
+              <div class="p-4 rounded-xl bg-[#EDF8F6]"><div class="text-2xl font-bold text-[#00756F]">14 viloyat</div><div class="text-xs text-[#475569] mt-0.5">${pl('Butun O‘zbekiston bo‘ylab yetkazish', 'Доставка по всему Узбекистану')}</div></div>
+              <div class="p-4 rounded-xl bg-[#F4F1FF]"><div class="text-2xl font-bold text-[#5B21B6]">09:00–00:00</div><div class="text-xs text-[#475569] mt-0.5">${pl('Har kuni mijozlarni qo‘llab-quvvatlash', 'Ежедневная поддержка клиентов')}</div></div>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F8FAFC] space-y-2 text-sm text-[#0F172A]">
+              <div class="font-bold">${pl('Yuridik rekvizitlar', 'Юридические реквизиты')}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#475569]">
+                <div>${pl('Tashkilot:', 'Организация:')} <b class="text-[#0F172A]">«Asaxiy Books» MCHJ</b></div>
+                <div>${pl('Ro‘yxatdan o‘tish raqami:', 'Регистрационный номер:')} <b class="text-[#0F172A]">646439</b></div>
+                <div>INN: <b class="text-[#0F172A]">305829008</b></div>
+                <div>${pl('Rahbar:', 'Руководитель:')} <b class="text-[#0F172A]">Allayev Firuz Abdunasimovich</b></div>
+                <div>${pl('Manzil:', 'Адрес:')} <b class="text-[#0F172A]">Gavhar 124, Toshkent</b></div>
+                <div>${pl('Aloqa:', 'Контакты:')} <b class="text-[#0F172A]">+998 71 200 01 05 · info@asaxiy.uz</b></div>
+              </div>
+            </div>
+          </div>`;
+      } else if (slug === 'delivery') {
+        bodyHtml = `
+          <div class="space-y-5">
+            <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('Yetkazib berish shartlari', 'Условия доставки')}</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-xl bg-[#EAF3FF] space-y-1.5">
+                <div class="text-sm font-bold text-[#005BD9]">${pl('Toshkent shahri (kuryer)', 'Ташкент (курьер)')}</div>
+                <div class="text-sm text-[#0F172A]">${pl('24–72 soat ichida · 09:00–20:00', '24–72 часа · 09:00–20:00')}</div>
+                <div class="text-xs text-[#475569]">${pl('1 000 000 so‘mdan yuqori — bepul; 1 mln gacha — 30 000 so‘m. 17:00 dan keyingi buyurtmalar ertasi kuni chiqariladi.', 'От 1 000 000 сум — бесплатно; до 1 млн — 30 000 сум. Заказы после 17:00 отправляются на следующий день.')}</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#EDF8F6] space-y-1.5">
+                <div class="text-sm font-bold text-[#00756F]">${pl('Viloyatlar bo‘ylab (13 viloyat)', 'По регионам (13 областей)')}</div>
+                <div class="text-sm text-[#0F172A]">${pl('Viloyat markazlari: 2 ish kuni · Tumanlar: 5 ish kuni', 'Областные центры: 2 раб. дня · Районы: 5 раб. дней')}</div>
+                <div class="text-xs text-[#475569]">${pl('1 000 000 so‘mdan yuqori — bepul; undan kam buyurtmalarda 30 000–250 000 so‘m (og‘irlik va hududga qarab).', 'От 1 000 000 сум — бесплатно; ниже — 30 000–250 000 сум в зависимости от веса и региона.')}</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F8FAFC] space-y-2 text-sm text-[#475569]">
+              <div><b class="text-[#0F172A]">${pl('Olib ketish punktlari:', 'Пункты выдачи:')}</b> ${pl('90 000 so‘mdan yuqori — bepul (20 minggacha 15 000 so‘m, 20–70 ming: 5 000 so‘m, 70–90 ming: 3 000 so‘m). Punktda 5 kun saqlanadi.', 'От 90 000 сум — бесплатно (до 20 тыс: 15 000 сум, 20–70 тыс: 5 000 сум, 70–90 тыс: 3 000 сум). Хранение 5 дней.')}</div>
+              <div><b class="text-[#0F172A]">${pl('Asaxiy Plus obunachilariga:', 'Для подписчиков Asaxiy Plus:')}</b> ${pl('Summa cheklovisiz barcha buyurtmalar 0 so‘m.', 'Все заказы по Узбекистану без минимальной суммы — 0 сум.')}</div>
+              <div><b class="text-[#0F172A]">${pl('Kuryer kutish vaqti:', 'Время ожидания курьера:')}</b> ${pl('20 daqiqagacha bepul kutish.', 'До 20 минут бесплатного ожидания.')}</div>
+            </div>
+            <button type="button" onclick="openInfoPage('pickup')" class="h-11 px-5 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-sm font-bold">${pl('Olib ketish punktlarini ko‘rish', 'Смотреть пункты выдачи')}</button>
+          </div>`;
+      } else if (slug === 'pickup') {
+        const net = state.infoPickupNet || 'all';
+        const shown = net === 'all' ? PICKUP_NETWORKS : PICKUP_NETWORKS.filter(n => n.id === net);
+        bodyHtml = `
+          <div class="space-y-4">
+            <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('Olib ketish punktlari', 'Пункты выдачи')}</h1>
+            <p class="text-sm text-[#475569]">${pl('90 000 so‘mdan yuqori buyurtmalarni Asaxiy, Fargo, O‘zbekiston pochtasi va Yangi punktlaridan bepul olib keting (5 kun saqlanadi).', 'Забирайте заказы от 90 000 сум бесплатно в пунктах Asaxiy, Fargo, Почты Узбекистана и Yangi (хранение 5 дней).')}</p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" onclick="state.infoPickupNet='all'; renderApp();" class="find-mob-pill" aria-pressed="${net === 'all'}">${pl('Barchasi', 'Все')}</button>
+              ${PICKUP_NETWORKS.map(n => `<button type="button" onclick="state.infoPickupNet='${n.id}'; renderApp();" class="find-mob-pill" aria-pressed="${net === n.id}">${n.name}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${shown.flatMap(n => n.points.map(pt => `
+                <div class="p-4 rounded-xl bg-[#F8FAFC] space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-[#0F172A]">${pt.name}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[#EAF3FF] text-xs font-bold text-[#005BD9]">${n.name}</span>
+                  </div>
+                  <div class="text-xs text-[#475569]">${pt.addr}</div>
+                  <div class="text-xs text-[#64748B]">${pl('Ish vaqti:', 'Режим работы:')} ${pt.hours}</div>
+                </div>
+              `)).join('')}
+            </div>
+          </div>`;
+      } else if (slug === 'warranty') {
+        bodyHtml = `
+          <div class="space-y-4">
+            <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('Kengaytirilgan Asaxiy kafolati va qaytarish', 'Расширенная гарантия Asaxiy и возврат')}</h1>
+            <div class="p-4 rounded-xl bg-[#EDF8F6] text-sm text-[#0F172A] leading-6">
+              <b class="text-[#00756F]">${pl('Asaxiy kafolati:', 'Гарантия Asaxiy:')}</b> ${pl('Nosozlik aniqlanganda mahsulotni diagnostikaga o‘zimiz olib ketamiz, zavod nuqsonini esa o‘z hisobimizdan bartaraf etamiz yoki yangisiga almashtiramiz.', 'При неисправности сами заберём товар на диагностику, а заводской брак устраним за свой счёт или заменим товар.')}
+            </div>
+            <ul class="space-y-2.5 text-sm text-[#475569] list-disc pl-5">
+              <li>${pl('Sifatli mahsulotni 10 kun ichida qadoq va tovar ko‘rinishi saqlangan holda almashtirish yoki qaytarish mumkin.', 'Товар надлежащего качества можно обменять или вернуть в течение 10 дней при сохранении упаковки и товарного вида.')}</li>
+              <li>${pl('Barcha rasmiy smartfonlar UzIMEI tizimidan to‘liq ro‘yxatdan o‘tgan va 1 yil rasmiy kafolat bilan beriladi.', 'Все смартфоны официально зарегистрированы в UzIMEI и имеют гарантию 1 год.')}</li>
+              <li>${pl('Murojaat uchun aloqa markazi: +998 71 200 01 05 (har kuni 09:00–00:00) yoki Shaxsiy kabinetdagi Chat.', 'По вопросам гарантии: +998 71 200 01 05 (ежедневно 09:00–00:00) или чат в личном кабинете.')}</li>
+            </ul>
+            <button type="button" onclick="openAccountPage('chat')" class="h-11 px-5 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-sm font-bold">${pl('Yordam chatiga yozish', 'Написать в поддержку')}</button>
+          </div>`;
+      } else if (slug === 'installment') {
+        bodyHtml = `
+          <div class="space-y-4">
+            <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('Muddatli to‘lov shartlari', 'Условия рассрочки')}</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-[#EAF3FF]"><div class="text-base font-bold text-[#005BD9]">Asaxiy Nasiya</div><div class="text-xs text-[#475569] mt-1">${pl('3, 6 va 12 oyga · 100% onlayn pasport/ID va selfi orqali', 'На 3, 6 и 12 мес. · 100% онлайн по паспорту/ID и селфи')}</div></div>
+              <div class="p-4 rounded-xl bg-[#F4F1FF]"><div class="text-base font-bold text-[#5B21B6]">Uzum Nasiya</div><div class="text-xs text-[#475569] mt-1">${pl('6 va 12 oyga · qulay hamkorlik limiti', 'На 6 и 12 мес. · удобный партнёрский лимит')}</div></div>
+              <div class="p-4 rounded-xl bg-[#EDF8F6]"><div class="text-base font-bold text-[#00756F]">0-0-6 ${pl('Kitoblar', 'Книги')}</div><div class="text-xs text-[#475569] mt-1">${pl('Talaba va kitobxonlar uchun 6 oygacha ustamasiz', 'До 6 месяцев без переплаты для студентов и читателей')}</div></div>
+            </div>
+            <ul class="space-y-2 text-sm text-[#475569] list-disc pl-5">
+              <li>${pl('Yashirin to‘lovlarsiz va qat’iy to‘lov grafigi — narx rasmiylashtirish paytida qayd etiladi.', 'Без скрытых платежей и с фиксированным графиком — цена фиксируется при оформлении.')}</li>
+              <li>${pl('Ko‘proq aylanmaga ega bank kartasini ulash muddatli to‘lov limiti ajratilish imkoniyatini oshiradi.', 'Привязка карты с активным оборотом повышает вероятность одобрения лимита.')}</li>
+              <li>${pl('Kechikish holatida kunlik foiz hisoblanmaydi — faqat shartnomada belgilangan qat’iy jarima qo‘llanadi.', 'При просрочке ежедневные проценты не начисляются — действует фиксированный штраф по договору.')}</li>
+            </ul>
+          </div>`;
+      } else if (slug === 'brands') {
+        const brands = ['Apple', 'Samsung', 'Xiaomi', 'Asaxiy Books', 'HP', 'Dyson', 'Sony', 'Honor', 'Artel', 'Bosch', 'Acer', 'Lenovo'];
+        bodyHtml = `
+          <div class="space-y-4">
+            <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('Bizning brendlarimiz', 'Наши бренды')}</h1>
+            <p class="text-sm text-[#475569]">${pl('Istalgan brendni bosing — konsept ichida shu brend mahsulotlari ochiladi.', 'Нажмите на любой бренд, чтобы открыть его товары внутри каталога.')}</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              ${brands.map(b => `
+                <button type="button" onclick="runSearch('${safeQuery(b)}', {}, false)" class="h-16 px-4 rounded-2xl bg-[#F8FAFC] hover:bg-[#EAF3FF] text-base font-bold text-[#0F172A] hover:text-[#005BD9] flex items-center justify-center transition-colors">
+                  ${b}
+                </button>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (slug === 'blog') {
+        const posts = [
+          { title: pl('Asaxiy kafolati qanday ishlaydi?', 'Как работает расширенная гарантия Asaxiy?'), date: '18 dekabr 2026', desc: pl('Zavod nuqsonida bepul diagnostika va tezkor almashtirish bosqichlari haqida batafsil.', 'Подробно о бесплатной диагностике и быстрой замене при заводском браке.'), fn: "openInfoPage('warranty')" },
+          { title: pl('Asaxiy Books 2026-yilning eng ko‘p o‘qilgan 10 kitobi', 'Топ-10 самых читаемых книг Asaxiy Books 2026'), date: '10 dekabr 2026', desc: pl('«Atom odatlar», «Hayot qadri», «Mamlakatlar tanazzuli sabablari» va yangi nashrlar.', '«Атомные привычки», «Спеши любить», «Почему одни страны богатые» и новинки.'), fn: "runSearch('', {category:'books'}, false)" },
+          { title: pl('iPhone 18 Pro sharhi: A20 Pro va 48 MP kamera', 'Обзор iPhone 18 Pro: чип A20 Pro и камера 48 МП'), date: '2 dekabr 2026', desc: pl('Yangi Burgundy rangi, eSIM imkoniyatlari va 12 oylik muddatli to‘lov hisob-kitobi.', 'Новый цвет Burgundy, варианты eSIM и расчёт рассрочки на 12 месяцев.'), fn: "switchProduct('iphone')" },
+        ];
+        bodyHtml = `
+          <div class="space-y-4">
+            <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('Yangiliklar va Blog', 'Новости и блог')}</h1>
+            <div class="space-y-3">
+              ${posts.map(p => `
+                <article class="p-4 rounded-xl bg-[#F8FAFC] space-y-1.5">
+                  <div class="text-xs text-[#64748B]">${p.date}</div>
+                  <h2 class="text-base font-bold text-[#0F172A]">${p.title}</h2>
+                  <p class="text-sm text-[#475569]">${p.desc}</p>
+                  <button type="button" onclick="${p.fn}" class="text-sm font-bold text-[#005BD9] hover:underline pt-1">${pl('Batafsil ›', 'Подробнее ›')}</button>
+                </article>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (slug === 'careers') {
+        const jobs = [
+          { title: 'Frontend Developer (Vue / TypeScript)', loc: pl('Toshkent · Ofis', 'Ташкент · Офис') },
+          { title: 'Product UX/UI Designer (Design System)', loc: pl('Toshkent · Gibrid', 'Ташкент · Гибрид') },
+          { title: 'Backend Developer (PHP / Go)', loc: pl('Toshkent · Ofis', 'Ташкент · Офис') },
+          { title: pl('Kategoriya menejeri (Elektronika)', 'Категорийный менеджер (Электроника)'), loc: pl('Toshkent · Ofis', 'Ташкент · Офис') },
+        ];
+        bodyHtml = `
+          <div class="space-y-4">
+            <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('Asaxiyda karyera', 'Карьера в Asaxiy')}</h1>
+            <p class="text-sm text-[#475569]">${pl('O‘zbekistonning eng tez o‘sayotgan e-commerce jamoasiga qo‘shiling.', 'Присоединяйтесь к одной из самых быстрорастущих e-commerce команд Узбекистана.')}</p>
+            <div class="space-y-2.5">
+              ${jobs.map(j => `
+                <div class="p-4 rounded-xl bg-[#F8FAFC] flex items-center justify-between gap-3 flex-wrap">
+                  <div>
+                    <div class="text-sm font-bold text-[#0F172A]">${j.title}</div>
+                    <div class="text-xs text-[#64748B] mt-0.5">${j.loc}</div>
+                  </div>
+                  <button type="button" onclick="showToast(pl('Rezyume yuborish oynasi: hr@asaxiy.uz', 'Отправка резюме: hr@asaxiy.uz'))" class="h-10 px-4 rounded-xl bg-[#EAF3FF] hover:bg-[#DCEBFF] text-[#005BD9] text-xs font-bold">${pl('Ariza yuborish', 'Откликнуться')}</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (slug === 'apps') {
+        bodyHtml = `
+          <div class="space-y-4">
+            <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('Asaxiy mobil ilovalari', 'Мобильные приложения Asaxiy')}</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-[#EAF3FF] space-y-3">
+                <div class="text-lg font-bold text-[#0F172A]">Asaxiy Market</div>
+                <p class="text-sm text-[#475569]">${pl('Buyurtma holati bildirishnomalari, tezkor onlayn muddatli to‘lov va shaxsiy chegirmalar.', 'Уведомления о заказах, быстрая рассрочка онлайн и персональные скидки.')}</p>
+                <div class="flex flex-wrap gap-2 text-xs font-bold text-[#005BD9]">
+                  <span class="px-3 py-1.5 rounded-lg bg-white">App Store</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-white">Google Play</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-white">AppGallery</span>
+                </div>
+              </div>
+              <div class="p-5 rounded-2xl bg-[#F4F1FF] space-y-3">
+                <div class="text-lg font-bold text-[#0F172A]">Asaxiy Books</div>
+                <p class="text-sm text-[#475569]">${pl('1 000+ elektron va audiokitoblar. Asaxiy Plus obunachilari uchun cheksiz va bepul.', '1 000+ электронных и аудиокниг. Безлимитно и бесплатно с подпиской Asaxiy Plus.')}</p>
+                <button type="button" onclick="openShelf()" class="h-11 px-4 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-sm font-bold">${pl('O‘qish xonasini ochish', 'Открыть читальный зал')}</button>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        // licences, oferta, oferta-rassrochka, plus-oferta
+        const docTitles = {
+          licences: pl('Litsenziya va guvohnomalar', 'Лицензии и сертификаты'),
+          oferta: pl('Ommaviy oferta shartnomasi', 'Публичная оферта'),
+          'oferta-rassrochka': pl('Muddatli to‘lov ommaviy ofertasi', 'Оферта рассрочки'),
+          'plus-oferta': pl('«Asaxiy Plus» ommaviy oferta shartnomasi', 'Оферта подписки «Asaxiy Plus»'),
+        };
+        bodyHtml = `
+          <div class="space-y-4">
+            <h1 class="text-2xl leading-8 font-bold text-[#0F172A]">${docTitles[slug] || activeNav.label}</h1>
+            <div class="p-4 rounded-xl bg-[#F8FAFC] text-xs text-[#475569] space-y-1">
+              <div><b class="text-[#0F172A]">«Asaxiy Books» MCHJ</b> · ${pl('Ro‘yxat raqami:', 'Рег. №')} 646439 · INN: 305829008</div>
+              <div>${pl('Manzil: Gavhar 124, Toshkent · Tel: +998 71 200 01 05 · info@asaxiy.uz', 'Адрес: Гавхар 124, Ташкент · Тел: +998 71 200 01 05 · info@asaxiy.uz')}</div>
+            </div>
+            <div class="space-y-3 text-sm leading-6 text-[#475569]">
+              <p>${pl('1. Ushbu hujjat asaxiy.uz internet-do‘koni orqali mahsulot xarid qilish, yetkazib berish, muddatli to‘lov va Asaxiy Plus obunasidan foydalanish tartibini belgilaydi.', '1. Настоящий документ определяет порядок покупки товаров, доставки, оформления рассрочки и использования подписки Asaxiy Plus на asaxiy.uz.')}</p>
+              <p>${pl('2. Barcha to‘lovlar milliy valyutada (so‘mda) Uzcard, Humo, Visa, Mastercard, Payme, Click, Uzum Bank, Xazna, Paynet yoki shaxsiy balans orqali amalga oshiriladi va soliq.uz fiskal cheki taqdim etiladi.', '2. Все расчёты производятся в национальной валюте через Uzcard, Humo, Visa, Mastercard, Payme, Click, Uzum Bank, Xazna, Paynet или личный баланс с выдачей фискального чека soliq.uz.')}</p>
+              <p>${pl('3. Asaxiy Plus obunasi: oylik 29 900 so‘m / yillik 299 000 so‘m — bepul yetkazib berish, kitoblarga 5%, boshqa mahsulotlarga 2% keshbek va Asaxiy Books elektron/audiokitoblariga kirishni o‘z ichiga oladi.', '3. Подписка Asaxiy Plus: 29 900 сум/мес. или 299 000 сум/год — включает бесплатную доставку, кешбэк 5% на книги и 2% на остальные товары, доступ к Asaxiy Books.')}</p>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <main class="${isMobile ? 'px-4 py-3 pb-8 space-y-3.5' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-16 space-y-4'}">
+          ${!isMobile ? `
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#64748B]">
+              <button type="button" onclick="openHomePage()" class="hover:text-[#005BD9]">${pl('Bosh sahifa', 'Главная')}</button>
+              <span class="text-slate-300">/</span>
+              <span class="text-[#0F172A] font-semibold">${activeNav.label}</span>
+            </nav>
+          ` : `
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="mobileBack()" class="h-11 px-3 -ml-2 rounded-xl text-sm font-bold text-[#005BD9] inline-flex items-center gap-1">
+                ${ico('chevronLeft', 'w-5 h-5')}
+                <span>${pl('Orqaga', 'Назад')}</span>
+              </button>
+            </div>
+            <div class="find-mob-pills no-scrollbar">
+              ${navList.map(n => `<button type="button" onclick="openInfoPage('${n.id}')" aria-pressed="${slug === n.id}" class="find-mob-pill">${n.label}</button>`).join('')}
+            </div>
+          `}
+
+          <div class="${isMobile ? '' : 'info-desk-grid'}">
+            ${!isMobile ? `
+              <aside class="surface-card rounded-2xl p-3 lg:sticky lg:top-[138px]">
+                <nav class="space-y-0.5" aria-label="${pl('Ma’lumot bo‘limlari', 'Информационные разделы')}">
+                  ${navList.map(n => `
+                    <button type="button" onclick="openInfoPage('${n.id}')" aria-current="${slug === n.id ? 'page' : 'false'}" class="w-full min-h-[44px] px-3.5 rounded-xl text-left text-sm transition-colors ${slug === n.id ? 'bg-[#EAF3FF] text-[#005BD9] font-bold' : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] font-medium'}">
+                      ${n.label}
+                    </button>
+                  `).join('')}
+                </nav>
+              </aside>
+            ` : ''}
+
+            <section class="surface-card rounded-2xl ${isMobile ? 'p-4' : 'p-6 sm:p-7'} min-w-0">
+              ${bodyHtml}
+            </section>
+          </div>
+        </main>`;
+    }
     function openAccountPage(tab) {
       if (!state.isLoggedIn) {
         state.profileMenuOpen = true;
@@ -14040,6 +14379,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=13"></script>
+  <script src="assets/account.js?v=14"></script>
 </body>
 </html>

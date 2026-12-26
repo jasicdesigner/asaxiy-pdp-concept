@@ -2816,6 +2816,16 @@
     @media (min-width: 1024px) { .cart-desk-grid { grid-template-columns: minmax(0, 1fr) 400px; } }
     .info-desk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
     @media (min-width: 1024px) { .info-desk-grid { grid-template-columns: 268px minmax(0, 1fr); } }
+    .rev-card { padding: 14px; border-radius: 14px; background: #F3F6FA; }
+    .rev-reply-wrap { margin-top: 12px; padding-top: 12px; border-top: 1px solid #E2E8F2; }
+    .rev-reply-body { padding-left: 12px; border-left: 2.5px solid #006BFF; }
+    .rev-reply-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+    .rev-reply-brand { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .rev-reply-logo { width: 20px; height: 20px; border-radius: 999px; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+    .rev-reply-name { font-size: 13px; font-weight: 700; color: #0F172A; line-height: 1.2; }
+    .rev-reply-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: #EAF3FF; color: #005BD9; font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
+    .rev-reply-date { font-size: 12px; color: #64748B; white-space: nowrap; }
+    .rev-reply-text { font-size: 13.5px; line-height: 1.48; color: #334155; }
     .bg-\[\#F4F1FF\] { background-color: #F4F1FF; }
     .list-disc { list-style-type: disc; }
     .leading-4 { line-height: 1rem; }
@@ -3020,7 +3030,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.183</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.184</span>
       </div>
 
       <div class="demo-controls">
@@ -4715,7 +4725,19 @@
         ],
         votes: 29,
         reviews: [
-          { author: 'Saydullo', date: '11-yanvar, 2026', rating: 5, verified: true, text: 'Tez yetkazib berishdi. 3.2K ekrani juda tiniq, 144 Gts o‘yinlarda ham, o‘qishda ham sezilarli darajada silliq ishlaydi.' },
+          {
+            author: 'Saydullo',
+            date: '11-yanvar, 2026',
+            rating: 5,
+            verified: true,
+            text: 'Tez yetkazib berishdi. 3.2K ekrani juda tiniq, 144 Gts o‘yinlarda ham, o‘qishda ham sezilarli darajada silliq ishlaydi.',
+            reply: {
+              dateUz: '11-yanvar, 2026',
+              dateRu: '11 января 2026',
+              textUz: 'Assalomu alaykum, Saydullo! Fikr-mulohazangiz va yuqori bahoyingiz uchun rahmat. Xiaomi Pad 7 uzoq vaqt xizmat qilishini tilaymiz — savollar tug‘ilsa, har doim yordamga tayyormiz.',
+              textRu: 'Здравствуйте, Saydullo! Благодарим за отзыв и высокую оценку. Желаем комфортного пользования Xiaomi Pad 7 — если появятся вопросы, мы всегда на связи.',
+            },
+          },
         ],
         questions: [
           { author: 'Hosilbekov Asadbek', date: '30-oktabr, 2026', q: 'PUBG Mobile nechi FPS da ishlaydi?', a: 'Snapdragon 7+ Gen 3 protsessori yordamida Smooth grafikada barqaror 90 FPS, yuqori sozlamalarda 60 FPS beradi.' },
@@ -4771,8 +4793,32 @@
         ],
         votes: 42,
         reviews: [
-          { author: 'Malika R.', date: '2-dekabr, 2026', rating: 5, verified: true, text: 'Tarjimasi juda ravon va qog‘oz sifati zo‘r. Bir nafasda o‘qib tugatdim, sovg‘a uchun ham ajoyib.' },
-          { author: 'Sardorbek', date: '24-noyabr, 2026', rating: 5, verified: true, text: 'Asaxiy Books nashrlari har doimgidek sifatli, qadoqlanishi ham juda ehtiyotkor.' },
+          {
+            author: 'Malika R.',
+            date: '2-dekabr, 2026',
+            rating: 5,
+            verified: true,
+            text: 'Tarjimasi juda ravon va qog‘oz sifati zo‘r. Bir nafasda o‘qib tugatdim, sovg‘a uchun ham ajoyib.',
+            reply: {
+              dateUz: '2-dekabr, 2026',
+              dateRu: '2 декабря 2026',
+              textUz: 'Assalomu alaykum, Malika! Asaxiy Books nashrini tanlaganingiz va iliq fikringiz uchun rahmat. Yoqimli mutolaa tilaymiz!',
+              textRu: 'Здравствуйте, Malika! Спасибо за выбор издания Asaxiy Books и тёплый отзыв. Приятного чтения!',
+            },
+          },
+          {
+            author: 'Sardorbek',
+            date: '24-noyabr, 2026',
+            rating: 5,
+            verified: true,
+            text: 'Asaxiy Books nashrlari har doimgidek sifatli, qadoqlanishi ham juda ehtiyotkor.',
+            reply: {
+              dateUz: '24-noyabr, 2026',
+              dateRu: '24 ноября 2026',
+              textUz: 'Rahmat, Sardorbek! Har bir buyurtmani kitobxonlarga benuqson holatda yetkazishga harakat qilamiz.',
+              textRu: 'Спасибо, Sardorbek! Стараемся доставлять каждую книгу в идеальном состоянии.',
+            },
+          },
         ],
         questions: [
           { author: 'Dilnoza', date: '1-dekabr, 2026', q: 'Audio versiyasi qaysi ilovada eshitiladi?', a: 'Xariddan so‘ng Asaxiy Books mobil ilovasidagi «Kutubxonam» bo‘limida avtomatik ochiladi.' },
@@ -4827,8 +4873,32 @@
         bundle: [],
         votes: 36,
         reviews: [
-          { author: 'Rustam A.', date: '18-noyabr, 2026', rating: 5, verified: true, text: 'Juda yengil va batareyasi kun bo‘yi bemalol yetadi. M4 chipi kod yozish va dizayn dasturlarida umuman qizimaydi.' },
-          { author: 'Kamola', date: '5-noyabr, 2026', rating: 5, verified: true, text: 'Midnight rangi juda chiroyli. Tez orada yana sotuvga chiqsa ukamga ham olmoqchiman.' },
+          {
+            author: 'Rustam A.',
+            date: '18-noyabr, 2026',
+            rating: 5,
+            verified: true,
+            text: 'Juda yengil va batareyasi kun bo‘yi bemalol yetadi. M4 chipi kod yozish va dizayn dasturlarida umuman qizimaydi.',
+            reply: {
+              dateUz: '18-noyabr, 2026',
+              dateRu: '18 ноября 2026',
+              textUz: 'Assalomu alaykum, Rustam! Fikringiz uchun tashakkur. MacBook Air M4 ish va loyihalaringizda ishonchli hamroh bo‘lsin!',
+              textRu: 'Здравствуйте, Rustam! Благодарим за отзыв. Пусть MacBook Air M4 станет надёжным помощником в работе и проектах!',
+            },
+          },
+          {
+            author: 'Kamola',
+            date: '5-noyabr, 2026',
+            rating: 5,
+            verified: true,
+            text: 'Midnight rangi juda chiroyli. Tez orada yana sotuvga chiqsa ukamga ham olmoqchiman.',
+            reply: {
+              dateUz: '5-noyabr, 2026',
+              dateRu: '5 ноября 2026',
+              textUz: 'Rahmat, Kamola! Yangi partiya kelishi bilan xabar olish uchun «Sotuvga chiqqanda xabar berish» tugmasini bosib qo‘yishingiz mumkin.',
+              textRu: 'Спасибо, Kamola! Нажмите «Сообщить о поступлении», и мы сразу пришлём уведомление о новой партии.',
+            },
+          },
         ],
         questions: [
           { author: 'Behruz', date: '9-dekabr, 2026', q: 'Qachon yana sotuvga chiqadi?', a: 'Yangi partiya yaqin kunlarda kutilmoqda. «Sotuvga chiqqanda xabar berish» tugmasi orqali raqamingizni qoldirsangiz, omborga kelishi bilan SMS yuboramiz.' },
@@ -4869,7 +4939,7 @@
             { id: 'b-airpods', meta: 'Apple · Quloqchin', name: 'Apple AirPods Pro 3 simsiz quloqchini', price: 3449000 },
           ],
           customReviews: [
-            { author: 'Azizbek T.', date: '16-dekabr, 2026', rating: 5, verified: true, text: 'Starlight rangi jonli ko‘rinishda juda nafis ekan. 16 GB xotira bilan Figma, VS Code va brauzer birga bemalol ishlayapti, umuman qizimaydi.' },
+            { author: 'Azizbek T.', date: '16-dekabr, 2026', rating: 5, verified: true, text: 'Starlight rangi jonli ko‘rinishda juda nafis ekan. 16 GB xotira bilan Figma, VS Code va brauzer birga bemalol ishlayapti, umuman qizimaydi.', reply: { dateUz: '16-dekabr, 2026', dateRu: '16 декабря 2026', textUz: 'Assalomu alaykum, Azizbek! Fikringiz uchun rahmat, MacBook Air M3 bilan samarali ishlar tilaymiz.', textRu: 'Здравствуйте, Azizbek! Благодарим за отзыв, желаем продуктивной работы с MacBook Air M3.' } },
             { author: 'Nilufar M.', date: '9-dekabr, 2026', rating: 5, verified: true, text: 'Toshkent bo‘yicha 4 soatda yetkazib berishdi. Original muhrlangan qutida, kafolat taloni bilan keldi.' },
           ],
           customQuestions: [
@@ -4906,7 +4976,7 @@
             { id: 'b-airpods', meta: 'Apple · Quloqchin', name: 'Apple AirPods Pro 3 simsiz quloqchini', price: 3449000 },
           ],
           customReviews: [
-            { author: 'Timur R.', date: '18-dekabr, 2026', rating: 5, verified: true, text: '15 dyuymli ekran bilan ishlash 13 dyuymga qaraganda ancha qulay ekan, og‘irligi ham deyarli sezilmaydi. M4 chipi juda tez.' },
+            { author: 'Timur R.', date: '18-dekabr, 2026', rating: 5, verified: true, text: '15 dyuymli ekran bilan ishlash 13 dyuymga qaraganda ancha qulay ekan, og‘irligi ham deyarli sezilmaydi. M4 chipi juda tez.', reply: { dateUz: '18-dekabr, 2026', dateRu: '18 декабря 2026', textUz: 'Assalomu alaykum, Timur! Ishonchingiz va fikringiz uchun rahmat. Qurilma uzoq vaqt xizmat qilsin!', textRu: 'Здравствуйте, Timur! Спасибо за доверие и отзыв. Желаем долгой и комфортной службы устройства!' } },
             { author: 'Shahnoza', date: '11-dekabr, 2026', rating: 5, verified: true, text: 'Asaxiy Nasiya orqali 12 oyga rasmiylashtirdim, 15 daqiqada tasdiqlandi va ertasi kuni olib kelib berishdi.' },
           ],
           customQuestions: [
@@ -4939,7 +5009,7 @@
             { id: 'b-pd-2', meta: 'Xiaomi · Stilus', name: 'Xiaomi Focus Pen original stilus', price: 750000 },
           ],
           customReviews: [
-            { author: 'Javohir K.', date: '15-dekabr, 2026', rating: 5, verified: true, text: 'Tugmalari juda yumshoq bosiladi, magniti kuchli ushlab turadi. Pad 7 bilan to‘liq original mos keldi.' },
+            { author: 'Javohir K.', date: '15-dekabr, 2026', rating: 5, verified: true, text: 'Tugmalari juda yumshoq bosiladi, magniti kuchli ushlab turadi. Pad 7 bilan to‘liq original mos keldi.', reply: { dateUz: '15-dekabr, 2026', dateRu: '15 декабря 2026', textUz: 'Rahmat, Javohir! Original Xiaomi aksessuari sizga yoqqanidan mamnunmiz.', textRu: 'Спасибо, Javohir! Рады, что оригинальный аксессуар Xiaomi оправдал ожидания.' } },
             { author: 'Sevara', date: '6-dekabr, 2026', rating: 5, verified: true, text: 'Universitetda konspekt yozish uchun juda qulay, alohida zaryadlash kerak emasligi eng katta afzalligi.' },
           ],
         },
@@ -4968,7 +5038,7 @@
             { id: 'b-ip-2', meta: 'Apple · Quvvatlash', name: 'Apple 20W USB-C original quvvatlagich', price: 320000 },
           ],
           customReviews: [
-            { author: 'Bobur', date: '17-dekabr, 2026', rating: 5, verified: true, text: 'Burgundy rangi iPhone korpusiga 100% mos tushdi. MagSafe quvvatlagich juda mahkam yopishadi.' },
+            { author: 'Bobur', date: '17-dekabr, 2026', rating: 5, verified: true, text: 'Burgundy rangi iPhone korpusiga 100% mos tushdi. MagSafe quvvatlagich juda mahkam yopishadi.', reply: { dateUz: '17-dekabr, 2026', dateRu: '17 декабря 2026', textUz: 'Rahmat, Bobur! Original aksessuarlarimiz sifatini baholaganingizdan xursandmiz.', textRu: 'Спасибо, Bobur! Рады, что вы оценили качество оригинального аксессуара.' } },
             { author: 'Diyora', date: '8-dekabr, 2026', rating: 5, verified: true, text: 'Qo‘lda juda yoqimli turadi, chang yig‘maydi. Original sifati darhol bilinadi.' },
           ],
         },
@@ -4998,7 +5068,7 @@
             { id: 'b-pd-1', meta: 'Xiaomi · Klaviatura', name: 'Xiaomi Pad 7 magnitli klaviatura-g‘ilof', price: 990000 },
           ],
           customReviews: [
-            { author: 'Farrux D.', date: '14-dekabr, 2026', rating: 5, verified: true, text: 'Rasm chizish va PDF ustida belgi qo‘yish uchun zo‘r. Planshetga tekkizishingiz bilan bir soniyada ulandi.' },
+            { author: 'Farrux D.', date: '14-dekabr, 2026', rating: 5, verified: true, text: 'Rasm chizish va PDF ustida belgi qo‘yish uchun zo‘r. Planshetga tekkizishingiz bilan bir soniyada ulandi.', reply: { dateUz: '14-dekabr, 2026', dateRu: '14 декабря 2026', textUz: 'Rahmat, Farrux! Xiaomi Focus Pen ijodiy ishlaringizda yaxshi yordamchi bo‘lsin.', textRu: 'Спасибо, Farrux! Пусть Xiaomi Focus Pen станет отличным инструментом для заметок и творчества.' } },
           ],
         },
         {
@@ -5030,7 +5100,7 @@
             { id: 'b-bk-2', meta: 'Asaxiy Books · Aksessuar', name: 'Asaxiy Books magnitli xatcho‘p to‘plami', price: 24000 },
           ],
           customReviews: [
-            { author: 'Zilola A.', date: '13-dekabr, 2026', rating: 5, verified: true, text: 'Filmini ko‘rgan edim, kitobi undan ham ta’sirliroq ekan. Asaxiy Books qog‘oz sifati va tarjimasi a’lo.' },
+            { author: 'Zilola A.', date: '13-dekabr, 2026', rating: 5, verified: true, text: 'Filmini ko‘rgan edim, kitobi undan ham ta’sirliroq ekan. Asaxiy Books qog‘oz sifati va tarjimasi a’lo.', reply: { dateUz: '13-dekabr, 2026', dateRu: '13 декабря 2026', textUz: 'Assalomu alaykum, Zilola! Iliq fikringiz uchun rahmat, Asaxiy Books bilan yoqimli mutolaa tilaymiz!', textRu: 'Здравствуйте, Zilola! Спасибо за тёплый отзыв, желаем приятного чтения с Asaxiy Books!' } },
             { author: 'Umidjon', date: '4-dekabr, 2026', rating: 5, verified: true, text: 'Sovg‘a uchun buyurtma berdim, ertasi kuni chiroyli qadoqda yetib keldi.' },
           ],
         },
@@ -5059,7 +5129,7 @@
             { id: 'b-bk-1', meta: 'Nikolas Sparks · Roman', name: 'Nikolas Sparks: Xotira kundaligi', price: 65000 },
           ],
           customReviews: [
-            { author: 'Munisa', date: '15-dekabr, 2026', rating: 5, verified: true, text: 'Juda chiroyli va sifatli! Kitoblarim orasidan tushib ketmaydi, sovg‘aga qo‘shib berish uchun ham zo‘r.' },
+            { author: 'Munisa', date: '15-dekabr, 2026', rating: 5, verified: true, text: 'Juda chiroyli va sifatli! Kitoblarim orasidan tushib ketmaydi, sovg‘aga qo‘shib berish uchun ham zo‘r.', reply: { dateUz: '15-dekabr, 2026', dateRu: '15 декабря 2026', textUz: 'Rahmat, Munisa! Kitobxonlar uchun foydali va didli aksessuar yaratganimizdan mamnunmiz.', textRu: 'Спасибо, Munisa! Рады, что закладки вам понравились.' } },
             { author: 'Akmal', date: '2-dekabr, 2026', rating: 5, verified: true, text: 'Narxiga nisbatan sifati a’lo, 4 xil dizayn hammasi didli ishlangan.' },
           ],
         },
@@ -5089,7 +5159,7 @@
             { id: 'b-ip-1', meta: 'Apple · MagSafe g‘ilof', name: 'Apple MagSafe silikon g‘ilof (Burgundy)', price: 490000 },
           ],
           customReviews: [
-            { author: 'Sherzod', date: '17-dekabr, 2026', rating: 5, verified: true, text: '100% original Apple adapteri. Qizimaydi, iPhone 18 Pro ni juda tez quvvatlayapti.' },
+            { author: 'Sherzod', date: '17-dekabr, 2026', rating: 5, verified: true, text: '100% original Apple adapteri. Qizimaydi, iPhone 18 Pro ni juda tez quvvatlayapti.', reply: { dateUz: '17-dekabr, 2026', dateRu: '17 декабря 2026', textUz: 'Assalomu alaykum, Sherzod! Ishonchingiz uchun rahmat. Asaxiy’da barcha aksessuarlar faqat rasmiy kafolatli original mahsulotlardir.', textRu: 'Здравствуйте, Sherzod! Спасибо за доверие. В Asaxiy представлены только оригинальные аксессуары с официальной гарантией.' } },
             { author: 'Dilshod M.', date: '7-dekabr, 2026', rating: 5, verified: true, text: 'Bozordagi soxta adapterlardan qo‘rqib Asaxiydan oldim — sifati va og‘irligidan original ekani shundoq bilinadi.' },
           ],
         },
@@ -5534,6 +5604,16 @@
                 : isBook
                   ? 'Tarjimasi ravon, qog‘oz sifati a’lo. Asaxiy yetkazib berishi doimgidek tez.'
                   : 'Original mahsulot, rasmiy kafolat bilan keldi. Sifati va ishlashidan to‘liq mamnunman.',
+              reply: {
+                dateUz: '14-dekabr, 2026',
+                dateRu: '14 декабря 2026',
+                textUz: isBook
+                  ? 'Assalomu alaykum! Xaridingiz va iliq fikringiz uchun rahmat. Yoqimli mutolaa tilaymiz!'
+                  : 'Assalomu alaykum! Yuqori baho va ishonchingiz uchun rahmat. Mahsulot uzoq vaqt xizmat qilsin — savollar bo‘lsa, doimo aloqadamiz!',
+                textRu: isBook
+                  ? 'Здравствуйте! Благодарим за покупку и тёплый отзыв. Желаем приятного чтения!'
+                  : 'Здравствуйте! Спасибо за высокую оценку и доверие. Желаем долгой службы товара — если появятся вопросы, мы всегда на связи!',
+              },
             },
           ],
           questions: Array.isArray(it.customQuestions) ? it.customQuestions : [
@@ -8213,7 +8293,7 @@
           ${prod.reviews.length > 0 ? `
             <div class="space-y-3">
               ${prod.reviews.map(r => `
-                <article class="p-3.5 rounded-xl bg-[#F0F4F9] space-y-1.5">
+                <article class="rev-card rounded-xl space-y-1.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-sm font-bold text-[#0F172A]">${r.author}</span>
                     <span class="text-xs text-[#64748B]">${r.date}</span>
@@ -8222,6 +8302,21 @@
                     ${Array.from({ length: r.rating }, () => ico('star', 'w-4 h-4 text-amber-400', '#FBBF24')).join('')}
                   </div>
                   <p class="text-sm leading-5 text-[#0F172A]">${r.text}</p>
+                  ${r.reply ? `
+                    <div class="rev-reply-wrap">
+                      <div class="rev-reply-body">
+                        <div class="rev-reply-head">
+                          <span class="rev-reply-brand">
+                            <span class="rev-reply-logo" aria-hidden="true">${BRAND_LOGOS.asaxiyMark(12, '#006BFF')}</span>
+                            <span class="rev-reply-name">Asaxiy</span>
+                            <span class="rev-reply-badge">${pl('Rasmiy javob', 'Ответ магазина')}</span>
+                          </span>
+                          <span class="rev-reply-date">${pl(r.reply.dateUz, r.reply.dateRu)}</span>
+                        </div>
+                        <p class="rev-reply-text">${pl(r.reply.textUz, r.reply.textRu)}</p>
+                      </div>
+                    </div>
+                  ` : ''}
                 </article>
               `).join('')}
             </div>

@@ -47,7 +47,7 @@
 
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=13" />
-  <link rel="stylesheet" href="assets/account.css?v=12" />
+  <link rel="stylesheet" href="assets/account.css?v=13" />
   <script src="assets/icons/asaxiy-icons.js?v=097981b5dc"></script>
   <script src="assets/plus/plus.js?v=34"></script>
   <script src="assets/catalog-extra.js?v=3"></script>
@@ -3042,7 +3042,7 @@
       .pl-avatar::before, .pl-digital-pill, .pl-close, .pl-plan button::before,
       .acct-side-badge, .acct-mob-pill, .acct-tier-bar, .acct-tier-fill, .acct-tier-dot,
       .plp-status-pill, .plp-status-dot, .plp-save-tag, .plp-plan-radio, .plp-plan-radio::after, .acct-seg, .acct-seg button,
-      .acct-badge, .acct-chat-date, .acct-quick-chip, .sku-dot, .acct-sheet-close, .acct-sheet-grab {
+      .acct-badge, .acct-chat-date, .acct-quick-chip, .sku-dot, .acct-sheet-close, .acct-sheet-grab, .acct-switch, .acct-switch::after, .acct-bal-eq {
         corner-shape: round;
       }
     }
@@ -3056,7 +3056,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.193</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.194</span>
       </div>
 
       <div class="demo-controls">
@@ -6287,7 +6287,7 @@
       userName: 'Jasur',
       userEmail: 'jasur@asaxiy.uz',
       userAddress: 'Toshkent sh., Chilonzor tumani, 7-mavze, 18-uy',
-      accountTab: 'overview',
+      accountTab: 'orders',
       activeThumb: 0,
       selectedColor: { iphone: 'burgundy', pad7: 'gray', macbook: 'midnight' },
       selectedStorage: { iphone: '256', pad7: '256', macbook: '256' },
@@ -10844,7 +10844,7 @@
           <label><input type="checkbox" ${visits.enabled?'checked':''} onchange="changeHistory('toggle')">${pl('Tarix va tavsiyalar','История и рекомендации')}</label>
           ${visits.list.length?`<button class="visit-clear" onclick="changeHistory('clear')">${pl('Tarixni tozalash','Очистить историю')}</button>${visitCards()}`:`<p>${pl('Ko‘rish tarixi bo‘sh','История пуста')}</p>`}`:
         `<strong>${state.userName} · ${state.userMode==='investor' ? pl('Investor · Havaskor','Инвестор · Любитель') : (state.restockPhone || '+998 90 123 45 67')}</strong>
-          ${action('user', pl('Shaxsiy kabinet','Личный кабинет'), "openAccountPage('overview')")}
+          ${action('user', pl('Shaxsiy kabinet','Личный кабинет'), "openAccountPage('profile')")}
           ${action('plus', `Asaxiy Plus<span class="pl-status-tag ${state.userMode==='investor'?'text-[#007C7C]':'pl-accent'}">${state.userMode==='investor'?pl('Bepul','Бесплатно'):hasPlus()?pl('Faol','Активен'):pl('Ulanish','Подключить')}</span>`, 'openPlus()')}
           ${action('package', pl('Buyurtmalarim','Мои заказы'), "openAccountPage('orders')")}
           ${action('library',shelfName(),'openShelf()')}
@@ -14556,6 +14556,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=18"></script>
+  <script src="assets/account.js?v=19"></script>
 </body>
 </html>

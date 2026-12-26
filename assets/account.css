@@ -762,6 +762,54 @@
 .mp-order-card { padding: 14px 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 12px; }
 .mp-row-val { font-size: 14px; font-weight: 600; color: #475569; font-variant-numeric: tabular-nums; }
 
+/* Ajratilgan Balans va bonuslar + Shaxsiy ma’lumotlar sozlamalari */
+.acct-bal-stack { display: flex; flex-direction: column; gap: 14px; }
+.acct-bal-card { padding: 20px 22px; border-radius: 20px; display: flex; flex-direction: column; gap: 14px; }
+.acct-bal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.acct-bal-val { font-size: 24px; line-height: 1.18; font-weight: 800; color: #0F172A; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.acct-bal-eq { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: #F3F6FA; color: #475569; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 8px; vertical-align: middle; }
+.acct-ops-card { padding: 18px 22px; border-radius: 20px; }
+.acct-ops-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #EEF2F6; }
+.acct-ops-row:first-of-type { border-top: 0; padding-top: 4px; }
+.acct-ops-row:last-of-type { padding-bottom: 2px; }
+.acct-prof-card { padding: 20px 22px; border-radius: 20px; }
+.acct-prof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.acct-prof-grid .is-full { grid-column: 1 / -1; }
+.acct-pref-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; border-top: 1px solid #EEF2F6; }
+.acct-pref-row:first-of-type { border-top: 0; padding-top: 4px; }
+.acct-pref-row:last-of-type { padding-bottom: 2px; }
+.acct-switch {
+  flex: none;
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 0;
+  background: #CBD5E1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color .16s ease;
+}
+.acct-switch::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  transition: transform .16s ease;
+}
+.acct-switch[aria-checked="true"] { background: #006BFF; }
+.acct-switch[aria-checked="true"]::after { transform: translateX(18px); }
+.acct-switch:focus-visible { outline: 2px solid #006BFF; outline-offset: 2px; }
+.acct-is-mobile .acct-prof-card,
+.acct-is-mobile .acct-bal-card,
+.acct-is-mobile .acct-ops-card { padding: 16px; border-radius: 18px; }
+.acct-is-mobile .acct-prof-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.acct-is-mobile .acct-bal-val { font-size: 22px; }
+.hover\:bg-\[\#ECE6FF\]:hover { background-color: #ECE6FF; }
+
 @media (forced-colors: active) {
   .hdr-profile-menu-card, .acct-mob-pill, .acct-book-tile, .acct-plan-free, .acct-plan-plus { border: 1px solid CanvasText !important; }
 }

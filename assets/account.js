@@ -356,6 +356,7 @@
 
   window.acctSetPlusBilling = function acctSetPlusBilling(mode) {
     ACCOUNT_STATE.plusBilling = mode;
+    if (typeof membership !== 'undefined') membership.plan = mode === 'yearly' ? 1 : 0;
     renderApp();
   };
 
@@ -676,135 +677,155 @@
     const isInvestor = state.userMode === 'investor';
 
     const perks = [
-      { icon: 'truck', tile: '', kpi: pl('Bepul kuryer', 'Бесплатный курьер'), desc: pl('O‘zbekiston bo‘ylab barcha buyurtmalar 0 so‘m', 'Все заказы по Узбекистану за 0 сум') },
-      { icon: 'coins', tile: 'is-plus', kpi: pl('5% gacha keshbek', 'До 5% кешбэка'), desc: pl('Kitoblarga 5%, texnika va gadjetlarga 2%', '5% на книги, 2% на технику и гаджеты') },
-      { icon: 'headphones', tile: 'is-pink', kpi: 'Asaxiy Books', desc: pl('1 000+ elektron va audiokitoblar cheksiz', '1 000+ электронных и аудиокниг без лимита') },
-      { icon: 'zap', tile: 'is-teal', kpi: pl('Yopiq narxlar', 'Закрытые цены'), desc: pl('Maxsus chegirmalar va kuponlarga erta kirish', 'Ранний доступ к акциям и личным купонам') },
+      { icon: 'truck', tile: '', kpi: pl('Bepul yetkazib berish', 'Бесплатная доставка'), desc: pl('O‘zbekiston bo‘ylab barcha buyurtmalar 0 so‘m — cheklovsiz', 'Все заказы по Узбекистану за 0 сум — без ограничений') },
+      { icon: 'coins', tile: 'is-plus', kpi: pl('5% gacha keshbek', 'До 5% кешбэка'), desc: pl('Kitoblarga 5%, texnika va boshqa mahsulotlarga 2%', '5% за книги, 2% за технику и остальные товары') },
+      { icon: 'headphones', tile: 'is-pink', kpi: pl('Asaxiy Books kutubxonasi', 'Библиотека Asaxiy Books'), desc: pl('1 000+ elektron va audiokitoblar ilovada bepul', '1 000+ электронных и аудиокниг бесплатно в приложении') },
+      { icon: 'zap', tile: 'is-teal', kpi: pl('Yopiq narxlar va ustuvor yordam', 'Закрытые цены и приоритет'), desc: pl('Maxsus aksiyalar, shaxsiy kuponlar va tezkor xizmat', 'Специальные акции, личные купоны и быстрая поддержка') },
+    ];
+
+    const faqs = [
+      {
+        q: pl('Keshbek qanday hisoblanadi va qachon tushadi?', 'Как начисляется и когда приходит кешбэк?'),
+        a: pl('Buyurtmani qabul qilganingizdan so‘ng 24 soat ichida shaxsiy hisobingizga tushadi: kitoblar uchun 5%, boshqa tovarlar uchun 2%.', 'Зачисляется на личный счёт в течение 24 часов после получения заказа: 5% за книги и 2% за остальные товары.'),
+      },
+      {
+        q: pl('Obunani istalgan payt bekor qilsam bo‘ladimi?', 'Можно ли отменить подписку в любой момент?'),
+        a: pl('Ha, avtomatik uzaytirishni 1 klikda o‘chirishingiz mumkin. To‘langan muddat oxirigacha barcha imtiyozlar saqlanib qoladi.', 'Да, автопродление отключается в 1 клик. Все преимущества сохраняются до конца оплаченного периода.'),
+      },
+      {
+        q: pl('Asaxiy Books ilovasida qanday foydalaniladi?', 'Как пользоваться в приложении Asaxiy Books?'),
+        a: pl('Asaxiy Books ilovasiga aynan shu telefon raqamingiz bilan kiring — barcha elektron va audiokitoblar avtomatik ochiladi.', 'Войдите в приложение Asaxiy Books с этим же номером телефона — все электронные и аудиокниги откроются автоматически.'),
+      },
     ];
 
     const ctaLabel = plusActive
       ? pl('Obunani boshqarish', 'Управлять подпиской')
-      : yearly
-        ? pl('Yillik ulanish · 299 000 so‘m', 'Подключить год · 299 000 сум')
-        : pl('Ulanish · 29 900 so‘m / oy', 'Подключить · 29 900 сум / мес.');
+      : pl('Asaxiy Plus’ga ulanish', 'Подключить Asaxiy Plus');
 
     return `
       <div class="plp-wrap">
-        <!-- 1. MINIMAL 3D HERO + ICHKI TARIF TANLAGICH (TAKROrsiz) -->
-        <section class="plp-hero">
+        <!-- 1. APPLE HIG NURli OQ HERO + 3D LIQUID GLASS EMBLEMA + HALOL TARIFLAR -->
+        <section class="surface-card plp-hero">
           <div class="plp-hero-copy">
             <div class="plp-pill-row">
-              ${plusBadge(26)}
-              <span class="plp-status-pill">
-                <span class="plp-status-dot" aria-hidden="true"></span>
-                <span>${isInvestor ? pl('Investorlarga bepul', 'Бесплатно для инвесторов') : plusActive ? pl('Obuna faol', 'Подписка активна') : pl('1-buyurtmadanoq o‘zini oqlaydi', 'Окупается с 1-го заказа')}</span>
-              </span>
+              ${plusBadge(22)}
+              ${isInvestor ? `
+                <span class="plp-status-pill is-invest">
+                  <span class="plp-status-dot" aria-hidden="true"></span>
+                  <span>${pl('Investorlarga bepul', 'Бесплатно для инвесторов')}</span>
+                </span>
+              ` : plusActive ? `
+                <span class="plp-status-pill">
+                  <span class="plp-status-dot" aria-hidden="true"></span>
+                  <span>${pl('Obuna faol', 'Подписка активна')}</span>
+                </span>
+              ` : ''}
             </div>
 
             <h1 class="plp-hero-h1">${pl('Barcha imtiyozlar bitta obunada', 'Все преимущества в одной подписке')}</h1>
             <p class="plp-hero-proof">
               ${pl(
-                'Toshkentda bitta kuryer — <strong>30 000 so‘m</strong>. Asaxiy Plus bilan esa har bir xarid yanada foydali.',
-                'Одна доставка в Ташкенте — <strong>30 000 сум</strong>. С Asaxiy Plus каждый заказ становится выгоднее.'
+                'Toshkentda bitta kuryer — <strong>30 000 so‘m</strong>. Plus bilan barcha yetkazishlar bepul, xaridlardan esa 5% gacha keshbek qaytadi.',
+                'Одна доставка в Ташкенте — <strong>30 000 сум</strong>. С Plus все доставки бесплатны, а с покупок возвращается до 5% кешбэка.'
               )}
             </p>
 
             <div class="plp-plan-pick" role="radiogroup" aria-label="${pl('Tarifni tanlang', 'Выберите тариф')}">
               <button type="button" role="radio" aria-checked="${!yearly}" onclick="acctSetPlusBilling('monthly')" class="plp-plan-opt ${!yearly ? 'is-active' : ''}">
-                <span class="plp-plan-opt-top"><span>${pl('Oylik', 'Ежемесячно')}</span></span>
+                <span class="plp-plan-opt-top">
+                  <span class="plp-plan-opt-left"><span>${pl('Oylik', 'Месячный')}</span></span>
+                  <span class="plp-plan-radio" aria-hidden="true"></span>
+                </span>
                 <span class="plp-plan-opt-price">${formatPrice(29900)}</span>
                 <span class="plp-plan-opt-sub">${pl('oyiga · har oy to‘lov', 'в месяц · помесячно')}</span>
               </button>
 
               <button type="button" role="radio" aria-checked="${yearly}" onclick="acctSetPlusBilling('yearly')" class="plp-plan-opt ${yearly ? 'is-active' : ''}">
                 <span class="plp-plan-opt-top">
-                  <span>${pl('Yillik', 'Годовой')}</span>
-                  <span class="plp-save-tag">−17%</span>
+                  <span class="plp-plan-opt-left">
+                    <span>${pl('Yillik', 'Годовой')}</span>
+                    <span class="plp-save-tag">−17%</span>
+                  </span>
+                  <span class="plp-plan-radio" aria-hidden="true"></span>
                 </span>
-                <span class="plp-plan-opt-price">${formatPrice(24900)}</span>
-                <span class="plp-plan-opt-sub">${pl('oyiga · 2 oy bepul (299 000 so‘m)', 'в мес. · 2 мес. бесплатно')}</span>
+                <span class="plp-plan-opt-price">${formatPrice(299000)}</span>
+                <span class="plp-plan-opt-sub">${pl('yiliga · 59 800 so‘m foyda', 'в год · выгода 59 800 сум')}</span>
               </button>
             </div>
 
             <div class="plp-hero-actions">
-              <button type="button" onclick="${plusActive ? 'openPlus()' : "switchUserMode('plus')"}" class="plp-cta-main">
-                <span>${ctaLabel}</span>
-                ${ico('arrowRight', 'w-4 h-4')}
+              <button type="button" onclick="${plusActive ? 'openPlus()' : "if(typeof membership!=='undefined')membership.plan=ACCOUNT_STATE.plusBilling==='yearly'?1:0; switchUserMode('plus')"}" class="plp-cta-main">
+                ${ctaLabel}
               </button>
               ${plusActive && !isInvestor ? (
                 ACCOUNT_STATE.plusCancelConfirm ? `
-                  <div class="w-full p-3 rounded-xl bg-white/10 border border-white/20 flex items-center justify-between gap-2 flex-wrap">
-                    <span class="text-xs text-white">${pl('Obunani bekor qilishni xohlayotganingizga aminmisiz?', 'Вы уверены, что хотите отменить подписку?')}</span>
+                  <div class="plp-cancel-bar">
+                    <span class="text-xs font-medium text-[#0F172A]">${pl('Obunani bekor qilishni xohlaysizmi?', 'Отменить подписку Asaxiy Plus?')}</span>
                     <div class="flex items-center gap-2">
-                      <button type="button" onclick="ACCOUNT_STATE.plusCancelConfirm=false; switchUserMode('regular'); showToast(pl('Asaxiy Plus obunasi bekor qilindi','Подписка Asaxiy Plus отменена'));" class="h-9 px-3 rounded-lg bg-[#C2410C] text-white text-xs font-bold">${pl('Obunani bekor qilish', 'Отменить подписку')}</button>
-                      <button type="button" onclick="ACCOUNT_STATE.plusCancelConfirm=false; renderApp();" class="h-9 px-3 rounded-lg bg-white/15 text-white text-xs font-semibold">${pl('Orqaga', 'Назад')}</button>
+                      <button type="button" onclick="ACCOUNT_STATE.plusCancelConfirm=false; switchUserMode('regular'); showToast(pl('Asaxiy Plus obunasi bekor qilindi','Подписка Asaxiy Plus отменена'));" class="h-9 px-3 rounded-lg bg-[#C2410C] text-white text-xs font-bold">${pl('Bekor qilish', 'Отменить')}</button>
+                      <button type="button" onclick="ACCOUNT_STATE.plusCancelConfirm=false; renderApp();" class="h-9 px-3 rounded-lg bg-white text-[#0F172A] text-xs font-semibold">${pl('Orqaga', 'Назад')}</button>
                     </div>
                   </div>
-                ` : `<button type="button" onclick="ACCOUNT_STATE.plusCancelConfirm=true; renderApp();" class="text-xs font-semibold text-white/75 hover:text-white underline">${pl('Obunani bekor qilish', 'Отменить подписку')}</button>`
-              ) : `<span class="plp-cta-note">${pl('Istalgan payt 1 klikda bekor qilish', 'Отмена в 1 клик в любой момент')}</span>`}
+                ` : `<button type="button" onclick="ACCOUNT_STATE.plusCancelConfirm=true; renderApp();" class="text-xs font-semibold text-[#C2410C] hover:underline">${pl('Obunani bekor qilish', 'Отменить подписку')}</button>`
+              ) : `
+                <div class="plp-cta-meta">
+                  <span>${pl('Istalgan payt 1 klikda bekor qilish', 'Отмена в 1 клик в любой момент')}</span>
+                  <span aria-hidden="true">·</span>
+                  <button type="button" onclick="openInfoPage('plus-oferta')" class="plp-meta-link">${pl('Ommaviy oferta', 'Публичная оферта')}</button>
+                </div>
+              `}
             </div>
           </div>
 
-          <div class="plp-3d-scene" aria-hidden="true">
-            <div class="plp-coin-aura"></div>
-            <div class="plp-3d-rig">
-              <div class="plp-orbit-ring"></div>
-              <div class="plp-orbit-ring-2"></div>
-              <div class="plp-coin-float">
-                <div class="plp-coin-rotor">
-                  ${[-7, -4, -1, 1, 4, 7].map(z => `<span class="plp-coin-rim" style="transform:translateZ(${z}px)"></span>`).join('')}
-                  ${['is-front', 'is-back'].map(side => `
-                    <div class="plp-coin-face ${side}">
-                      <span class="plp-coin-bevel"></span>
-                      <span class="plp-coin-sheen"></span>
-                      <svg class="plp-coin-star" viewBox="298.5883 104.61 49.98 49.98" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                          <linearGradient id="plpStarGrad-${side}" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF"/>
-                            <stop offset="68%" stop-color="#F5F3FF"/>
-                            <stop offset="100%" stop-color="#E0E7FF"/>
-                          </linearGradient>
-                        </defs>
-                        <g transform="translate(0 259.2) scale(1 -1)">
-                          <path fill="url(#plpStarGrad-${side})" fill-rule="evenodd" d="M329.9236 135.5403C329.8632 135.6670 329.8031 135.7957 329.7441 135.9272L326.0398 144.0388C325.8130 144.4354 325.8130 144.5618 325.5863 144.9043C324.5278 146.3284 322.2598 146.3462 321.3527 144.1290L317.5115 135.6667L309.0492 131.8255C306.8320 130.9184 306.8498 128.6504 308.2740 127.5919C308.6164 127.3652 308.7428 127.3652 309.1394 127.1384L317.2510 123.4341C317.3825 123.3751 317.5112 123.3150 317.6379 123.2546L321.3527 115.0710C322.2598 112.8538 324.5278 112.8716 325.5863 114.2957C325.8130 114.6382 325.8130 114.7646 326.0398 115.1612L329.7441 123.2728L329.7946 123.3836L329.9054 123.4341L338.0170 127.1384C338.4136 127.3652 338.5400 127.3652 338.8825 127.5919C340.3066 128.6504 340.3244 130.9184 338.1072 131.8255Z"/>
-                        </g>
-                      </svg>
-                    </div>
-                  `).join('')}
+          <div class="plp-visual" aria-hidden="true">
+            <img src="images/asaxiy-plus-3d.webp" alt="" class="plp-3d-img" width="248" height="248" decoding="async" />
+          </div>
+        </section>
+
+        <!-- 2. APPLE HIG GURUHLANGAN AFZALLIKLAR KARTASI (1 TA TOZA KARTA) -->
+        <section class="surface-card plp-list-card" aria-label="${pl('Obuna afzalliklari', 'Преимущества подписки')}">
+          <h2 class="plp-sec-h2">${pl('Obunaga nimalar kiradi', 'Что входит в подписку')}</h2>
+          <div class="plp-perk-grid">
+            ${perks.map(p => `
+              <div class="plp-perk-row">
+                <span class="plp-perk-ico ${p.tile}">${ico(p.icon, 'w-5 h-5')}</span>
+                <div class="min-w-0">
+                  <div class="plp-perk-kpi">${p.kpi}</div>
+                  <p class="plp-perk-desc">${p.desc}</p>
                 </div>
               </div>
-            </div>
-            <div class="plp-coin-shadow"></div>
+            `).join('')}
           </div>
         </section>
 
-        <!-- 2. 4 TA IMTIYOZ — FAQAT BIR MARTA, TOZA VA QISQA -->
-        <section class="plp-perks" aria-label="${pl('Obuna afzalliklari', 'Преимущества подписки')}">
-          ${perks.map(p => `
-            <article class="surface-card plp-perk-card">
-              <span class="acct-ico-tile ${p.tile}">${ico(p.icon, 'w-5 h-5')}</span>
-              <div>
-                <div class="plp-perk-kpi">${p.kpi}</div>
-                <p class="plp-perk-desc">${p.desc}</p>
-              </div>
-            </article>
-          `).join('')}
-        </section>
-
-        <!-- 3. IXCHAM EKOTIZIM ESLATMASI -->
+        <!-- 3. IXCHAM ASAXIY INVEST IMTIYOZI -->
         <div class="surface-card plp-eco-bar">
           <div class="flex items-center gap-3 min-w-0">
-            <span class="acct-ico-tile is-teal">${ico('gem', 'w-[22px] h-[22px]')}</span>
+            <span class="plp-perk-ico is-teal">${ico('gem', 'w-5 h-5')}</span>
             <div class="min-w-0">
-              <div class="text-xs sm:text-[13px] font-bold text-[#0F172A]">${pl('Asaxiy Invest investorlariga Asaxiy Plus avtomatik bepul ulanadi', 'Для инвесторов Asaxiy Invest подписка Asaxiy Plus подключается бесплатно')}</div>
-              <div class="text-[11.5px] text-[#64748B]">${pl('Web, iOS, Android va Asaxiy Books ilovalarida bir vaqtda ishlaydi', 'Работает одновременно на сайте и в приложениях Asaxiy')}</div>
+              <div class="text-sm font-bold text-[#0F172A]">${pl('Asaxiy Invest investorlariga bepul', 'Бесплатно для инвесторов Asaxiy Invest')}</div>
+              <div class="text-xs text-[#64748B] mt-0.5">${pl('Sayt, iOS, Android va Asaxiy Books ilovalarida bir vaqtda ishlaydi', 'Работает одновременно на сайте и в приложениях Asaxiy')}</div>
             </div>
           </div>
           <button type="button" onclick="openInvestModal()" class="acct-link-inline shrink-0">
             <span>${pl('Batafsil', 'Подробнее')}</span>
-            ${ico('arrowRight', 'w-3.5 h-3.5')}
+            ${ico('chevronRight', 'w-4 h-4')}
           </button>
         </div>
+
+        <!-- 4. KO‘P SO‘RALADIGAN SAVOLLAR (TOZA HTML/CSS <details>) -->
+        <section class="surface-card plp-faq-card" aria-label="${pl('Ko‘p so‘raladigan savollar', 'Частые вопросы')}">
+          <h2 class="plp-sec-h2">${pl('Ko‘p so‘raladigan savollar', 'Частые вопросы')}</h2>
+          ${faqs.map(f => `
+            <details class="plp-faq-item">
+              <summary>
+                <span>${f.q}</span>
+                ${ico('chevronRight', 'w-4 h-4')}
+              </summary>
+              <p>${f.a}</p>
+            </details>
+          `).join('')}
+        </section>
       </div>`;
   }
 

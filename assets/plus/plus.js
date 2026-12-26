@@ -95,7 +95,7 @@ function plusBenefits(){
 }
 function plusTariffs(){
   return `<div class="pl-plans">${plusPlans.map((p,i)=>`<button aria-pressed="${membership.plan===i}" onclick="membership.plan=${i};openPlus('plans',${i})">${i?pl('Yillik','Годовая'):pl('Oylik','Месячная')} ${i?'<em>−17%</em>':''}<strong>${formatPrice(p.price)}</strong>${p.days} ${pl('kun','дней')}</button>`).join('')}</div>
-    <button class="pl-primary" onclick="openPlus('confirm')">${pl('Davom etish','Продолжить')} · ${formatPrice(plusPlans[membership.plan].price)}</button>
+    <button class="pl-primary" onclick="openPlus('confirm')">${pl('Davom etish','Продолжить')}</button>
     <button class="pl-quiet" onclick="plusInvest()">${pl('Investorlarga Plus bepul','Для инвесторов Plus бесплатно')}</button>`;
 }
 function plusInvest(){document.getElementById('plus-dialog').close();openInvestModal()}
@@ -132,7 +132,7 @@ function openPlus(view='account',focus){
   }else if(view==='confirm'){
     title=pl('Obunani tasdiqlash','Подтверждение');sub=`${plan.days} ${pl('kun','дней')} · ${formatPrice(plan.price)}`;
     body=plusRow('creditCard',pl('Bir martalik to‘lov','Разовый платёж'),pl('Avtomatik to‘lov o‘chiq. Uni kabinetda yoqishingiz mumkin.','Автоплатёж выключен. Включить его можно в личном кабинете.'))+
-      `<p class="pl-caption">${pl('Bu sinov rejimi. Kartangizdan pul yechilmaydi.','Деморежим. Деньги с карты не спишутся.')} <button type="button" style="color:#005BD9;text-decoration:underline;font-weight:600" onclick="document.getElementById('plus-dialog')?.close();openInfoPage('plus-oferta')">${pl('Ommaviy oferta','Публичная оферта')}</button></p><button class="pl-primary" onclick="activatePlus()">${pl('Faollashtirish','Активировать')} · ${formatPrice(plan.price)}</button>${back}`;
+      `<p class="pl-caption">${pl('Bu sinov rejimi. Kartangizdan pul yechilmaydi.','Деморежим. Деньги с карты не спишутся.')} <button type="button" style="color:#005BD9;text-decoration:underline;font-weight:600" onclick="document.getElementById('plus-dialog')?.close();openInfoPage('plus-oferta')">${pl('Ommaviy oferta','Публичная оферта')}</button></p><button class="pl-primary" onclick="activatePlus()">${pl('Faollashtirish','Активировать')}</button>${back}`;
   }else if(!active){
     title=pl('Asaxiy Plus obunasi','Подписка Asaxiy Plus');sub=pl('Tarifni tanlang','Выберите тариф');
     body=plusTariffs()+plusBenefits();

@@ -14,37 +14,45 @@
     gender: 'Erkak',
     email: '—',
     phone: '+998 97 480 64 77',
+    workAddress: '',
     addressUz: 'Asaxiy Books Kamolon; Toshkent sh., Shayxontohur tumani, 1-Oqoltin ko‘chasi, 34',
     addressRu: 'Asaxiy Books Kamolon; г. Ташкент, Шайхонтохурский район, 1-й проезд Околтин, 34',
+    addresses: [
+      { id: 'addr-1', label: 'Manzil 1 · Asaxiy Books Kamolon', textUz: 'Toshkent sh., Shayxontohur tumani, 1-Oqoltin ko‘chasi, 34', textRu: 'г. Ташкент, Шайхонтохурский район, 1-й проезд Околтин, 34' },
+    ],
     balance: 52480,
     points: 2040,
     tier: 'BRONZA',
     tierLeftPct: 20,
     totalSpent: 2200230,
     plusBilling: 'yearly',
+    plusCancelConfirm: false,
     calcOrders: 2,
     calcSpend: 1500000,
     ordersFilter: 'active',
     expandedOrderId: null,
     libTab: 'paper',
     libQuery: '',
+    libSort: 'recent',
+    libGroupByCat: true,
     libView: 'shelf',
     libHideRead: false,
     payTab: 'card',
     reviewsTab: 'mine',
     myReviews: [],
     elyurtActive: false,
-    modal: null, // 'topup' | 'coupon' | 'edit' | null
+    studentDocName: '',
+    modal: null, // 'topup' | 'coupon' | 'edit' | 'addresses' | null
     searchTags: ['molxona', 'iphone 18 pro'],
     books: [
-      { id: 'lib-1', tab: 'paper', title: 'Jeyms Klir: Atom odatlar', pages: 300, read: 0, img: 'images/catalog/cat-book-atom-odatlar-0.webp', prodId: 'cat-book-atom-odatlar' },
-      { id: 'lib-2', tab: 'paper', title: 'Nikolas Sparks: Hayot qadri', pages: 240, read: 96, img: 'images/book-hayot-0.webp', pdpKey: 'book' },
-      { id: 'lib-3', tab: 'paper', title: 'Daron Ajemo‘g‘li: Mamlakatlar tanazzuli sabablari', pages: 544, read: 136, img: 'images/catalog/cat-book-mamlakatlar-0.webp', prodId: 'cat-book-mamlakatlar' },
-      { id: 'lib-4', tab: 'paper', title: 'Ibratli hikoyalar va imlo qoidalari', pages: 224, read: 224, img: 'images/catalog/cat-book-ibratli-imlo-0.webp', prodId: 'cat-book-ibratli-imlo' },
-      { id: 'lib-5', tab: 'paper', title: 'Asaxiy Books 2026 to‘plami', pages: 1288, read: 0, img: 'images/catalog/cat-bookset-2026-0.webp', prodId: 'cat-bookset-2026' },
-      { id: 'lib-6', tab: 'ebook', title: 'Harvard Business Review 3 tomlik', pages: 640, read: 160, img: 'images/catalog/cat-bookset-hbr-3-0.webp', prodId: 'cat-bookset-hbr-3' },
-      { id: 'lib-7', tab: 'ebook', title: 'Nikolas Sparks: Hayot qadri (Elektron)', pages: 240, read: 192, img: 'images/book-hayot-0.webp', pdpKey: 'book' },
-      { id: 'lib-8', tab: 'ebook', title: 'Bolalar uchun 10 ta kitob to‘plami', pages: 480, read: 0, img: 'images/catalog/cat-bookset-kids-10-0.webp', prodId: 'cat-bookset-kids-10' },
+      { id: 'lib-1', tab: 'paper', cat: 'Psixologiya va shaxsiy rivojlanish', title: 'Jeyms Klir: Atom odatlar', pages: 300, read: 0, img: 'images/catalog/cat-book-atom-odatlar-0.webp', prodId: 'cat-book-atom-odatlar' },
+      { id: 'lib-2', tab: 'paper', cat: 'Asaxiy Books kitoblari', title: 'Nikolas Sparks: Hayot qadri', pages: 240, read: 96, img: 'images/book-hayot-0.webp', pdpKey: 'book' },
+      { id: 'lib-3', tab: 'paper', cat: 'Asaxiy Books kitoblari', title: 'Daron Ajemo‘g‘li: Mamlakatlar tanazzuli sabablari', pages: 544, read: 136, img: 'images/catalog/cat-book-mamlakatlar-0.webp', prodId: 'cat-book-mamlakatlar' },
+      { id: 'lib-4', tab: 'paper', cat: 'Bolalar adabiyoti', title: 'Ibratli hikoyalar va imlo qoidalari', pages: 224, read: 224, img: 'images/catalog/cat-book-ibratli-imlo-0.webp', prodId: 'cat-book-ibratli-imlo' },
+      { id: 'lib-5', tab: 'paper', cat: 'Asaxiy Books kitoblari', title: 'Asaxiy Books 2026 to‘plami', pages: 1288, read: 0, img: 'images/catalog/cat-bookset-2026-0.webp', prodId: 'cat-bookset-2026' },
+      { id: 'lib-6', tab: 'ebook', cat: 'Biznes va fan', title: 'Harvard Business Review 3 tomlik', pages: 640, read: 160, img: 'images/catalog/cat-bookset-hbr-3-0.webp', prodId: 'cat-bookset-hbr-3' },
+      { id: 'lib-7', tab: 'ebook', cat: 'Jahon adabiyoti', title: 'Nikolas Sparks: Hayot qadri (Elektron)', pages: 240, read: 192, img: 'images/book-hayot-0.webp', pdpKey: 'book' },
+      { id: 'lib-8', tab: 'ebook', cat: 'Bolalar adabiyoti', title: 'Bolalar uchun 10 ta kitob to‘plami', pages: 480, read: 0, img: 'images/catalog/cat-bookset-kids-10-0.webp', prodId: 'cat-bookset-kids-10' },
     ],
     orders: [
       {
@@ -59,7 +67,7 @@
         itemTitle: 'Apple iPhone 18 Pro 256 GB Burgundy',
         itemImg: 'images/iphone-burgundy-0.webp',
         qty: 1,
-        total: 20209000,
+        total: 20129000,
         pdpKey: 'iphone',
       },
       {
@@ -157,8 +165,8 @@
     const items = [
       { icon: 'user', label: pl('Shaxsiy ma’lumotlar', 'Личные данные'), fn: "openAccountPage('overview')" },
       { icon: 'package', label: pl('Mening buyurtmalarim', 'Мои заказы'), fn: "openAccountPage('orders')" },
-      { icon: 'truck', label: pl('Buyurtma holati', 'Статус заказа'), fn: "openAccountOrdersFilter('active')" },
-      { icon: 'wallet', label: pl('Buyurtmani to‘lash', 'Оплатить заказ'), fn: "openAccountPage('payments')" },
+      { icon: 'truck', label: pl('Buyurtma holati', 'Статус заказа'), fn: 'openOrderStatusModal()' },
+      { icon: 'wallet', label: pl('Buyurtmani to‘lash', 'Оплатить заказ'), fn: 'openOrderPayModal()' },
       { icon: 'creditCard', label: pl('Muddatli to‘lovlar', 'Рассрочка'), fn: "openAccountPage('installments')" },
       { icon: 'library', label: pl('Kutubxonam', 'Моя библиотека'), fn: "openAccountPage('library')" },
     ];
@@ -272,19 +280,66 @@
     const phone = document.getElementById('acct-edit-phone')?.value?.trim();
     const email = document.getElementById('acct-edit-email')?.value?.trim();
     const birth = document.getElementById('acct-edit-birth')?.value?.trim();
+    const pass = document.getElementById('acct-edit-pass')?.value?.trim();
+    const gender = document.getElementById('acct-edit-gender')?.value?.trim();
     const addr = document.getElementById('acct-edit-addr')?.value?.trim();
+    const work = document.getElementById('acct-edit-work')?.value?.trim();
     if (full) {
       ACCOUNT_STATE.fullName = full;
       ACCOUNT_STATE.firstName = full.split(/\s+/)[0] || full;
       state.userName = ACCOUNT_STATE.firstName;
     }
     if (phone) { ACCOUNT_STATE.phone = phone; state.restockPhone = phone; }
-    if (email) ACCOUNT_STATE.email = email;
+    if (email !== undefined) ACCOUNT_STATE.email = email || '—';
     if (birth) ACCOUNT_STATE.birthDate = birth;
-    if (addr) { ACCOUNT_STATE.addressUz = addr; ACCOUNT_STATE.addressRu = addr; }
+    if (pass !== undefined) ACCOUNT_STATE.passport = pass || '—';
+    if (gender) ACCOUNT_STATE.gender = gender;
+    if (addr) {
+      ACCOUNT_STATE.addressUz = addr;
+      ACCOUNT_STATE.addressRu = addr;
+      if (ACCOUNT_STATE.addresses[0]) {
+        ACCOUNT_STATE.addresses[0].textUz = addr;
+        ACCOUNT_STATE.addresses[0].textRu = addr;
+      }
+    }
+    if (work !== undefined) ACCOUNT_STATE.workAddress = work;
     ACCOUNT_STATE.modal = null;
     renderApp();
     showToast(pl('Profil ma’lumotlari saqlandi', 'Данные профиля сохранены'));
+  };
+
+  window.acctAddAddress = function acctAddAddress(e) {
+    e.preventDefault();
+    const lbl = document.getElementById('acct-new-addr-lbl')?.value?.trim() || `Manzil ${ACCOUNT_STATE.addresses.length + 1}`;
+    const txt = document.getElementById('acct-new-addr-txt')?.value?.trim();
+    if (!txt || txt.length < 4) return showToast(pl('Manzilni to‘liq kiriting', 'Введите полный адрес'));
+    ACCOUNT_STATE.addresses.push({ id: 'addr-' + Date.now(), label: lbl, textUz: txt, textRu: txt });
+    renderApp();
+    showToast(pl('Yangi manzil qo‘shildi', 'Новый адрес добавлен'));
+  };
+
+  window.acctRemoveAddress = function acctRemoveAddress(id) {
+    if (ACCOUNT_STATE.addresses.length <= 1) return showToast(pl('Kamida bitta manzil saqlanishi kerak', 'Должен остаться минимум один адрес'));
+    ACCOUNT_STATE.addresses = ACCOUNT_STATE.addresses.filter(a => a.id !== id);
+    renderApp();
+  };
+
+  window.acctAddCustomBook = function acctAddCustomBook() {
+    const title = pl('O‘tkir Hoshimov: Dunyoning ishlari', 'Уткир Хашимов: Дела земные');
+    if (ACCOUNT_STATE.books.some(b => b.tab === 'custom')) return showToast(pl('Kitob javoningizda mavjud', 'Книга уже на вашей полке'));
+    ACCOUNT_STATE.books.unshift({
+      id: 'lib-custom-' + Date.now(),
+      tab: 'custom',
+      cat: 'O‘zbek adabiyoti',
+      title,
+      pages: 280,
+      read: 40,
+      img: 'images/book-hayot-0.webp',
+      pdpKey: 'book',
+    });
+    ACCOUNT_STATE.libTab = 'custom';
+    renderApp();
+    showToast(pl('Kitob «O‘zim qo‘shganlar» javoniga qo‘shildi', 'Книга добавлена на полку «Добавленные вручную»'));
   };
 
   window.acctSetPlusBilling = function acctSetPlusBilling(mode) {
@@ -538,10 +593,10 @@
               <span class="acct-ico-tile">${ico('mapPin', 'w-5 h-5')}</span>
               <div class="min-w-0">
                 <div class="text-xs text-[#64748B]">${pl('Mening manzillarim', 'Мои адреса')}</div>
-                <div class="text-lg font-extrabold text-[#0F172A] mt-0.5">1 ${pl('ta manzil', 'адрес')}</div>
+                <div class="text-lg font-extrabold text-[#0F172A] mt-0.5">${ACCOUNT_STATE.addresses.length} ${pl('ta manzil', 'адрес(а)')}</div>
               </div>
             </div>
-            <button type="button" onclick="openAccountModal('edit')" class="acct-link-inline">
+            <button type="button" onclick="openAccountModal('addresses')" class="acct-link-inline">
               <span>${pl('Barchasini ko‘rish', 'Посмотреть все')}</span>
               ${ico('arrowRight', 'w-3.5 h-3.5')}
             </button>
@@ -664,7 +719,17 @@
                 <span>${ctaLabel}</span>
                 ${ico('arrowRight', 'w-4 h-4')}
               </button>
-              <span class="plp-cta-note">${pl('Istalgan payt 1 klikda bekor qilish', 'Отмена в 1 клик в любой момент')}</span>
+              ${plusActive && !isInvestor ? (
+                ACCOUNT_STATE.plusCancelConfirm ? `
+                  <div class="w-full p-3 rounded-xl bg-white/10 border border-white/20 flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-xs text-white">${pl('Obunani bekor qilishni xohlayotganingizga aminmisiz?', 'Вы уверены, что хотите отменить подписку?')}</span>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="ACCOUNT_STATE.plusCancelConfirm=false; switchUserMode('regular'); showToast(pl('Asaxiy Plus obunasi bekor qilindi','Подписка Asaxiy Plus отменена'));" class="h-9 px-3 rounded-lg bg-[#C2410C] text-white text-xs font-bold">${pl('Obunani bekor qilish', 'Отменить подписку')}</button>
+                      <button type="button" onclick="ACCOUNT_STATE.plusCancelConfirm=false; renderApp();" class="h-9 px-3 rounded-lg bg-white/15 text-white text-xs font-semibold">${pl('Orqaga', 'Назад')}</button>
+                    </div>
+                  </div>
+                ` : `<button type="button" onclick="ACCOUNT_STATE.plusCancelConfirm=true; renderApp();" class="text-xs font-semibold text-white/75 hover:text-white underline">${pl('Obunani bekor qilish', 'Отменить подписку')}</button>`
+              ) : `<span class="plp-cta-note">${pl('Istalgan payt 1 klikda bekor qilish', 'Отмена в 1 клик в любой момент')}</span>`}
             </div>
           </div>
 
@@ -744,31 +809,31 @@
         <div class="space-y-4">
           <section class="acct-elyurt-hero">
             <div class="max-w-md">
-              <span class="acct-badge is-ok mb-2">${ico('shieldCheck', 'w-3.5 h-3.5 mr-1')} ${pl('Bepul · 27 yoshgacha', 'Бесплатно · до 27 лет')}</span>
+              <span class="acct-badge is-ok mb-2">${ico('shieldCheck', 'w-3.5 h-3.5 mr-1')} ${pl('Bepul · 27 yoshgacha va talabalar', 'Бесплатно · до 27 лет и студентам')}</span>
               <h2 class="text-2xl font-extrabold text-[#0F172A] leading-tight">${pl('El-yurt ishonchi', 'Эл-юрт ишончи')}</h2>
               <p class="text-xs sm:text-sm text-[#334155] mt-2 leading-relaxed">
-                ${pl('Yoshlar yurtimizning kelajagidir. Asaxiy yoshlarni qo‘llab-quvvatlash uchun kitob va gadjetlarga maxsus chegirmalar taqdim etadi.', 'Молодёжь — будущее нашей страны. Asaxiy дарит специальные скидки на книги и гаджеты для поддержки молодёжи.')}
+                ${pl('27 yoshgacha bo‘lgan yoshlar va istalgan yoshdagi talabalar uchun Asaxiy maxsus keshbek va chegirmalar taqdim etadi.', 'Для молодёжи до 27 лет и студентов любого возраста Asaxiy дарит специальный кешбэк и скидки.')}
               </p>
               <div class="acct-elyurt-pills">
-                <div class="acct-elyurt-pill is-blue">${pl('Kitoblarda 10%–15% chegirma', 'На книги скидка 10%–15%')}</div>
-                <div class="acct-elyurt-pill is-green">${pl('Gadjetlarda 2%–17% chegirma', 'На гаджеты скидка 2%–17%')}</div>
+                <div class="acct-elyurt-pill is-blue">${pl('Kitoblarga 5% keshbek · 10–15% chegirma', 'На книги 5% кешбэк · скидка 10–15%')}</div>
+                <div class="acct-elyurt-pill is-green">${pl('Boshqa mahsulotlarga 2% keshbek', 'На остальные товары 2% кешбэк')}</div>
               </div>
             </div>
           </section>
 
           <section class="surface-card rounded-[20px] p-5 space-y-3 text-[13.5px] text-[#334155] leading-relaxed">
             <p class="font-bold text-[#0F172A]">${pl('Dastur ishtirokchisiga aylanish tartibi', 'Как стать участником программы')}</p>
-            <p>${pl('Asaxiy’da ro‘yxatdan o‘tib, pasport ma’lumotlaringizni kiriting va “El-yurt ishonchi” statusini bepul faollashtiring.', 'Зарегистрируйтесь на Asaxiy, введите паспортные данные и бесплатно активируйте статус «Эл-юрт ишончи».')}</p>
-            <p>${pl('Status tasdiqlangandan so‘ng ism-familiyangiz yonida maxsus nishon paydo bo‘ladi va mahsulotni savatchaga qo‘shganda chegirma narxi avtomatik qo‘llanadi.', 'После подтверждения рядом с вашим именем появится значок, а скидка будет автоматически применяться в корзине.')}</p>
+            <p>${pl('Asaxiy’da pasport ma’lumotlaringizni kiriting (talabalar uchun talaba guvohnomasini yuklang) va “El-yurt ishonchi” statusini bepul faollashtiring.', 'Введите паспортные данные (для студентов — загрузите скан студенческого билета) и бесплатно активируйте статус «Эл-юрт ишончи».')}</p>
+            <p>${pl('Status tasdiqlangandan so‘ng kitob va o‘quv materiallariga 5%, boshqa mahsulotlarga 2% keshbek hamda savatchada maxsus chegirmalar avtomatik qo‘llanadi.', 'После подтверждения автоматически начисляется 5% кешбэк на книги и учебники, 2% на остальные товары и действуют спецскидки в корзине.')}</p>
           </section>
         </div>
 
         <section class="surface-card rounded-[20px] p-5">
           ${ACCOUNT_STATE.elyurtActive ? `
             <div class="p-4 rounded-2xl tn-teal text-center space-y-2">
-              <div class="w-12 h-12 rounded-2xl bg-white text-[#007C7C] mx-auto flex items-center justify-center">${ico('shieldCheck', 'w-6 h-6')}</div>
+              <div class="w-12 h-12 rounded-2xl bg-white text-[#00756F] mx-auto flex items-center justify-center">${ico('shieldCheck', 'w-6 h-6')}</div>
               <div class="text-sm font-extrabold text-[#0F172A]">${pl('Status faollashtirildi!', 'Статус активирован!')}</div>
-              <div class="text-xs text-[#007C7C] font-semibold">${pl('Pasport', 'Паспорт')}: ${esc(ACCOUNT_STATE.passport)}</div>
+              <div class="text-xs text-[#00756F] font-semibold">${pl('Pasport', 'Паспорт')}: ${esc(ACCOUNT_STATE.passport)}</div>
             </div>
           ` : `
             <form onsubmit="acctSubmitElYurt(event)" class="space-y-3.5">
@@ -780,7 +845,12 @@
                 <span class="text-xs font-semibold text-[#475569]">${pl('Tug‘ilgan kun', 'Дата рождения')}</span>
                 <input type="text" value="${esc(ACCOUNT_STATE.birthDate.replace(/-/g, '.'))}" class="w-full h-11 px-3.5 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm text-[#0F172A]" />
               </label>
-              <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold transition-colors">
+              <label class="block space-y-1.5">
+                <span class="text-xs font-semibold text-[#475569]">${pl('Talaba guvohnomasi (ixtiyoriy)', 'Студенческий билет (если старше 27 лет)')}</span>
+                <input type="file" accept="image/*,.pdf" onchange="ACCOUNT_STATE.studentDocName=this.files?.[0]?.name||''; renderApp();" class="block w-full text-xs text-[#475569]" />
+                ${ACCOUNT_STATE.studentDocName ? `<span class="block text-xs font-semibold text-[#00756F]">✓ ${esc(ACCOUNT_STATE.studentDocName)}</span>` : ''}
+              </label>
+              <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-sm font-bold transition-colors">
                 ${pl('Statusni olish', 'Получить статус')}
               </button>
             </form>
@@ -867,6 +937,26 @@
                 <span class="text-base font-bold text-[#0F172A] tabular-nums">${formatPrice(o.total)}</span>
               </div>
 
+              <!-- Real /profile/my-order/<id> amallari: Chek (soliq.uz), Yana sotib olish, Savatchaga, Sharh -->
+              <div class="flex items-center flex-wrap gap-2">
+                ${o.status !== 'canceled' ? `
+                  <a href="https://ofd.soliq.uz" target="_blank" rel="noopener" class="h-10 px-3.5 rounded-xl bg-[#EDF8F6] hover:bg-[#E1F4F0] text-[#00756F] text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                    ${ico('receipt', 'w-4 h-4')}
+                    <span>${pl('Chekni olish (soliq.uz)', 'Скачать чек (soliq.uz)')}</span>
+                  </a>
+                ` : ''}
+                <button type="button" onclick="${o.pdpKey ? `addProductToCart('${o.pdpKey}')` : `addHomeItemToCart('${o.prodId}')`}" class="h-10 px-3.5 rounded-xl bg-[#EAF3FF] hover:bg-[#DCEBFF] text-[#005BD9] text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                  ${ico('basket', 'w-4 h-4')}
+                  <span>${pl('Yana sotib olish', 'Повторить заказ')}</span>
+                </button>
+                ${o.status === 'delivered' ? `
+                  <button type="button" onclick="setAccountTab('reviews'); acctSetReviewsTab('pending');" class="h-10 px-3.5 rounded-xl bg-[#EEF2F7] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                    ${ico('star', 'w-4 h-4')}
+                    <span>${pl('Sharh qoldirish', 'Оставить отзыв')}</span>
+                  </button>
+                ` : ''}
+              </div>
+
               <div class="pt-3 border-t border-[#E2E8F0] space-y-3">
                 <div class="text-sm">
                   <div class="font-semibold text-[#0F172A]">${pl('Qabul qilish punkti', 'Пункт выдачи')}</div>
@@ -892,13 +982,16 @@
     const q = (ACCOUNT_STATE.libQuery || '').trim().toLowerCase();
     const paperCount = ACCOUNT_STATE.books.filter(b => b.tab === 'paper').length;
     const ebookCount = ACCOUNT_STATE.books.filter(b => b.tab === 'ebook').length;
-    const filtered = ACCOUNT_STATE.books.filter(b => {
-      if (ACCOUNT_STATE.libTab !== 'custom' && b.tab !== ACCOUNT_STATE.libTab) return false;
-      if (ACCOUNT_STATE.libTab === 'custom') return false;
+    const customCount = ACCOUNT_STATE.books.filter(b => b.tab === 'custom').length;
+    let filtered = ACCOUNT_STATE.books.filter(b => {
+      if (b.tab !== ACCOUNT_STATE.libTab) return false;
       if (ACCOUNT_STATE.libHideRead && b.read >= b.pages) return false;
       if (q && !b.title.toLowerCase().includes(q)) return false;
       return true;
     });
+    if (ACCOUNT_STATE.libSort === 'most') filtered = [...filtered].sort((a, b) => (b.read / b.pages) - (a.read / a.pages));
+    else if (ACCOUNT_STATE.libSort === 'least') filtered = [...filtered].sort((a, b) => (a.read / a.pages) - (b.read / b.pages));
+    else if (ACCOUNT_STATE.libSort === 'az') filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
 
     return `
       <section class="surface-card rounded-[22px] p-5 sm:p-6 space-y-5">
@@ -907,32 +1000,51 @@
             <h1 class="acct-h1">${pl('Kutubxonam', 'Моя библиотека')}</h1>
             <p class="acct-sub">${pl('Xarid qilgan barcha kitoblaringiz bir javonda', 'Все ваши купленные книги на одной полке')}</p>
           </div>
-          <button type="button" onclick="openShelf()" class="h-10 px-4 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-xs font-bold inline-flex items-center gap-2 transition-colors">
-            ${ico('book', 'w-4 h-4')}
-            <span>${pl('Elektron o‘qish xonasi', 'Читальный зал')}</span>
-          </button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="acctAddCustomBook()" class="h-10 px-4 rounded-xl bg-[#EAF3FF] hover:bg-[#DCEBFF] text-[#005BD9] text-xs font-bold inline-flex items-center gap-2 transition-colors">
+              ${ico('plus', 'w-4 h-4')}
+              <span>${pl('Kutubxonamda bor', 'Есть в библиотеке')}</span>
+            </button>
+            <button type="button" onclick="openShelf()" class="h-10 px-4 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-xs font-bold inline-flex items-center gap-2 transition-colors">
+              ${ico('book', 'w-4 h-4')}
+              <span>${pl('Asaxiy Books o‘qish xonasi', 'Читальный зал Asaxiy Books')}</span>
+            </button>
+          </div>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap" role="tablist">
-          <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.libTab === 'paper'}" onclick="acctSetLib({libTab:'paper'})" class="h-9 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 ${ACCOUNT_STATE.libTab === 'paper' ? 'tn-blue text-[#006BFF]' : 'tn-neutral text-[#475569]'}">
+          <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.libTab === 'paper'}" onclick="acctSetLib({libTab:'paper'})" class="h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 ${ACCOUNT_STATE.libTab === 'paper' ? 'tn-blue text-[#005BD9]' : 'tn-neutral text-[#475569]'}">
             <span>${pl('Qog‘oz kitoblar', 'Бумажные книги')}</span>
-            <span class="px-1.5 py-0.5 rounded-full bg-white text-[10.5px]">${paperCount}</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-white text-xs">${paperCount}</span>
           </button>
-          <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.libTab === 'ebook'}" onclick="acctSetLib({libTab:'ebook'})" class="h-9 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 ${ACCOUNT_STATE.libTab === 'ebook' ? 'tn-blue text-[#006BFF]' : 'tn-neutral text-[#475569]'}">
+          <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.libTab === 'ebook'}" onclick="acctSetLib({libTab:'ebook'})" class="h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 ${ACCOUNT_STATE.libTab === 'ebook' ? 'tn-blue text-[#005BD9]' : 'tn-neutral text-[#475569]'}">
             <span>${pl('Elektron kitoblar', 'Электронные книги')}</span>
-            <span class="px-1.5 py-0.5 rounded-full bg-white text-[10.5px]">${ebookCount}</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-white text-xs">${ebookCount}</span>
           </button>
-          <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.libTab === 'custom'}" onclick="acctSetLib({libTab:'custom'})" class="h-9 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 ${ACCOUNT_STATE.libTab === 'custom' ? 'tn-blue text-[#006BFF]' : 'tn-neutral text-[#475569]'}">
+          <button type="button" role="tab" aria-selected="${ACCOUNT_STATE.libTab === 'custom'}" onclick="acctSetLib({libTab:'custom'})" class="h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 ${ACCOUNT_STATE.libTab === 'custom' ? 'tn-blue text-[#005BD9]' : 'tn-neutral text-[#475569]'}">
             <span>${pl('O‘zim qo‘shganlar', 'Добавленные вручную')}</span>
-            <span class="px-1.5 py-0.5 rounded-full bg-white text-[10.5px]">0</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-white text-xs">${customCount}</span>
           </button>
         </div>
+
+        ${ACCOUNT_STATE.libTab === 'ebook' ? `
+          <div class="p-3.5 rounded-xl bg-[#EAF3FF] flex items-center justify-between gap-3 flex-wrap text-xs text-[#0F172A]">
+            <span>${pl('Xarid qilingan elektron va audiokitoblarni Asaxiy Books mobil ilovasida sinxron o‘qing.', 'Читайте купленные электронные и аудиокниги в приложении Asaxiy Books.')}</span>
+            <a href="https://apps.apple.com/uz/app/asaxiy-books/id1486109975" target="_blank" rel="noopener" class="font-bold text-[#005BD9] hover:underline shrink-0">${pl('Ilovani ochish ›', 'Открыть приложение ›')}</a>
+          </div>
+        ` : ''}
 
         <div class="acct-lib-toolbar">
           <div class="flex items-center gap-2 flex-1 min-w-[200px]">
             <input type="search" value="${esc(ACCOUNT_STATE.libQuery)}" oninput="acctSetLib({libQuery:this.value})" placeholder="${pl('Kutubxonadan kitob qidirish...', 'Поиск книги в библиотеке...')}" aria-label="${pl('Kutubxonadan kitob qidirish', 'Поиск книги в библиотеке')}" class="w-full h-10 px-3.5 rounded-xl bg-white border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-xs text-[#0F172A]" />
           </div>
           <div class="flex items-center gap-3 flex-wrap">
+            <select aria-label="${pl('Saralash', 'Сортировка')}" onchange="acctSetLib({libSort:this.value})" class="h-10 px-3 rounded-xl bg-white border border-[#E4E8EF] text-xs font-semibold text-[#0F172A]">
+              <option value="recent" ${ACCOUNT_STATE.libSort === 'recent' ? 'selected' : ''}>${pl('Yangi qo‘shilganlar avval', 'Сначала новые')}</option>
+              <option value="most" ${ACCOUNT_STATE.libSort === 'most' ? 'selected' : ''}>${pl('Ko‘p o‘qilganlar ↓', 'Больше прочитано ↓')}</option>
+              <option value="least" ${ACCOUNT_STATE.libSort === 'least' ? 'selected' : ''}>${pl('Kam o‘qilganlar ↑', 'Меньше прочитано ↑')}</option>
+              <option value="az" ${ACCOUNT_STATE.libSort === 'az' ? 'selected' : ''}>${pl('Nomi bo‘yicha A–Z', 'По названию А–Я')}</option>
+            </select>
             <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#334155] cursor-pointer">
               <input type="checkbox" ${ACCOUNT_STATE.libHideRead ? 'checked' : ''} onchange="acctSetLib({libHideRead:this.checked})" />
               <span>${pl('O‘qilganlarni yashirish', 'Скрыть прочитанные')}</span>
@@ -1341,37 +1453,84 @@
           </div>
         </div>`;
     }
+    if (kind === 'addresses') {
+      return `
+        <div class="acct-modal-backdrop" onclick="closeAccountModal()">
+          <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Mening manzillarim', 'Мои адреса')}">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Mening manzillarim', 'Мои адреса')}</h2>
+              <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-10 h-10 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
+            </div>
+            <div class="space-y-2.5 max-h-[240px] overflow-y-auto">
+              ${ACCOUNT_STATE.addresses.map((a, idx) => `
+                <div class="p-3 rounded-xl bg-[#F8FAFC] flex items-start justify-between gap-2.5">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[#005BD9]">${esc(a.label || `${pl('Manzil', 'Адрес')} ${idx + 1}`)}</div>
+                    <div class="text-sm text-[#0F172A] mt-0.5">${esc(state.lang === 'ru' ? a.textRu : a.textUz)}</div>
+                  </div>
+                  ${ACCOUNT_STATE.addresses.length > 1 ? `<button type="button" onclick="acctRemoveAddress('${a.id}')" aria-label="${pl('O‘chirish', 'Удалить')}" class="w-9 h-9 rounded-lg text-[#64748B] hover:text-[#C2410C] inline-flex items-center justify-center shrink-0">${ico('trash', 'w-4 h-4')}</button>` : ''}
+                </div>
+              `).join('')}
+            </div>
+            <form onsubmit="acctAddAddress(event)" class="space-y-2.5 pt-3 border-t border-[#E2E8F0]">
+              <div class="text-xs font-bold text-[#0F172A]">+ ${pl('Manzil qo‘shish', 'Добавить адрес')}</div>
+              <input id="acct-new-addr-lbl" type="text" placeholder="${pl('Nom (masalan: Uy, Ofis)', 'Название (напр.: Дом, Офис)')}" class="w-full h-10 px-3 rounded-xl border border-[#CBD5E1] text-sm" />
+              <input id="acct-new-addr-txt" type="text" required placeholder="${pl('Toshkent sh., Chilonzor t., Gavhar 124', 'г. Ташкент, Чиланзарский р-н, Гавхар 124')}" class="w-full h-10 px-3 rounded-xl border border-[#CBD5E1] text-sm" />
+              <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-sm font-bold">${pl('Manzilni saqlash', 'Сохранить адрес')}</button>
+            </form>
+          </div>
+        </div>`;
+    }
     return `
       <div class="acct-modal-backdrop" onclick="closeAccountModal()">
-        <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Profilni tahrirlash', 'Редактировать профиль')}">
+        <div class="acct-modal-box space-y-4" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="${pl('Shaxsiy ma’lumotlar', 'Личные данные')}">
           <div class="flex items-center justify-between">
-            <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Profilni tahrirlash', 'Редактировать профиль')}</h2>
-            <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-9 h-9 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
+            <h2 class="text-lg font-extrabold text-[#0F172A]">${pl('Shaxsiy ma’lumotlar', 'Личные данные')}</h2>
+            <button type="button" onclick="closeAccountModal()" aria-label="${pl('Yopish', 'Закрыть')}" class="w-10 h-10 rounded-full tn-neutral inline-flex items-center justify-center">${ico('x', 'w-4 h-4')}</button>
           </div>
           <form onsubmit="acctEditSubmit(event)" class="space-y-3">
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-[#475569]">${pl('Ism va familiya', 'Имя и фамилия')}</span>
-              <input id="acct-edit-name" type="text" required value="${esc(ACCOUNT_STATE.fullName)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
-            </label>
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-[#475569]">${pl('Telefon raqami', 'Телефон')}</span>
-              <input id="acct-edit-phone" type="tel" required value="${esc(ACCOUNT_STATE.phone)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
-            </label>
             <div class="grid grid-cols-2 gap-2.5">
               <label class="block space-y-1">
-                <span class="text-xs font-semibold text-[#475569]">Email</span>
-                <input id="acct-edit-email" type="text" value="${ACCOUNT_STATE.email === '—' ? '' : esc(ACCOUNT_STATE.email)}" placeholder="name@mail.uz" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+                <span class="text-xs font-semibold text-[#475569]">${pl('Ism', 'Имя')}</span>
+                <input id="acct-edit-name" type="text" required value="${esc(ACCOUNT_STATE.fullName)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-xs font-semibold text-[#475569]">${pl('Telefon', 'Телефон')}</span>
+                <input id="acct-edit-phone" type="tel" required value="${esc(ACCOUNT_STATE.phone)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span class="text-xs font-semibold text-[#475569]">${pl('Pasport seriyasi', 'Серия паспорта')}</span>
+                <input id="acct-edit-pass" type="text" value="${ACCOUNT_STATE.passport === '—' ? '' : esc(ACCOUNT_STATE.passport)}" placeholder="AD1234567" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
               </label>
               <label class="block space-y-1">
                 <span class="text-xs font-semibold text-[#475569]">${pl('Tug‘ilgan kun', 'Дата рождения')}</span>
                 <input id="acct-edit-birth" type="text" value="${esc(ACCOUNT_STATE.birthDate)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
               </label>
             </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span class="text-xs font-semibold text-[#475569]">Email</span>
+                <input id="acct-edit-email" type="text" value="${ACCOUNT_STATE.email === '—' ? '' : esc(ACCOUNT_STATE.email)}" placeholder="name@mail.uz" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-xs font-semibold text-[#475569]">${pl('Jins', 'Пол')}</span>
+                <select id="acct-edit-gender" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm bg-white">
+                  <option value="Erkak" ${ACCOUNT_STATE.gender !== 'Ayol' ? 'selected' : ''}>${pl('Erkak', 'Мужской')}</option>
+                  <option value="Ayol" ${ACCOUNT_STATE.gender === 'Ayol' ? 'selected' : ''}>${pl('Ayol', 'Женский')}</option>
+                </select>
+              </label>
+            </div>
             <label class="block space-y-1">
               <span class="text-xs font-semibold text-[#475569]">${pl('Manzil', 'Адрес')}</span>
               <input id="acct-edit-addr" type="text" value="${esc(state.lang === 'ru' ? ACCOUNT_STATE.addressRu : ACCOUNT_STATE.addressUz)}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
             </label>
-            <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#0052CC] text-white text-sm font-bold">${pl('Saqlash', 'Сохранить')}</button>
+            <label class="block space-y-1">
+              <span class="text-xs font-semibold text-[#475569]">${pl('Ish manzili', 'Рабочий адрес')}</span>
+              <input id="acct-edit-work" type="text" value="${esc(ACCOUNT_STATE.workAddress)}" placeholder="${pl('Ixtiyoriy', 'Необязательно')}" class="w-full h-10 px-3 rounded-xl border border-[#E4E8EF] focus:border-[#006BFF] focus:outline-none text-sm" />
+            </label>
+            <button type="submit" class="w-full h-11 rounded-xl bg-[#006BFF] hover:bg-[#005BD9] text-white text-sm font-bold">${pl('O‘zgarishlarni saqlang', 'Сохранить изменения')}</button>
           </form>
         </div>
       </div>`;
@@ -1399,7 +1558,7 @@
 
     const dataRows = [
       { icon: 'user', label: pl('Shaxsiy ma’lumotlar', 'Личные данные'), fn: "setAccountTab('overview')" },
-      { icon: 'mapPin', label: pl('Manzillarim', 'Мои адреса'), fn: "openAccountModal('edit')" },
+      { icon: 'mapPin', label: pl('Manzillarim', 'Мои адреса'), val: String(ACCOUNT_STATE.addresses.length), fn: "openAccountModal('addresses')" },
       { icon: 'shieldCheck', label: pl('«El-yurt ishonchi» statusi', 'Статус «Эл-юрт ишончи»'), fn: "setAccountTab('elyurt')" },
     ];
 
@@ -1557,7 +1716,7 @@
         title: pl('Ma’lumotlarim', 'Мои данные'),
         items: [
           { id: 'overview', icon: 'user', label: pl('Shaxsiy ma’lumotlar', 'Личные данные'), isSecondary: true },
-          { id: 'addresses', icon: 'mapPin', label: pl('Manzillarim', 'Мои адреса'), fn: "openAccountModal('edit')" },
+          { id: 'addresses', icon: 'mapPin', label: pl('Manzillarim', 'Мои адреса'), fn: "openAccountModal('addresses')" },
           { id: 'elyurt', icon: 'shieldCheck', label: pl('«El-yurt ishonchi» statusi', 'Статус «Эл-юрт ишончи»') },
         ],
       },

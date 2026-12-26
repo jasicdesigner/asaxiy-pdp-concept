@@ -47,7 +47,7 @@ function orderBenefits(){
   const physical=lines.filter(i=>!i.digital);
   // Digital access replaces the purchase when Plus is activated.
   const subtotal=physical.reduce((sum,i)=>sum+i.price*i.qty,0);
-  const shipping=physical.length && subtotal<500000 ? getDeliveryZone().courierCost : 0;
+  const shipping=physical.length && subtotal<1000000 ? getDeliveryZone().courierCost : 0;
   const credit=book=>installment?0:physical.reduce((sum,i)=>sum+(plusBook(i)===book?reward(i.price,book)*i.qty:0),0);
   const books=credit(true),goods=credit(false);
   return {books,goods,shipping,installment,investorDiscount,value:books+goods+shipping,

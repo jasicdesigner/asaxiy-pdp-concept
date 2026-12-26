@@ -280,21 +280,24 @@ h1, h2, h3, h4, p { margin: 0; }
 .pcard-dot { width: 4px; height: 4px; border-radius: 999px; background: #CBD5E1; }
 .pcard-dot.is-on { width: 12px; background: var(--asaxiy-blue); }
 .pcard-dot.is-deal { width: 12px; background: var(--asaxiy-magenta); }
-.pcard-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
-.pcard-price { font-size: 18px; font-weight: 800; color: var(--asaxiy-ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
-.pcard-live.is-mob .pcard-price { font-size: 15px; }
-.pcard-old { font-size: 12px; color: var(--asaxiy-muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+.pcard-price-row { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 6px; row-gap: 1px; font-variant-numeric: tabular-nums; }
+.pcard-price { font-size: 18px; font-weight: 800; line-height: 24px; letter-spacing: -.025em; color: var(--asaxiy-ink); white-space: nowrap; }
+.pcard-live.is-mob .pcard-price { font-size: 16.5px; line-height: 22px; }
+.pcard-old { font-size: 12.5px; line-height: 16px; font-weight: 400; color: var(--asaxiy-muted); text-decoration: line-through; text-decoration-thickness: 1px; white-space: nowrap; }
+.pcard-live.is-mob .pcard-old { font-size: 12px; }
 .pcard-inst {
-  display: block; color: var(--asaxiy-ink-2); font-size: 12px; font-weight: 600;
-  margin-top: 2px; line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums;
+  align-self: flex-start; display: inline-flex; align-items: center; max-width: 100%;
+  height: 22px; padding: 0 7px; margin-top: 6px; border: 0; border-radius: 6px;
+  background: #F3F6FA; color: #334155; font-size: 12px; font-weight: 600; line-height: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
 }
-.pcard-live.is-mob .pcard-inst { font-size: 12px; }
+.pcard-live.is-mob .pcard-inst { padding: 0 6px; margin-top: 5px; font-size: 12px; }
 .pcard-title {
-  font-size: 14px; font-weight: 400; color: var(--asaxiy-ink); line-height: 20px; margin: 6px 0 4px;
+  font-size: 14px; font-weight: 400; color: var(--asaxiy-ink); line-height: 20px; margin: 8px 0 4px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 40px;
 }
-.pcard-live.is-mob .pcard-title { font-size: 14px; height: 40px; }
-.pcard-rate { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--asaxiy-muted); margin-bottom: 10px; min-height: 24px; }
+.pcard-live.is-mob .pcard-title { font-size: 14px; height: 40px; margin: 6px 0 4px; }
+.pcard-rate { display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 20px; color: var(--asaxiy-muted); margin-bottom: 10px; min-height: 20px; height: 20px; }
 .pcard-rate .ui-icon { width: 16px; height: 16px; }
 .pcard-rate b { color: var(--asaxiy-ink); font-weight: 700; }
 .pcard-cta-row { display: flex; gap: 8px; margin-top: auto; }
@@ -391,7 +394,7 @@ h1, h2, h3, h4, p { margin: 0; }
   .do-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (forced-colors: active) {
-  .surface-card, .ds-toc, .pcard-live, .deal-card, .mob-nav-demo { border: 1px solid CanvasText; box-shadow: none; }
+  .surface-card, .ds-toc, .pcard-live, .deal-card, .mob-nav-demo, .pcard-inst { border: 1px solid CanvasText; box-shadow: none; }
 }
 @supports (corner-shape: superellipse(1.4)) {
   *, *::before, *::after { corner-shape: superellipse(1.4); }
@@ -412,7 +415,7 @@ h1, h2, h3, h4, p { margin: 0; }
       <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
       <span class="ds-brand-sep" aria-hidden="true"></span>
       <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
-      <span class="ds-ver">V2.8.195</span>
+      <span class="ds-ver">V2.8.196</span>
     </a>
     <div class="ds-hdr-actions">
       <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
@@ -735,7 +738,7 @@ h1, h2, h3, h4, p { margin: 0; }
               <span class="pcard-price">20 129 000 so‘m</span>
               <span class="pcard-old">26 909 000</span>
             </div>
-            <span class="pcard-inst">2 314 900 so‘m × 12 oy</span>
+            <span class="pcard-inst">2 096 800 × 12 oy</span>
             <div class="pcard-title">Apple iPhone 18 Pro 256 GB Burgundy</div>
             <div class="pcard-rate" aria-hidden="true"></div>
             <div class="pcard-cta-row">
@@ -763,7 +766,7 @@ h1, h2, h3, h4, p { margin: 0; }
             <div class="pcard-price-row">
               <span class="pcard-price">4 719 000 so‘m</span>
             </div>
-            <span class="pcard-inst">542 700 so‘m × 12 oy</span>
+            <span class="pcard-inst">491 600 × 12 oy</span>
             <div class="pcard-title">Xiaomi Pad 7 8/256 GB Gray (3.2K 144 Gts)</div>
             <div class="pcard-rate">
               <span data-ico-solid="star" style="color:#F59E0B"></span>
@@ -789,11 +792,11 @@ h1, h2, h3, h4, p { margin: 0; }
             </div>
             <div class="pcard-price-row">
               <span class="pcard-price">20 129 000 so‘m</span>
-              <span class="pcard-old">26 749 000</span>
+              <span class="pcard-old">26 909 000</span>
             </div>
-            <span class="pcard-inst">2 324 000 so‘m × 12 oy</span>
+            <span class="pcard-inst">2 096 800 × 12 oy</span>
             <div class="pcard-title">Apple iPhone 18 Pro 256 GB Burgundy</div>
-            <div class="pcard-rate"><span data-t="Sharhlar yo‘q|Нет отзывов"></span></div>
+            <div class="pcard-rate" aria-hidden="true"></div>
             <div class="pcard-cta-row">
               <button type="button" class="pcard-cta-btn" onclick="toast(t('Sotib olish bosildi','Нажата кнопка Купить'))"><span data-t="Sotib olish|Купить"></span></button>
               <button type="button" class="pcard-cart-btn" aria-label="Savatcha" onclick="toast(t('Savatchaga qo‘shildi','Добавлено в корзину'))"><span data-ico="basket"></span></button>
@@ -845,13 +848,13 @@ h1, h2, h3, h4, p { margin: 0; }
               </div>
               <div style="display:flex;flex-direction:column;gap:4px">
                 <div class="pcard-price-row">
-                  <span style="font-size:15px;font-weight:800;font-variant-numeric:tabular-nums">4 199 000 so‘m</span>
-                  <span class="pcard-old" style="font-size:11px">4 599 000</span>
+                  <span style="font-size:16px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums">4 199 000 so‘m</span>
+                  <span class="pcard-old" style="font-size:12px">4 599 000</span>
                 </div>
                 <div style="font-size:12px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Xiaomi Pad 7 8/128 GB Blue (Wi-Fi)</div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px">
-                  <span class="pcard-inst" style="margin:0;font-size:10.5px;padding:1px 6px">482 900 so‘m × 12 oy</span>
-                  <button type="button" class="deal-cta" onclick="toast(t('Kun mahsuloti tanlandi','Выбран товар дня'))"><span data-t="Xarid|Купить"></span></button>
+                  <span class="pcard-inst" style="margin:0;padding:0 6px">437 400 × 12 oy</span>
+                  <button type="button" class="deal-cta" onclick="toast(t('Kun mahsuloti tanlandi','Выбран товар дня'))"><span data-t="Sotib olish|Купить"></span></button>
                 </div>
               </div>
             </div>
@@ -1054,10 +1057,10 @@ const NEUTRAL_SWATCHES = [
 const TYPE_SCALE = [
   { role: ['Narx / Asosiy (28/36)', 'Цена / Крупный (28/36)'], sample: ['20 129 000 so‘m', '20 129 000 сум'], size: '28px / 36px', w: '700', use: ['PDP narx va Desktop H1', 'Цена PDP и заголовок Desktop H1'], st: 'font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums' },
   { role: ['Sahifa sarlavhasi (24/32)', 'Заголовок страницы (24/32)'], sample: ['Katalog · Savatcha', 'Каталог · Корзина'], size: '24px / 32px', w: '700', use: ['Mobil H1 va PDP nomi', 'Мобильный H1 и название PDP'], st: 'font-size:24px;font-weight:700;letter-spacing:-.02em' },
-  { role: ['Karta narxi (18/24)', 'Цена в карточке (18/24)'], sample: ['20 209 000 so‘m', '20 209 000 сум'], size: '18px / 24px', w: '700', use: ['Mahsulot kartasi, sticky panel', 'Карточка товара, нижняя панель'], st: 'font-size:18px;font-weight:700;font-variant-numeric:tabular-nums' },
+  { role: ['Karta narxi (18/24)', 'Цена в карточке (18/24)'], sample: ['20 129 000 so‘m', '20 129 000 сум'], size: '18px / 24px', w: '800', use: ['Mahsulot kartasi, Kun mahsuloti, sticky panel', 'Карточка товара, Товар дня, нижняя панель'], st: 'font-size:18px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums' },
   { role: ['Bo‘lim / Tugma (16/24)', 'Раздел / Кнопка (16/24)'], sample: ['Sotib olish · Ommabop mahsulotlar', 'Купить · Популярные товары'], size: '16px / 24px', w: '600 / 700', use: ['52px CTA, bo‘lim sarlavhalari', '52px CTA, заголовки разделов'], st: 'font-size:16px;font-weight:600' },
   { role: ['Asosiy matn (14/20)', 'Основной текст (14/20)'], sample: ['Apple iPhone 18 Pro 256 GB Burgundy', 'Apple iPhone 18 Pro 256 GB Burgundy'], size: '14px / 20px', w: '400 / 600', use: ['Mahsulot nomi, ta’rif, filtrlar', 'Название товара, описание, фильтры'], st: 'font-size:14px;font-weight:400' },
-  { role: ['Eng kichik yozuv (12/16)', 'Минимум шкалы (12/16)'], sample: ['2 324 000 × 12 oy · −24%', '2 324 000 × 12 мес · −24%'], size: '12px / 16px (min)', w: '600 / 700', use: ['Oylik to‘lov, chegirma, pastki menyu (12px dan kichik taqiqlanadi)', 'Рассрочка, скидка, нижняя навигация (меньше 12px запрещено)'], st: 'font-size:12px;font-weight:600;color:#475569' },
+  { role: ['Eng kichik yozuv (12/16)', 'Минимум шкалы (12/16)'], sample: ['2 096 800 × 12 oy · −25%', '2 096 800 × 12 мес · −25%'], size: '12px / 16px (min)', w: '600 / 700', use: ['Nasiya chipi, chegirma, pastki menyu (12px dan kichik taqiqlanadi)', 'Чип рассрочки, скидка, нижняя навигация (меньше 12px запрещено)'], st: 'font-size:12px;font-weight:600;color:#334155' },
 ];
 
 const SPACING = [4, 6, 8, 10, 12, 14, 16, 20, 24, 32];
@@ -1074,9 +1077,9 @@ const CARD_SPECS = [
   { z: ['1. Chap yuqori burchak (Badge)', '1. Левый верхний угол (Бейдж)'], s: ['Bir vaqtda bitta 999px · round pill rasm chetidan tashqarida: −24% (#C2410C · WCAG AA 5.18:1) yoki Sotuvda yo‘q (#475569)', 'Один бейдж 999px · round над фото без перекрытия: −24% (#C2410C · WCAG AA 5.18:1) или Нет в наличии (#475569)'], d: 'h 24px · 12px · 999px', m: 'h 24px · 12px · 999px' },
   { z: ['2. O‘ng yuqori tugmalar', '2. Кнопки справа сверху'], s: ['Pure Ghost 44×44px (WCAG 2.5.8). Yurakcha: #E0005E faqat faol holatda. Taqqoslash Desktop’da hover/faolda.', 'Pure Ghost 44×44px (WCAG 2.5.8). Сердце #E0005E только в активном состоянии. Сравнение на Desktop по hover/активу.'], d: '44×44px · Yurak + Taqqoslash', m: '44×44px · faqat Yurak' },
   { z: ['3. Rasm sahnasi va nisbat', '3. Фото и пропорции'], s: ['Katalog/Bosh sahifa kartasi kvadrat (1:1); Web PDP galereyasi 3:4 portret. Hoverda rasm zoom qilinmaydi.', 'Карточка в каталоге квадратная (1:1); галерея Web PDP 3:4 портрет. Без hover-зума фото.'], d: 'Karta 1:1 · PDP 3:4', m: 'Karta 1:1 · PDP 280px' },
-  { z: ['4. Narx va eski narx', '4. Цена и старая цена'], s: ['tabular-nums; eski narx uchun qat’iy 20px balandlikdagi joy (barcha kartalar bir qatorda tekis turadi)', 'tabular-nums; фиксированный слот 20px под старую цену для ровной сетки'], d: '18px (700) / 12px', m: '18px (700) / 12px' },
-  { z: ['5. Oylik bo‘lib to‘lash', '5. Ежемесячный платёж'], s: ['Ramkasiz toza matn (#475569, 12/16) — ortiqcha rangli ramkalarsiz, 1 qator', 'Чистый текст без рамки (#475569, 12/16) в 1 строку'], d: '12px / 16px', m: '12px / 16px' },
-  { z: ['6. Sarlavha va reyting', '6. Заголовок и рейтинг'], s: ['Qat’iy 2 qator (40px). Sharh bo‘lsa ★ 5.0 (1), bo‘lmasa bo‘sh 24px qator ("Sharhlar yo‘q" yozilmaydi).', 'Строго 2 строки (40px). Есть отзывы: ★ 5.0 (1), нет — пустая строка 24px.'], d: '14/20px · reyting 24px', m: '14/20px · reyting 24px' },
+  { z: ['4. Narx va eski narx', '4. Цена и старая цена'], s: ['18px / 800 (#0F172A, tabular-nums, −0.025em); eski narx 12.5px (#64748B) faqat chegirma bor tovarlarda inline/ixcham chiqadi (bo‘sh 20px teshik yo‘q).', '18px / 800 (#0F172A, tabular-nums, −0.025em); старая цена 12.5px (#64748B) выводится только при скидке (без пустой дыры 20px).'], d: '18px (800) / 12.5px', m: '16.5px (800) / 12px' },
+  { z: ['5. Oylik bo‘lib to‘lash', '5. Ежемесячный платёж'], s: ['Ramkasiz tonal chip (#F3F6FA fon, #334155 matn — 11.1:1 AAA, border: 0, radius 6px · G², h 22px, 1 qator)', 'Тональный чип без рамки (фон #F3F6FA, текст #334155 — 11.1:1 AAA, border: 0, radius 6px · G², h 22px)'], d: '22px · 12px / 600', m: '22px · 12px / 600' },
+  { z: ['6. Sarlavha va reyting', '6. Заголовок и рейтинг'], s: ['Qat’iy 2 qator (40px). Sharh bo‘lsa ★ 5.0 (1), bo‘lmasa bo‘sh 20px qator («Sharhlar yo‘q» yozilmaydi).', 'Строго 2 строки (40px). Есть отзывы: ★ 5.0 (1), нет — пустая строка 20px (без «Нет отзывов»).'], d: '14/20px · reyting 20px', m: '14/20px · reyting 20px' },
   { z: ['7. Pastki CTA qatori', '7. Нижняя строка CTA'], s: ['Yagona ko‘k #006BFF «Sotib olish» + o‘ngda 44×44px #EAF3FF tonal Savatcha (#005BD9). Kartochka ichida keshbek yozilmaydi.', 'Единая синяя кнопка #006BFF «Купить» + справа 44×44px #EAF3FF Корзина (#005BD9). Без кешбэка внутри карточки.'], d: 'Sotib olish · 44px', m: 'Sotib olish · 44px' },
 ];
 

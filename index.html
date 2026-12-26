@@ -1437,15 +1437,15 @@
     .wish-btn-idle:hover {border-color:#E0005E;color:#E0005E}
     .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .sku-body {display:flex;flex-direction:column;flex:1;min-width:0;padding:12px}
-    .sku-price {display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;max-width:100%;font-variant-numeric:proportional-nums}
-    .sku-price-now {font-size:16px;font-weight:700;line-height:24px;letter-spacing:-.02em;color:#0F172A;white-space:nowrap;max-width:100%}
-    .sku-old-slot {height:20px;line-height:20px;display:flex;align-items:center}
-    .sku-price del {font-size:14px;line-height:20px;font-weight:400;color:#64748B;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-    .sku-instalment {align-self:flex-start;max-width:100%;border:0;background:transparent;color:#475569;font-size:14px;font-weight:600;line-height:20px;padding:0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .sku-instalment.unavailable {visibility:hidden;height:20px}
-    [data-home-card] .sku-title {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;width:100%;margin-top:6px;font-size:14px;font-weight:400;line-height:20px;height:40px;color:#0F172A}
+    .sku-price {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:1px;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+    .sku-price-now {font-size:18px;font-weight:800;line-height:24px;letter-spacing:-.025em;color:#0F172A;white-space:nowrap;max-width:100%}
+    .sku-price del {font-size:12.5px;line-height:16px;font-weight:400;color:#64748B;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+    .sku-instalment {align-self:flex-start;display:inline-flex;align-items:center;max-width:100%;height:22px;padding:0 7px;margin-top:6px;border:0;border-radius:6px;background:#F3F6FA;color:#334155;font-size:12px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    @media (forced-colors:active){.sku-instalment{border:1px solid CanvasText}}
+    .sku-instalment.unavailable {visibility:hidden;height:22px}
+    [data-home-card] .sku-title {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;width:100%;margin-top:8px;font-size:14px;font-weight:400;line-height:20px;height:40px;color:#0F172A}
     [data-home-card] .sku-title:hover {color:#005BD9}
-    .sku-rating {display:flex;align-items:center;gap:4px;height:24px;min-height:24px;margin:4px 0 0;font-size:14px;line-height:24px;color:#64748B}
+    .sku-rating {display:flex;align-items:center;gap:4px;height:20px;min-height:20px;margin:4px 0 0;font-size:13px;line-height:20px;color:#64748B}
     .sku-rating b {color:#0F172A;font-weight:700}
     .sku-action {display:flex;gap:8px;margin-top:auto;padding-top:10px}
     .sku-action>button,.sku-action>div {min-height:44px;height:44px;border-radius:12px;box-shadow:none;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;font-size:14px;font-weight:600;line-height:20px}
@@ -1490,12 +1490,14 @@
     [data-home-card][data-size=small] .sku-tools button[aria-pressed=true]:first-child,
     .sku-ghost-heart.wish-active {color:#E0005E !important}
     [data-home-card][data-size=small] .sku-body {padding:8px 12px 12px}
-    [data-home-card][data-size=small] .sku-price-now {font-size:16px;line-height:24px}
-    [data-home-card][data-size=small] .sku-price del {font-size:14px;line-height:20px}
-    [data-home-card][data-size=small] .sku-instalment {font-size:13.5px;line-height:20px}
-    .sku-oos-note {display:block;margin-top:2px;font-size:12px;font-weight:500;line-height:20px;height:20px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    [data-home-card][data-size=small] .sku-title {font-size:14px;line-height:20px;height:40px;margin-top:4px}
-    [data-home-card][data-size=small] .sku-rating {font-size:14px;margin-top:4px;height:24px}
+    [data-home-card][data-size=small] .sku-price {column-gap:5px;row-gap:1px}
+    [data-home-card][data-size=small] .sku-price-now {font-size:16.5px;line-height:22px;letter-spacing:-.025em}
+    [data-home-card][data-size=small] .sku-price del {font-size:12px;line-height:16px}
+    [data-home-card][data-size=small] .sku-instalment {height:22px;padding:0 6px;font-size:12px;margin-top:5px}
+    .sku-oos-note {align-self:flex-start;display:inline-flex;align-items:center;max-width:100%;height:22px;margin-top:6px;font-size:12px;font-weight:500;line-height:1;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    [data-home-card][data-size=small] .sku-oos-note {margin-top:5px}
+    [data-home-card][data-size=small] .sku-title {font-size:14px;line-height:20px;height:40px;margin-top:6px}
+    [data-home-card][data-size=small] .sku-rating {font-size:13px;margin-top:4px;height:20px;min-height:20px}
     [data-home-card][data-size=small] .sku-action {padding-top:8px;gap:8px}
     [data-home-card][data-size=small] .sku-action>button,
     [data-home-card][data-size=small] .sku-action>div {min-height:44px;height:44px;border-radius:12px;font-size:14px}
@@ -1505,8 +1507,8 @@
     @container (max-width:168px) {
       .sku-body {padding:10px}
       .sku-action .sku-buy {font-size:13px;padding-inline:4px}
-      .sku-price-now {font-size:15px}
-      .sku-instalment {font-size:12.5px}
+      .sku-price-now {font-size:15px;line-height:20px}
+      .sku-instalment {font-size:12px;padding:0 5px}
     }
     @media (hover:hover) and (pointer:fine) {
       [data-home-card]:not(:hover) .sku-tools .sku-compare:not(:focus-visible):not([aria-pressed=true]) {opacity:0;pointer-events:none}
@@ -1561,9 +1563,11 @@
     .deal-cta:hover {background:#0057D6}
     .deal-cta:active {transform:scale(.99)}
     .deal-cta:focus-visible {outline:2px solid #005BD9;outline-offset:2px}
-    .deal-price-row {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px;min-width:0;max-width:100%;font-variant-numeric:proportional-nums}
-    .deal-price-now {font-size:18px;font-weight:700;line-height:24px;letter-spacing:-.02em;color:#0F172A;white-space:nowrap}
-    .deal-price-old {font-size:14px;line-height:20px;font-weight:400;color:#64748B;text-decoration:line-through;white-space:nowrap}
+    .deal-price-row {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:1px;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+    .deal-price-now {font-size:18px;font-weight:800;line-height:24px;letter-spacing:-.025em;color:#0F172A;white-space:nowrap}
+    .deal-price-old {font-size:12.5px;line-height:16px;font-weight:400;color:#64748B;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap}
+    .deal-price-mob-now {font-size:16px;font-weight:800;line-height:22px;letter-spacing:-.025em;color:#0F172A;white-space:nowrap}
+    .deal-price-mob-old {font-size:12px;line-height:16px;font-weight:400;color:#64748B;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap}
     .format-choice {display:flex;flex-wrap:wrap;gap:6px}
     .format-choice.has-plus-tag {padding-top:6px;row-gap:12px}
     .format-choice button {position:relative;height:40px;padding:0 11px;flex-direction:row;align-items:center;justify-content:center;line-height:1;gap:6px;font-size:13px;white-space:nowrap}
@@ -3062,7 +3066,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.195</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.196</span>
       </div>
 
       <div class="demo-controls">
@@ -9501,7 +9505,7 @@
           <div class="sku-body">
             <div class="sku-price">
               <span class="sku-price-now">${formatPrice(item.price)}</span>
-              <span class="sku-old-slot">${item.oldPrice ? `<del><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(item.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}</span>
+              ${item.oldPrice ? `<del><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(item.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
             </div>
             ${item.outOfStock ? `<span class="sku-oos-note">${pl('Sotuvda yo‘q', 'Нет в наличии')}</span>` :
               `<span class="sku-instalment">${formatNum(inst12.monthly)} × 12 ${pl('oy','мес')}</span>`}
@@ -9866,16 +9870,18 @@
                   </div>
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between gap-2">
-                      <div class="min-w-0">
-                        <div class="text-base leading-6 font-bold text-[#0F172A] whitespace-nowrap">${formatPrice(deal.price)}</div>
-                        ${deal.oldPrice ? `<del class="block text-sm leading-5 text-[#64748B] whitespace-nowrap">${formatNum(deal.oldPrice)}</del>` : ''}
-                        <div class="text-xs leading-4 font-semibold text-[#475569] whitespace-nowrap">${formatNum(dealInst.monthly)} × 12 ${pl('oy','мес')}</div>
+                      <div class="flex flex-col items-start min-w-0">
+                        <div class="deal-price-row">
+                          <span class="deal-price-mob-now">${formatPrice(deal.price)}</span>
+                          ${deal.oldPrice ? `<del class="deal-price-mob-old"><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(deal.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
+                        </div>
+                        <span class="sku-instalment" style="margin-top:4px;padding:0 6px">${formatNum(dealInst.monthly)} × 12 ${pl('oy','мес')}</span>
                       </div>
-                      <button type="button" onclick="buyCatalogItem('${deal.id}')" aria-label="${pl('Sotib olish','Купить')} — ${deal.title}" class="h-11 px-4 rounded-xl deal-cta shrink-0">
+                      <button type="button" onclick="buyCatalogItem('${deal.id}')" aria-label="${pl('Sotib olish','Купить')} — ${deal.title}" class="h-11 px-3.5 rounded-xl deal-cta shrink-0">
                         ${pl('Sotib olish', 'Купить')}
                       </button>
                     </div>
-                    <button type="button" onclick="openHomeItem('${deal.id}')" class="mt-1 block w-full text-left text-sm leading-5 text-[#0F172A] line-clamp-1 deal-focus">${deal.title}</button>
+                    <button type="button" onclick="openHomeItem('${deal.id}')" class="mt-1.5 block w-full text-left text-sm leading-5 text-[#0F172A] line-clamp-1 deal-focus">${deal.title}</button>
                   </div>
                 </div>
               </aside>
@@ -9906,7 +9912,7 @@
                     ${deal.oldPrice ? `<del class="deal-price-old"><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(deal.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
                   </div>
                   <span class="sku-instalment">${formatNum(dealInst.monthly)} × 12 ${pl('oy','мес')}</span>
-                  <button type="button" onclick="openHomeItem('${deal.id}')" title="${deal.title}" class="mt-1 block w-full text-left text-sm leading-5 text-[#0F172A] hover:text-[#005BD9] line-clamp-1 transition-colors deal-focus">
+                  <button type="button" onclick="openHomeItem('${deal.id}')" title="${deal.title}" class="mt-2 block w-full text-left text-sm leading-5 text-[#0F172A] hover:text-[#005BD9] line-clamp-1 transition-colors deal-focus">
                     ${deal.title}
                   </button>
                 </div>

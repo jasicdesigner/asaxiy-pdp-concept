@@ -1152,28 +1152,34 @@
     }
     /* Desktop sticky mahsulot skrol paneli: asosiy 72px logo paneliga 0px yopishib turadi va ustidan nozik ajratuvchi chiziq bilan ajraladi */
     #desktop-sticky-bar {top:120px;border-top:1px solid #E2E8F0}
-    /* PDP desktop (lg >= 1024px): 3:4 portret galereya + Markaziy ustun va Buy Box osti bir xil tekislikda */
-    .pdp-gallery-stage {aspect-ratio:3/4;border-radius:22px;padding:50px 24px 72px}
+    /* PDP Variant B (Ozon / Amazon / Uzum Oltin Standarti): Tabiiy balandlik + 2-ustunli kontent oqimi + Butun PDP bo‘ylab Sticky Buy Box */
+    .pdp-gallery-stage {aspect-ratio:4/4.45;max-height:520px;border-radius:22px;padding:44px 24px 66px}
     .pdp-thumb-3x4 {width:72px;aspect-ratio:3/4;border-radius:14px;padding:6px}
     .pdp-main-art {width:100%;height:100%;max-width:100%;max-height:100%}
-    .pdp-cat-stage {width:100%;max-width:390px;aspect-ratio:3/4;margin-inline:auto;padding:44px 20px 24px}
-    .pdp-center-card {display:flex;flex-direction:column;gap:20px}
+    .pdp-cat-stage {width:100%;max-width:390px;aspect-ratio:4/4.45;margin-inline:auto;padding:44px 20px 24px}
+    .pdp-center-card {display:flex;flex-direction:column;gap:18px}
     .pdp-buybox-top {display:flex;flex-direction:column;gap:14px}
     .pdp-buybox-cta-group {display:flex;flex-direction:column;gap:14px}
-    .pdp-buybox-oos {display:flex;flex-direction:column;gap:16px}
+    .pdp-buybox-oos {display:flex;flex-direction:column;gap:14px}
+    .pdp-b-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+    .pdp-b-main {min-width:0;display:flex;flex-direction:column;gap:20px}
+    .pdp-b-top {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+    .pdp-b-buybox {min-width:0;display:flex;flex-direction:column;gap:12px}
+    .pdp-oos-alt-mini {
+      width:100%;padding:12px;border-radius:16px;background:#FFFFFF;border:0;text-align:left;
+      display:flex;align-items:center;gap:12px;cursor:pointer;
+      transition:transform .16s ease,box-shadow .16s ease;
+    }
+    .pdp-oos-alt-mini:hover {transform:translateY(-1px)}
+    .pdp-oos-alt-mini img {width:56px;height:56px;object-fit:contain;flex:none}
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .pdp-b-layout {grid-template-columns:minmax(0,1.08fr) minmax(296px,0.92fr);gap:16px}
+      .pdp-b-buybox {position:sticky;top:136px}
+    }
     @media (min-width: 1024px) {
-      .pdp-hero-grid.is-aligned-row {align-items:stretch}
-      .pdp-hero-grid.is-aligned-row > .pdp-gallery-col {align-self:start}
-      .pdp-hero-grid.is-aligned-row > .pdp-center-col,
-      .pdp-hero-grid.is-aligned-row > .pdp-buybox-col {display:flex;flex-direction:column}
-      .pdp-hero-grid.is-aligned-row .pdp-center-wrap {flex:1;display:flex;flex-direction:column}
-      .pdp-hero-grid.is-aligned-row .pdp-center-card {flex:1}
-      .pdp-hero-grid.is-aligned-row .pdp-center-meta {margin-top:auto}
-      .pdp-hero-grid.is-aligned-row .pdp-buybox-col > aside {flex:1;display:flex;flex-direction:column}
-      .pdp-hero-grid.is-aligned-row .pdp-buybox-top {flex:0 0 auto}
-      .pdp-hero-grid.is-aligned-row .pdp-buybox-bottom {flex:1 1 auto;display:flex;flex-direction:column}
-      .pdp-hero-grid.is-aligned-row .pdp-buybox-bottom .deliv-panel {flex:1 1 auto;justify-content:space-between}
-      .pdp-hero-grid.is-aligned-row .pdp-oos-alt-btn {margin-top:auto}
+      .pdp-b-layout {grid-template-columns:minmax(0,2.22fr) minmax(332px,0.96fr);gap:20px}
+      .pdp-b-top {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px}
+      .pdp-b-buybox {position:sticky;top:136px}
     }
     #mega-catalog-panel {min-height:calc(100vh - 120px);max-height:calc(100vh - 120px)}
     /* Konsept panelini yashirish / ko‘rsatish rejimi (yagona suzuvchi tugma) */
@@ -1181,7 +1187,7 @@
     body.proto-hidden #site-sticky-header {top:0 !important}
     body.proto-hidden #desktop-sticky-bar {top:72px !important}
     body.proto-hidden #mega-catalog-panel {min-height:calc(100vh - 72px) !important;max-height:calc(100vh - 72px) !important}
-    body.proto-hidden .pdp-sticky-col {top:88px !important}
+    body.proto-hidden .pdp-sticky-col, body.proto-hidden .pdp-b-buybox {top:88px !important}
     body.proto-hidden .mobile-viewport-shell {height:min(844px,calc(100vh - 32px))}
     #prototype-toggle-btn {
       position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
@@ -3056,7 +3062,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.194</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.195</span>
       </div>
 
       <div class="demo-controls">
@@ -3785,6 +3791,27 @@
       'Kafolat muddati': 'Гарантия',
       'Aloqa': 'Связь',
       'Og‘irligi': 'Вес',
+      'Batareya': 'Аккумулятор',
+      'Avtonom ishlash': 'Автономность',
+      'Portlar': 'Порты',
+      'Muqova': 'Переплёт',
+      'Til va yozuv': 'Язык и графика',
+      'Nashr yili': 'Год издания',
+      '2025-yil': '2025 г.',
+      '320 bet': '320 стр.',
+      'Chiqish quvvati': 'Выходная мощность',
+      'Port turi': 'Тип порта',
+      'Moslik': 'Совместимость',
+      '16 GB yagona xotira': '16 ГБ объединённой памяти',
+      '18 soatgacha batareya': 'До 18 часов работы',
+      '1.24 kg, alyuminiy korpus': '1,24 кг, алюминиевый корпус',
+      '48 MP Pro tizim': 'Система 48 МП Pro',
+      '20 Vt (USB-C Power Delivery 3.0)': '20 Вт (USB-C Power Delivery 3.0)',
+      'iPhone’ni 30 daqiqada 50% gacha': 'iPhone до 50% за 30 минут',
+      'Himoya tizimi': 'Система защиты',
+      'Qizib ketish va qisqa tutashuvdan himoya': 'Защита от перегрева и замыкания',
+      'Vilka turi': 'Тип вилки',
+      'EU (O‘zbekiston rozetkalariga mos)': 'EU (подходит к розеткам Узбекистана)',
       'Muallif': 'Автор',
       'Nashriyot': 'Издательство',
       'Tarjimon': 'Переводчик',
@@ -7675,11 +7702,18 @@
     // -------------------------------------------------------------------------
     // 7. MARKAZIY USTUN VA MOBIL KONVERSIYA BLOKLARI (Band #1–#23, #70)
     // -------------------------------------------------------------------------
-    function renderRatingRow(prod) {
+    function renderRatingRow(prod, showBrandFallback = false) {
       const reviewCount = prod.reviews.length;
       const isBookBrand = prod.category === 'book' && !prod.isBookAccessory;
-      // Band #14: Sharhlar yo‘q matni bu yerda takrorlanmaydi — faqat sharh bo‘lsa reyting chiqadi
-      if (reviewCount === 0 && !isBookBrand) return '';
+      // Band #14: Sharhlar yo‘q matni takrorlanmaydi; Desktopda chap bo‘sh qolmasligi uchun brend chipi ko‘rsatiladi
+      if (reviewCount === 0 && !isBookBrand) {
+        if (!showBrandFallback || !prod.brand?.name) return '';
+        return `
+          <button type="button" onclick="runSearch('${safeQuery(prod.brand.name)}', {}, false)" class="inline-flex items-center gap-1 text-sm font-semibold text-[#475569] hover:text-[#005BD9] transition-colors">
+            <span>${prod.brand.name}</span>
+            ${ico('chevronRight', 'w-3.5 h-3.5 text-[#94A3B8]')}
+          </button>`;
+      }
       const avgRating = reviewCount > 0
         ? (prod.reviews.reduce((s, r) => s + r.rating, 0) / reviewCount).toFixed(1)
         : null;
@@ -7842,21 +7876,40 @@
       if (/ekran|displey|diagonal/.test(l)) return 'smartphone';
       if (/protsessor|chip/.test(l)) return 'cpu';
       if (/kamera/.test(l)) return 'camera';
-      if (/batareya|quvvat|akkumulyator/.test(l)) return 'battery';
+      if (/batareya|quvvat|akkumulyator|avtonom/.test(l)) return 'battery';
+      if (/port|himoya|vilka/.test(l)) return 'zap';
       if (/muallif/.test(l)) return 'pen';
       if (/nashriyot/.test(l)) return 'store';
-      if (/sahifa|bet/.test(l)) return 'book';
+      if (/sahifa|bet|muqova/.test(l)) return 'book';
+      if (/til|yozuv/.test(l)) return 'globe';
+      if (/nashr|yil|kafolat/.test(l)) return 'calendar';
+      if (/moslik|og‘ir|korpus/.test(l)) return 'shieldCheck';
       return 'info';
     }
 
-    function renderKeySpecsBento(prod) {
+    function countVariantGroups(prod) {
+      if (prod.singleVariant) return 0;
+      if (prod.category === 'electronics') {
+        let n = 0;
+        if (prod.colors?.length) n++;
+        if (prod.storages?.length > 1) n++;
+        if (prod.simOptions?.length > 1) n++;
+        return n;
+      }
+      const activeFmt = prod.formats?.find(f => f.id === state.selectedFormat) || prod.formats?.[0];
+      const isAudio = activeFmt?.id === 'audio';
+      const visibleEditions = isAudio ? (prod.editions || []).filter(e => e.audioLabel) : (prod.editions || []);
+      return 1 + (visibleEditions.length > 1 ? 1 : 0);
+    }
+
+    function renderKeySpecsBento(prod, maxCount = 4) {
       const isCompared = state.compared.has(prod.id);
-      const fourSpecs = (prod.keySpecs || []).slice(0, 4);
-      if (!fourSpecs.length) return '';
+      const specsList = (prod.keySpecs || []).slice(0, maxCount);
+      if (!specsList.length) return '';
       return `
         <div class="space-y-3">
           <div class="pdp-key-grid">
-            ${fourSpecs.map(sp => `
+            ${specsList.map(sp => `
               <div class="pdp-key-tile">
                 ${ico(getKeySpecIcon(sp.label), 'w-5 h-5')}
                 <div class="min-w-0">
@@ -7993,9 +8046,10 @@
     function renderCenterColumn() {
       const prod = PRODUCTS[state.productKey];
       const shareUrl = getProductUrl();
-      const ratingHtml = renderRatingRow(prod);
+      const ratingHtml = renderRatingRow(prod, true);
       const vHtml = renderVariantSelectorBlock(prod);
-      const specsHtml = renderKeySpecsBento(prod);
+      const specLimit = countVariantGroups(prod) >= 3 ? 4 : 6;
+      const specsHtml = renderKeySpecsBento(prod, specLimit);
 
       return `
         <div class="pdp-center-wrap min-w-0">
@@ -8011,7 +8065,7 @@
 
             ${vHtml ? `<div>${vHtml}</div>` : ''}
 
-            ${specsHtml ? `<div class="pdp-center-meta pt-2">${specsHtml}</div>` : ''}
+            ${specsHtml ? `<div class="pdp-center-meta pt-1">${specsHtml}</div>` : ''}
           </div>
         </div>`;
     }
@@ -8031,11 +8085,12 @@
       if (prod.outOfStock) {
         if (isMobile) return '';
         const isAlertActive = state.restockAlerts.has(prod.id);
+        const topAlt = OOS_LAPTOP_ALTERNATIVES[0];
         return `
           <aside class="pdp-buybox-oos min-w-0 surface-card rounded-2xl p-6">
             <div>
               <div class="text-sm font-medium text-[#64748B]">${pl('Oxirgi narx', 'Последняя цена')}</div>
-              <div class="mt-1 text-[28px] leading-9 font-bold text-[#64748B] tracking-tight">${formatPrice(pricing.price)}</div>
+              <div class="mt-1 text-[28px] leading-9 font-bold text-[#64748B] tracking-tight tabular-nums">${formatPrice(pricing.price)}</div>
             </div>
 
             <button type="button" onclick="toggleRestockAlert('${prod.id}')" class="w-full h-[52px] rounded-xl ${isAlertActive ? 'tn-teal text-[#00756F]' : 'bg-[#006BFF] hover:bg-[#0057D6] text-white'} font-semibold text-base flex items-center justify-center gap-2 transition-colors">
@@ -8043,11 +8098,27 @@
               <span>${isAlertActive ? pl('Xabarnoma yoqildi', 'Уведомление включено') : pl('Kelganda xabar bering', 'Сообщить о поступлении')}</span>
             </button>
 
-            <button type="button" onclick="scrollToAlternatives()" class="pdp-oos-alt-btn w-full h-11 rounded-xl tn-blue tn-blue-hover text-[#005BD9] font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+            <button type="button" onclick="scrollToAlternatives()" class="w-full h-11 rounded-xl tn-blue tn-blue-hover text-[#005BD9] font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
               <span>${pl('O‘xshash, sotuvda bor', 'Похожие в наличии')}</span>
               ${ico('arrowRight', 'w-4 h-4')}
             </button>
-          </aside>`;
+          </aside>
+          ${topAlt ? `
+            <div class="surface-card rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#00756F]">${pl('Hozir sotuvda bor', 'Сейчас в наличии')}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#EDF8F6] text-[#00756F] text-[11px] font-bold">${pl('Tavsiya', 'Рекомендуем')}</span>
+              </div>
+              <button type="button" onclick="${topAlt.homeId ? `openHomeItem('${topAlt.homeId}')` : 'scrollToAlternatives()'}" class="pdp-oos-alt-mini" style="padding:4px 0">
+                <img src="${topAlt.img}" alt="${topAlt.title}" class="mix-blend-multiply" />
+                <span class="min-w-0 flex-1">
+                  <span class="block text-sm font-semibold text-[#0F172A] line-clamp-2 leading-5">${topAlt.title}</span>
+                  <span class="block mt-1 text-base font-extrabold text-[#0F172A] tabular-nums">${formatPrice(topAlt.price)}</span>
+                </span>
+                ${ico('chevronRight', 'w-4 h-4 text-[#94A3B8] shrink-0')}
+              </button>
+            </div>
+          ` : ''}`;
       }
 
       const offer = getSelectedInstallmentOffer();
@@ -8243,8 +8314,8 @@
       if (prod.outOfStock) {
         if (isMobile) return '';
         return `
-          <section id="section-alternatives" class="mt-6 space-y-4">
-            <h2 class="text-2xl leading-8 font-bold text-[#0F172A]">${pl('O‘xshash, sotuvda bor', 'Похожие в наличии')}</h2>
+          <section id="section-alternatives" class="space-y-3.5">
+            <h2 class="text-xl leading-7 font-bold text-[#0F172A]">${pl('O‘xshash, sotuvda bor', 'Похожие в наличии')}</h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               ${OOS_LAPTOP_ALTERNATIVES.map(alt => {
                 const homeItem = HOME_CATALOG.find(i => i.id === alt.homeId);
@@ -8258,8 +8329,8 @@
       if (!bundleList.length) return '';
 
       return `
-        <section class="${isMobile ? 'mt-3' : 'mt-6'} space-y-3">
-          <h2 class="${isMobile ? 'text-lg leading-6' : 'text-2xl leading-8'} font-bold text-[#0F172A]">${pl('Birga olinadi', 'Покупают вместе')}</h2>
+        <section class="${isMobile ? 'mt-3' : ''} space-y-3">
+          <h2 class="${isMobile ? 'text-lg leading-6' : 'text-xl leading-7'} font-bold text-[#0F172A]">${pl('Birga olinadi', 'Покупают вместе')}</h2>
           <div class="acc-ribbon no-scrollbar">
             ${bundleList.map(b => {
               const discPrice = Math.round(b.price * 0.9);
@@ -8406,9 +8477,9 @@
 
       // Mobil tartib (img_04.webp): Sharhlar -> Birga olinadi -> Mahsulot ta’rifi -> Barcha xususiyatlar -> O‘xshash mahsulotlar
       if (isMobile) {
-        return `<div class="mt-3 space-y-3">${reviewsBlock}${renderBundle()}${detailsBlock}</div>${similarBlock}`;
+        return { flow: `<div class="mt-3 space-y-3">${reviewsBlock}${renderBundle()}${detailsBlock}</div>`, similar: similarBlock };
       }
-      return `${renderBundle()}<div class="mt-6 space-y-5">${detailsBlock}${reviewsBlock}</div>${similarBlock}`;
+      return { flow: `${renderBundle()}${detailsBlock}${reviewsBlock}`, similar: similarBlock };
     }
 
     // -------------------------------------------------------------------------
@@ -11058,36 +11129,38 @@
           `).join('')}
         </nav>`;
 
-      const pricingNow = getPricing();
-      const isAlignedRow = !pricingNow.isDigital;
+      const pdpBelow = renderDetailsAndFeedback();
       const pdpGridHtml = isMobile ? `
         <!-- MOBIL KONVERSIYA TARTIBI (img_04.webp, img_12.webp, img_50.webp): Foto -> Narx/Nom/Rang/Xotira -> To‘lov turi -> Yetkazib berish -> 4 ta xususiyat -->
         <div class="space-y-3">
           ${renderGallery()}
           ${renderMobileProductHero()}
           ${renderBuyBox()}
-          ${!prod.outOfStock && prod.keySpecs?.length ? `<section class="surface-card rounded-2xl p-4">${renderKeySpecsBento(prod)}</section>` : ''}
+          ${!prod.outOfStock && prod.keySpecs?.length ? `<section class="surface-card rounded-2xl p-4">${renderKeySpecsBento(prod, 4)}</section>` : ''}
         </div>
+        ${pdpBelow.flow}
+        ${pdpBelow.similar}
       ` : `
-        <!-- PLANSHET (2 USTUN: 768–1023px) VA KENG DESKTOP (3 USTUN: 1024px+) -->
-        <div class="pdp-hero-grid ${isAlignedRow ? 'is-aligned-row' : ''} grid grid-cols-1 md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:grid-cols-[minmax(0,1.24fr)_minmax(0,1fr)_minmax(0,0.96fr)] gap-4 items-start">
-          <div class="pdp-gallery-col pdp-sticky-col min-w-0 md:col-start-1 md:row-start-1 lg:col-start-1 lg:row-start-1 lg:sticky lg:top-[138px]">
-            ${renderGallery()}
+        <!-- DESKTOP VARIANT B (OZON / AMAZON / UZUM OLTIN STANDARTI): 2-ustunli tabiiy kontent oqimi + Butun PDP bo‘ylab Sticky Buy Box -->
+        <div class="pdp-b-layout">
+          <div class="pdp-b-main">
+            <div class="pdp-b-top">
+              <div class="pdp-gallery-col min-w-0">${renderGallery()}</div>
+              <div class="pdp-center-col min-w-0">${renderCenterColumn()}</div>
+            </div>
+            ${pdpBelow.flow}
           </div>
-          <div class="pdp-center-col min-w-0 md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1">
-            ${renderCenterColumn()}
-          </div>
-          <div class="pdp-buybox-col pdp-sticky-col min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-[138px] lg:col-start-3 lg:row-start-1 lg:row-span-1 lg:static">
+          <div class="pdp-b-buybox pdp-buybox-col">
             ${renderBuyBox()}
           </div>
         </div>
+        ${pdpBelow.similar}
       `;
 
       const productMainInner = `
         <main class="${isMobile ? 'px-4 py-3 pb-4' : 'max-w-[1370px] mx-auto px-4 lg:px-6 py-5 pb-12'}">
           ${breadcrumbsHtml}
           ${pdpGridHtml}
-          ${renderDetailsAndFeedback()}
         </main>`;
 
       const mainView = state.page === 'search' ? renderSearchPage() : state.page === 'detail' ? renderCatalogDetail() : state.page === 'info' ? renderInfoPage() : state.page === 'home'
@@ -14479,7 +14552,8 @@
         }
         return;
       }
-      const showBar = window.scrollY > 700;
+      const buyCol = document.querySelector('.pdp-b-buybox');
+      const showBar = buyCol ? buyCol.getBoundingClientRect().bottom < 120 : window.scrollY > 700;
       if (isForce || showBar !== lastStickyBarShown) {
         lastStickyBarShown = showBar;
         bar.classList.remove('hidden');

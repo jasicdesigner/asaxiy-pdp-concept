@@ -1862,7 +1862,8 @@
     [data-thumb-nav] button {position:relative;min-width:0;min-height:48px;font-size:12px;line-height:16px;font-weight:600;border-radius:12px;transition:color .16s ease,transform .12s ease}
     [data-thumb-nav] button:active {transform:scale(.94)}
     [data-thumb-nav] .mob-tab-ico {position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:26px;border-radius:999px;background:transparent;transition:color .16s ease,transform .16s cubic-bezier(.22,1,.36,1)}
-    [data-thumb-nav] .mob-tab-badge {position:absolute;top:-5px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+    [data-thumb-nav] .mob-tab-badge, .mob-dock-cart .mob-tab-badge {position:absolute;top:-5px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+    .mob-dock-cart .mob-tab-badge {top:5px;right:6px;font-size:11px;box-shadow:0 0 0 2px #EAF3FF}
     [data-thumb-nav] .mob-tab-dot {position:absolute;top:1px;right:3px;width:8px;height:8px;border-radius:999px;background:#00756F;box-shadow:0 0 0 2px #fff;pointer-events:none}
     [data-thumb-nav] button[aria-current=page] {background:transparent;color:#006BFF;font-weight:700}
     [data-thumb-nav] button[aria-current=page] .mob-tab-ico {background:transparent;color:#006BFF}
@@ -2869,7 +2870,7 @@
     .text-\[\#B47034\] { color: #B47034; }
     .text-\[\#F59E0B\] { color: #F59E0B; }
     .border-\[\#EEF2F7\] { border-color: #EEF2F7; }
-    .divide-\[\#EEF2F7\] > :not([hidden]) ~ :not([hidden]) { border-color: #EEF2F7; }
+    .divide-\[\#EEF2F7\] > :not(:last-child) { border-color: #EEF2F7; }
     .hover\:bg-\[\#005BD9\]:hover { background-color: #005BD9; }
     .hover\:bg-\[\#EAF3FF\]:hover { background-color: #EAF3FF; }
     .hover\:bg-\[\#EEF2F7\]:hover { background-color: #EEF2F7; }
@@ -3025,7 +3026,7 @@
       [data-home-card] .sku-discount, .sku-pill-badge, [data-home-card] .sku-tools button, .sku-ghost-heart,
       .hero-arrow-btn, .deal-stage-badge, .deal-mob-badge, .deal-timer, .deal-timer::before,
       .deal-dot-btn, .deal-dot-btn span, .format-choice small, .inst-info-btn, .bb-act-btn, .bb-pop-close, .inst-best, .inst-save-pill,
-      .inst-radio, .inst-radio i, [data-thumb-nav] .mob-tab-ico, [data-thumb-nav] .mob-tab-badge,
+      .inst-radio, .inst-radio i, [data-thumb-nav] .mob-tab-ico, [data-thumb-nav] .mob-tab-badge, .mob-dock-cart .mob-tab-badge,
       [data-thumb-nav] .mob-tab-dot, .mob-home-bar, .mob-back-chip,
       #lightbox-modal #lightbox-mode-tabs, #lightbox-modal #lightbox-mode-tabs button,
       #lightbox-modal .lb-icon-btn, .lb-mob-caption, .mob-qty-pill, .mob-qty-pill button,
@@ -3046,7 +3047,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.185</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.186</span>
       </div>
 
       <div class="demo-controls">
@@ -8498,7 +8499,7 @@
                   </div>
                 </div>
 
-                <div class="divide-y divide-[#EEF2F7]">
+                <div class="divide-y divide-[#EEF2F6]">
                   ${state.cart.map((item, idx) => {
                     if(includedInPlus(item))return `<div class="p-4 flex items-center gap-2">
                       <button type="button" class="pl-benefit" onclick="openPlus('books')">${plusBadge(20,true)}<span>${item.title}<small>${item.variant} · ${pl('Plus bilan bepul. Jami summaga kiritilmadi.','Бесплатно с Plus. Не входит в сумму заказа.')}</small></span>${plArrow()}</button>
@@ -9325,7 +9326,7 @@
               ${!isDigital ? `
                 <button type="button" onclick="${cartItem ? 'openCartPage()' : 'addCurrentToCart()'}" aria-label="${cartItem ? pl('Savatchaga o‘tish', 'Перейти в корзину') : pl('Savatchaga qo‘shish', 'Добавить в корзину')}" class="mob-dock-cart">
                   ${ico('basket', 'w-6 h-6')}
-                  ${cartItem ? `<span class="mob-tab-badge bg-[#006BFF] text-white" style="top:4px;right:6px">${cartItem.qty}</span>` : ''}
+                  ${cartItem ? `<span class="mob-tab-badge bg-[#006BFF] text-white">${cartItem.qty}</span>` : ''}
                 </button>
               ` : ''}
               <button type="button" onclick="${isDigital && hasPlus() ? "openPlus('books')" : `openQuickBuy('${effectiveBuyMode}')`}" class="mob-dock-cta bg-[#006BFF] hover:bg-[#0057D6] text-white">

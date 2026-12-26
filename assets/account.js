@@ -707,20 +707,21 @@
         <!-- 1. APPLE HIG NURli OQ HERO + 3D LIQUID GLASS EMBLEMA + HALOL TARIFLAR -->
         <section class="surface-card plp-hero">
           <div class="plp-hero-copy">
-            <div class="plp-pill-row">
-              ${plusBadge(22)}
-              ${isInvestor ? `
+            ${isInvestor ? `
+              <div class="plp-pill-row">
                 <span class="plp-status-pill is-invest">
                   <span class="plp-status-dot" aria-hidden="true"></span>
                   <span>${pl('Investorlarga bepul', 'Бесплатно для инвесторов')}</span>
                 </span>
-              ` : plusActive ? `
+              </div>
+            ` : plusActive ? `
+              <div class="plp-pill-row">
                 <span class="plp-status-pill">
                   <span class="plp-status-dot" aria-hidden="true"></span>
                   <span>${pl('Obuna faol', 'Подписка активна')}</span>
                 </span>
-              ` : ''}
-            </div>
+              </div>
+            ` : ''}
 
             <h1 class="plp-hero-h1">${pl('Barcha imtiyozlar bitta obunada', 'Все преимущества в одной подписке')}</h1>
             <p class="plp-hero-proof">
@@ -778,7 +779,7 @@
           </div>
 
           <div class="plp-visual" aria-hidden="true">
-            <img src="images/asaxiy-plus-3d.webp" alt="" class="plp-3d-img" width="248" height="248" decoding="async" />
+            <img src="images/asaxiy-plus-3d.webp?v=2" alt="" class="plp-3d-img" width="248" height="248" decoding="async" />
           </div>
         </section>
 

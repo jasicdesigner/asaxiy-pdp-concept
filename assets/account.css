@@ -226,9 +226,10 @@
   line-height: 1.14;
   letter-spacing: -0.03em;
   color: #0F172A;
-  margin-top: 12px;
+  margin-top: 0;
   text-wrap: balance;
 }
+.plp-pill-row + .plp-hero-h1 { margin-top: 12px; }
 .plp-hero-proof {
   font-size: 14px;
   line-height: 1.5;
@@ -431,7 +432,8 @@
 .acct-is-mobile .plp-visual { order: -1; margin-bottom: 2px; }
 .acct-is-mobile .plp-3d-img { width: 162px; height: 162px; }
 .acct-is-mobile .plp-pill-row { justify-content: center; }
-.acct-is-mobile .plp-hero-h1 { font-size: 22px; text-align: center; margin-top: 10px; }
+.acct-is-mobile .plp-hero-h1 { font-size: 22px; text-align: center; margin-top: 2px; }
+.acct-is-mobile .plp-pill-row + .plp-hero-h1 { margin-top: 10px; }
 .acct-is-mobile .plp-hero-proof { font-size: 13px; text-align: center; margin-inline: auto; }
 .acct-is-mobile .plp-plan-pick { max-width: 100%; margin-top: 16px; gap: 8px; }
 .acct-is-mobile .plp-plan-opt { padding: 12px 11px; }

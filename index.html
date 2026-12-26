@@ -335,8 +335,22 @@
     }
 
     /* 100% Toza CSS (:has) ko‘p rasmli tovar kartochkasi hover galereyasi — 0 JS */
-    .sku-photo { position: absolute; inset: 0; margin: auto; transition: opacity .14s ease; pointer-events: none; }
+    .sku-photo { position: absolute; inset: 38px 16px 20px; margin: auto; transition: opacity .14s ease; pointer-events: none; }
     .sku-photo:not(:first-of-type) { opacity: 0; }
+    [data-home-dots] {
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      pointer-events: none;
+    }
     .sku-stage-desk:has(.sku-zone:nth-child(2):hover) .sku-photo:nth-of-type(1),
     .sku-stage-desk:has(.sku-zone:nth-child(3):hover) .sku-photo:nth-of-type(1),
     .sku-stage-desk:has(.sku-zone:nth-child(4):hover) .sku-photo:nth-of-type(1),
@@ -1437,9 +1451,9 @@
     .sku-action .sku-cart:hover {background:#DCEBFF}
     .sku-action button {transition:background-color .16s}
     .sku-action button:active {transform:scale(.98)}
-    [data-home-card][data-size=wide] .sku-stage-desk {height:196px;padding:42px 16px 8px;isolation:isolate;contain:paint}
+    [data-home-card][data-size=wide] .sku-stage-desk {height:204px;padding:38px 16px 20px;isolation:isolate;contain:paint}
     [data-home-card][data-size=wide] .sku-stage-desk .sku-photo,
-    [data-home-card][data-size=wide] .sku-stage-desk [data-home-image] {max-height:146px;max-width:86%;width:auto;height:auto}
+    [data-home-card][data-size=wide] .sku-stage-desk [data-home-image] {max-height:146px;max-width:84%;width:auto;height:auto}
     [data-home-card][data-size=small] .sku-stage-mob {height:152px;padding:38px 16px 4px;isolation:isolate;contain:paint}
     [data-home-card][data-size=small] .sku-stage-mob [data-home-image] {max-width:119px;max-height:112px;width:auto;height:auto}
     [data-home-card][data-size=small] .sku-tools {gap:0;right:2px;top:2px}
@@ -2982,7 +2996,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.178</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.179</span>
       </div>
 
       <div class="demo-controls">
@@ -9116,7 +9130,7 @@
           <div class="relative ${isMobile ? 'sku-stage-mob' : 'sku-stage-desk'} bg-white flex items-center justify-center overflow-hidden cursor-pointer" onclick="openHomeItem('${item.id}')">
             ${topBadgeHtml ? `<div class="absolute top-3 left-3 z-20 pointer-events-none">${topBadgeHtml}</div>` : ''}
 
-            <div class="sku-tools absolute top-0.5 right-0.5 z-20 flex flex-col" onclick="event.stopPropagation()">
+            <div class="sku-tools absolute top-1 right-1 z-20 flex flex-col" onclick="event.stopPropagation()">
               <button type="button" onclick="toggleWishlist('${wishKey}')" aria-label="${pl('Sevimlilar', 'Избранное')}" aria-pressed="${isWished}" title="${pl('Sevimlilar', 'Избранное')}" class="rounded-full flex items-center justify-center ${isWished ? 'wish-active' : 'text-[#475569] wish-hover'}">
                 ${ico('heart', 'w-6 h-6', isWished ? 'currentColor' : 'none')}
               </button>
@@ -9137,7 +9151,7 @@
               <div class="sku-hover-zones absolute inset-0 z-10 grid" style="grid-template-columns: repeat(${Math.min(item.images.length, 5)}, minmax(0, 1fr))">
                 ${item.images.slice(0, 5).map(() => `<span class="sku-zone"></span>`).join('')}
               </div>
-              <div data-home-dots class="absolute bottom-1.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/95 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+              <div data-home-dots class="opacity-0 group-hover:opacity-100 transition-opacity">
                 ${item.images.slice(0, 5).map(() => `<span class="sku-dot"></span>`).join('')}
               </div>
             ` : ''}

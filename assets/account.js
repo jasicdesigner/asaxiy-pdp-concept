@@ -779,7 +779,7 @@
           </div>
 
           <div class="plp-visual" aria-hidden="true">
-            <img src="images/asaxiy-plus-3d.webp?v=2" alt="" class="plp-3d-img" width="248" height="248" decoding="async" />
+            <img src="images/asaxiy-plus-3d.webp?v=3" alt="" class="plp-3d-img" width="248" height="248" decoding="async" />
           </div>
         </section>
 

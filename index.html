@@ -1122,9 +1122,13 @@
     }
     .shelf-track,.shelf-controls button {scroll-margin-top:145px}
     #prototype-bar {overflow:hidden;contain:layout style;transform:translateZ(0)}
-    #prototype-bar .demo-row {display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);align-items:center;gap:14px;width:100%;height:100%;padding:0 20px}
+    #prototype-bar .demo-row {display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:14px;width:100%;height:100%;padding:0 20px}
     .demo-brand {display:flex;gap:9px;align-items:center;font-weight:750;letter-spacing:.035em;justify-self:start;white-space:nowrap}
     .demo-controls {display:flex;align-items:center;justify-content:center;gap:12px;justify-self:center}
+    .demo-actions {display:flex;align-items:center;justify-self:end;gap:8px;white-space:nowrap}
+    .demo-ds-link {height:30px;padding:0 11px;border-radius:8px;background:rgba(0,107,255,.18);border:1px solid rgba(96,165,250,.36);color:#DBEAFE;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+    .demo-ds-link:hover {background:#006BFF;border-color:#006BFF;color:#FFFFFF}
+    .demo-ds-link:focus-visible {outline:2px solid #93C5FD;outline-offset:2px}
     #demo-version {white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0;color:#a5cdff;background:#183358;padding:2px 6px;border-radius:5px}
     .demo-row [role=group] {gap:2px}
     .demo-row button {min-height:28px;white-space:nowrap}
@@ -1135,10 +1139,11 @@
       .demo-controls {gap:8px}
       .demo-row button {padding-inline:7px}
     }
-    @media(max-width:1240px){
+    @media(max-width:1320px){
       #prototype-bar {overflow-x:auto;scrollbar-width:thin;scrollbar-color:#475569 #0f172a}
       #prototype-bar .demo-row {display:flex;min-width:max-content}
       .demo-brand {margin-right:auto}
+      .demo-actions {margin-left:auto}
     }
     @media(max-width:1180px){
       .demo-row button svg {display:none}
@@ -2996,7 +3001,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.179</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.180</span>
       </div>
 
       <div class="demo-controls">
@@ -3049,6 +3054,14 @@
           <span>Yangi yil</span>
         </button>
       </div>
+      </div>
+
+      <!-- 5. Dizayn tizimiga tezkor o‘tish (o‘ng tomon) -->
+      <div class="demo-actions">
+        <a id="btn-design-system" href="docs/Asaxiy-Design-System.html" target="_blank" rel="noopener" class="demo-ds-link">
+          <span data-ui-mark="sparkles" class="w-3.5 h-3.5 shrink-0"></span>
+          <span>Dizayn tizimi</span>
+        </a>
       </div>
     </div>
   </div>
@@ -4104,6 +4117,7 @@
       // Yangi yil (New Year) bayramona dizayn rejimi tarjimalari
       'Standart': 'Стандарт',
       'Yangi yil': 'Новый год',
+      'Dizayn tizimi': 'Дизайн-система',
       'Yangi yil bayram dizayni yoqildi': 'Включён новогодний дизайн',
       'Standart dizayn rejimi yoqildi': 'Включён стандартный дизайн',
       'Yangi yil aksiyasi — sovg‘alarga −24% gacha': 'Новогодняя акция — скидки на подарки до −24%',

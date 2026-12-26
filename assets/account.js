@@ -1925,7 +1925,9 @@
               <div class="chat-head-sub ${ACCOUNT_STATE.chatOperatorMode ? 'is-human' : ''}">
                 <span class="truncate">${ACCOUNT_STATE.chatOperatorMode
                   ? pl('Operator · Madina onlayn', 'Оператор · Мадина онлайн')
-                  : pl('Odatda 2 daqiqada javob · 24/7', 'Ответ ~2 мин · 24/7')}</span>
+                  : isMobile
+                    ? pl('Javob ~2 daq · 24/7', 'Ответ ~2 мин · 24/7')
+                    : pl('Odatda 2 daqiqada javob · 24/7', 'Обычно отвечаем за 2 мин · 24/7')}</span>
               </div>
             </div>
           </div>

@@ -47,7 +47,7 @@
 
   <link rel="stylesheet" href="assets/market.css" />
   <link rel="stylesheet" href="assets/plus/plus.css?v=13" />
-  <link rel="stylesheet" href="assets/account.css?v=14" />
+  <link rel="stylesheet" href="assets/account.css?v=15" />
   <script src="assets/icons/asaxiy-icons.js?v=097981b5dc"></script>
   <script src="assets/plus/plus.js?v=34"></script>
   <script src="assets/catalog-extra.js?v=3"></script>
@@ -3066,7 +3066,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.197</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.198</span>
       </div>
 
       <div class="demo-controls">
@@ -11241,7 +11241,8 @@
       initHeroCarousel();
       initEmptyFeedInfinite();
       if(visitScroll&&sameView&&root.querySelector('.visit-track'))root.querySelector('.visit-track').scrollLeft=visitScroll;
-      if (mobileScroll && simulatedMobile && sameView) document.querySelector('.mobile-scroll-area').scrollTop = mobileScroll;
+      const nextMobScroll = document.querySelector('.mobile-scroll-area');
+      if (mobileScroll && simulatedMobile && sameView && nextMobScroll) nextMobScroll.scrollTop = mobileScroll;
       if (state.catalogOpen) initMegaCatalogCache(state.activeCatalogId);
       else megaNavCache = null;
       updateStickyScrollUI(true);
@@ -14655,6 +14656,6 @@
       renderApp();
     };
   </script>
-  <script src="assets/account.js?v=20"></script>
+  <script src="assets/account.js?v=21"></script>
 </body>
 </html>

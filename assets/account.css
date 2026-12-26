@@ -841,9 +841,9 @@
 .mob-chat-viewport .acct-chat-card {
   border-radius: 0; box-shadow: none; height: 100%; flex: 1; min-height: 0;
 }
-.mob-chat-viewport .acct-chat-head { padding: 8px 12px; gap: 8px; }
+.mob-chat-viewport .acct-chat-head { padding: 8px 12px 6px; gap: 8px; border-bottom: 0; }
 .mob-chat-viewport .chat-emblem { width: 36px; height: 36px; }
-.mob-chat-viewport .chat-seg-bar { padding: 0 12px 10px; }
+.mob-chat-viewport .chat-seg-bar { padding: 4px 12px 10px; }
 .mob-chat-viewport .chat-seg { width: 100%; }
 .mob-chat-viewport .acct-chat-body { padding: 12px 12px 14px; }
 .mob-chat-viewport .chat-group { max-width: 88%; }

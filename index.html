@@ -2729,9 +2729,125 @@
       text-align: left;
     }
     .ftr-mob-link:hover { color: #005BD9; }
-    /* Desktop Afzalliklar bloki: faqat Bosh sahifada, #EAF3FF fon (Band #76) */
-    .ftr-pillars-wrap { background: #EAF3FF; padding: 28px 0; }
+    /* Desktop & Mobile Footer — Variant A (Apple / Stripe / Kaspi Luminous Light) */
+    .ftr-pillars-wrap { background: transparent; padding: 4px 0 28px; }
     .ftr-pillars-wrap .ftr-pillars-card { box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 20px -12px rgba(15, 23, 42, .08); }
+    .ftr-desk-surface { background: #FFFFFF; border-top: 1px solid #E2E8F0; }
+    .ftr-desk-inner { max-width: 1370px; margin: 0 auto; padding: 42px 24px 66px; display: flex; flex-direction: column; gap: 30px; }
+    @media (max-width: 1023px) { .ftr-desk-inner { padding: 36px 16px 64px; } }
+    .ftr-desk-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, .92fr) minmax(0, .92fr) minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) { .ftr-desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; } }
+    .ftr-brand-col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .ftr-brand-desc { font-size: 13px; line-height: 1.52; color: #475569; max-width: 260px; }
+    .ftr-app-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ftr-app-chip {
+      height: 36px; padding: 0 12px; border-radius: 10px; border: 0;
+      background: #F3F6FA; color: #0F172A; font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      transition: background-color .14s ease, color .14s ease;
+    }
+    .ftr-app-chip:hover { background: #EAF3FF; color: #005BD9; }
+    .ftr-app-chip .ui-icon { width: 16px; height: 16px; color: #475569; }
+    .ftr-app-chip:hover .ui-icon { color: #005BD9; }
+    .ftr-social-row { display: flex; align-items: center; gap: 8px; }
+    .ftr-social-btn {
+      width: 38px; height: 38px; border-radius: 999px; border: 0;
+      background: #F3F6FA; color: #475569;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .ftr-social-btn:hover { background: #006BFF; color: #FFFFFF; }
+    .ftr-col-h { font-size: 14px; line-height: 20px; font-weight: 700; color: #0F172A; margin-bottom: 12px; }
+    .ftr-col-list { display: flex; flex-direction: column; gap: 9px; }
+    .ftr-col-link {
+      font-size: 13.5px; line-height: 1.42; color: #475569; text-align: left;
+      transition: color .14s ease;
+    }
+    .ftr-col-link:hover { color: #005BD9; }
+    .ftr-contact-col { display: flex; flex-direction: column; align-items: flex-start; }
+    .ftr-phone-btn { text-align: left; display: block; }
+    .ftr-phone-num {
+      display: block; font-size: 19px; line-height: 24px; font-weight: 800;
+      letter-spacing: -.02em; color: #0F172A; font-variant-numeric: tabular-nums;
+      transition: color .14s ease;
+    }
+    .ftr-phone-btn:hover .ftr-phone-num { color: #005BD9; }
+    .ftr-phone-hrs { display: block; font-size: 12px; line-height: 16px; color: #64748B; margin-top: 2px; }
+    .ftr-chat-cta {
+      margin-top: 12px; height: 40px; padding: 0 14px; border-radius: 12px; border: 0;
+      background: #EAF3FF; color: #005BD9; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      transition: background-color .14s ease;
+    }
+    .ftr-chat-cta:hover { background: #DCEBFF; }
+    .ftr-contact-meta { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+    .ftr-meta-link {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 13px; line-height: 1.4;
+      color: #475569; text-align: left; transition: color .14s ease;
+    }
+    .ftr-meta-link .ui-icon { width: 15px; height: 15px; color: #64748B; flex: none; }
+    .ftr-meta-link:hover, .ftr-meta-link:hover .ui-icon { color: #005BD9; }
+    .ftr-mid-bar {
+      padding-top: 22px; border-top: 1px solid #EEF2F7;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 20px;
+    }
+    .ftr-pay-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .ftr-pay-chip {
+      height: 38px; padding: 0 12px; border-radius: 10px; background: #F3F6FA;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ftr-pay-chip.is-mob { height: 36px; padding: 0 11px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    .ftr-util-controls { display: flex; align-items: center; gap: 8px; }
+    .ftr-lang-seg {
+      display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 3px;
+      border-radius: 999px; background: #F3F6FA;
+    }
+    .ftr-lang-seg button {
+      height: 30px; padding: 0 11px; border-radius: 999px; border: 0; background: transparent;
+      color: #475569; font-size: 12px; font-weight: 600; white-space: nowrap;
+      transition: background-color .14s ease, color .14s ease, box-shadow .14s ease;
+    }
+    .ftr-lang-seg button:hover { color: #0F172A; }
+    .ftr-lang-seg button[aria-pressed="true"] {
+      background: #FFFFFF; color: #0F172A; font-weight: 700;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+    }
+    .ftr-top-btn {
+      height: 36px; padding: 0 13px; border-radius: 999px; border: 0;
+      background: #F3F6FA; color: #334155; font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      transition: background-color .14s ease, color .14s ease;
+    }
+    .ftr-top-btn:hover { background: #EAF3FF; color: #005BD9; }
+    .ftr-legal-bar {
+      padding-top: 16px; border-top: 1px solid #F1F5F9;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px;
+      font-size: 12px; line-height: 18px; color: #64748B;
+    }
+    /* Mobil Footer tezkor aloqa kartasi */
+    .ftr-mob-contact { padding: 14px 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .ftr-mob-contact-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ftr-mob-contact-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .ftr-mob-cta {
+      height: 44px; padding: 0 12px; border-radius: 12px; border: 0; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+      transition: background-color .14s ease;
+    }
+    .ftr-mob-cta.is-blue { background: #EAF3FF; color: #005BD9; }
+    .ftr-mob-cta.is-blue:hover { background: #DCEBFF; }
+    .ftr-mob-cta.is-neutral { background: #F3F6FA; color: #0F172A; }
+    .ftr-mob-cta.is-neutral:hover { background: #EAF0F8; }
+    .ftr-app-chip:focus-visible, .ftr-social-btn:focus-visible, .ftr-chat-cta:focus-visible,
+    .ftr-top-btn:focus-visible, .ftr-lang-seg button:focus-visible, .ftr-col-link:focus-visible,
+    .ftr-meta-link:focus-visible, .ftr-mob-cta:focus-visible { outline: 2px solid #006BFF; outline-offset: 2px; }
+    @media (forced-colors: active) {
+      .ftr-pay-chip, .ftr-app-chip, .ftr-chat-cta, .ftr-lang-seg, .ftr-top-btn, .ftr-social-btn { border: 1px solid CanvasText; }
+    }
     /* Qidiruv sahifasi: Desktop 280px chap filtrlar + 4 ustun, Mobile 44px yonga suriluvchi filtrlar (Band #36–#39, #72) */
     .find-layout-desk { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: start; }
     .find-sidebar { background: #FFFFFF; border-radius: 16px; padding: 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 20px -12px rgba(15, 23, 42, .08); }
@@ -3072,7 +3188,7 @@
       #mobile-overlay-host dialog[open]:not(#plus-dialog)::before,
       #personal-panel.small[open]::before,
       #mobile-overlay-host #plus-dialog[open]::before,
-      .hdr-lang-btn, .hdr-act-badge, .hdr-act-dot, .acct-step-pill, .hdr-profile-btn,
+      .hdr-lang-btn, .hdr-act-badge, .hdr-act-dot, .acct-step-pill, .hdr-profile-btn, .ftr-social-btn, .ftr-lang-seg, .ftr-lang-seg button, .ftr-top-btn,
       .mp-avatar, .mp-quick-badge, .mp-row-badge, .ny-sale, .shelf-controls button,
       #prototype-toggle-btn, .pdp-brand-eyebrow, .pdp-brand-emblem, .bnd-head-pill,
       [data-home-card] .sku-discount, .sku-pill-badge, [data-home-card] .sku-tools button, .sku-ghost-heart,
@@ -3099,7 +3215,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.199</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.200</span>
       </div>
 
       <div class="demo-controls">
@@ -10104,17 +10220,17 @@
             <section class="cv-deferred grid grid-cols-2 gap-4">
               <div class="surface-card rounded-2xl p-6 flex items-center justify-between gap-4">
                 <div class="space-y-1.5">
-                  <h3 class="text-lg font-bold text-[#0F172A]">Asaxiy Market ilovasi</h3>
-                  <p class="text-sm text-[#475569]">Xaridlar va buyurtmalarni telefoningizda qulay boshqaring</p>
+                  <h3 class="text-lg font-bold text-[#0F172A]">${pl('Asaxiy Market ilovasi', 'Приложение Asaxiy Market')}</h3>
+                  <p class="text-sm text-[#475569]">${pl('Xaridlar va buyurtmalarni telefoningizda qulay boshqaring', 'Удобно управляйте покупками и заказами с телефона')}</p>
                 </div>
-                <button type="button" onclick="showToast('Asaxiy Market ilovasi — App Store & Google Play')" class="h-11 px-5 rounded-xl tn-blue tn-blue-hover text-[#005BD9] text-sm font-semibold shrink-0">
+                <button type="button" onclick="openInfoPage('apps')" class="h-11 px-5 rounded-xl tn-blue tn-blue-hover text-[#005BD9] text-sm font-semibold shrink-0">
                   ${pl('O‘rnatish', 'Установить')}
                 </button>
               </div>
               <div class="surface-card rounded-2xl p-6 flex items-center justify-between gap-4">
                 <div class="space-y-1.5">
-                  <h3 class="text-lg font-bold text-[#0F172A]">Asaxiy Books ilovasi</h3>
-                  <p class="text-sm text-[#475569]">Audio va elektron kitoblarni istalgan joyda tinglang va o‘qing</p>
+                  <h3 class="text-lg font-bold text-[#0F172A]">${pl('Asaxiy Books ilovasi', 'Приложение Asaxiy Books')}</h3>
+                  <p class="text-sm text-[#475569]">${pl('Audio va elektron kitoblarni istalgan joyda tinglang va o‘qing', 'Слушайте и читайте аудио- и электронные книги где угодно')}</p>
                 </div>
                 <button type="button" onclick="openHomeItem('home-book-hayot')" class="h-11 px-5 rounded-xl tn-blue tn-blue-hover text-[#005BD9] text-sm font-semibold shrink-0">
                   ${pl('Kitoblarni ko‘rish', 'Смотреть книги')}
@@ -10123,7 +10239,7 @@
             </section>
 
             <section class="space-y-4">
-              <h2 class="text-2xl font-bold text-[#0F172A] tracking-[-0.02em]">Mashhur brendlar</h2>
+              <h2 class="text-2xl font-bold text-[#0F172A] tracking-[-0.02em]">${pl('Mashhur brendlar', 'Популярные бренды')}</h2>
               <div class="grid grid-cols-4 lg:grid-cols-7 gap-3">
                 ${['Apple', 'Xiaomi', 'Samsung', 'Asaxiy Books', 'Dyson', 'Sony', 'HP'].map(brand => `
                   <button type="button" onclick="runSearch('${brand === 'Asaxiy Books' ? '' : brand}', ${brand === 'Asaxiy Books' ? "{ category: 'books' }" : '{}'}, false)" aria-label="${brand}" class="surface-card-interactive brand-svg-card">
@@ -10134,6 +10250,18 @@
             </section>
           ` : ''}
         </main>`;
+    }
+
+    function copyFooterText(val, uzMsg, ruMsg) {
+      try { navigator.clipboard?.writeText(val); } catch (_) {}
+      showToast(pl(uzMsg, ruMsg));
+    }
+
+    function scrollPageToTop() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const area = isSimulatedMobile() ? document.querySelector('.mobile-scroll-area') : null;
+      if (area) area.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     }
 
     function renderSiteFooter() {
@@ -10162,45 +10290,14 @@
         },
       ];
 
-      const colAbout = [
-        { label: 'Biz haqimizda' },
-        { label: 'Asaxiyda karyera' },
-        { label: 'Litsenziya va guvohnoma' },
-        { label: '«Asaxiy» siyosati' },
-        { label: 'Biz bilan aloqa' },
-      ];
-
-      const colClients = [
-        { label: 'Ko‘p so‘raladigan savollar' },
-        { label: '«El-yurt ishonchi» statusi' },
-        { label: '«Asaxiy Plus»', action:'openPlus()' },
-        { label: '«Asaxiy Plus» Ommaviy Oferta Shartnomasi', action:`openInfoPage('plus-oferta')` },
-        { label: 'Muddatli to‘lov ofertasi' },
-        { label: 'Ommaviy oferta' },
-      ];
-
-      const colInfo = [
-        { label: 'Bizning brendlarimiz' },
-        { label: 'Yangiliklar' },
-        { label: 'Blog' },
-        { label: 'Asaxiy Invest', action: 'openInvestModal()' },
-        { label: 'Sayt xaritasi' },
-      ];
-
-      const storeActions = [
-        { icon: 'store', label: 'Bizning do‘konlar' },
-        { icon: 'mapPin', label: 'Olib ketish punktlari' },
-        { icon: 'truck', label: 'Yetkazib berish' },
-      ];
-
       const paymentLogos = [
-        { name: 'Uzcard · Humo', src: 'assets/payments/uzcard-humo.svg', cls: isMobile ? 'h-[22px]' : 'h-[28px]' },
-        { name: 'Visa · Mastercard', src: 'assets/payments/master-visa.svg', cls: isMobile ? 'h-[20px]' : 'h-[26px]' },
-        { name: 'Payme', src: 'assets/payments/payme.svg', cls: isMobile ? 'h-[18px]' : 'h-[23px]' },
-        { name: 'Xazna', src: 'assets/payments/xazna.png', cls: isMobile ? 'h-[17px]' : 'h-[21px]' },
-        { name: 'Uzum Bank', src: 'assets/payments/uzum-bank.svg', cls: isMobile ? 'h-[22px]' : 'h-[28px]' },
-        { name: 'Click', src: 'assets/payments/click.png', cls: isMobile ? 'h-[19px]' : 'h-[24px]' },
-        { name: 'Paynet', src: 'assets/payments/paynet.svg', cls: isMobile ? 'h-[23px]' : 'h-[29px]' },
+        { name: 'Uzcard · Humo', src: 'assets/payments/uzcard-humo.svg', h: isMobile ? 19 : 22 },
+        { name: 'Visa · Mastercard', src: 'assets/payments/master-visa.svg', h: isMobile ? 17 : 20 },
+        { name: 'Payme', src: 'assets/payments/payme.svg', h: isMobile ? 16 : 19 },
+        { name: 'Xazna', src: 'assets/payments/xazna.png', h: isMobile ? 16 : 18 },
+        { name: 'Uzum Bank', src: 'assets/payments/uzum-bank.svg', h: isMobile ? 19 : 22 },
+        { name: 'Click', src: 'assets/payments/click.png', h: isMobile ? 17 : 20 },
+        { name: 'Paynet', src: 'assets/payments/paynet.svg', h: isMobile ? 19 : 22 },
       ];
 
       const socialButtons = [
@@ -10210,6 +10307,7 @@
         },
         {
           name: 'Telegram',
+          action: "openAccountPage('chat')",
           svg: '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434Z"/></svg>',
         },
         {
@@ -10236,8 +10334,6 @@
         { label: pl('Bizning brendlarimiz', 'Наши бренды'), action: "openInfoPage('brands')" },
         { label: pl('Yangiliklar va Blog', 'Новости и блог'), action: "openInfoPage('blog')" },
         { label: 'Asaxiy Invest', action: 'openInvestModal()' },
-        { label: 'Asaxiy Market (iOS / Android)', action: "openInfoPage('apps')" },
-        { label: 'Asaxiy Books (iOS / Android)', action: "openInfoPage('apps')" },
       ];
       const ftrDocs = [
         { label: pl('Kafolat va qaytarish', 'Гарантия и возврат'), action: "openInfoPage('warranty')" },
@@ -10249,8 +10345,8 @@
       ];
 
       return `
-        <footer class="cv-footer ${isMobile ? 'mt-3 px-4 pb-6 space-y-4' : 'mt-8'}">
-          <!-- 1. ASAXIY AFZALLIKLARI: Faqat Desktop Bosh sahifada, #EAF3FF fonda (Band #34, #76; V2.8.176 ikonka & matnlari saqlangan) -->
+        <footer class="cv-footer ${isMobile ? 'mt-4 px-4 pb-6 space-y-4' : 'mt-8'}">
+          <!-- 1. ASAXIY AFZALLIKLARI: Yagona oq .surface-card, begona ko‘k polosasiz (V2.8.176 ikonka & matnlari saqlangan) -->
           ${!isMobile && state.page === 'home' ? `
             <div class="ftr-pillars-wrap">
               <div class="max-w-[1370px] mx-auto px-4 lg:px-6">
@@ -10269,22 +10365,51 @@
             </div>
           ` : ''}
 
-          <!-- 2. ASOSIY FOOTER: Mobil 3 guruhli <details> akkordeon (Band #35), Desktop 3 guruh + aloqa -->
+          <!-- 2. ASOSIY FOOTER — Variant A (Desktop 5 ustun + Mobile ixcham aloqa & 3 akkordeon) -->
           ${isMobile ? `
+            <!-- Mobil 4 ta ishonch afzalligi (V2.8.176) -->
+            <div class="ftr-pillars-card is-mob surface-card" translate="no">
+              ${pillars.map(p => `
+                <div class="ftr-pillar-item">
+                  <span class="trust-glass-icon compact" aria-hidden="true">${AsaxiyIcons.glassSvg(p.icon, 44, 'ftrm')}</span>
+                  <div class="ftr-pillar-body">
+                    <div class="ftr-pillar-title">${p.title}</div>
+                    <p class="ftr-pillar-sub">${p.sub}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Mobil tezkor aloqa kartasi (doim 1 bosishda ochiq) -->
+            <div class="surface-card ftr-mob-contact">
+              <div class="ftr-mob-contact-top">
+                <button type="button" onclick="openHomePage()" aria-label="Asaxiy" class="shrink-0">${BRAND_LOGOS.asaxiy('h-6')}</button>
+                <div class="text-right">
+                  <button type="button" onclick="copyFooterText('+998 71 200 01 05', 'Raqam nusxalandi: +998 71 200 01 05', 'Номер скопирован: +998 71 200 01 05')" class="text-sm font-extrabold text-[#0F172A] tabular-nums block ml-auto">+998 71 200 01 05</button>
+                  <span class="text-xs text-[#64748B] block">${pl('Har kuni 09:00–22:00', 'Ежедневно 09:00–22:00')}</span>
+                </div>
+              </div>
+              <div class="ftr-mob-contact-btns">
+                <button type="button" onclick="openAccountPage('chat')" class="ftr-mob-cta is-blue">
+                  ${ico('messageSquare', 'w-4 h-4')}
+                  <span>${pl('Yordam chati', 'Чат поддержки')}</span>
+                </button>
+                <a href="tel:+998712000105" class="ftr-mob-cta is-neutral">
+                  ${ico('phone', 'w-4 h-4')}
+                  <span>${pl('Qo‘ng‘iroq', 'Позвонить')}</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Mobil 3 guruhli yig‘ilgan <details> akkordeon -->
             <div class="ftr-mob-acc surface-card">
-              <details open>
+              <details>
                 <summary>
                   <span>${pl('Yordam', 'Помощь')}</span>
                   ${ico('chevronDown', 'ftr-acc-chev')}
                 </summary>
                 <div class="ftr-mob-links">
-                  ${ftrHelp.map(item => `<button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="ftr-mob-link">${item.label}</button>`).join('')}
-                  <a href="tel:+998712000105" onclick="event.preventDefault(); showToast('+998 71 200 01 05')" class="py-2.5 block">
-                    <span class="block text-sm font-bold text-[#0F172A]">+998 71 200 01 05</span>
-                    <span class="block text-xs text-[#64748B]">${pl('Har kuni 09:00–00:00', 'Ежедневно 09:00–00:00')}</span>
-                  </a>
-                  <button type="button" onclick="showToast('info@asaxiy.uz')" class="ftr-mob-link">info@asaxiy.uz</button>
-                  <button type="button" onclick="showToast('Telegram bot')" class="ftr-mob-link">Telegram bot</button>
+                  ${ftrHelp.map(item => `<button type="button" onclick="${item.action}" class="ftr-mob-link">${item.label}</button>`).join('')}
                 </div>
               </details>
               <details>
@@ -10293,7 +10418,8 @@
                   ${ico('chevronDown', 'ftr-acc-chev')}
                 </summary>
                 <div class="ftr-mob-links">
-                  ${ftrCompany.map(item => `<button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="ftr-mob-link">${item.label}</button>`).join('')}
+                  ${ftrCompany.map(item => `<button type="button" onclick="${item.action}" class="ftr-mob-link">${item.label}</button>`).join('')}
+                  <button type="button" onclick="openInfoPage('apps')" class="ftr-mob-link">Asaxiy Market & Books</button>
                 </div>
               </details>
               <details>
@@ -10302,14 +10428,14 @@
                   ${ico('chevronDown', 'ftr-acc-chev')}
                 </summary>
                 <div class="ftr-mob-links">
-                  ${ftrDocs.map(item => `<button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="ftr-mob-link">${item.label}</button>`).join('')}
+                  ${ftrDocs.map(item => `<button type="button" onclick="${item.action}" class="ftr-mob-link">${item.label}</button>`).join('')}
                 </div>
               </details>
             </div>
 
             <div class="flex items-center justify-center gap-3">
               ${socialButtons.map(s => `
-                <button type="button" onclick="showToast('Asaxiy ${s.name}')" aria-label="${s.name}" class="w-11 h-11 rounded-full bg-white text-[#475569] hover:text-[#006BFF] flex items-center justify-center shadow-sm transition-colors">
+                <button type="button" onclick="${s.action || `showToast('Asaxiy ${s.name}')`}" aria-label="${s.name}" class="w-11 h-11 rounded-full bg-white text-[#475569] hover:text-[#006BFF] flex items-center justify-center shadow-sm transition-colors">
                   ${s.svg}
                 </button>
               `).join('')}
@@ -10317,71 +10443,119 @@
 
             <div class="flex items-center justify-center flex-wrap gap-2">
               ${paymentLogos.map(pay => `
-                <div class="h-10 px-3 rounded-xl bg-white flex items-center justify-center" title="${pay.name}">
-                  <img src="${pay.src}" alt="${pay.name}" loading="lazy" class="${pay.cls} w-auto max-w-full object-contain select-none" />
+                <div class="ftr-pay-chip is-mob" title="${pay.name}">
+                  <img src="${pay.src}" alt="${pay.name}" loading="lazy" style="height:${pay.h}px" class="w-auto max-w-full object-contain select-none" />
                 </div>
               `).join('')}
             </div>
 
-            <p class="text-xs leading-5 text-[#64748B] text-center">
-              2015–2026 asaxiy.uz · «Asaxiy Books» MCHJ · INN: 305829008 · Gavhar 124, Toshkent
+            <p class="text-xs leading-5 text-[#64748B] text-center" translate="no">
+              © 2015–2026 asaxiy.uz · ${pl('«Asaxiy Books» MCHJ · INN: 305829008 · Gavhar 124, Toshkent', 'ООО «Asaxiy Books» · ИНН: 305829008 · ул. Гавхар, 124, Ташкент')}
             </p>
           ` : `
-            <div class="bg-white border-t border-[#E2E8F0]">
-              <div class="max-w-[1370px] mx-auto px-4 lg:px-6 pt-10 pb-8 space-y-8">
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
-                  <div>
-                    <h3 class="text-base font-bold text-[#0F172A] mb-3">${pl('Yordam', 'Помощь')}</h3>
-                    <ul class="space-y-2 text-sm text-[#475569]">
-                      ${ftrHelp.map(item => `<li><button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="text-left hover:text-[#005BD9] transition-colors">${item.label}</button></li>`).join('')}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 class="text-base font-bold text-[#0F172A] mb-3">${pl('Kompaniya', 'Компания')}</h3>
-                    <ul class="space-y-2 text-sm text-[#475569]">
-                      ${ftrCompany.map(item => `<li><button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="text-left hover:text-[#005BD9] transition-colors">${item.label}</button></li>`).join('')}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 class="text-base font-bold text-[#0F172A] mb-3">${pl('Hujjatlar', 'Документы')}</h3>
-                    <ul class="space-y-2 text-sm text-[#475569]">
-                      ${ftrDocs.map(item => `<li><button type="button" onclick="${item.action || `showToast('${item.label}')`}" class="text-left hover:text-[#005BD9] transition-colors">${item.label}</button></li>`).join('')}
-                    </ul>
-                  </div>
-                  <div class="space-y-4">
-                    <div>
-                      <h3 class="text-base font-bold text-[#0F172A] mb-3">${pl('Aloqa', 'Контакты')}</h3>
-                      <div class="space-y-2 text-sm text-[#475569]">
-                        <a href="tel:+998712000105" onclick="event.preventDefault(); showToast('+998 71 200 01 05')" class="block group">
-                          <span class="block text-base font-bold text-[#0F172A] group-hover:text-[#005BD9]">+998 71 200 01 05</span>
-                          <span class="block text-xs text-[#64748B]">${pl('Har kuni 09:00–00:00', 'Ежедневно 09:00–00:00')}</span>
-                        </a>
-                        <button type="button" onclick="showToast('info@asaxiy.uz')" class="block hover:text-[#005BD9]">info@asaxiy.uz</button>
-                        <button type="button" onclick="openAccountPage('chat')" class="block hover:text-[#005BD9]">Telegram bot (@asaxiybot)</button>
-                        <div class="text-xs text-[#64748B]">Gavhar 124, Toshkent</div>
-                      </div>
+            <div class="ftr-desk-surface">
+              <div class="ftr-desk-inner">
+                <div class="ftr-desk-grid">
+                  <!-- 1. Brend langari + Ilovalar + Ijtimoiy tarmoqlar -->
+                  <div class="ftr-brand-col">
+                    <button type="button" onclick="openHomePage()" aria-label="Asaxiy" class="inline-flex items-center">${BRAND_LOGOS.asaxiy('h-7')}</button>
+                    <p class="ftr-brand-desc">${pl('O‘zbekiston bo‘ylab texnika, kitoblar va qulay onlayn muddatli to‘lov.', 'Техника, книги и удобная онлайн-рассрочка по всему Узбекистану.')}</p>
+                    <div class="ftr-app-row">
+                      <button type="button" onclick="openInfoPage('apps')" class="ftr-app-chip">
+                        ${ico('smartphone', 'ui-icon')}
+                        <span>Asaxiy Market</span>
+                      </button>
+                      <button type="button" onclick="openInfoPage('apps')" class="ftr-app-chip">
+                        ${ico('book', 'ui-icon')}
+                        <span>Asaxiy Books</span>
+                      </button>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="ftr-social-row">
                       ${socialButtons.map(s => `
-                        <button type="button" onclick="showToast('Asaxiy ${s.name}')" aria-label="${s.name}" class="w-10 h-10 rounded-full bg-[#EEF2F7] hover:bg-[#006BFF] text-[#475569] hover:text-white flex items-center justify-center transition-colors">
+                        <button type="button" onclick="${s.action || `showToast('Asaxiy ${s.name}')`}" aria-label="${s.name}" class="ftr-social-btn">
                           ${s.svg}
                         </button>
                       `).join('')}
                     </div>
                   </div>
+
+                  <!-- 2. Yordam -->
+                  <div>
+                    <h3 class="ftr-col-h">${pl('Yordam', 'Помощь')}</h3>
+                    <ul class="ftr-col-list">
+                      ${ftrHelp.map(item => `<li><button type="button" onclick="${item.action}" class="ftr-col-link">${item.label}</button></li>`).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- 3. Kompaniya -->
+                  <div>
+                    <h3 class="ftr-col-h">${pl('Kompaniya', 'Компания')}</h3>
+                    <ul class="ftr-col-list">
+                      ${ftrCompany.map(item => `<li><button type="button" onclick="${item.action}" class="ftr-col-link">${item.label}</button></li>`).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- 4. Hujjatlar -->
+                  <div>
+                    <h3 class="ftr-col-h">${pl('Hujjatlar', 'Документы')}</h3>
+                    <ul class="ftr-col-list">
+                      ${ftrDocs.map(item => `<li><button type="button" onclick="${item.action}" class="ftr-col-link">${item.label}</button></li>`).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- 5. Aloqa markazi -->
+                  <div class="ftr-contact-col">
+                    <h3 class="ftr-col-h">${pl('Aloqa', 'Контакты')}</h3>
+                    <button type="button" onclick="copyFooterText('+998 71 200 01 05', 'Raqam nusxalandi: +998 71 200 01 05', 'Номер скопирован: +998 71 200 01 05')" class="ftr-phone-btn">
+                      <span class="ftr-phone-num">+998 71 200 01 05</span>
+                      <span class="ftr-phone-hrs">${pl('Har kuni 09:00–22:00', 'Ежедневно 09:00–22:00')}</span>
+                    </button>
+                    <button type="button" onclick="openAccountPage('chat')" class="ftr-chat-cta">
+                      ${ico('messageSquare', 'w-4 h-4')}
+                      <span>${pl('Yordam chatiga yozish', 'Написать в поддержку')}</span>
+                    </button>
+                    <div class="ftr-contact-meta">
+                      <button type="button" onclick="copyFooterText('info@asaxiy.uz', 'Email nusxalandi: info@asaxiy.uz', 'Email скопирован: info@asaxiy.uz')" class="ftr-meta-link">
+                        ${ico('mail', 'ui-icon')}
+                        <span>info@asaxiy.uz</span>
+                      </button>
+                      <button type="button" onclick="openAccountPage('chat')" class="ftr-meta-link">
+                        ${ico('send', 'ui-icon')}
+                        <span>Telegram · @asaxiybot</span>
+                      </button>
+                      <button type="button" onclick="openPickupPointsModal()" class="ftr-meta-link">
+                        ${ico('mapPin', 'ui-icon')}
+                        <span>${pl('Gavhar 124, Toshkent', 'ул. Гавхар, 124, Ташкент')}</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="pt-6 border-t border-[#E2E8F0] flex items-center justify-between flex-wrap gap-4">
-                  <div class="flex items-center flex-wrap gap-2.5">
+                <!-- Pastki 1-qavat: To‘lov tizimlari + Til + Yuqoriga -->
+                <div class="ftr-mid-bar">
+                  <div class="ftr-pay-row" aria-label="${pl('To‘lov tizimlari', 'Платёжные системы')}">
                     ${paymentLogos.map(pay => `
-                      <div class="h-11 px-3.5 rounded-xl bg-[#F0F4F9] flex items-center justify-center" title="${pay.name}">
-                        <img src="${pay.src}" alt="${pay.name}" loading="lazy" class="${pay.cls} w-auto max-w-full object-contain select-none" />
+                      <div class="ftr-pay-chip" title="${pay.name}">
+                        <img src="${pay.src}" alt="${pay.name}" loading="lazy" style="height:${pay.h}px" class="w-auto max-w-full object-contain select-none" />
                       </div>
                     `).join('')}
                   </div>
-                  <p class="text-xs text-[#64748B]">
-                    2015–2026 asaxiy.uz · «Asaxiy Books» MCHJ (№ 646439 · INN 305829008) · ${pl('Barcha huquqlar himoyalangan', 'Все права защищены')}
-                  </p>
+                  <div class="ftr-util-controls">
+                    <div class="ftr-lang-seg" role="group" aria-label="${pl('Til tanlash', 'Выбор языка')}">
+                      <button type="button" translate="no" lang="uz" onclick="setLang('uz')" aria-pressed="${state.lang !== 'ru'}">O‘zbekcha</button>
+                      <button type="button" translate="no" lang="ru" onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}">Русский</button>
+                    </div>
+                    <button type="button" onclick="scrollPageToTop()" class="ftr-top-btn" aria-label="${pl('Sahifa yuqorisiga qaytish', 'Наверх страницы')}">
+                      ${ico('chevronUp', 'w-4 h-4')}
+                      <span>${pl('Yuqoriga', 'Наверх')}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Pastki 2-qavat: Sokin huquqiy qator (Panelni yashirish tugmasidan toza ajratilgan) -->
+                <div class="ftr-legal-bar" translate="no">
+                  <span>© 2015–2026 asaxiy.uz · ${pl('«Asaxiy Books» MCHJ (№ 646439 · INN 305829008)', 'ООО «Asaxiy Books» (№ 646439 · ИНН 305829008)')}</span>
+                  <span>${pl('Barcha huquqlar himoyalangan', 'Все права защищены')}</span>
                 </div>
               </div>
             </div>

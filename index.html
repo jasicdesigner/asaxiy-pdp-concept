@@ -1071,51 +1071,67 @@
     }
     .quick-categories.compact .quick-category img {width:44px;height:44px}
     .quick-categories.compact .quick-category span {width:100%}
-    /* Mobile: Full-bleed Macro 3D Apple G2 Skvirkl Lenta (Yandex Go / Ozon / Apple standarti, nuqta kapsulasisiz) */
-    .mob-qcat-wrap { display: block; }
-    .mob-qcat-track {
-      display: flex; align-items: flex-start; gap: 10px;
-      overflow-x: auto; scroll-snap-type: x proximity;
-      scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch;
-      margin-inline: -16px; padding: 2px 16px 2px;
-    }
-    .mob-qcat-track::-webkit-scrollbar { display: none; }
-    .mob-qcat-tile {
-      flex: none; width: 74px;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      padding: 0; border: 0; background: transparent; min-width: 0; text-align: center; cursor: pointer;
-      scroll-snap-align: start;
-    }
-    .mob-qcat-box {
-      width: 74px; height: 74px; border-radius: 20px; border: 0; padding: 0;
-      overflow: hidden; background: #FFFFFF; display: block;
-      box-shadow: 0 2px 6px -2px rgba(15, 23, 42, .08), 0 8px 20px -12px rgba(15, 23, 42, .14), inset 0 0 0 1px rgba(255, 255, 255, .55);
+    /* Mobile: NOOR / Apple SuperApp 5-kartali 3D Bento Grid (3 yuqori + 2 asimmetrik pastki, Apple G2) */
+    .mob-bento-wrap { display: flex; flex-direction: column; gap: 9px; }
+    .mob-bento-row-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .mob-bento-row-bot { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: 9px; }
+    .mob-bento-card {
+      position: relative; overflow: hidden; border: 0; border-radius: 20px; background: #FFFFFF;
+      padding: 11px 10px 10px; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 22px -14px rgba(15, 23, 42, .10);
       transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .18s ease;
     }
-    .mob-qcat-box img {
-      display: block; width: 100%; height: 100%; object-fit: cover;
-      pointer-events: none; user-select: none;
+    .mob-bento-row-top .mob-bento-card { height: 114px; }
+    .mob-bento-row-bot .mob-bento-card { height: 110px; padding: 12px 12px 11px; }
+    .mob-bento-card:active { transform: scale(.97); }
+    .mob-bento-card:focus-visible { outline: 2px solid #006BFF; outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) {
+      .mob-bento-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px -4px rgba(15, 23, 42, .08), 0 14px 28px -14px rgba(15, 23, 42, .16);
+      }
+      .mob-bento-card:hover .mob-bento-art { transform: translateY(-2px) scale(1.04); }
+    }
+    .mob-bento-head { position: relative; z-index: 2; min-width: 0; }
+    .mob-bento-title {
+      display: block; font-size: 13.5px; line-height: 17px; font-weight: 700; color: #0F172A;
+      letter-spacing: -.018em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mob-bento-row-bot .mob-bento-title { font-size: 14.5px; line-height: 18px; }
+    .mob-bento-sub {
+      display: block; margin-top: 2px; font-size: 12px; line-height: 15px; font-weight: 500;
+      color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mob-bento-pill {
+      position: relative; z-index: 2; align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1; color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .mob-bento-pill.is-sale { background: #C2410C; }
+    .mob-bento-pill.is-plus { background: #006BFF; }
+    .mob-bento-art {
+      position: absolute; z-index: 1; pointer-events: none; user-select: none;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, .14));
       transition: transform .24s cubic-bezier(.22, 1, .36, 1);
     }
-    .mob-qcat-tile:active .mob-qcat-box { transform: scale(.94); }
-    .mob-qcat-tile:focus-visible { outline: 2px solid #006BFF; outline-offset: 2px; border-radius: 20px; }
-    @media (hover: hover) and (pointer: fine) {
-      .mob-qcat-tile:hover .mob-qcat-box {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px -4px rgba(15, 23, 42, .12), 0 14px 26px -14px rgba(15, 23, 42, .18);
-      }
-      .mob-qcat-tile:hover .mob-qcat-box img { transform: scale(1.05); }
-    }
-    .mob-qcat-lbl {
-      width: 100%; font-size: 12px; line-height: 15px; font-weight: 600; color: #0F172A;
-      letter-spacing: -.012em;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    .mob-bento-art.is-phone { width: 58px; height: auto; right: -2px; bottom: -40px; }
+    .mob-bento-art.is-books { width: 64px; height: auto; right: -4px; bottom: -26px; }
+    .mob-bento-art.is-laptop { width: 84px; height: auto; right: -10px; bottom: -14px; }
+    .mob-bento-art.is-sale { width: 82px; height: auto; right: 6px; bottom: -6px; filter: drop-shadow(0 10px 16px rgba(194, 65, 12, .22)); }
+    .mob-bento-art.is-plus { width: 68px; height: 68px; right: -8px; bottom: -10px; filter: drop-shadow(0 8px 16px rgba(109, 59, 255, .24)); }
+    @media (max-width: 359px) {
+      .mob-bento-title { font-size: 12.5px; }
+      .mob-bento-art.is-sale { width: 72px; right: 2px; }
+      .mob-bento-art.is-plus { width: 60px; height: 60px; right: -8px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .mob-qcat-box, .mob-qcat-box img { transition: none !important; }
+      .mob-bento-card, .mob-bento-art { transition: none !important; }
     }
     @media (forced-colors:active) {
-      .quick-category, .mob-qcat-box {border:1px solid ButtonText}
+      .quick-category, .mob-bento-card {border:1px solid ButtonText}
     }
 
     .shelf [hidden] {display:none}
@@ -3236,7 +3252,7 @@
       #prototype-toggle-btn, .pdp-brand-eyebrow, .pdp-brand-emblem, .bnd-head-pill,
       [data-home-card] .sku-discount, .sku-pill-badge, [data-home-card] .sku-tools button, .sku-ghost-heart,
       .hero-arrow-btn, .deal-stage-badge, .deal-mob-badge, .deal-mob-timer, .deal-timer, .deal-timer::before,
-      .deal-dot-btn, .deal-dot-btn span, .format-choice small, .inst-info-btn, .bb-act-btn, .bb-pop-close, .inst-best, .inst-save-pill,
+      .deal-dot-btn, .deal-dot-btn span, .mob-bento-pill, .format-choice small, .inst-info-btn, .bb-act-btn, .bb-pop-close, .inst-best, .inst-save-pill,
       .inst-radio, .inst-radio i, [data-thumb-nav] .mob-tab-ico, [data-thumb-nav] .mob-tab-badge,
       [data-thumb-nav] .mob-tab-dot, .mob-home-bar, .mob-back-chip,
       #lightbox-modal #lightbox-mode-tabs, #lightbox-modal #lightbox-mode-tabs button,
@@ -3258,7 +3274,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.203</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.204</span>
       </div>
 
       <div class="demo-controls">
@@ -6479,16 +6495,17 @@
       { id: 'appliances', label: 'Maishiy texnika', art: 'appliances_tv' },
     ];
 
-    const HOME_MOB_QUICK_ITEMS = [
-      { id: 'sale', labelUz: 'Chegirmalar', labelRu: 'Скидки', img: 'images/categories-3d/sale.webp?v=2', fn: "runSearch('', { sale: true }, false)" },
-      { id: 'smartphones', labelUz: 'Smartfonlar', labelRu: 'Смартфоны', img: 'images/categories-3d/smartphones.webp?v=2', fn: "runSearch('', { category: 'smartphones' }, false)" },
-      { id: 'books', labelUz: 'Kitoblar', labelRu: 'Книги', img: 'images/categories-3d/books.webp?v=2', fn: "runSearch('', { category: 'books' }, false)" },
-      { id: 'laptops', labelUz: 'Noutbuklar', labelRu: 'Ноутбуки', img: 'images/categories-3d/laptops.webp?v=2', fn: "runSearch('', { category: 'laptops' }, false)" },
-      { id: 'tv', labelUz: 'Televizorlar', labelRu: 'Телевизоры', img: 'images/categories-3d/tv.webp?v=2', fn: "runSearch('', { category: 'tv' }, false)" },
-      { id: 'tablets', labelUz: 'Planshetlar', labelRu: 'Планшеты', img: 'images/categories-3d/tablets.webp?v=2', fn: "runSearch('', { category: 'tablets' }, false)" },
-      { id: 'appliances', labelUz: 'Maishiy texnika', labelRu: 'Бытовая техника', img: 'images/categories-3d/appliances.webp?v=2', fn: "runSearch('', { category: 'appliances' }, false)" },
-      { id: 'plus', labelUz: 'Asaxiy Plus', labelRu: 'Asaxiy Plus', img: 'images/categories-3d/plus.webp?v=2', fn: 'openPlus()' },
-    ];
+    const HOME_MOB_BENTO = {
+      top: [
+        { id: 'smartphones', titleUz: 'Smartfonlar', titleRu: 'Смартфоны', subUz: '120+ model', subRu: '120+ мод.', img: 'images/bento-3d/smartphones.webp?v=1', artCls: 'is-phone', fn: "runSearch('', { category: 'smartphones' }, false)" },
+        { id: 'books', titleUz: 'Kitoblar', titleRu: 'Книги', subUz: 'Asaxiy Books', subRu: 'Asaxiy Books', img: 'images/bento-3d/books.webp?v=1', artCls: 'is-books', fn: "runSearch('', { category: 'books' }, false)" },
+        { id: 'laptops', titleUz: 'Noutbuklar', titleRu: 'Ноутбуки', subUz: 'Kafolat 1 yil', subRu: 'Гарантия 1г', img: 'images/bento-3d/laptops.webp?v=1', artCls: 'is-laptop', fn: "runSearch('', { category: 'laptops' }, false)" },
+      ],
+      bottom: [
+        { id: 'sale', titleUz: 'Chegirmalar', titleRu: 'Скидки', subUz: '−50% gacha', subRu: 'до −50%', pillUz: 'Aksiya', pillRu: 'Акция', pillCls: 'is-sale', img: 'images/bento-3d/sale.webp?v=1', artCls: 'is-sale', fn: "runSearch('', { sale: true }, false)" },
+        { id: 'plus', titleUz: 'Asaxiy Plus', titleRu: 'Asaxiy Plus', subUz: '0 so‘m yetkazish', subRu: '0 сум доставка', pillUz: 'Yangi', pillRu: 'Новый', pillCls: 'is-plus', img: 'images/bento-3d/plus.webp?v=1', artCls: 'is-plus', fn: 'openPlus()' },
+      ],
+    };
 
     // -------------------------------------------------------------------------
     // 3. ILOVA HOLATI (STATE) VA VAQTINCHA TAYMERLAR
@@ -10215,15 +10232,28 @@
       return `
         <main class="${isMobile ? 'px-4 py-3 space-y-3 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 pt-4 space-y-6 pb-14'}">
           ${isMobile ? `
-            <!-- 1. Mobil: Full-bleed Makro 3D Apple G2 Skvirkl Lenta (8 ta studiya artvorki, nuqta kapsulasisiz) -->
-            <section class="mob-qcat-wrap" aria-label="${pl('Tezkor bo‘limlar', 'Быстрые разделы')}">
-              <div id="mob-qcat-track" class="mob-qcat-track">
-                ${HOME_MOB_QUICK_ITEMS.map(it => `
-                  <button type="button" class="mob-qcat-tile" onclick="${it.fn}">
-                    <span class="mob-qcat-box">
-                      <img src="${it.img}" width="74" height="74" alt="" loading="eager" decoding="sync" />
+            <!-- 1. Mobil: NOOR / Apple SuperApp 5-kartali 3D Bento Grid (3 yuqori + 2 asimmetrik pastki) -->
+            <section class="mob-bento-wrap" aria-label="${pl('Tezkor bo‘limlar', 'Быстрые разделы')}">
+              <div class="mob-bento-row-top">
+                ${HOME_MOB_BENTO.top.map(c => `
+                  <button type="button" class="mob-bento-card" onclick="${c.fn}">
+                    <span class="mob-bento-head">
+                      <span class="mob-bento-title">${pl(c.titleUz, c.titleRu)}</span>
+                      <span class="mob-bento-sub">${pl(c.subUz, c.subRu)}</span>
                     </span>
-                    <span class="mob-qcat-lbl">${pl(it.labelUz, it.labelRu)}</span>
+                    <img src="${c.img}" alt="" class="mob-bento-art ${c.artCls}" loading="eager" decoding="sync" />
+                  </button>
+                `).join('')}
+              </div>
+              <div class="mob-bento-row-bot">
+                ${HOME_MOB_BENTO.bottom.map(c => `
+                  <button type="button" class="mob-bento-card" onclick="${c.fn}">
+                    <span class="mob-bento-head">
+                      <span class="mob-bento-title">${pl(c.titleUz, c.titleRu)}</span>
+                      <span class="mob-bento-sub">${pl(c.subUz, c.subRu)}</span>
+                    </span>
+                    <span class="mob-bento-pill ${c.pillCls}">${pl(c.pillUz, c.pillRu)}</span>
+                    <img src="${c.img}" alt="" class="mob-bento-art ${c.artCls}" loading="eager" decoding="sync" />
                   </button>
                 `).join('')}
               </div>

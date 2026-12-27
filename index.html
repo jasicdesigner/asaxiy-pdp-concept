@@ -1205,7 +1205,25 @@
     #prototype-toggle-btn svg {transition:transform .2s ease}
     body.proto-hidden #prototype-toggle-btn svg {transform:rotate(180deg)}
     @media(max-width:767px){
-      #prototype-toggle-btn {left:auto;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));height:36px;padding:0 12px;font-size:12px}
+      #prototype-toggle-btn {
+        left:50%;right:auto;bottom:auto;top:48px;
+        transform:translateX(-50%);
+        height:20px;min-width:44px;padding:0 12px;gap:0;
+        border-radius:0 0 10px 10px;border-top:0;
+        background:rgba(15,23,42,.82);
+        box-shadow:0 4px 12px -4px rgba(15,23,42,.28);
+        opacity:.62;
+      }
+      #prototype-toggle-btn::after {
+        content:'';position:absolute;inset:-6px -10px -14px -10px;
+      }
+      #prototype-toggle-btn:hover,#prototype-toggle-btn:focus-visible {
+        transform:translateX(-50%);opacity:1;
+      }
+      #prototype-toggle-label {display:none}
+      body.proto-hidden #prototype-toggle-btn {top:0;opacity:.38}
+      body.proto-hidden #prototype-toggle-btn:hover,
+      body.proto-hidden #prototype-toggle-btn:focus-visible {opacity:.95}
     }
 
     /* Kitoblar uchun "Ovoz bering" bloki — minimalistik va toza premium uslub */
@@ -1550,8 +1568,23 @@
     .deal-stage-trigger:focus-visible,.deal-focus:focus-visible {outline:2px solid #005bd9;outline-offset:2px;border-radius:12px}
     .deal-stage-badge {position:absolute;top:2px;left:2px;z-index:10;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:24px;pointer-events:none}
     .deal-stage-dots {position:absolute;bottom:0;right:2px;z-index:20;display:flex;align-items:center;gap:4px}
-    .deal-mob-dots {display:flex;align-items:center;gap:4px}
-    .deal-mob-badge {display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:16px}
+    .deal-mob-card {padding:14px;border-radius:18px;display:flex;flex-direction:column;gap:10px}
+    .deal-mob-head {display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+    .deal-mob-title-wrap {display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+    .deal-mob-title {font-size:16px;line-height:22px;font-weight:700;color:#0F172A;letter-spacing:-.015em;white-space:nowrap}
+    .deal-mob-timer {display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;background:#F3F6FA;color:#475569;font-size:12px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"pnum" 0,"kern" 1;white-space:nowrap;flex:none}
+    .deal-mob-all {display:inline-flex;align-items:center;gap:2px;font-size:13.5px;line-height:20px;font-weight:600;color:#005BD9;white-space:nowrap;flex:none;border:0;background:transparent;padding:2px 0}
+    .deal-mob-grid {display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:stretch}
+    .deal-mob-media-col {display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px}
+    .deal-mob-thumb {position:relative;width:96px;height:112px;padding:28px 6px 6px;border-radius:14px;border:0;background:#ffffff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .deal-mob-img {max-width:82px;max-height:78px;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
+    .deal-mob-dots {display:flex;align-items:center;justify-content:center;gap:4px;min-height:24px}
+    .deal-mob-badge {position:absolute;top:0;left:0;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;pointer-events:none}
+    .deal-mob-info-col {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+    .deal-mob-inst {margin-top:5px;padding:0 7px}
+    .deal-mob-name {margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;text-align:left;font-size:13.5px;line-height:18.5px;font-weight:400;color:#0F172A;border:0;background:transparent;padding:0}
+    .deal-mob-cta {width:100%;height:44px;margin-top:10px;padding:0 14px;border-radius:12px;border:0}
+    @media (forced-colors:active){.deal-mob-timer{border:1px solid CanvasText}}
     .deal-timer {display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:12px;line-height:16px;font-weight:600;color:#64748B;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"pnum" 0,"kern" 1;background:transparent;border:0;padding:0}
     .deal-dot-btn {min-width:0;padding:8px 0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer}
     .deal-dot-btn span {display:block;height:6px;width:6px;border-radius:999px;background:#CBD5E1;transition:width .2s ease,background-color .2s ease}
@@ -1566,8 +1599,8 @@
     .deal-price-row {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:1px;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
     .deal-price-now {font-size:18px;font-weight:800;line-height:24px;letter-spacing:-.025em;color:#0F172A;white-space:nowrap}
     .deal-price-old {font-size:12.5px;line-height:16px;font-weight:400;color:#64748B;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap}
-    .deal-price-mob-now {font-size:16px;font-weight:800;line-height:22px;letter-spacing:-.025em;color:#0F172A;white-space:nowrap}
-    .deal-price-mob-old {font-size:12px;line-height:16px;font-weight:400;color:#64748B;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap}
+    .deal-price-mob-now {font-size:17.5px;font-weight:800;line-height:23px;letter-spacing:-.025em;color:#0F172A;white-space:nowrap}
+    .deal-price-mob-old {font-size:12.5px;line-height:16px;font-weight:400;color:#64748B;text-decoration:line-through;text-decoration-thickness:1px;white-space:nowrap}
     .format-choice {display:flex;flex-wrap:wrap;gap:6px}
     .format-choice.has-plus-tag {padding-top:6px;row-gap:12px}
     .format-choice button {position:relative;height:40px;padding:0 11px;flex-direction:row;align-items:center;justify-content:center;line-height:1;gap:6px;font-size:13px;white-space:nowrap}
@@ -3043,7 +3076,7 @@
       .mp-avatar, .mp-quick-badge, .mp-row-badge, .ny-sale, .shelf-controls button,
       #prototype-toggle-btn, .pdp-brand-eyebrow, .pdp-brand-emblem, .bnd-head-pill,
       [data-home-card] .sku-discount, .sku-pill-badge, [data-home-card] .sku-tools button, .sku-ghost-heart,
-      .hero-arrow-btn, .deal-stage-badge, .deal-mob-badge, .deal-timer, .deal-timer::before,
+      .hero-arrow-btn, .deal-stage-badge, .deal-mob-badge, .deal-mob-timer, .deal-timer, .deal-timer::before,
       .deal-dot-btn, .deal-dot-btn span, .format-choice small, .inst-info-btn, .bb-act-btn, .bb-pop-close, .inst-best, .inst-save-pill,
       .inst-radio, .inst-radio i, [data-thumb-nav] .mob-tab-ico, [data-thumb-nav] .mob-tab-badge,
       [data-thumb-nav] .mob-tab-dot, .mob-home-bar, .mob-back-chip,
@@ -3066,7 +3099,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.198</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.199</span>
       </div>
 
       <div class="demo-controls">
@@ -9847,41 +9880,42 @@
       const dealDisc = deal.oldPrice ? Math.round((1 - deal.price / deal.oldPrice) * 100) : 0;
       const dealInst = calcAsaxiyInstallment(deal.price, 12, isInvestor);
       return isMobile ? `
-              <aside id="home-deal-card" aria-labelledby="home-deal-heading" class="surface-card rounded-2xl p-3 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <h2 id="home-deal-heading" class="text-base leading-6 font-bold text-[#0F172A] truncate">
-                      ${isNY ? pl('Bayram taklifi', 'Праздничное предложение') : pl('Kun mahsuloti', 'Товар дня')}
+              <aside id="home-deal-card" aria-labelledby="home-deal-heading" class="surface-card deal-mob-card">
+                <div class="deal-mob-head">
+                  <div class="deal-mob-title-wrap">
+                    <h2 id="home-deal-heading" class="deal-mob-title">
+                      ${isNY ? pl('Bayram taklifi', 'Акция дня') : pl('Kun mahsuloti', 'Товар дня')}
                     </h2>
-                    <span id="home-deal-timer" role="timer" aria-live="off" aria-label="${pl('Aksiya tugashigacha qolgan vaqt','До окончания акции')}" class="deal-timer">${formatDealCountdown(state.homeDealSeconds)}</span>
+                    <span id="home-deal-timer" role="timer" aria-live="off" aria-label="${pl('Aksiya tugashigacha qolgan vaqt','До окончания акции')}" class="deal-mob-timer">${formatDealCountdown(state.homeDealSeconds)}</span>
                   </div>
-                  <button type="button" onclick="runSearch('', { sale: true }, false)" class="inline-flex items-center gap-0.5 text-sm font-semibold text-[#005BD9] whitespace-nowrap shrink-0">
-                    <span>${pl('Barcha chegirmalar', 'Все скидки')}</span>
+                  <button type="button" onclick="runSearch('', { sale: true }, false)" class="deal-mob-all">
+                    <span>${pl('Barchasi', 'Все')}</span>
                     ${ico('chevronRight', 'w-4 h-4')}
                   </button>
                 </div>
 
-                <div class="flex items-center gap-3">
-                  <div class="flex flex-col items-start gap-1.5 shrink-0">
-                    ${dealDisc > 0 ? `<span class="deal-mob-badge deal-badge">−${dealDisc}%</span>` : ''}
-                    <button type="button" onclick="openHomeItem('${deal.id}')" aria-label="${deal.title}" class="w-[72px] h-[72px] rounded-xl bg-white p-1 flex items-center justify-center deal-focus">
-                      <img src="${deal.images[0]}" alt="" class="w-full h-full object-contain mix-blend-multiply" />
+                <div class="deal-mob-grid">
+                  <div class="deal-mob-media-col">
+                    <button type="button" onclick="openHomeItem('${deal.id}')" aria-label="${deal.title}${dealDisc > 0 ? `, −${dealDisc}%` : ''}" class="deal-mob-thumb deal-focus">
+                      ${dealDisc > 0 ? `<span aria-hidden="true" class="deal-mob-badge deal-badge">−${dealDisc}%</span>` : ''}
+                      <img src="${deal.images[0]}" alt="" class="deal-mob-img" />
                     </button>
-                  </div>
-                  <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="flex flex-col items-start min-w-0">
-                        <div class="deal-price-row">
-                          <span class="deal-price-mob-now">${formatPrice(deal.price)}</span>
-                          ${deal.oldPrice ? `<del class="deal-price-mob-old"><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(deal.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
-                        </div>
-                        <span class="sku-instalment" style="margin-top:4px;padding:0 6px">${formatNum(dealInst.monthly)} × 12 ${pl('oy','мес')}</span>
-                      </div>
-                      <button type="button" onclick="buyCatalogItem('${deal.id}')" aria-label="${pl('Sotib olish','Купить')} — ${deal.title}" class="h-11 px-3.5 rounded-xl deal-cta shrink-0">
-                        ${pl('Sotib olish', 'Купить')}
-                      </button>
+                    <div class="deal-mob-dots" role="group" aria-label="${pl('Kun takliflari','Предложения дня')}">
+                      ${HOME_DEALS.map((_, idx) => `
+                        <button type="button" onclick="setHomeDeal(${idx})" aria-label="${pl('Taklif','Предложение')} ${idx + 1}" aria-pressed="${state.homeDealIndex === idx}" class="deal-dot-btn"><span aria-hidden="true"></span></button>
+                      `).join('')}
                     </div>
-                    <button type="button" onclick="openHomeItem('${deal.id}')" class="mt-1.5 block w-full text-left text-sm leading-5 text-[#0F172A] line-clamp-1 deal-focus">${deal.title}</button>
+                  </div>
+                  <div class="deal-mob-info-col">
+                    <div class="deal-price-row">
+                      <span class="deal-price-mob-now">${formatPrice(deal.price)}</span>
+                      ${deal.oldPrice ? `<del class="deal-price-mob-old"><span class="sr-only">${pl('Eski narx: ', 'Старая цена: ')}</span>${formatNum(deal.oldPrice)}<span class="sr-only"> ${pl('so‘m', 'сум')}</span></del>` : ''}
+                    </div>
+                    <span class="sku-instalment deal-mob-inst">${formatNum(dealInst.monthly)} × 12 ${pl('oy','мес')}</span>
+                    <button type="button" onclick="openHomeItem('${deal.id}')" class="deal-mob-name deal-focus">${deal.title}</button>
+                    <button type="button" onclick="buyCatalogItem('${deal.id}')" aria-label="${pl('Sotib olish','Купить')} — ${deal.title}" class="deal-mob-cta deal-cta">
+                      ${pl('Sotib olish', 'Купить')}
+                    </button>
                   </div>
                 </div>
               </aside>

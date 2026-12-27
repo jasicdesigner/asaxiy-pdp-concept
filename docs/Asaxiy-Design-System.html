@@ -319,11 +319,11 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Deal of the Day Card */
 .deal-card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; }
 .deal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.deal-timer { color: var(--asaxiy-muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 5px; }
-.deal-body { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; }
-.deal-thumb { position: relative; height: 74px; display: flex; align-items: center; justify-content: center; }
-.deal-thumb img { max-height: 68px; max-width: 100%; object-fit: contain; }
-.deal-badge { position: absolute; top: -2px; left: -2px; background: var(--asaxiy-orange); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.deal-timer { color: #475569; background: #F3F6FA; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 5px; line-height: 1; }
+.deal-body { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.deal-thumb { position: relative; height: 100px; padding: 26px 4px 4px; display: flex; align-items: center; justify-content: center; }
+.deal-thumb img { max-height: 70px; max-width: 100%; object-fit: contain; }
+.deal-badge { position: absolute; top: 0; left: 0; height: 24px; padding: 0 9px; display: inline-flex; align-items: center; background: var(--asaxiy-orange); color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; }
 .deal-cta { height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--asaxiy-blue); color: #fff; font-size: 14px; font-weight: 600; }
 
 /* Block Previews */
@@ -415,7 +415,7 @@ h1, h2, h3, h4, p { margin: 0; }
       <img src="../images/asaxiy-logo.svg" alt="Asaxiy">
       <span class="ds-brand-sep" aria-hidden="true"></span>
       <span class="ds-brand-lbl" data-t="Dizayn tizimi|Дизайн-система"></span>
-      <span class="ds-ver">V2.8.198</span>
+      <span class="ds-ver">V2.8.199</span>
     </a>
     <div class="ds-hdr-actions">
       <a href="Asaxiy-UI-Icons.html" class="ds-nav-link ds-hide-mob">
@@ -835,27 +835,28 @@ h1, h2, h3, h4, p { margin: 0; }
           <div class="block-cap" data-t="Kun mahsuloti (Deal of the Day)|Товар дня (Deal of the Day)"></div>
           <div class="deal-card">
             <div class="deal-head">
-              <div style="display:flex;align-items:center;gap:8px">
-                <b style="font-size:14px" data-t="Kun mahsuloti|Товар дня"></b>
-                <div class="pcard-dots" style="margin:0;height:auto"><span class="pcard-dot is-deal"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
+              <div style="display:flex;align-items:center;gap:7px">
+                <b style="font-size:15px" data-t="Kun mahsuloti|Товар дня"></b>
+                <span class="deal-timer">05:40:28</span>
               </div>
-              <span class="deal-timer">05:40:28</span>
+              <span style="font-size:13px;font-weight:600;color:#005BD9" data-t="Barchasi ›|Все ›"></span>
             </div>
             <div class="deal-body">
-              <div class="deal-thumb">
-                <span class="deal-badge">−9%</span>
-                <img src="../images/pad7-blue-0.webp" alt="Xiaomi Pad 7 Blue">
+              <div style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px">
+                <div class="deal-thumb">
+                  <span class="deal-badge">−9%</span>
+                  <img src="../images/pad7-blue-0.webp" alt="Xiaomi Pad 7 Blue">
+                </div>
+                <div class="pcard-dots" style="margin:0;height:auto"><span class="pcard-dot is-on"></span><span class="pcard-dot"></span><span class="pcard-dot"></span></div>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px">
                 <div class="pcard-price-row">
-                  <span style="font-size:16px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums">4 199 000 so‘m</span>
+                  <span style="font-size:17px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums">4 199 000 so‘m</span>
                   <span class="pcard-old" style="font-size:12px">4 599 000</span>
                 </div>
-                <div style="font-size:12px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Xiaomi Pad 7 8/128 GB Blue (Wi-Fi)</div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px">
-                  <span class="pcard-inst" style="margin:0;padding:0 6px">437 400 × 12 oy</span>
-                  <button type="button" class="deal-cta" onclick="toast(t('Kun mahsuloti tanlandi','Выбран товар дня'))"><span data-t="Sotib olish|Купить"></span></button>
-                </div>
+                <span class="pcard-inst" style="margin-top:2px;padding:0 7px">482 900 × 12 oy</span>
+                <div style="font-size:13px;color:#0F172A;line-height:1.35;margin-top:2px">Xiaomi Pad 7 8/128 GB Blue (Wi-Fi)</div>
+                <button type="button" class="deal-cta" style="width:100%;margin-top:6px" onclick="toast(t('Kun mahsuloti tanlandi','Выбран товар дня'))"><span data-t="Sotib olish|Купить"></span></button>
               </div>
             </div>
           </div>

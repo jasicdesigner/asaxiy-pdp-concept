@@ -2862,20 +2862,6 @@
     }
     .ftr-pay-chip.is-mob { height: 36px; padding: 0 11px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
     .ftr-util-controls { display: flex; align-items: center; gap: 8px; }
-    .ftr-lang-seg {
-      display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 3px;
-      border-radius: 999px; background: #F3F6FA;
-    }
-    .ftr-lang-seg button {
-      height: 30px; padding: 0 11px; border-radius: 999px; border: 0; background: transparent;
-      color: #475569; font-size: 12px; font-weight: 600; white-space: nowrap;
-      transition: background-color .14s ease, color .14s ease, box-shadow .14s ease;
-    }
-    .ftr-lang-seg button:hover { color: #0F172A; }
-    .ftr-lang-seg button[aria-pressed="true"] {
-      background: #FFFFFF; color: #0F172A; font-weight: 700;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
-    }
     .ftr-top-btn {
       height: 36px; padding: 0 13px; border-radius: 999px; border: 0;
       background: #F3F6FA; color: #334155; font-size: 12.5px; font-weight: 600;
@@ -2902,10 +2888,10 @@
     .ftr-mob-cta.is-neutral { background: #F3F6FA; color: #0F172A; }
     .ftr-mob-cta.is-neutral:hover { background: #EAF0F8; }
     .ftr-app-chip:focus-visible, .ftr-social-btn:focus-visible, .ftr-chat-cta:focus-visible,
-    .ftr-top-btn:focus-visible, .ftr-lang-seg button:focus-visible, .ftr-col-link:focus-visible,
+    .ftr-top-btn:focus-visible, .ftr-col-link:focus-visible,
     .ftr-meta-link:focus-visible, .ftr-mob-cta:focus-visible { outline: 2px solid #006BFF; outline-offset: 2px; }
     @media (forced-colors: active) {
-      .ftr-pay-chip, .ftr-app-chip, .ftr-chat-cta, .ftr-lang-seg, .ftr-top-btn, .ftr-social-btn { border: 1px solid CanvasText; }
+      .ftr-pay-chip, .ftr-app-chip, .ftr-chat-cta, .ftr-top-btn, .ftr-social-btn { border: 1px solid CanvasText; }
     }
     /* Qidiruv sahifasi: Desktop 280px chap filtrlar + 4 ustun, Mobile 44px yonga suriluvchi filtrlar (Band #36–#39, #72) */
     .find-layout-desk { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -3037,19 +3023,29 @@
     }
     .mega-pop-card:hover { background: #EAF3FF; }
     .mega-pop-card img { width: 52px; height: 52px; object-fit: contain; mix-blend-mode: multiply; flex: none; }
-    /* Desktop & Mobile brend SVG tugmalari 24px (Band #81) */
+    /* Desktop & Mobile brend rasmiy monoxrom SVG logotiplari (optik balandlik muvozanatli) */
     .brand-svg-card {
-      height: 56px;
+      height: 60px;
       padding: 0 18px;
       border-radius: 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #0F172A;
-      transition: color .15s ease, box-shadow .18s ease;
+      color: #1E293B;
+      transition: box-shadow .18s ease, transform .18s ease;
     }
-    .brand-svg-card:hover { color: #005BD9; }
-    .brand-svg-card svg { height: 24px; width: auto; max-width: 120px; display: block; }
+    .brand-svg-card img {
+      display: block;
+      width: auto;
+      max-width: 112px;
+      object-fit: contain;
+      opacity: .74;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity .16s ease, transform .18s ease;
+    }
+    .brand-svg-card:hover img, .brand-svg-card:focus-visible img { opacity: 1; transform: scale(1.04); }
+    .brand-svg-card:focus-visible { outline: 2px solid #006BFF; outline-offset: 2px; }
 
     /* Desktop Savatcha 400px o‘ng ustun + Mobil Katalog shaffof bo‘lmagan fon + WCAG AA yordamchi klasslar */
     .cart-desk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -3247,7 +3243,7 @@
       #mobile-overlay-host dialog[open]:not(#plus-dialog)::before,
       #personal-panel.small[open]::before,
       #mobile-overlay-host #plus-dialog[open]::before,
-      .hdr-lang-btn, .hdr-act-badge, .hdr-act-dot, .acct-step-pill, .hdr-profile-btn, .ftr-social-btn, .ftr-lang-seg, .ftr-lang-seg button, .ftr-top-btn,
+      .hdr-lang-btn, .hdr-act-badge, .hdr-act-dot, .acct-step-pill, .hdr-profile-btn, .ftr-social-btn, .ftr-top-btn,
       .mp-avatar, .mp-quick-badge, .mp-row-badge, .ny-sale, .shelf-controls button,
       #prototype-toggle-btn, .pdp-brand-eyebrow, .pdp-brand-emblem, .bnd-head-pill,
       [data-home-card] .sku-discount, .sku-pill-badge, [data-home-card] .sku-tools button, .sku-ghost-heart,
@@ -3274,7 +3270,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.204</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.205</span>
       </div>
 
       <div class="demo-controls">
@@ -4838,14 +4834,18 @@
         </svg>`,
       brandWordmark: (brand) => {
         const b = String(brand || '').toLowerCase();
-        if (b === 'apple') return `<svg height="24" viewBox="0 0 74 24" fill="currentColor" aria-hidden="true"><path transform="translate(0 1) scale(0.88)" d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/><text x="24" y="17.5" font-family="Asaxiy Sans,system-ui,sans-serif" font-size="16" font-weight="700" letter-spacing="-0.4">Apple</text></svg>`;
-        if (b === 'xiaomi') return `<svg height="24" viewBox="0 0 92 24" fill="none" aria-hidden="true"><rect x="1" y="2" width="20" height="20" rx="6" fill="#FF6900"/><path d="M5.8 16.5V8.6h5.5c1.1 0 1.9.8 1.9 1.9v6h-1.8v-5.7c0-.3-.2-.5-.5-.5H7.6v6.2H5.8Zm3.3 0v-4.2h1.6v4.2H9.1Zm5.5 0V8.6h1.8v7.9h-1.8Z" fill="#fff"/><text x="27" y="17.5" fill="currentColor" font-family="Asaxiy Sans,system-ui,sans-serif" font-size="16" font-weight="700" letter-spacing="-0.3">Xiaomi</text></svg>`;
-        if (b === 'samsung') return `<svg height="24" viewBox="0 0 106 24" fill="currentColor" aria-hidden="true"><text x="53" y="17.5" text-anchor="middle" font-family="Asaxiy Sans,system-ui,sans-serif" font-size="15.5" font-weight="800" letter-spacing="1.6">SAMSUNG</text></svg>`;
-        if (b === 'asaxiy books') return `<svg height="24" viewBox="0 0 128 24" fill="none" aria-hidden="true"><g transform="translate(0 3) scale(0.56)"><path fill-rule="evenodd" clip-rule="evenodd" d="M29.27 31.04L34.53 28.64L22.11 1.64L18.9 8.48L29.27 31.04Z" fill="#006BFF"/><path fill-rule="evenodd" clip-rule="evenodd" d="M3.13 24.33C5.47 22.69 8.2 21.49 11.22 20.71L20.65 0H14.35L3.13 24.33Z" fill="#006BFF"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0.81 28.88L6.22 31.38C8.46 29.25 11.4 28.01 14.46 27.55C18.49 26.95 22.82 27.63 26.24 29.36L23 22.35C18.75 21.38 15.05 21.61 12.04 22.33C5.96 23.81 2.83 26.86 0.81 28.88Z" fill="#006BFF"/></g><text x="25" y="17" fill="currentColor" font-family="Asaxiy Sans,system-ui,sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.3">Asaxiy Books</text></svg>`;
-        if (b === 'dyson') return `<svg height="24" viewBox="0 0 74 24" fill="currentColor" aria-hidden="true"><text x="37" y="18" text-anchor="middle" font-family="Asaxiy Sans,system-ui,sans-serif" font-size="19" font-weight="700" letter-spacing="-0.8">dyson</text></svg>`;
-        if (b === 'sony') return `<svg height="24" viewBox="0 0 72 24" fill="currentColor" aria-hidden="true"><text x="36" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" letter-spacing="2">SONY</text></svg>`;
-        if (b === 'hp') return `<svg height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true"><circle cx="14" cy="12" r="11" fill="#0096D6"/><text x="14" y="16.8" text-anchor="middle" fill="#fff" font-family="Asaxiy Sans,system-ui,sans-serif" font-size="13.5" font-weight="800" font-style="italic">hp</text></svg>`;
-        return `<svg height="24" viewBox="0 0 92 24" fill="currentColor" aria-hidden="true"><text x="46" y="17.5" text-anchor="middle" font-family="Asaxiy Sans,system-ui,sans-serif" font-size="15.5" font-weight="700">${brand}</text></svg>`;
+        const map = {
+          apple:   { src: 'assets/brands/apple.svg',   h: 25 },
+          xiaomi:  { src: 'assets/brands/xiaomi.svg',  h: 24 },
+          samsung: { src: 'assets/brands/samsung.svg', h: 16 },
+          honor:   { src: 'assets/brands/honor.svg',   h: 16 },
+          dyson:   { src: 'assets/brands/dyson.svg',   h: 23 },
+          sony:    { src: 'assets/brands/sony.svg',    h: 15 },
+          hp:      { src: 'assets/brands/hp.svg',      h: 26 },
+        };
+        const hit = map[b];
+        if (hit) return `<img src="${hit.src}" alt="${brand}" style="height:${hit.h}px" loading="lazy" decoding="async" />`;
+        return `<span class="font-bold text-sm text-[#1E293B]">${brand}</span>`;
       },
     };
 
@@ -10230,7 +10230,7 @@
       const appliancesShelf = HOME_CATALOG.filter(it => it.category === 'appliances');
 
       return `
-        <main class="${isMobile ? 'px-4 py-3 space-y-3 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 pt-4 space-y-6 pb-14'}">
+        <main class="${isMobile ? 'px-4 py-3 space-y-3 pb-6' : 'max-w-[1370px] mx-auto px-4 lg:px-6 pt-4 space-y-6 pb-6'}">
           ${isMobile ? `
             <!-- 1. Mobil: NOOR / Apple SuperApp 5-kartali 3D Bento Grid (3 yuqori + 2 asimmetrik pastki) -->
             <section class="mob-bento-wrap" aria-label="${pl('Tezkor bo‘limlar', 'Быстрые разделы')}">
@@ -10303,34 +10303,19 @@
           ${renderShelf('tv', pl('Televizorlar', 'Телевизоры'), tvShelf, '', 1, isMobile ? 'rail' : 'grid')}
           ${!isMobile && appliancesShelf.length ? renderShelf('appliances', pl('Maishiy texnika', 'Бытовая техника'), appliancesShelf, '', 1, 'rail') : ''}
 
-          <!-- 7. Desktop ilova qatori + Mashhur brendlar (24px SVG logotiplar — Band #81) -->
+          <!-- 7. Desktop Mashhur brendlar: 7 ta rasmiy monoxrom vektor logotip (takroriy ilova kartalarisiz) -->
           ${!isMobile ? `
-            <section class="cv-deferred grid grid-cols-2 gap-4">
-              <div class="surface-card rounded-2xl p-6 flex items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                  <h3 class="text-lg font-bold text-[#0F172A]">${pl('Asaxiy Market ilovasi', 'Приложение Asaxiy Market')}</h3>
-                  <p class="text-sm text-[#475569]">${pl('Xaridlar va buyurtmalarni telefoningizda qulay boshqaring', 'Удобно управляйте покупками и заказами с телефона')}</p>
-                </div>
-                <button type="button" onclick="openInfoPage('apps')" class="h-11 px-5 rounded-xl tn-blue tn-blue-hover text-[#005BD9] text-sm font-semibold shrink-0">
-                  ${pl('O‘rnatish', 'Установить')}
-                </button>
-              </div>
-              <div class="surface-card rounded-2xl p-6 flex items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                  <h3 class="text-lg font-bold text-[#0F172A]">${pl('Asaxiy Books ilovasi', 'Приложение Asaxiy Books')}</h3>
-                  <p class="text-sm text-[#475569]">${pl('Audio va elektron kitoblarni istalgan joyda tinglang va o‘qing', 'Слушайте и читайте аудио- и электронные книги где угодно')}</p>
-                </div>
-                <button type="button" onclick="openHomeItem('home-book-hayot')" class="h-11 px-5 rounded-xl tn-blue tn-blue-hover text-[#005BD9] text-sm font-semibold shrink-0">
-                  ${pl('Kitoblarni ko‘rish', 'Смотреть книги')}
-                </button>
-              </div>
-            </section>
-
             <section class="space-y-4">
-              <h2 class="text-2xl font-bold text-[#0F172A] tracking-[-0.02em]">${pl('Mashhur brendlar', 'Популярные бренды')}</h2>
+              <div class="flex items-center justify-between gap-4">
+                <h2 class="text-2xl font-bold text-[#0F172A] tracking-[-0.02em]">${pl('Mashhur brendlar', 'Популярные бренды')}</h2>
+                <button type="button" onclick="openInfoPage('brands')" class="inline-flex items-center gap-1 text-sm font-semibold text-[#005BD9] hover:text-[#004AB3] transition-colors">
+                  <span>${pl('Barcha brendlar', 'Все бренды')}</span>
+                  ${ico('chevronRight', 'w-4 h-4')}
+                </button>
+              </div>
               <div class="grid grid-cols-4 lg:grid-cols-7 gap-3">
-                ${['Apple', 'Xiaomi', 'Samsung', 'Asaxiy Books', 'Dyson', 'Sony', 'HP'].map(brand => `
-                  <button type="button" onclick="runSearch('${brand === 'Asaxiy Books' ? '' : brand}', ${brand === 'Asaxiy Books' ? "{ category: 'books' }" : '{}'}, false)" aria-label="${brand}" class="surface-card-interactive brand-svg-card">
+                ${['Apple', 'Xiaomi', 'Samsung', 'HONOR', 'Dyson', 'Sony', 'HP'].map(brand => `
+                  <button type="button" onclick="runSearch('${brand}', {}, false)" aria-label="${brand}" class="surface-card-interactive brand-svg-card">
                     ${BRAND_LOGOS.brandWordmark(brand)}
                   </button>
                 `).join('')}
@@ -10433,7 +10418,7 @@
       ];
 
       return `
-        <footer class="cv-footer ${isMobile ? 'mt-4 px-4 pb-6 space-y-4' : 'mt-8'}">
+        <footer class="cv-footer ${isMobile ? 'mt-4 px-4 pb-6 space-y-4' : state.page === 'home' ? 'mt-0' : 'mt-8'}">
           <!-- 1. ASAXIY AFZALLIKLARI: Yagona oq .surface-card, begona ko‘k polosasiz (V2.8.176 ikonka & matnlari saqlangan) -->
           ${!isMobile && state.page === 'home' ? `
             <div class="ftr-pillars-wrap">
@@ -10607,10 +10592,6 @@
                         ${ico('mail', 'ui-icon')}
                         <span>info@asaxiy.uz</span>
                       </button>
-                      <button type="button" onclick="openAccountPage('chat')" class="ftr-meta-link">
-                        ${ico('send', 'ui-icon')}
-                        <span>Telegram · @asaxiybot</span>
-                      </button>
                       <button type="button" onclick="openPickupPointsModal()" class="ftr-meta-link">
                         ${ico('mapPin', 'ui-icon')}
                         <span>${pl('Gavhar 124, Toshkent', 'ул. Гавхар, 124, Ташкент')}</span>
@@ -10619,7 +10600,7 @@
                   </div>
                 </div>
 
-                <!-- Pastki 1-qavat: To‘lov tizimlari + Til + Yuqoriga -->
+                <!-- Pastki 1-qavat: To‘lov tizimlari + Yuqoriga (til tanlagich Sticky Header’da yagona) -->
                 <div class="ftr-mid-bar">
                   <div class="ftr-pay-row" aria-label="${pl('To‘lov tizimlari', 'Платёжные системы')}">
                     ${paymentLogos.map(pay => `
@@ -10629,10 +10610,6 @@
                     `).join('')}
                   </div>
                   <div class="ftr-util-controls">
-                    <div class="ftr-lang-seg" role="group" aria-label="${pl('Til tanlash', 'Выбор языка')}">
-                      <button type="button" translate="no" lang="uz" onclick="setLang('uz')" aria-pressed="${state.lang !== 'ru'}">O‘zbekcha</button>
-                      <button type="button" translate="no" lang="ru" onclick="setLang('ru')" aria-pressed="${state.lang === 'ru'}">Русский</button>
-                    </div>
                     <button type="button" onclick="scrollPageToTop()" class="ftr-top-btn" aria-label="${pl('Sahifa yuqorisiga qaytish', 'Наверх страницы')}">
                       ${ico('chevronUp', 'w-4 h-4')}
                       <span>${pl('Yuqoriga', 'Наверх')}</span>

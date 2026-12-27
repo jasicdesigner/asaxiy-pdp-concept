@@ -3270,7 +3270,7 @@
   <div id="prototype-bar" class="sticky top-0 z-50 bg-[#0F172A] text-white h-12 border-b border-slate-800 text-xs">
     <div class="demo-row">
       <div class="demo-brand">
-        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.205</span>
+        <span>ASAXIY.UZ KONSEPTI</span><span id="demo-version" translate="no">V2.8.206</span>
       </div>
 
       <div class="demo-controls">
@@ -10786,7 +10786,8 @@
       const label = document.getElementById('demo-version');
       if (!label || location.hostname !== 'jasicdesigner.github.io') return;
       try {
-        const res = await fetch('assets/revision.json', {cache:'no-store'});
+        const ver = label.textContent.trim();
+        const res = await fetch('assets/revision.json?v=' + encodeURIComponent(ver), {cache:'no-store'});
         if (!res.ok) return;
         const {revision} = await res.json();
         if (!/^[a-f0-9]{40}$/.test(revision)) return;
